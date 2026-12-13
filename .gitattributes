@@ -1,0 +1,14 @@
+# Normalise line endings: LF in the repository and in the working tree,
+# so that files edited on Windows do not show up as fully changed.
+* text=auto eol=lf
+
+# Binary files: never touch their bytes.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
