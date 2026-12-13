@@ -1,3 +1,47 @@
 # datawithnela.com
 
-Personal CV site and Privacy & Analytics Lab. Work in progress.
+**Data you can trust.** Source code of the bilingual (Polish / English) CV site of
+Nela Wieder and of its public **Privacy & Analytics Lab**: a working, verifiable
+example of privacy-first measurement, designed and documented end to end.
+
+> Status: in development. The site is not live yet.
+
+## What this repository shows
+
+- **A CV that cannot go stale.** All CV content lives in typed data files with
+  Polish and English side by side. The build fails when a translation is
+  missing, and the PDF versions are generated from the same pages.
+- **Documentation that cannot lie.** The privacy policy, the storage table, the
+  consent banner and the Lab pages are rendered from the same configuration
+  files that drive the site. Automated tests fail when the site sets a cookie
+  or sends an event that is not documented.
+- **Decisions, not just tools.** Every architectural choice is recorded as an
+  Architecture Decision Record (ADR) with the alternatives and trade-offs.
+
+## Planned stack
+
+| Layer | Choice |
+| :--- | :--- |
+| Site | Astro (fully static), Tailwind CSS |
+| Hosting and API | Cloudflare Workers with Static Assets, Cloudflare D1 |
+| Tests and PDF | Playwright (TypeScript), GitHub Actions |
+| Measurement | Custom consent banner, Google Consent Mode v2 (Basic), GTM, server-side GTM, GA4, BigQuery |
+| Behavioural analytics | Microsoft Clarity, behind its own separate consent |
+
+The full rationale is in [`docs/adr`](docs/adr).
+
+## Licensing
+
+- **Code** is released under the [MIT License](LICENSE).
+- **Personal content is not.** CV texts, photographs, the banner, report
+  screenshots, generated PDF files and the text of ADRs and Lab articles are
+  © 2026 Nela Wieder, all rights reserved. Short quotations with attribution
+  are welcome.
+
+See [ADR-0000](docs/adr/en/0000-licensing.md) for why the two are separated.
+
+## Working with AI
+
+This project is built together with Claude (Anthropic) as a coding assistant.
+Every commit written with its help carries a `Co-Authored-By: Claude` trailer.
+All architectural decisions, reviews and merges are made by the author.
