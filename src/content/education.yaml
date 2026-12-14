@@ -1,0 +1,63 @@
+# Education, newest first. Unfinished programmes are not listed.
+
+kozminski-bi:
+  order: 1
+  institution:
+    pl: Akademia Leona Koźmińskiego
+    en: Kozminski University
+  programme:
+    pl: Analityk Business Intelligence
+    en: Business Intelligence Analyst
+  level:
+    pl: studia podyplomowe
+    en: postgraduate programme
+  start: 2025-10
+  end: 2026-06
+  note:
+    pl: Power BI, Tableau, modelowanie danych, data storytelling
+    en: Power BI, Tableau, data modelling, data storytelling
+
+wsb-web-developer:
+  order: 2
+  institution:
+    pl: Uniwersytet WSB Merito Gdańsk
+    en: WSB Merito University Gdańsk
+  programme:
+    pl: Programista aplikacji internetowych (Junior Web Developer)
+    en: Web Application Developer (Junior Web Developer)
+  level:
+    pl: studia podyplomowe
+    en: postgraduate programme
+  start: 2021-10
+  end: 2022-06
+  note:
+    pl: trzy projekty w WordPressie, Bootstrapie i Reakcie
+    en: three projects built with WordPress, Bootstrap and React
+
+gdansk-tech-msc:
+  order: 3
+  institution:
+    pl: Politechnika Gdańska
+    en: Gdańsk University of Technology
+  programme:
+    pl: Analityka gospodarcza
+    en: Business Analytics
+  level:
+    pl: studia magisterskie
+    en: Master's degree
+  start: 2019-10
+  end: 2021-06
+
+gdansk-tech-bsc:
+  order: 4
+  institution:
+    pl: Politechnika Gdańska
+    en: Gdańsk University of Technology
+  programme:
+    pl: Analityka gospodarcza
+    en: Business Analytics
+  level:
+    pl: studia licencjackie
+    en: Bachelor's degree
+  start: 2016-10
+  end: 2019-06

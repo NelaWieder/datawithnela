@@ -1,0 +1,111 @@
+# Certificates and courses. featured: true = always visible and printed (exactly four).
+# Expired certificates that were later renewed are not listed.
+
+google-analytics-2026:
+  name:
+    pl: Certyfikat Google Analytics
+    en: Google Analytics Certification
+  issuer: Google Skillshop
+  issued: 2026-12
+  expires: 2027-12
+  credentialId: '203101200'
+  featured: true
+
+simmer-devtools:
+  name:
+    pl: Chrome DevTools For Digital Marketers
+    en: Chrome DevTools For Digital Marketers
+  issuer: Simmer
+  issued: 2026-03
+  credentialId: '50963'
+  featured: true
+
+simmer-tracking-protections:
+  name:
+    pl: Web Browsers And Tracking Protections
+    en: Web Browsers And Tracking Protections
+  issuer: Simmer
+  issued: 2024-09
+  credentialId: 1333C945F-1331D98BD-311C0EC
+  featured: true
+
+cognity-data-storytelling:
+  name:
+    pl: Data Storytelling z Power BI i VBA
+    en: Data Storytelling with Power BI and VBA
+  issuer: Cognity
+  issued: 2026-04
+  credentialId: Nr/8804436/2026
+  featured: true
+
+dashboard-in-a-day:
+  name:
+    pl: Dashboard in a Day (Power BI)
+    en: Dashboard in a Day (Power BI)
+  issuer: Clouds On Mars
+  issued: 2025-10
+  featured: false
+
+scrum-master:
+  name:
+    pl: Zostań Scrum Masterem
+    en: Become a Scrum Master
+  issuer: Sii Poland
+  issued: 2022-12
+  featured: false
+
+analytics-mania-ga4:
+  name:
+    pl: Google Analytics 4
+    en: Google Analytics 4
+  issuer: Analytics Mania
+  issued: 2022-12
+  featured: false
+
+swps-customer-experience:
+  name:
+    pl: 'Customer Experience: jak rozumieć i badać doświadczenia klientów?'
+    en: 'Customer Experience: understanding and researching customer experience'
+  issuer: SWPS University
+  issued: 2022-01
+  featured: false
+
+cxl-digital-analyst:
+  name:
+    pl: 'Digital Analyst, Facebook Ads, SEO, UX'
+    en: 'Digital Analyst, Facebook Ads, SEO, UX'
+  issuer: CXL
+  issued: 2020-05
+  featured: false
+
+pfr-creative-skills:
+  name:
+    pl: Creative Skills for Innovation
+    en: Creative Skills for Innovation
+  issuer: Polski Fundusz Rozwoju (PFR)
+  issued: 2018-11
+  featured: false
+
+gdansk-tech-creative-mind:
+  name:
+    pl: Umysł kreatywny w analizie danych
+    en: The Creative Mind in Data Analysis
+  issuer: Politechnika Gdańska
+  issued: 2018-11
+  featured: false
+
+gdansk-tech-bmc:
+  name:
+    pl: Business Model Canvas
+    en: Business Model Canvas
+  issuer: Politechnika Gdańska
+  issued: 2018-11
+  featured: false
+
+gdansk-tech-team-communication:
+  name:
+    pl: Efektywna komunikacja w zespole projektowym
+    en: Effective Communication in Project Teams
+  issuer: Politechnika Gdańska
+  issued: 2018-04
+  featured: false

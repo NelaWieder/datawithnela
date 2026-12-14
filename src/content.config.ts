@@ -1,0 +1,153 @@
+import { defineCollection } from 'astro:content';
+import { file, glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+/**
+ * Every piece of visible text exists in both languages, side by side.
+ * An empty or missing translation fails the build, so the two language
+ * versions of the site can never drift apart. The object is strict: an
+ * unexpected key (for example a YAML typo that splits one value into two)
+ * is an error instead of being silently dropped.
+ */
+const localized = z.strictObject({
+  pl: z.string().trim().min(1),
+  en: z.string().trim().min(1),
+});
+
+/** Year and month, e.g. "2023-09". Day precision would be false accuracy on a CV. */
+const yearMonth = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Expected YYYY-MM');
+
+/**
+ * How an entry appears in the generated PDF (see CLAUDE.md, section 9):
+ * - full: printed with all details,
+ * - short: printed without the expandable details,
+ * - hidden: shown on the website only.
+ */
+const print = z.enum(['full', 'short', 'hidden']);
+
+const profile = defineCollection({
+  loader: file('src/content/profile.yaml'),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      headline: localized,
+      tagline: localized,
+      location: localized,
+      email: z.email(),
+      linkedin: z.url(),
+      portrait: image(),
+      portraitAlt: localized,
+      languages: z.array(z.object({ name: localized, level: localized })).min(1),
+      about: z.array(localized).min(1),
+      aboutShort: localized,
+      competencies: z.array(z.object({ area: localized, items: localized })).min(1),
+    }),
+});
+
+const experience = defineCollection({
+  loader: file('src/content/experience.yaml'),
+  schema: z.object({
+    order: z.number().int(),
+    company: z.string(),
+    companyUrl: z.url().optional(),
+    roles: z
+      .array(
+        z.object({
+          title: localized,
+          employment: localized,
+          start: yearMonth,
+          // null means "present".
+          end: yearMonth.nullable(),
+        }),
+      )
+      .min(1),
+    summary: localized,
+    highlights: z.array(localized),
+    print,
+  }),
+});
+
+const projects = defineCollection({
+  loader: file('src/content/projects.yaml'),
+  schema: ({ image }) =>
+    z.object({
+      order: z.number().int(),
+      title: localized,
+      context: localized,
+      question: localized,
+      approach: localized,
+      outcome: localized,
+      // Two or three sentences for the PDF, where space is limited.
+      printSummary: localized,
+      tools: z.array(z.string()).min(1),
+      gallery: z
+        .array(
+          z.object({
+            src: image(),
+            alt: localized,
+            caption: localized,
+          }),
+        )
+        .optional(),
+    }),
+});
+
+const education = defineCollection({
+  loader: file('src/content/education.yaml'),
+  schema: z.object({
+    order: z.number().int(),
+    institution: localized,
+    programme: localized,
+    level: localized,
+    start: yearMonth,
+    end: yearMonth,
+    note: localized.optional(),
+  }),
+});
+
+const certificates = defineCollection({
+  loader: file('src/content/certificates.yaml'),
+  schema: z.object({
+    name: localized,
+    issuer: z.string(),
+    issued: yearMonth,
+    expires: yearMonth.optional(),
+    credentialId: z.string().optional(),
+    // Featured certificates are always visible and printed; the rest sit in the expandable list.
+    featured: z.boolean(),
+  }),
+});
+
+const recommendations = defineCollection({
+  loader: file('src/content/recommendations.yaml'),
+  schema: z.object({
+    order: z.number().int(),
+    // Authors are described by role only, without names (see CLAUDE.md, section 8).
+    authorRole: localized,
+    relation: localized,
+    date: yearMonth,
+    // The originals are written in Polish; the English version is a translation and is labelled so.
+    quote: localized,
+    featured: z.boolean(),
+  }),
+});
+
+const adr = defineCollection({
+  loader: glob({ pattern: '*/[0-9][0-9][0-9][0-9]-*.md', base: 'docs/adr' }),
+  schema: z.object({
+    id: z.string().regex(/^\d{4}$/),
+    title: z.string(),
+    status: z.enum(['proposed', 'accepted', 'superseded', 'deprecated']),
+    date: z.coerce.date(),
+  }),
+});
+
+export const collections = {
+  profile,
+  experience,
+  projects,
+  education,
+  certificates,
+  recommendations,
+  adr,
+};
