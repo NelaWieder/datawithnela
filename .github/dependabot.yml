@@ -14,6 +14,9 @@ updates:
       # TypeScript 7 is not yet supported by @astrojs/check and typescript-eslint.
       - dependency-name: typescript
         update-types: [version-update:semver-major]
+      # Node.js type definitions must match the Node.js major version in .nvmrc.
+      - dependency-name: '@types/node'
+        update-types: [version-update:semver-major]
 
   - package-ecosystem: github-actions
     directory: /
