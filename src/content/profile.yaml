@@ -1,0 +1,103 @@
+# Basic profile data. Every text has a Polish (pl) and an English (en) version.
+# A missing or empty translation fails the build on purpose.
+
+main:
+  name: Nela Wieder
+  headline:
+    pl: Product & Digital Analytics · pomiar privacy-first
+    en: Product & Digital Analytics · Privacy-first measurement
+  tagline:
+    pl: Dane, którym można ufać.
+    en: Data you can trust.
+  location:
+    pl: Gdańsk · praca zdalna
+    en: Gdańsk, Poland · Remote
+  email: contact@datawithnela.com
+  linkedin: https://www.linkedin.com/in/nela-wieder
+  portrait: ../assets/profile/portrait.jpg
+  portraitAlt:
+    pl: Portret Neli Wieder, ciemne włosy, jasne tło
+    en: Portrait of Nela Wieder, dark hair, light background
+  languages:
+    - name:
+        pl: polski
+        en: Polish
+      level:
+        pl: ojczysty
+        en: native
+    - name:
+        pl: angielski
+        en: English
+      level:
+        pl: B2
+        en: B2 (upper intermediate)
+
+  about:
+    - pl: >-
+        Pracuję na styku produktu, danych i prywatności. Od 2019 roku projektuję i wdrażam
+        pomiar zachowań użytkowników: w agencji przy ponad 50 serwisach, w startupie przy
+        rozwoju produktu i aplikacji mobilnej, a dziś przy kilkunastu serwisach
+        administracji publicznej z wielomilionowym ruchem.
+      en: >-
+        I work where product, data and privacy meet. Since 2019 I have designed and
+        implemented behavioural measurement: for more than 50 websites at an agency, for a
+        product and its mobile app at a start-up, and today for a dozen or so public-sector
+        services used by millions of people.
+    - pl: >-
+        Najbardziej interesuje mnie pytanie „dlaczego?”. Wykres bez kontekstu niczego nie
+        rozstrzyga, dlatego łączę dane ilościowe z badaniami użytkowników i przekładam
+        wnioski na konkretne decyzje produktowe.
+      en: >-
+        The question that drives me is “why?”. A chart without context settles nothing, so I
+        combine quantitative data with user research and turn the findings into concrete
+        product decisions.
+    - pl: >-
+        Metryki mają wartość tylko wtedy, gdy stoi za nimi czyste wdrożenie i zgodność z
+        RODO. Dlatego łączę analitykę z data governance i tłumaczę ją na język biznesu,
+        prawa i IT, a zespoły uczę, jak z danych korzystać.
+      en: >-
+        Metrics are only worth something when they rest on a clean implementation and on
+        GDPR compliance. That is why I combine analytics with data governance, translate it
+        for business, legal and engineering teams, and teach people how to use data well.
+  aboutShort:
+    pl: >-
+      Analityczka produktowa i webowa łącząca pomiar, badania użytkowników i zgodność z RODO.
+      Od 2019 roku wdrażam analitykę od agencji i startupu po serwisy publiczne z
+      wielomilionowym ruchem, a wnioski z danych przekładam na decyzje produktowe.
+    en: >-
+      Product and digital analyst who combines measurement, user research and GDPR
+      compliance. Since 2019 I have built analytics from agency and start-up projects to
+      public-sector services used by millions, and turned the findings into product
+      decisions.
+
+  competencies:
+    - area:
+        pl: Analityka produktowa i webowa
+        en: Product and digital analytics
+      items:
+        pl: GA4, Google Tag Manager, Matomo i Matomo Tag Manager, server-side tagging, taksonomia zdarzeń, BigQuery i SQL
+        en: GA4, Google Tag Manager, Matomo and Matomo Tag Manager, server-side tagging, event taxonomy design, BigQuery and SQL
+    - area:
+        pl: Prywatność i data governance
+        en: Privacy and data governance
+      items:
+        pl: RODO w analityce, Consent Mode, audyty cookies i mechanizmów zgód, automatyzacja audytów w Pythonie, jakość danych
+        en: GDPR in analytics, Consent Mode, cookie and consent audits, audit automation in Python, data quality
+    - area:
+        pl: Produkt i badania
+        en: Product and research
+      items:
+        pl: testy użyteczności, persony, heatmapy, mechaniki retencyjne, specyfikacje dla zespołów deweloperskich
+        en: usability testing, personas, heatmaps, retention mechanics, specifications for development teams
+    - area:
+        pl: BI i data storytelling
+        en: BI and data storytelling
+      items:
+        pl: Power BI, DAX, modelowanie wymiarowe, raporty zarządcze
+        en: Power BI, DAX, dimensional modelling, management reporting
+    - area:
+        pl: Ludzie i procesy
+        en: People and delivery
+      items:
+        pl: szkolenia (ponad 100 uczestników), adopcja narzędzi AI (Nawigator AI, Copilot), Scrum
+        en: training (over 100 participants), AI adoption (AI Navigator, Copilot), Scrum

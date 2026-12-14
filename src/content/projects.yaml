@@ -1,0 +1,201 @@
+# Selected projects. Structure: context, question, approach, outcome.
+# COI content stays general on purpose (no internal names or operational figures).
+
+public-sector-measurement:
+  order: 1
+  title:
+    pl: Privacy-first pomiar w skali sektora publicznego
+    en: Privacy-first measurement for public-sector services at scale
+  context:
+    pl: >-
+      Kilkanaście serwisów administracji publicznej, wielomilionowy ruch oraz zespoły
+      deweloperskie i produktowe, które potrzebowały wspólnego języka pomiaru.
+    en: >-
+      A dozen or so public-sector services, millions of users, and development and product
+      teams that needed a common language for measurement.
+  question:
+    pl: >-
+      Jak uzyskać dane, którym decydenci mogą ufać, i jednocześnie nie wysyłać danych
+      obywateli do zewnętrznych dostawców?
+    en: >-
+      How do you produce data that decision-makers can trust without sending citizens' data
+      to third-party vendors?
+  approach:
+    pl: >-
+      Matomo On-Premise i Matomo Tag Manager na własnej infrastrukturze, wspólna taksonomia
+      zdarzeń dla wszystkich zespołów, automatyczne audyty cookies i mechanizmów zgód w
+      Pythonie oraz szkolenie z web analityki dla ponad 100 osób.
+    en: >-
+      Self-hosted Matomo and Matomo Tag Manager, one event taxonomy shared by all teams,
+      automated cookie and consent audits in Python, and web analytics training for more
+      than 100 people.
+  outcome:
+    pl: >-
+      Wspólny standard pomiaru dla wszystkich serwisów, systematyczne usuwanie anomalii w
+      danych i organizacja, która lepiej rozumie, co jej dane znaczą.
+    en: >-
+      One measurement standard across all services, data anomalies systematically removed,
+      and an organisation that better understands what its data means.
+  printSummary:
+    pl: >-
+      Wspólny standard pomiaru dla kilkunastu serwisów publicznych na Matomo On-Premise:
+      taksonomia zdarzeń, automatyczne audyty zgód w Pythonie i szkolenie dla ponad 100 osób.
+    en: >-
+      A shared measurement standard for a dozen or so public-sector services on self-hosted
+      Matomo: event taxonomy, automated consent audits in Python and training for more than
+      100 people.
+  tools: [Matomo On-Premise, Matomo Tag Manager, Python, Power BI]
+
+startup-product-analytics:
+  order: 2
+  title:
+    pl: Analityka produktowa w startupie
+    en: Product analytics at a start-up
+  context:
+    pl: >-
+      Startup rekrutacyjny dryg.pl rozwijał serwis i aplikację mobilną i potrzebował pomiaru,
+      na którym można oprzeć decyzje produktowe.
+    en: >-
+      The recruitment start-up dryg.pl was growing a website and a mobile app and needed
+      measurement it could base product decisions on.
+  question:
+    pl: >-
+      Co naprawdę zatrzymuje użytkowników i które funkcje warto budować w pierwszej
+      kolejności?
+    en: What actually keeps users coming back, and which features are worth building first?
+  approach:
+    pl: >-
+      Analityka serwisu i aplikacji od zera (Google Analytics, GTM, Firebase), testy
+      użyteczności prototypów, heatmapy, persony z danych ilościowych i jakościowych oraz
+      specyfikacje dla zespołu deweloperskiego.
+    en: >-
+      Analytics for the website and the app built from scratch (Google Analytics, GTM,
+      Firebase), usability tests of prototypes, heatmaps, personas drawn from quantitative and
+      qualitative data, and specifications for the development team.
+  outcome:
+    pl: >-
+      Dane i badania przełożone na funkcje odpowiadające na konkretne problemy użytkowników,
+      w tym mechaniki retencyjne serwisu i aplikacji, rozwijane razem z zespołem produktowym.
+    en: >-
+      Data and research turned into features that address specific user problems, including
+      retention mechanics for the website and the app, built together with the product team.
+  printSummary:
+    pl: >-
+      Analityka serwisu i aplikacji od zera, testy użyteczności i persony, przełożone na
+      mechaniki retencyjne rozwijane z zespołem produktowym.
+    en: >-
+      Website and app analytics built from scratch, usability tests and personas, turned into
+      retention features developed with the product team.
+  tools: [Google Analytics, Google Tag Manager, Firebase, Google Data Studio]
+
+great-reversal-report:
+  order: 3
+  title:
+    pl: 'Data storytelling w Power BI: „Wielkie Odwrócenie”'
+    en: 'Data storytelling in Power BI: "The Great Reversal"'
+  context:
+    pl: >-
+      Projekt zaliczeniowy na studiach podyplomowych Analityk BI (Akademia Leona Koźmińskiego):
+      24 lata danych Banku Światowego i WHO dla Rwandy i Madagaskaru.
+    en: >-
+      Final project of the postgraduate BI Analyst programme at Kozminski University: 24 years
+      of World Bank and WHO data on Rwanda and Madagascar.
+  question:
+    pl: >-
+      Dlaczego w ciągu dwóch dekad dwa kraje zamieniły się miejscami pod względem zdrowia i
+      gospodarki?
+    en: Why did two countries swap places in health and economic outcomes within two decades?
+  approach:
+    pl: >-
+      Raport prowadzi przez historię jak reportaż: tąpnięcia na wykresach są opisane
+      wydarzeniami, które je wyjaśniają. Model danych ma dwie tabele faktów (wskaźniki i
+      wydarzenia historyczne) spięte wspólnym kalendarzem i krajem, a słownik pojęć jest
+      celowo odłączony od relacji, żeby uniknąć kosztownych relacji wiele-do-wielu.
+    en: >-
+      The report reads like a piece of long-form journalism: every dip and spike in a chart is
+      explained by the event behind it. The model has two fact tables (indicators and
+      historical events) joined through a shared calendar and country dimension, and the
+      glossary is deliberately kept out of the relationships to avoid costly many-to-many
+      joins.
+  outcome:
+    pl: >-
+      Prowadzący docenił przede wszystkim formę prezentacji i storytelling. Raport pokazuje,
+      jak zamienić dane w wyjaśnienie, a nie tylko w zbiór wykresów.
+    en: >-
+      The course leader singled out the presentation and the storytelling. The report shows
+      how to turn data into an explanation rather than a collection of charts.
+  printSummary:
+    pl: >-
+      Raport w Power BI o 24 latach danych Banku Światowego i WHO, zbudowany jak reportaż, z
+      modelem o dwóch tabelach faktów i wspólnych wymiarach.
+    en: >-
+      A Power BI report on 24 years of World Bank and WHO data, built like long-form
+      journalism on a model with two fact tables and shared dimensions.
+  tools: [Power BI, DAX, Power Query]
+  gallery:
+    - src: ../assets/projects/wielkie-odwrocenie/01-introduction.png
+      alt:
+        pl: >-
+          Strona wprowadzenia raportu: tytuł, opis punktu wyjścia obu krajów w 2000 roku i
+          karty z podstawowymi danymi Madagaskaru i Rwandy.
+        en: >-
+          Report introduction page: the title, a description of where both countries stood in
+          2000, and fact cards for Madagascar and Rwanda.
+      caption:
+        pl: Wprowadzenie
+        en: Introduction
+    - src: ../assets/projects/wielkie-odwrocenie/02-life-expectancy-poverty.png
+      alt:
+        pl: >-
+          Wykres liniowy średniej długości życia w latach 2000–2024: Rwanda rośnie z 47,8 do
+          68 lat i w 2010 roku wyprzedza Madagaskar, który dochodzi do 63,8 roku.
+        en: >-
+          Line chart of life expectancy from 2000 to 2024: Rwanda rises from 47.8 to 68 years
+          and overtakes Madagascar around 2010, which reaches 63.8 years.
+      caption:
+        pl: Długość życia i ubóstwo
+        en: Life expectancy and poverty
+    - src: ../assets/projects/wielkie-odwrocenie/03-gdp-politics.png
+      alt:
+        pl: >-
+          Strona o PKB i polityce: PKB na osobę, roczna zmiana PKB, wskaźniki rządów prawa i
+          kontroli korupcji oraz oś czasu wydarzeń politycznych w obu krajach.
+        en: >-
+          GDP and politics page: GDP per capita, annual GDP growth, rule-of-law and corruption
+          indicators, and a timeline of political events in both countries.
+      caption:
+        pl: PKB i polityka
+        en: GDP and politics
+    - src: ../assets/projects/wielkie-odwrocenie/04-health.png
+      alt:
+        pl: >-
+          Strona o zdrowiu: wydatki na zdrowie a szczepienia na odrę, niedożywienie,
+          śmiertelność dzieci do 5 lat i porody z udziałem wykwalifikowanego personelu.
+        en: >-
+          Health page: health spending against measles vaccination, undernourishment, under-5
+          mortality and births attended by skilled staff.
+      caption:
+        pl: Zdrowie
+        en: Health
+    - src: ../assets/projects/wielkie-odwrocenie/05-tutorial.png
+      alt:
+        pl: >-
+          Samouczek nałożony na raport, który objaśnia logo, filtry, nawigację, ikony
+          definicji i wniosków oraz drążenie danych.
+        en: >-
+          Tutorial overlay explaining the logo, filters, navigation, definition and insight
+          icons, and drill-through.
+      caption:
+        pl: Samouczek dla odbiorcy
+        en: Built-in tutorial for readers
+    - src: ../assets/projects/wielkie-odwrocenie/06-data-model.png
+      alt:
+        pl: >-
+          Model danych: tabele faktów FactDane i FactWydarzenia połączone z wymiarami DimKraj i
+          Kalendarz oraz odłączone tabele pomocnicze.
+        en: >-
+          Data model: the FactDane and FactWydarzenia fact tables connected to the DimKraj and
+          Kalendarz dimensions, plus disconnected helper tables.
+      caption:
+        pl: Model danych
+        en: Data model

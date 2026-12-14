@@ -1,0 +1,128 @@
+# Excerpts from LinkedIn recommendations. Authors are described by role only, without names.
+# Quotes are verbatim excerpts: […] marks an omission, [text] an editorial clarification.
+# The originals are in Polish; English versions are translations and the site labels them so.
+# featured: true = one of the three always visible.
+
+bi-course-leader:
+  order: 1
+  authorRole:
+    pl: Trener IT i ekspert Power BI
+    en: IT trainer and Power BI expert
+  relation:
+    pl: prowadzący studia podyplomowe Analityk BI, Akademia Leona Koźmińskiego
+    en: lecturer on the BI Analyst postgraduate programme, Kozminski University
+  date: 2026-11
+  quote:
+    pl: >-
+      Jej projekt zaliczeniowy „Wielkie Odwrócenie: Losy Rwandy i Madagaskaru” to dojrzała
+      analiza porównawcza, która pokazuje, jak potrafi połączyć warsztat techniczny z
+      umiejętnością opowiadania historii za pomocą danych. […] Wyróżnia ją samodzielność,
+      dokładność i dbałość o szczegóły.
+    en: >-
+      Her final project, "The Great Reversal: The Fates of Rwanda and Madagascar", is a
+      mature comparative analysis that shows how she can combine technical skill with the
+      ability to tell a story through data. […] She stands out for her independence,
+      accuracy and attention to detail.
+  featured: true
+
+product-lead-dryg:
+  order: 2
+  authorRole:
+    pl: Product Designer i Product Discovery
+    en: Product designer, product discovery
+  relation:
+    pl: przełożony (pośredni), dryg.pl
+    en: indirect manager, dryg.pl
+  date: 2022-12
+  quote:
+    pl: >-
+      […] bardzo silnie rozwinęła umiejętności charakterystyczne dla świetnej Product
+      Managera: rozumienie kontekstów użytkownika poprzez samodzielną realizację badań z
+      grupą docelową, również testów użyteczności, […] proponowanie funkcjonalności
+      rozwiązujących konkretne bolączki użytkowników, patrzenie przez pryzmat danych […].
+    en: >-
+      […] she developed the skills of a great product manager: understanding users' context
+      by running her own research with the target group, including usability tests, […]
+      proposing features that solve users' specific pain points, and looking at everything
+      through data […].
+  featured: true
+
+team-colleague-communications:
+  order: 3
+  authorRole:
+    pl: Communications & PR Manager
+    en: Communications & PR Manager
+  relation:
+    pl: współpraca w jednym zespole
+    en: worked in the same team
+  date: 2022-12
+  quote:
+    pl: >-
+      Na tzw. brainstorming, ogłoszony z dnia na dzień, przychodzi z listą 33 pomysłów
+      rozpisanych w tabelce. I każdy fajny! Bo jak mało kto, potrafi cyferki przekładać na
+      realne działania, które są nie tylko efektowne, ale i efektywne.
+    en: >-
+      To a brainstorming session announced the day before, she comes with a list of 33 ideas
+      laid out in a table. And every one of them is good! Because, like few others, she can
+      turn numbers into real actions that are not only impressive but also effective.
+  featured: true
+
+manager-dryg-agency:
+  order: 4
+  authorRole:
+    pl: Specjalista HR i MarTech
+    en: HR and MarTech specialist
+  relation:
+    pl: bezpośredni przełożony w dryg.pl, wcześniej współpraca w agencji
+    en: direct manager at dryg.pl, previously a colleague at the agency
+  date: 2022-12
+  quote:
+    pl: >-
+      Już wtedy wyróżniała się rzadko spotykaną pracowitością, profesjonalizmem i świetną
+      jakością wykonywanych zadań. Do tego posiada ona niezwykłą zdolność do przyswajania
+      wiedzy i nowych umiejętności.
+    en: >-
+      Even then she stood out for a rare work ethic, professionalism and excellent quality of
+      work. On top of that, she has a remarkable ability to absorb new knowledge and skills.
+  featured: false
+
+manager-yetiz:
+  order: 5
+  authorRole:
+    pl: Ekspert Google Ads, Google Partner
+    en: Google Ads expert, Google Partner
+  relation:
+    pl: bezpośredni przełożony
+    en: direct manager
+  date: 2022-12
+  quote:
+    pl: >-
+      Jej odpowiedzialność, sumienność, dokładność, determinacja są na unikatowym poziomie.
+      Samodzielnie szuka rozwiązań napotkanych problemów, jednocześnie nie unikając
+      konsultacji tam gdzie wnoszą one dodatkową wartość. Doskonale sprawdzi się w
+      środowisku, w którym dane są ważne.
+    en: >-
+      Her sense of responsibility, diligence, accuracy and determination are on a unique
+      level. She looks for solutions to the problems she meets on her own, while not avoiding
+      consultation where it adds value. She will excel in an environment where data matters.
+  featured: false
+
+project-manager-yetiz:
+  order: 6
+  authorRole:
+    pl: Project Manager, e-commerce i marketing cyfrowy
+    en: Project manager, e-commerce and digital marketing
+  relation:
+    pl: współpraca w jednym zespole, Yetiz Interactive
+    en: worked in the same team, Yetiz Interactive
+  date: 2022-12
+  quote:
+    pl: >-
+      Zadania nigdy nie są wykonywane „po łebkach”, a z ogromną dokładnością i uważnością.
+      […] Nauczyliśmy się w Agencji, że jak czegoś nie wiesz z [analityki internetowej] –
+      zapytaj Neli, a na pewno Ci pomoże.
+    en: >-
+      Tasks are never done half-heartedly, but with great accuracy and attention. […] At the
+      agency we learned that if you don't know something about [web analytics], ask Nela and
+      she will certainly help you.
+  featured: false

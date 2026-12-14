@@ -1,0 +1,189 @@
+# Work experience, newest first (order: 1 = top).
+# print: full = all highlights in the PDF, short = summary only, hidden = website only.
+
+coi:
+  order: 1
+  company: Centralny Ośrodek Informatyki (COI)
+  companyUrl: https://www.gov.pl/web/coi
+  roles:
+    - title:
+        pl: Starsza Web Analityczka
+        en: Senior Web Analyst
+      employment:
+        pl: pełny etat, zdalnie
+        en: full-time, remote
+      start: 2023-09
+      end: null
+  summary:
+    pl: >-
+      Odpowiadam za ekosystem analityczny kilkunastu serwisów administracji publicznej z
+      wielomilionowym ruchem, oparty na Matomo On-Premise i Matomo Tag Manager.
+    en: >-
+      I own the analytics ecosystem of a dozen or so public-sector services with millions of
+      users, built on self-hosted Matomo and Matomo Tag Manager.
+  highlights:
+    - pl: >-
+        Projektuję, wdrażam i utrzymuję architekturę pomiaru na dużą skalę, w której dane nie
+        opuszczają infrastruktury organizacji.
+      en: >-
+        Design, implement and maintain a large-scale measurement architecture in which data
+        never leaves the organisation's own infrastructure.
+    - pl: >-
+        Współtworzę polityki cookies, wdrażam i audytuję mechanizmy zgód oraz pilnuję
+        zgodności procesów analitycznych z RODO i zasadą privacy-first.
+      en: >-
+        Co-author cookie policies, deploy and audit consent mechanisms, and keep analytics
+        processes compliant with GDPR and privacy-first principles.
+    - pl: >-
+        Zaprojektowałam wspólną taksonomię zdarzeń dla zespołów deweloperskich i produktowych,
+        wykrywam anomalie w danych i nadzoruję poprawność wdrożeń.
+      en: >-
+        Designed a shared event taxonomy for development and product teams; detect data
+        anomalies and review tracking implementations.
+    - pl: >-
+        Zautomatyzowałam audyty cookies i mechanizmów zgód skryptami w Pythonie, napisanymi z
+        pomocą AI.
+      en: >-
+        Automated cookie and consent audits with Python scripts written with AI assistance.
+    - pl: >-
+        Buduję dashboardy w Power BI, które łączą surowe zdarzenia z czystym modelem danych i
+        tłumaczą zachowania użytkowników na kontekst biznesowy dla decydentów.
+      en: >-
+        Build Power BI dashboards that connect raw events to a clean data model and translate
+        user behaviour into business context for decision-makers.
+    - pl: >-
+        Jako Nawigatorka AI wspieram wdrażanie Copilota w organizacji: współtworzę standardy,
+        promuję dobre praktyki i pomagam zespołom.
+      en: >-
+        As an AI Navigator, support the organisation-wide rollout of Copilot by co-creating
+        standards, promoting good practice and helping teams adopt it.
+    - pl: >-
+        Przygotowałam i samodzielnie poprowadziłam szkolenie z web analityki dla ponad 100
+        pracowników.
+      en: >-
+        Prepared and delivered web analytics training for more than 100 employees.
+  print: full
+
+iprospect:
+  order: 2
+  company: iProspect
+  roles:
+    - title:
+        pl: Digital Analyst
+        en: Digital Analyst
+      employment:
+        pl: pełny etat
+        en: full-time
+      start: 2023-02
+      end: 2023-09
+  summary:
+    pl: >-
+      Analityka i tagowanie dla klientów agencji mediowej, w tym koncepcja pomiaru aplikacji
+      mobilnej jednego z największych banków w Polsce.
+    en: >-
+      Analytics and tagging for media agency clients, including the tracking concept for the
+      mobile app of one of Poland's largest banks.
+  highlights:
+    - pl: Konsultacje wdrożeń GA4 i Universal Analytics.
+      en: Advised clients on GA4 and Universal Analytics implementations.
+    - pl: >-
+        Wdrożenia tagów Campaign Manager, Meta Pixel, Google Ads, HasOffers i wydawców oraz
+        niestandardowe konfiguracje w Tealium.
+      en: >-
+        Implemented Campaign Manager, Meta Pixel, Google Ads, HasOffers and publisher tags, and
+        custom configurations in Tealium.
+    - pl: >-
+        Udział w międzynarodowym projekcie wymiany kompetencji oraz prezentacja rozwiązań
+        analitycznych w przetargu.
+      en: >-
+        Took part in an international knowledge-exchange programme and presented analytics
+        solutions in a client pitch.
+  print: short
+
+dryg:
+  order: 3
+  company: dryg.pl
+  roles:
+    - title:
+        pl: Starsza Specjalistka ds. Marketingu Internetowego
+        en: Senior Digital Marketing Specialist
+      employment:
+        pl: pełny etat
+        en: full-time
+      start: 2021-11
+      end: 2023-01
+  summary:
+    pl: >-
+      W startupie rekrutacyjnym zbudowałam analitykę serwisu i aplikacji mobilnej od zera i
+      pracowałam blisko produktu: od badań z użytkownikami po mechaniki retencyjne.
+    en: >-
+      At a recruitment start-up I built analytics for the website and the mobile app from
+      scratch and worked closely with product, from user research to retention features.
+  highlights:
+    - pl: Wdrożenie analityki serwisu i aplikacji mobilnej (Google Analytics, GTM, Firebase).
+      en: Implemented analytics for the website and the mobile app (Google Analytics, GTM, Firebase).
+    - pl: >-
+        Badania użyteczności prototypów nowych funkcji i persony oparte na danych ilościowych
+        i jakościowych.
+      en: >-
+        Ran usability tests on prototypes of new features and built personas from quantitative
+        and qualitative data.
+    - pl: >-
+        Specyfikacje wdrożeń analitycznych i usprawnień UX dla zespołu deweloperskiego oraz
+        raporty dla poszczególnych działów.
+      en: >-
+        Wrote specifications for tracking and UX improvements for the development team, and
+        built reports for individual departments.
+    - pl: >-
+        Kampanie Google Ads, Meta Ads, Microsoft Ads i TikTok Ads oraz działania na rzecz
+        konwersji i retencji.
+      en: >-
+        Ran Google Ads, Meta Ads, Microsoft Ads and TikTok Ads campaigns and worked on
+        conversion and retention.
+  print: short
+
+yetiz:
+  order: 4
+  company: Yetiz Interactive
+  roles:
+    - title:
+        pl: Ekspertka ds. analityki internetowej
+        en: Web Analytics Consultant
+      employment:
+        pl: freelance
+        en: freelance
+      start: 2021-11
+      end: 2023-01
+    - title:
+        pl: Digital Analyst, specjalistka ds. marketingu internetowego
+        en: Digital Analyst and Digital Marketing Specialist
+      employment:
+        pl: pełny etat
+        en: full-time
+      start: 2019-04
+      end: 2021-11
+  summary:
+    pl: >-
+      Wdrożenia analityki w ponad 50 serwisach klientów agencji, audyty i raportowanie, a
+      później konsultacje Google Analytics i mechanizmów zgód.
+    en: >-
+      Implemented analytics on more than 50 client websites, ran audits and reporting, and
+      later advised on Google Analytics and consent management.
+  highlights:
+    - pl: >-
+        Zaawansowane konfiguracje oparte na zdarzeniach dataLayer, funkcjach JavaScript i
+        selektorach CSS.
+      en: Advanced configurations based on dataLayer events, JavaScript functions and CSS selectors.
+    - pl: Szablon raportów zarządczych i analitycznych w Google Data Studio, personalizowany dla klientów.
+      en: Created a template for management and analytical reports in Google Data Studio, tailored per client.
+    - pl: >-
+        Audyty Google Analytics i Google Ads oraz propozycje zmian w kampaniach, UX i
+        analityce.
+      en: Audited Google Analytics and Google Ads accounts and proposed changes to campaigns, UX and analytics.
+    - pl: >-
+        Rola Campaign Managera u jednego z klientów: odpowiedzialność za wynik, podział budżetu
+        i nadzór nad pracą specjalistów.
+      en: >-
+        As Campaign Manager for one client, owned the results and the budget split and
+        supervised the specialists' work.
+  print: short
