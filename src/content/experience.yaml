@@ -7,7 +7,7 @@ coi:
   companyUrl: https://www.gov.pl/web/coi
   roles:
     - title:
-        pl: Starsza Web Analityczka
+        pl: Starszy Web Analityk
         en: Senior Web Analyst
       employment:
         pl: pełny etat, zdalnie
@@ -110,7 +110,7 @@ dryg:
   company: dryg.pl
   roles:
     - title:
-        pl: Starsza Specjalistka ds. Marketingu Internetowego
+        pl: Starszy Specjalista ds. Marketingu Internetowego
         en: Senior Digital Marketing Specialist
       employment:
         pl: pełny etat
@@ -152,7 +152,7 @@ yetiz:
   company: Yetiz Interactive
   roles:
     - title:
-        pl: Ekspertka ds. analityki internetowej
+        pl: Ekspert ds. analityki internetowej
         en: Web Analytics Consultant
       employment:
         pl: freelance
@@ -160,7 +160,7 @@ yetiz:
       start: 2021-11
       end: 2023-01
     - title:
-        pl: Digital Analyst, specjalistka ds. marketingu internetowego
+        pl: Digital Analyst, specjalista ds. marketingu internetowego
         en: Digital Analyst and Digital Marketing Specialist
       employment:
         pl: pełny etat
