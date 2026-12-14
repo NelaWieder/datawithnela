@@ -58,16 +58,15 @@ coi:
         Build Power BI dashboards that connect raw events to a clean data model and translate
         user behaviour into business context for decision-makers.
     - pl: >-
-        Jako Nawigatorka AI wspieram wdrażanie Copilota w organizacji: współtworzę standardy,
-        promuję dobre praktyki i pomagam zespołom.
-      en: >-
-        As an AI Navigator, support the organisation-wide rollout of Copilot by co-creating
-        standards, promoting good practice and helping teams adopt it.
-    - pl: >-
         Przygotowałam i samodzielnie poprowadziłam szkolenie z web analityki dla ponad 100
         pracowników.
       en: >-
         Prepared and delivered web analytics training for more than 100 employees.
+    - pl: >-
+        Należę do wewnętrznej sieci Nawigatorów AI, która pomaga zespołom korzystać z
+        Copilota.
+      en: >-
+        Member of the internal AI Navigator network that helps teams use Copilot.
   print: full
 
 iprospect:
