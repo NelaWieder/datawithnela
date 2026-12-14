@@ -31,32 +31,33 @@ Ten projekt **nie** ma udowadniać, że Nela jest programistką. Ma pokazywać o
 - Repozytorium: `NelaWieder/datawithnela` (publiczne).
 - **Każda zmiana** na osobnej gałęzi (`feat/…`, `fix/…`, `docs/…`, `chore/…`) i jako pull request. Bezpośrednio na `main` nie commitujemy (jedyny wyjątek: pierwszy commit tworzący gałąź).
 - **Opis PR:** Co, Dlaczego, Jak przetestowano, Co sprawdzić przy przeglądzie. Bez zbędnych ozdobników.
-- **Scala Nela** po przeglądzie, metodą *squash merge*: tytuł PR w formacie Conventional Commits staje się jednym commitem na `main`, więc historia jest liniowa i czytelna.
+- **Scala Nela** po przeglądzie, metodą _squash merge_: tytuł PR w formacie Conventional Commits staje się jednym commitem na `main`, więc historia jest liniowa i czytelna.
 - **Autorstwo:** autorką commitów jest Nela (adres GitHub noreply), a każdy commit pisany z pomocą Claude'a ma trailer `Co-Authored-By: Claude`. Udział AI jest jawny, zgodnie z sekcją „Jak używałam AI” na `/lab`.
 - **Licencje:** kod na licencji MIT; treści (teksty CV, zdjęcia, zrzuty raportów, baner, PDF-y) wszelkie prawa zastrzeżone. Szczegóły w ADR-0000 i README.
 
 ## 3. Stack (zweryfikowany 2026-12)
 
-| Warstwa | Wybór | Uwagi |
-| :--- | :--- | :--- |
-| Framework | Astro (output: static) | Content Collections + Zod; zero JS poza CMP, przełącznikami, lightboxem i panelem przejrzystości |
-| Style | Tailwind CSS 4 (`@theme` w CSS) | Tokeny kolorów jako zmienne CSS, Light i Dark |
-| Hosting | Cloudflare Workers + Static Assets | Nie Pages (rekomendacja Cloudflare dla nowych projektów) |
-| API | Ten sam Worker | Wyłącznie `/api/*`, przekierowanie z `/` i cron retencji |
-| Baza | Cloudflare D1 | Free: 100 tys. zapisów/dzień, po limicie twardy błąd do 00:00 UTC |
-| Skrypty | TypeScript + Playwright | PDF, testy QA, skaner przechowywania, test kontraktu danych. Jeden ekosystem |
-| CI | GitHub Actions + Dependabot | lint, typecheck, build, testy Playwright, generowanie PDF |
-| Tagi | GTM Web + GA4 (Consent Mode v2 **Basic**) | Advanced tylko na stagingu, ruch syntetyczny |
-| Server-side | sGTM na Stape Free | 10 tys. żądań/mies., po limicie kontener staje. Ruch QA nigdy nie trafia do sGTM produkcyjnego |
-| Behawioralne | Microsoft Clarity | Osobna zgoda, twarda blokada: skrypt nie ładuje się bez tej zgody |
-| Dane | BigQuery Sandbox | Tabele wygasają po 60 dniach; wyniki zapisujemy jako agregaty w repo |
-| SEO | Google Search Console | Weryfikacja TXT, sitemap, hreflang |
+| Warstwa      | Wybór                                     | Uwagi                                                                                            |
+| :----------- | :---------------------------------------- | :----------------------------------------------------------------------------------------------- |
+| Framework    | Astro (output: static)                    | Content Collections + Zod; zero JS poza CMP, przełącznikami, lightboxem i panelem przejrzystości |
+| Style        | Tailwind CSS 4 (`@theme` w CSS)           | Tokeny kolorów jako zmienne CSS, Light i Dark                                                    |
+| Hosting      | Cloudflare Workers + Static Assets        | Nie Pages (rekomendacja Cloudflare dla nowych projektów)                                         |
+| API          | Ten sam Worker                            | Wyłącznie `/api/*`, przekierowanie z `/` i cron retencji                                         |
+| Baza         | Cloudflare D1                             | Free: 100 tys. zapisów/dzień, po limicie twardy błąd do 00:00 UTC                                |
+| Skrypty      | TypeScript + Playwright                   | PDF, testy QA, skaner przechowywania, test kontraktu danych. Jeden ekosystem                     |
+| CI           | GitHub Actions + Dependabot               | lint, typecheck, build, testy Playwright, generowanie PDF                                        |
+| Tagi         | GTM Web + GA4 (Consent Mode v2 **Basic**) | Advanced tylko na stagingu, ruch syntetyczny                                                     |
+| Server-side  | sGTM na Stape Free                        | 10 tys. żądań/mies., po limicie kontener staje. Ruch QA nigdy nie trafia do sGTM produkcyjnego   |
+| Behawioralne | Microsoft Clarity                         | Osobna zgoda, twarda blokada: skrypt nie ładuje się bez tej zgody                                |
+| Dane         | BigQuery Sandbox                          | Tabele wygasają po 60 dniach; wyniki zapisujemy jako agregaty w repo                             |
+| SEO          | Google Search Console                     | Weryfikacja TXT, sitemap, hreflang                                                               |
 
 **Wersje:** przy inicjalizacji instalujemy najnowsze stabilne wersje (stan 2026-12: Astro 7.5, Tailwind 4.3, Playwright 1.66). Dokładne wersje przypina `package-lock.json`, aktualizacje przychodzą przez Dependabota i przechodzą CI. W tym pliku nie wpisujemy sztywnych numerów.
 
 **Granica static vs Worker:** wszystkie strony są w 100% statyczne (Workers Static Assets, bez adaptera SSR). Kod w `worker/` obsługuje wyłącznie `/api/*`, przekierowanie z `/` (`run_worker_first` tylko dla tych ścieżek) i cron retencji. Żadna strona nie jest renderowana na żądanie.
 
 **Ochrona `/api/consent`:**
+
 - walidacja body schematem Zod (znane pola, długości, wartości z listy), odrzucenie wszystkiego innego,
 - sprawdzenie nagłówka `Origin` (chroni przed nadużyciem z cudzych stron w przeglądarce; nie chroni przed skryptami, dlatego są kolejne warstwy),
 - darmowa reguła Cloudflare WAF Rate Limiting na ścieżkę `/api/consent` (plan Free: 1 reguła, okno 10 s, licznik per IP),
@@ -67,13 +68,13 @@ Ten projekt **nie** ma udowadniać, że Nela jest programistką. Ma pokazywać o
 
 ## 4. Mapa strony i routing
 
-| Strona | PL | EN |
-| :--- | :--- | :--- |
-| CV (strona główna) | `/pl/` | `/en/` |
-| Privacy & Analytics Lab | `/pl/lab/` | `/en/lab/` |
-| Polityka prywatności | `/pl/polityka-prywatnosci/` | `/en/privacy-policy/` |
-| PDF | `/cv/Nela_Wieder_CV_PL.pdf` | `/cv/Nela_Wieder_CV_EN.pdf` |
-| 404 | `/404.html` (dwujęzyczna) | |
+| Strona                  | PL                          | EN                          |
+| :---------------------- | :-------------------------- | :-------------------------- |
+| CV (strona główna)      | `/pl/`                      | `/en/`                      |
+| Privacy & Analytics Lab | `/pl/lab/`                  | `/en/lab/`                  |
+| Polityka prywatności    | `/pl/polityka-prywatnosci/` | `/en/privacy-policy/`       |
+| PDF                     | `/cv/Nela_Wieder_CV_PL.pdf` | `/cv/Nela_Wieder_CV_EN.pdf` |
+| 404                     | `/404.html` (dwujęzyczna)   |                             |
 
 - **Trzy podstrony na język, nie więcej.** „Jak używałam AI”, ADR-y, plan pomiaru i dziennik błędów to **sekcje `/lab`**, nie osobne podstrony.
 - **`/`** przekierowuje 302 (z `Vary: Accept-Language`) na `/pl/`, gdy przeglądarka preferuje polski, w każdym innym przypadku na `/en/`. Bez geolokalizacji po IP.
@@ -106,7 +107,7 @@ tests/                  # Playwright: QA, kontrakt danych, skaner przechowywania
 - **Strażnicy w CI:**
   - zdarzenie w `dataLayer` spoza `tracking-plan.ts` = test czerwony,
   - cookie, klucz `localStorage`/`sessionStorage` albo żądanie do domeny spoza `vendors.ts` = test czerwony,
-  - przed zgodą: zero zapisów poza kategorią *Niezbędne* i zero żądań do domen analitycznych, w przeciwnym razie test czerwony.
+  - przed zgodą: zero zapisów poza kategorią _Niezbędne_ i zero żądań do domen analitycznych, w przeciwnym razie test czerwony.
 - **Każda zmiana architektury** = aktualizacja odpowiedniego pliku danych + nowy lub zaktualizowany ADR w tym samym commicie.
 
 **Format ADR:** Kontekst, Decyzja, Rozważane alternatywy, Konsekwencje i kompromisy, Jak to sprawdzamy (test lub dowód). Każdy ADR w PL i EN, z jednozdaniowym podsumowaniem dla osoby nietechnicznej na górze.
@@ -114,6 +115,7 @@ tests/                  # Playwright: QA, kontrakt danych, skaner przechowywania
 **ADR-0000** (licencje kodu i treści) jest techniczny i nie jest wyróżniany na `/lab`.
 
 **Pierwsze ADR-y na `/lab` (w tej kolejności, wyróżnione):**
+
 1. **ADR-0001: Nagrania sesji oddzielone od statystyk.** Większość wdrożeń wrzuca nagrania sesji do jednego worka ze statystykami. Rozdzielamy je według realnego poziomu ingerencji w prywatność (Privacy by Design, art. 25 RODO). Uwzględnia pułapkę techniczną: Clarity sama czyta `analytics_storage` z Google Consent Mode, więc bez twardej blokady zgoda na GA4 włączyłaby nagrania. Dowód: test Playwright „zgoda tylko na Statystyki = zero żądań do Clarity”.
 2. **ADR-0002: Consent Mode Basic na produkcji, Advanced tylko na stagingu.**
 3. **ADR-0003: Dowód zgody bez IP i user-agenta (pseudonimowy `consent_id`, fail-open).**
@@ -124,10 +126,10 @@ tests/                  # Playwright: QA, kontrakt danych, skaner przechowywania
 - **Podstawa prawna:** art. 399 Prawa komunikacji elektronicznej (PL, od 10.11.2024), art. 5(3) ePrivacy, RODO (art. 7 ust. 1: obowiązek wykazania zgody), wytyczne EDPB 2/2023. Śledź Digital Omnibus (Rada: stanowisko 21.10.2026, wejście nie wcześniej niż 2027).
 - **Zasada nadrzędna: przejrzystość.** Każde narzędzie o innym stopniu ingerencji ma osobną, zrozumiałą zgodę.
 - **Kategorie:**
-  1. *Niezbędne* (zawsze aktywne): zapis decyzji o zgodzie, `consent_id`, wybór motywu (tylko gdy użytkownik sam przełączy; domyślnie motyw z `prefers-color-scheme` bez żadnego zapisu), cookies bezpieczeństwa Cloudflare, jeśli wystąpią.
-  2. *Statystyki* (GA4 przez GTM i sGTM): steruje `analytics_storage`.
-  3. *Nagrania sesji i mapy ciepła* (Microsoft Clarity): osobna zgoda, bo nagrywanie zachowania jest bardziej inwazyjne niż statystyki.
-  Brak kategorii marketingowej. `ad_storage`, `ad_user_data`, `ad_personalization` na stałe `denied`.
+  1. _Niezbędne_ (zawsze aktywne): zapis decyzji o zgodzie, `consent_id`, wybór motywu (tylko gdy użytkownik sam przełączy; domyślnie motyw z `prefers-color-scheme` bez żadnego zapisu), cookies bezpieczeństwa Cloudflare, jeśli wystąpią.
+  2. _Statystyki_ (GA4 przez GTM i sGTM): steruje `analytics_storage`.
+  3. _Nagrania sesji i mapy ciepła_ (Microsoft Clarity): osobna zgoda, bo nagrywanie zachowania jest bardziej inwazyjne niż statystyki.
+     Brak kategorii marketingowej. `ad_storage`, `ad_user_data`, `ad_personalization` na stałe `denied`.
 - **Clarity i Consent Mode:** Clarity sama czyta sygnał `analytics_storage` z Google Consent Mode. Dlatego zgoda na Statystyki **nie może** uruchomić Clarity: skrypt Clarity ładujemy wyłącznie po zgodzie z kategorii 3 (twarda blokada), a po załadowaniu przekazujemy jej sygnał przez Clarity Consent API. Maskowanie treści w trybie Strict.
 - **Baner:** nieblokująca karta w rogu. Pierwsza warstwa: „Akceptuj wszystkie”, „Odrzuć wszystkie”, „Ustawienia”, przyciski akceptacji i odrzucenia równorzędne wizualnie. Druga warstwa: przełączniki per kategoria z jednozdaniowym opisem i linkiem do tabeli w polityce. Link „Ustawienia prywatności” w stopce; wycofanie zgody tak łatwe jak jej udzielenie. Domyślnie wszystko `denied` przed załadowaniem GTM.
 - **Dowód zgody (art. 7 ust. 1 RODO):** wiersz w D1 na każdą decyzję (także odmowę):
@@ -172,6 +174,7 @@ tests/                  # Playwright: QA, kontrakt danych, skaner przechowywania
 ## 10. Design
 
 Editorial minimalism z banera „Dane, którym można ufać.”:
+
 - Light: tło `#F7F6F2`, akcent `#2D5A4C`. Dark: tło `#0F1715`, akcent `#7FB09C`.
 - Szeryf (nagłówki) + sans-serif (tekst), hostowane lokalnie.
 - Dark Mode bez migotania przy ładowaniu. Druk zawsze jasny.
@@ -181,21 +184,21 @@ Editorial minimalism z banera „Dane, którym można ufać.”:
 
 - TypeScript `strict`, ESLint + Prettier, `astro check` w CI. Zero `any` bez komentarza z uzasadnieniem.
 - Komponenty małe, nazwy opisowe, zero martwego kodu i zakomentowanych bloków.
-- **Commity:** Conventional Commits po angielsku (`feat(cmp): add consent log endpoint`), jeden logiczny krok na commit, treść mówi *dlaczego*.
+- **Commity:** Conventional Commits po angielsku (`feat(cmp): add consent log endpoint`), jeden logiczny krok na commit, treść mówi _dlaczego_.
 - Żadnych sekretów w repo (`.dev.vars`, `wrangler secret`). ID kontenerów GTM i GA4 są publiczne z natury.
 - Każdy release kończy się przeglądem kodu przed upublicznieniem.
 - README po angielsku: co to jest, architektura w 1 diagramie, jak uruchomić, link do `/lab`.
 
 ## 12. Plan release'ów
 
-| Release | Zakres | Definition of Done |
-| :--- | :--- | :--- |
-| **R0** | Domena (Cloudflare Registrar), DNS, Email Routing, GSC, repo | Domena działa z HTTPS, mail z zewnątrz dochodzi, GSC zweryfikowane |
-| **R1** | Strona-CV PL/EN ze zdjęciem i galerią, Light/Dark, routing, auto-PDF, **zero analityki** | CV live, PDF-y z CI (≤ 2 strony), Lighthouse ≥ 95, w urządzeniu tylko motyw po przełączeniu, repo publiczne |
-| **R2** | CMP + `/api/consent` + D1 + GTM Web + GA4 Basic + kontrakt danych + panel przejrzystości | Testy CI zielone, zgody w D1, fail-open przetestowany, zdarzenia w DebugView |
-| **R3** | Clarity z osobną zgodą i twardą blokadą | Skaner potwierdza brak Clarity przy zgodzie tylko na Statystyki |
-| **R4** | sGTM (Stape) + transformacje + staging z eksperymentem Advanced vs Basic | Hity idą przez subdomenę, IP zredagowane, ADR z wnioskami |
-| **R5** | BigQuery (SQL), „consent gap”, finalna polityka, pełny `/lab`, post na LinkedIn | Min. 4 kwerendy w repo, `/lab` kompletny w PL i EN |
+| Release | Zakres                                                                                   | Definition of Done                                                                                          |
+| :------ | :--------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------- |
+| **R0**  | Domena (Cloudflare Registrar), DNS, Email Routing, GSC, repo                             | Domena działa z HTTPS, mail z zewnątrz dochodzi, GSC zweryfikowane                                          |
+| **R1**  | Strona-CV PL/EN ze zdjęciem i galerią, Light/Dark, routing, auto-PDF, **zero analityki** | CV live, PDF-y z CI (≤ 2 strony), Lighthouse ≥ 95, w urządzeniu tylko motyw po przełączeniu, repo publiczne |
+| **R2**  | CMP + `/api/consent` + D1 + GTM Web + GA4 Basic + kontrakt danych + panel przejrzystości | Testy CI zielone, zgody w D1, fail-open przetestowany, zdarzenia w DebugView                                |
+| **R3**  | Clarity z osobną zgodą i twardą blokadą                                                  | Skaner potwierdza brak Clarity przy zgodzie tylko na Statystyki                                             |
+| **R4**  | sGTM (Stape) + transformacje + staging z eksperymentem Advanced vs Basic                 | Hity idą przez subdomenę, IP zredagowane, ADR z wnioskami                                                   |
+| **R5**  | BigQuery (SQL), „consent gap”, finalna polityka, pełny `/lab`, post na LinkedIn          | Min. 4 kwerendy w repo, `/lab` kompletny w PL i EN                                                          |
 
 ## 13. Czego nie robić
 
