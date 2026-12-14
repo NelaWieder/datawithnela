@@ -1,7 +1,7 @@
 # CLAUDE.md — datawithnela.com
 
 > Instrukcja dla Claude'a pracującego w tym repozytorium. Źródło prawdy o celach, architekturze i zasadach.
-> Wersja: 1.2 (2026-12-13). Zmiany w tym pliku tylko za zgodą Neli, z podniesieniem wersji i wpisem w historii na końcu.
+> Wersja: 1.3 (2026-12-14). Zmiany w tym pliku tylko za zgodą Neli, z podniesieniem wersji i wpisem w historii na końcu.
 
 ## 1. Po co istnieje ten projekt
 
@@ -87,10 +87,10 @@ Zasada: **dokumentacja nie może kłamać, bo jest tym samym plikiem co konfigur
 
 ```
 src/
-  content/              # treści CV: jedna encja = jeden wpis z polami { pl, en }
-    experience/  projects/  education/  certificates/  recommendations/
+  content.config.ts     # schematy Zod wszystkich kolekcji (walidacja przy każdym buildzie)
+  content/              # treści CV w YAML: jeden plik na kolekcję, w każdym wpisie pola pl i en obok siebie
+    profile.yaml  experience.yaml  projects.yaml  education.yaml  certificates.yaml  recommendations.yaml
   data/
-    profile.ts          # dane podstawowe, hero, kontakt
     tracking-plan.ts    # kontrakt danych: zdarzenia, parametry, typy, opis biznesowy
     vendors.ts          # rejestr dostawców i WSZYSTKICH zapisów w urządzeniu (cookies, localStorage, sessionStorage)
     consent-config.ts   # kategorie, wersja polityki, tekst banera (hash wersjonuje zgodę)
@@ -101,7 +101,7 @@ worker/                 # /api/*, przekierowanie z /, cron retencji
 tests/                  # Playwright: QA, kontrakt danych, skaner przechowywania, PDF
 ```
 
-- **Treści PL/EN obok siebie** w jednym wpisie. Schemat Zod **wywala build**, gdy brakuje tłumaczenia.
+- **Treści PL/EN obok siebie** w jednym wpisie. Schemat Zod **wywala build**, gdy brakuje tłumaczenia albo pojawia się nieoczekiwany klucz. Treści są w YAML, a nie w TypeScripcie, żeby dało się je czytać i edytować bez znajomości kodu.
 - **`vendors.ts` dokumentuje każdy zapis i odczyt w urządzeniu końcowym** (art. 399 PKE i art. 5(3) ePrivacy obejmują nie tylko cookies): nazwa klucza, typ (cookie / localStorage / sessionStorage), dostawca, kategoria, cel, czas przechowywania, kiedy powstaje.
 - **`/lab`, polityka prywatności, tabela przechowywania i baner** renderują się z `vendors.ts`, `consent-config.ts`, `tracking-plan.ts` i ADR-ów. Nic nie jest przepisywane ręcznie.
 - **Strażnicy w CI:**
@@ -160,7 +160,7 @@ tests/                  # Playwright: QA, kontrakt danych, skaner przechowywania
 - **Projekty:** (1) privacy-first pomiar w skali sektora publicznego (COI, ogólnie), (2) analityka produktowa w startupie (dryg.pl: testy użyteczności, persony, retencja), (3) Power BI i data storytelling: raport „Wielkie Odwrócenie: Losy Rwandy i Madagaskaru” z **galerią zrzutów ekranu** (lightbox na natywnym `<dialog>`, bez iframe'a Microsoftu, który ładowałby stronę trzecią). Automatyzacja audytów cookies w Pythonie zostaje w opisie COI.
 - **Wersja EN:** pisze Claude na poziomie C1, naturalnym językiem branżowym (nie kalka z polskiego). Nela recenzuje.
 - **NDA:** z COI tylko ogólniki (skala, liczba serwisów, rodzaj problemów). Żadnych nazw wewnętrznych, liczb operacyjnych ani zrzutów.
-- **Rekomendacje:** krótkie cytaty, imię i nazwisko, rola i relacja (np. „przełożony, COI”), link do sekcji rekomendacji na LinkedIn. Bez zdjęć osób trzecich. Przed publikacją Nela informuje autorów. W pierwszej trójce: Sebastian Jabłonowski i Przemysław Maślankiewicz.
+- **Rekomendacje:** dosłowne fragmenty (`[…]` oznacza pominięcie, `[tekst]` dopowiedzenie redakcyjne), **bez imion i nazwisk**, tylko rola autora i relacja (np. „przełożony, dryg.pl”), link do sekcji rekomendacji na LinkedIn. Wersja EN to tłumaczenie i strona to oznacza. Bez zdjęć osób trzecich. Na tym etapie autorzy nie są informowani. W pierwszej trójce: prowadzący studia BI (ALK), przełożony produktowy z dryg.pl i współpracowniczka z historią 33 pomysłów.
 - **Pomijamy:** studia „Gen AI w praktyce” (nieukończone), telefon, adres, datę urodzenia.
 - **Zero AI slopu:** bez pustych superlatyw, bez „passionate”, „leverage”, „cutting-edge”, bez emoji w treściach.
 
@@ -213,6 +213,7 @@ Editorial minimalism z banera „Dane, którym można ufać.”:
 
 ## Historia zmian
 
+- **1.3 (2026-12-14):** treści CV w YAML (`src/content/*.yaml`) ze ścisłym schematem; rekomendacje bez nazwisk, tylko z rolami, jako dosłowne fragmenty.
 - **1.2 (2026-12-13):** zasada eksperta i mentora, workflow Git i GitHub, autorstwo commitów, licencje; usunięte sformułowania zbyt osobiste jak na publiczne repo.
 - **1.1 (2026-12-13):** format ADR i lista pierwszych ADR-ów, ADR-0001 o oddzieleniu nagrań sesji od statystyk.
 - **1.0 (2026-12-13):** osobna zgoda na Clarity; mapa strony i przekierowanie z `/`; `vendors.ts` obejmuje localStorage/sessionStorage; fail-open i ochrona `/api/consent`; zdjęcie i galeria Power BI w treści; zasady PDF; wersje „najnowsze stabilne” i granica static vs Worker.
