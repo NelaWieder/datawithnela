@@ -29,11 +29,17 @@ coi:
         Design, implement and maintain a large-scale measurement architecture in which data
         never leaves the organisation's own infrastructure.
     - pl: >-
-        Współtworzę polityki cookies, wdrażam i audytuję mechanizmy zgód oraz pilnuję
-        zgodności procesów analitycznych z RODO i zasadą privacy-first.
+        Prowadzę projekt aktualizacji polityk prywatności i cookies, w którym Inspektor
+        Ochrony Danych i dział prawny zapewniają wsparcie merytoryczne.
       en: >-
-        Co-author cookie policies, deploy and audit consent mechanisms, and keep analytics
-        processes compliant with GDPR and privacy-first principles.
+        Lead the project to update the privacy and cookie policies, with the Data Protection
+        Officer and the legal team providing subject-matter support.
+    - pl: >-
+        Wdrażam i audytuję mechanizmy zgód oraz pilnuję zgodności procesów analitycznych z
+        RODO i zasadą privacy-first.
+      en: >-
+        Deploy and audit consent mechanisms, and keep analytics processes compliant with GDPR
+        and privacy-first principles.
     - pl: >-
         Zaprojektowałam wspólną taksonomię zdarzeń dla zespołów deweloperskich i produktowych,
         wykrywam anomalie w danych i nadzoruję poprawność wdrożeń.

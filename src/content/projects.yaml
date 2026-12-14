@@ -24,11 +24,14 @@ public-sector-measurement:
     pl: >-
       Matomo On-Premise i Matomo Tag Manager na własnej infrastrukturze, wspólna taksonomia
       zdarzeń dla wszystkich zespołów, automatyczne audyty cookies i mechanizmów zgód w
-      Pythonie oraz szkolenie z web analityki dla ponad 100 osób.
+      Pythonie, prowadzenie aktualizacji polityk prywatności i cookies we współpracy z
+      Inspektorem Ochrony Danych i działem prawnym oraz szkolenie z web analityki dla ponad
+      100 osób.
     en: >-
       Self-hosted Matomo and Matomo Tag Manager, one event taxonomy shared by all teams,
-      automated cookie and consent audits in Python, and web analytics training for more
-      than 100 people.
+      automated cookie and consent audits in Python, leading the update of the privacy and
+      cookie policies together with the Data Protection Officer and the legal team, and web
+      analytics training for more than 100 people.
   outcome:
     pl: >-
       Wspólny standard pomiaru dla wszystkich serwisów, systematyczne usuwanie anomalii w
