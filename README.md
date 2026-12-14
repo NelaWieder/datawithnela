@@ -20,15 +20,25 @@ example of privacy-first measurement, designed and documented end to end.
 
 ## Planned stack
 
-| Layer | Choice |
-| :--- | :--- |
-| Site | Astro (fully static), Tailwind CSS |
-| Hosting and API | Cloudflare Workers with Static Assets, Cloudflare D1 |
-| Tests and PDF | Playwright (TypeScript), GitHub Actions |
-| Measurement | Custom consent banner, Google Consent Mode v2 (Basic), GTM, server-side GTM, GA4, BigQuery |
-| Behavioural analytics | Microsoft Clarity, behind its own separate consent |
+| Layer                 | Choice                                                                                     |
+| :-------------------- | :----------------------------------------------------------------------------------------- |
+| Site                  | Astro (fully static), Tailwind CSS                                                         |
+| Hosting and API       | Cloudflare Workers with Static Assets, Cloudflare D1                                       |
+| Tests and PDF         | Playwright (TypeScript), GitHub Actions                                                    |
+| Measurement           | Custom consent banner, Google Consent Mode v2 (Basic), GTM, server-side GTM, GA4, BigQuery |
+| Behavioural analytics | Microsoft Clarity, behind its own separate consent                                         |
 
 The full rationale is in [`docs/adr`](docs/adr).
+
+## Local development
+
+Requirements: Node.js 24 (see `.nvmrc`) and npm.
+
+```sh
+npm ci            # install the exact versions from package-lock.json
+npm run dev       # start the development server at http://localhost:4321/en/
+npm run verify    # what CI runs: formatting, lint, type-check and build
+```
 
 ## Licensing
 
