@@ -1,0 +1,66 @@
+---
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const t = useTranslations(Astro.props.lang);
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  data-label-light={t('theme.toLight')}
+  data-label-dark={t('theme.toDark')}
+  aria-label={t('theme.toDark')}
+  class="grid size-9 cursor-pointer place-items-center rounded-full border border-line text-muted hover:text-ink"
+>
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    class="size-4"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+  >
+    <path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"></path>
+  </svg>
+</button>
+
+<script>
+  // The choice is stored only when the visitor presses the button (an essential,
+  // user-requested setting). Without a click the page follows the OS theme.
+  const STORAGE_KEY = 'theme';
+  const root = document.documentElement;
+  const dark = window.matchMedia('(prefers-color-scheme: dark)');
+
+  function current(): 'light' | 'dark' {
+    const chosen = root.dataset.theme;
+    if (chosen === 'light' || chosen === 'dark') return chosen;
+    return dark.matches ? 'dark' : 'light';
+  }
+
+  function updateLabels(): void {
+    for (const button of document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')) {
+      const label = current() === 'dark' ? button.dataset.labelLight : button.dataset.labelDark;
+      if (label) button.setAttribute('aria-label', label);
+    }
+  }
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')) {
+    button.addEventListener('click', () => {
+      const next = current() === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem(STORAGE_KEY, next);
+      } catch {
+        // Storage unavailable: the theme still changes for this page view.
+      }
+      updateLabels();
+    });
+  }
+
+  dark.addEventListener('change', updateLabels);
+  updateLabels();
+</script>

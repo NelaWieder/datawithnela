@@ -1,0 +1,31 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import { routes, useTranslations, type Lang, type RouteKey } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  route: RouteKey;
+}
+
+const { lang, route } = Astro.props;
+const t = useTranslations(lang);
+const other: Lang = lang === 'pl' ? 'en' : 'pl';
+---
+
+<header class="mx-auto flex max-w-3xl items-center justify-between px-5 py-6 sm:px-8 print:hidden">
+  <a href={routes.home[lang]} class="font-serif text-lg text-ink no-underline">
+    datawithnela
+  </a>
+  <nav class="flex items-center gap-5 text-sm">
+    <a
+      href={routes[route][other]}
+      hreflang={other}
+      lang={other}
+      aria-label={t('nav.languageLabel')}
+      class="text-muted no-underline hover:text-ink"
+    >
+      {t('nav.language')}
+    </a>
+    <ThemeToggle lang={lang} />
+  </nav>
+</header>
