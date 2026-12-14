@@ -1,0 +1,19 @@
+---
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const t = useTranslations(Astro.props.lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line print:hidden">
+  <div class="mx-auto flex max-w-3xl flex-col gap-2 px-5 py-8 text-sm text-muted sm:flex-row sm:justify-between sm:px-8">
+    <p>
+      © {year} Nela Wieder. {t('footer.rights')}
+    </p>
+    <a href="https://github.com/NelaWieder/datawithnela">{t('footer.source')}</a>
+  </div>
+</footer>

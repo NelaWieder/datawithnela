@@ -1,0 +1,42 @@
+---
+import { Picture } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import EmailCopy from '../EmailCopy.astro';
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  profile: CollectionEntry<'profile'>['data'];
+}
+
+const { lang, profile } = Astro.props;
+---
+
+<header class="flex flex-col-reverse gap-8 pt-6 sm:flex-row sm:items-center sm:justify-between sm:pt-12">
+  <div class="max-w-xl">
+    <p class="font-serif text-lg text-accent italic">{profile.tagline[lang]}</p>
+    <h1 class="mt-2 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">{profile.name}</h1>
+    <p class="mt-3 text-lg text-ink">{profile.headline[lang]}</p>
+    <p class="mt-1 text-muted">{profile.location[lang]}</p>
+    <div class="mt-6 space-y-2">
+      <EmailCopy lang={lang} email={profile.email} />
+      <p>
+        <a href={profile.linkedin} rel="me">
+          LinkedIn
+        </a>
+      </p>
+    </div>
+  </div>
+  <div class="w-40 shrink-0 overflow-hidden rounded-t-full bg-accent/15 pt-4 sm:w-60">
+    <Picture
+      src={profile.portrait}
+      alt={profile.portraitAlt[lang]}
+      formats={['avif', 'webp']}
+      widths={[240, 480]}
+      sizes="(min-width: 640px) 240px, 160px"
+      loading="eager"
+      fetchpriority="high"
+      class="w-full"
+    />
+  </div>
+</header>

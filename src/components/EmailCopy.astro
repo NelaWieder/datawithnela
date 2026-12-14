@@ -1,0 +1,48 @@
+---
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  email: string;
+}
+
+const { lang, email } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<p class="flex flex-wrap items-center gap-x-3 gap-y-1">
+  <span class="sr-only">{t('contact.email')}:</span>
+  <a href={`mailto:${email}`}>{email}</a>
+  <!-- Hidden until the script confirms the Clipboard API is available; the link works without it. -->
+  <button
+    type="button"
+    hidden
+    data-copy-email={email}
+    data-label-copied={t('contact.copied')}
+    class="cursor-pointer rounded-full border border-line px-3 py-1 text-sm text-muted hover:text-ink print:hidden"
+  >
+    {t('contact.copy')}
+  </button>
+  <span role="status" class="text-sm text-muted" data-copy-status></span>
+</p>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-email]')) {
+    const status = button.parentElement?.querySelector<HTMLElement>('[data-copy-status]');
+    const { copyEmail, labelCopied } = button.dataset;
+    if (!navigator.clipboard || !status || !copyEmail || !labelCopied) continue;
+
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      navigator.clipboard.writeText(copyEmail).then(
+        () => {
+          status.textContent = labelCopied;
+        },
+        () => {
+          // Copying can be refused by the browser; the mailto link stays available.
+          status.textContent = '';
+        },
+      );
+    });
+  }
+</script>

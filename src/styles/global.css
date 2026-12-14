@@ -1,1 +1,77 @@
 @import 'tailwindcss';
+
+/*
+ * Colour tokens. light-dark() picks the value for the active colour scheme:
+ * the operating system decides by default, the theme switch sets
+ * <html data-theme="light|dark"> to override it, and print is always light.
+ * Every text/background pair meets WCAG 2.2 AA (most meet AAA); ratios are
+ * given as light / dark against the paper colour.
+ */
+:root {
+  color-scheme: light dark;
+
+  --paper: light-dark(#f7f6f2, #0f1715);
+  --surface: light-dark(#ffffff, #16201d);
+  --ink: light-dark(#1c2522, #e4e9e6); /* 14.5:1 / 14.8:1 */
+  --muted: light-dark(#55605c, #a3afaa); /* 6.0:1 / 8.0:1 */
+  --accent: light-dark(#2d5a4c, #7fb09c); /* 7.3:1 / 7.5:1 */
+  --line: light-dark(#dcdad2, #26332f);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@media print {
+  :root,
+  :root[data-theme='dark'] {
+    color-scheme: light;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+
+  --font-serif: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+@layer base {
+  html {
+    @apply bg-paper font-sans text-ink antialiased;
+    text-size-adjust: 100%;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-serif text-balance;
+  }
+
+  a {
+    @apply text-accent underline decoration-1 underline-offset-4 hover:decoration-2;
+  }
+
+  :focus-visible {
+    @apply rounded-sm outline-2 outline-offset-2 outline-accent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

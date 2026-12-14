@@ -1,0 +1,44 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import RecommendationQuote from './RecommendationQuote.astro';
+import { useTranslations, type Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  recommendations: CollectionEntry<'recommendations'>[];
+  linkedin: string;
+}
+
+const { lang, recommendations, linkedin } = Astro.props;
+const t = useTranslations(lang);
+const sorted = recommendations.toSorted((a, b) => a.data.order - b.data.order);
+const featured = sorted.filter((entry) => entry.data.featured);
+const others = sorted.filter((entry) => !entry.data.featured);
+---
+
+<div>
+  <ul class="space-y-6">
+    {featured.map(({ data }) => (
+      <li>
+        <RecommendationQuote lang={lang} recommendation={data} />
+      </li>
+    ))}
+  </ul>
+  {others.length > 0 && (
+    <details class="mt-6">
+      <summary class="cursor-pointer text-accent">{t('recommendations.more')}</summary>
+      <ul class="mt-6 space-y-6">
+        {others.map(({ data }) => (
+          <li>
+            <RecommendationQuote lang={lang} recommendation={data} />
+          </li>
+        ))}
+      </ul>
+    </details>
+  )}
+  <p class="mt-6 text-sm text-muted">
+    <a href={`${linkedin.replace(/\/$/, '')}/details/recommendations/`}>
+      {t('recommendations.source')}
+    </a>
+  </p>
+</div>

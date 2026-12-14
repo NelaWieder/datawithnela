@@ -1,12 +1,23 @@
 ---
+import '@fontsource-variable/source-serif-4';
+import '@fontsource-variable/inter';
 import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { languages, routes, useTranslations, type Lang, type RouteKey } from '../i18n/ui';
 
 interface Props {
-  lang: 'pl' | 'en';
+  lang: Lang;
+  route: RouteKey;
   title: string;
+  description?: string;
 }
 
-const { lang, title } = Astro.props;
+const { lang, route, title, description } = Astro.props;
+const t = useTranslations(lang);
+const site = Astro.site ?? new URL('https://datawithnela.com');
+const canonical = new URL(routes[route][lang], site);
+const pageDescription = description ?? t('meta.description');
 ---
 
 <!doctype html>
@@ -15,8 +26,43 @@ const { lang, title } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonical} />
+    {languages.map((alt) => (
+      <link rel="alternate" hreflang={alt} href={new URL(routes[route][alt], site)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={new URL('/', site)} />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'pl' ? 'pl_PL' : 'en_GB'} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!--
+      Applies a theme the visitor chose earlier before the first paint, so the page
+      never flashes in the wrong colours. It only reads; nothing is stored here.
+    -->
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {
+        /* Storage can be unavailable (for example in strict privacy modes); the OS theme applies. */
+      }
+    </script>
   </head>
-  <body>
-    <slot />
+  <body class="min-h-screen">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-surface focus:px-4 focus:py-2"
+    >
+      {t('nav.skip')}
+    </a>
+    <SiteHeader lang={lang} route={route} />
+    <main id="main" class="mx-auto max-w-3xl px-5 pb-24 sm:px-8">
+      <slot />
+    </main>
+    <SiteFooter lang={lang} />
   </body>
 </html>

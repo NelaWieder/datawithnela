@@ -1,0 +1,47 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatYearMonth } from '../../lib/dates';
+import { useTranslations, type Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  certificates: CollectionEntry<'certificates'>[];
+}
+
+const { lang, certificates } = Astro.props;
+const t = useTranslations(lang);
+const newestFirst = certificates.toSorted((a, b) => b.data.issued.localeCompare(a.data.issued));
+const featured = newestFirst.filter((entry) => entry.data.featured);
+const others = newestFirst.filter((entry) => !entry.data.featured);
+---
+
+<ul class="space-y-3">
+  {featured.map(({ data }) => (
+    <li>
+      <span class="font-medium text-ink">{data.name[lang]}</span>
+      <span class="text-muted">
+        {' · '}
+        {data.issuer}
+        {' · '}
+        {formatYearMonth(data.issued, lang)}
+        {data.expires && ` (${t('certificates.expires')} ${formatYearMonth(data.expires, lang)})`}
+      </span>
+    </li>
+  ))}
+</ul>
+{others.length > 0 && (
+  <details class="mt-4 print:hidden">
+    <summary class="cursor-pointer text-accent">{t('certificates.all')}</summary>
+    <ul class="mt-3 space-y-2 text-muted">
+      {others.map(({ data }) => (
+        <li>
+          <span class="text-ink">{data.name[lang]}</span>
+          {' · '}
+          {data.issuer}
+          {' · '}
+          {formatYearMonth(data.issued, lang)}
+        </li>
+      ))}
+    </ul>
+  </details>
+)}
