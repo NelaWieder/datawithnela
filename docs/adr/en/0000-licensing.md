@@ -1,6 +1,6 @@
 ---
-id: "0000"
-title: "Separate licences for code and personal content"
+id: '0000'
+title: 'Separate licences for code and personal content'
 status: accepted
 date: 2026-12-13
 ---

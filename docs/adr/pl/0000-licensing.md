@@ -1,6 +1,6 @@
 ---
-id: "0000"
-title: "Osobne licencje dla kodu i treści osobistych"
+id: '0000'
+title: 'Osobne licencje dla kodu i treści osobistych'
 status: accepted
 date: 2026-12-13
 ---

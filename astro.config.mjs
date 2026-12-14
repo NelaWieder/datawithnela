@@ -1,0 +1,25 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+import tailwindcss from '@tailwindcss/vite';
+
+// https://docs.astro.build/en/reference/configuration-reference/
+export default defineConfig({
+  site: 'https://datawithnela.com',
+  // Every page is pre-rendered to static HTML at build time (see CLAUDE.md, section 3).
+  output: 'static',
+  // One canonical form for every URL, e.g. /pl/lab/ rather than /pl/lab.
+  trailingSlash: 'always',
+  i18n: {
+    locales: ['pl', 'en'],
+    defaultLocale: 'en',
+    routing: {
+      // Both languages live under a prefix: /pl/ and /en/.
+      prefixDefaultLocale: true,
+      // The root URL is handled by the Worker, which reads Accept-Language.
+      redirectToDefaultLocale: false,
+    },
+  },
+  vite: {
+    plugins: [tailwindcss()],
+  },
+});
