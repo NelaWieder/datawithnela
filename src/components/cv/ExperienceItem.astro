@@ -1,0 +1,57 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatRange } from '../../lib/dates';
+import { useTranslations, type Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  job: CollectionEntry<'experience'>;
+}
+
+const { lang, job } = Astro.props;
+const { data } = job;
+const t = useTranslations(lang);
+// "full" entries show every highlight; "short" ones keep them in an expandable block
+// that is left out of the PDF (CLAUDE.md, section 9).
+const expanded = data.print === 'full';
+---
+
+<article
+  aria-labelledby={`job-${job.id}`}
+  class:list={['border-t border-line pt-6', { 'print:hidden': data.print === 'hidden' }]}
+>
+  <h3 id={`job-${job.id}`} class="text-xl font-semibold text-ink">
+    {data.companyUrl ? <a href={data.companyUrl}>{data.company}</a> : data.company}
+  </h3>
+  <ul class="mt-2 space-y-1">
+    {data.roles.map((role) => (
+      <li>
+        <span class="font-medium text-ink">{role.title[lang]}</span>
+        <span class="text-muted">
+          {' · '}
+          {formatRange(role.start, role.end, lang, t('date.present'))}
+          {' · '}
+          {role.employment[lang]}
+        </span>
+      </li>
+    ))}
+  </ul>
+  <p class="mt-3">{data.summary[lang]}</p>
+  {data.highlights.length > 0 &&
+    (expanded ? (
+      <ul class="mt-3 list-disc space-y-1.5 pl-5 marker:text-accent">
+        {data.highlights.map((item) => (
+          <li>{item[lang]}</li>
+        ))}
+      </ul>
+    ) : (
+      <details class="group mt-3 print:hidden">
+        <summary class="cursor-pointer text-accent">{t('experience.more')}</summary>
+        <ul class="mt-3 list-disc space-y-1.5 pl-5 marker:text-accent">
+          {data.highlights.map((item) => (
+            <li>{item[lang]}</li>
+          ))}
+        </ul>
+      </details>
+    ))}
+</article>

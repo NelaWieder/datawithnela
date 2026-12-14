@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { useTranslations, type Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  project: CollectionEntry<'projects'>;
+}
+
+const { lang, project } = Astro.props;
+const { data } = project;
+const t = useTranslations(lang);
+const parts = [
+  ['project.context', data.context],
+  ['project.question', data.question],
+  ['project.approach', data.approach],
+  ['project.outcome', data.outcome],
+] as const;
+---
+
+<article aria-labelledby={`project-${project.id}`} class="border-t border-line pt-6">
+  <h3 id={`project-${project.id}`} class="text-xl font-semibold text-ink">
+    {data.title[lang]}
+  </h3>
+  <dl class="mt-4 space-y-3">
+    {parts.map(([label, text]) => (
+      <div class="sm:grid sm:grid-cols-[8rem_1fr] sm:gap-4">
+        <dt class="text-sm font-medium text-muted">{t(label)}</dt>
+        <dd>{text[lang]}</dd>
+      </div>
+    ))}
+  </dl>
+  <ul class="mt-4 flex flex-wrap gap-2" aria-label={t('project.tools')}>
+    {data.tools.map((tool) => (
+      <li class="rounded-full border border-line px-3 py-0.5 text-sm text-muted">{tool}</li>
+    ))}
+  </ul>
+  {data.gallery && (
+    <ul
+      class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 print:hidden"
+      aria-label={t('project.gallery')}
+    >
+      {data.gallery.map((shot) => (
+        <li>
+          <figure>
+            <a href={shot.src.src} class="block no-underline">
+              <Image
+                src={shot.src}
+                alt={shot.alt[lang]}
+                widths={[320, 640]}
+                sizes="(min-width: 640px) 240px, 50vw"
+                class="aspect-video w-full rounded-sm border border-line object-cover object-top"
+              />
+            </a>
+            <figcaption class="mt-1 text-sm text-muted">{shot.caption[lang]}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  )}
+</article>

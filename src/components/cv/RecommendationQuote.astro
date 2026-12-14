@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatYearMonth } from '../../lib/dates';
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  recommendation: CollectionEntry<'recommendations'>['data'];
+}
+
+const { lang, recommendation } = Astro.props;
+---
+
+<figure class="border-l-2 border-accent pl-5">
+  <blockquote class="font-serif text-lg text-ink">
+    <p>{recommendation.quote[lang]}</p>
+  </blockquote>
+  <figcaption class="mt-2 text-sm text-muted">
+    {recommendation.authorRole[lang]}, {recommendation.relation[lang]} ·{' '}
+    {formatYearMonth(recommendation.date, lang)}
+  </figcaption>
+</figure>

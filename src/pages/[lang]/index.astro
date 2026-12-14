@@ -1,0 +1,112 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import Hero from '../../components/cv/Hero.astro';
+import ProjectCard from '../../components/cv/ProjectCard.astro';
+import ExperienceItem from '../../components/cv/ExperienceItem.astro';
+import Certificates from '../../components/cv/Certificates.astro';
+import Recommendations from '../../components/cv/Recommendations.astro';
+import { formatYearMonth } from '../../lib/dates';
+import { languages, useTranslations, type Lang } from '../../i18n/ui';
+
+export const getStaticPaths = (() =>
+  languages.map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
+
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+
+const profileEntry = await getEntry('profile', 'main');
+if (!profileEntry) throw new Error('src/content/profile.yaml must define the "main" entry.');
+const profile = profileEntry.data;
+
+const byOrder = <T extends { data: { order: number } }>(a: T, b: T) => a.data.order - b.data.order;
+const projects = (await getCollection('projects')).toSorted(byOrder);
+const experience = (await getCollection('experience')).toSorted(byOrder);
+const education = (await getCollection('education')).toSorted(byOrder);
+const certificates = await getCollection('certificates');
+const recommendations = await getCollection('recommendations');
+---
+
+<BaseLayout lang={lang} route="home" title={`${profile.name} · ${profile.headline[lang]}`}>
+  <Hero lang={lang} profile={profile} />
+
+  <Section id="about" title={t('section.about')}>
+    <div class="space-y-4 text-lg">
+      {profile.about.map((paragraph) => (
+        <p>{paragraph[lang]}</p>
+      ))}
+    </div>
+  </Section>
+
+  <Section id="competencies" title={t('section.competencies')}>
+    <dl class="space-y-4">
+      {profile.competencies.map((group) => (
+        <div>
+          <dt class="font-medium text-ink">{group.area[lang]}</dt>
+          <dd class="text-muted">{group.items[lang]}</dd>
+        </div>
+      ))}
+    </dl>
+  </Section>
+
+  <Section id="projects" title={t('section.projects')}>
+    <div class="space-y-10">
+      {projects.map((project) => (
+        <ProjectCard lang={lang} project={project} />
+      ))}
+    </div>
+  </Section>
+
+  <Section id="experience" title={t('section.experience')}>
+    <div class="space-y-8">
+      {experience.map((job) => (
+        <ExperienceItem lang={lang} job={job} />
+      ))}
+    </div>
+  </Section>
+
+  <Section id="education" title={t('section.education')}>
+    <ul class="space-y-4">
+      {education.map(({ data }) => (
+        <li>
+          <span class="font-medium text-ink">{data.programme[lang]}</span>
+          <span class="text-muted">
+            {' · '}
+            {data.level[lang]}
+          </span>
+          <br />
+          {data.institution[lang]}
+          <span class="text-muted">
+            {' · '}
+            {formatYearMonth(data.start, lang)} – {formatYearMonth(data.end, lang)}
+          </span>
+          {data.note && <p class="text-sm text-muted">{data.note[lang]}</p>}
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section id="certificates" title={t('section.certificates')}>
+    <Certificates lang={lang} certificates={certificates} />
+  </Section>
+
+  <Section id="recommendations" title={t('section.recommendations')} class="print:hidden">
+    <Recommendations lang={lang} recommendations={recommendations} linkedin={profile.linkedin} />
+  </Section>
+
+  <Section id="languages" title={t('section.languages')}>
+    <ul class="space-y-1">
+      {profile.languages.map((language) => (
+        <li>
+          <span class="font-medium text-ink">{language.name[lang]}</span>
+          <span class="text-muted">
+            {' · '}
+            {language.level[lang]}
+          </span>
+        </li>
+      ))}
+    </ul>
+  </Section>
+</BaseLayout>

@@ -32,6 +32,12 @@ export default defineConfig(
     languageOptions: {
       parserOptions: { projectService: false, project: true },
     },
+    rules: {
+      // The parser turns templates into temporary TSX without Astro's JSX types, so every
+      // element returned from `.map()` is typed as an error and reported as unsafe.
+      // Template types are checked by `astro check`, which understands Astro syntax.
+      '@typescript-eslint/no-unsafe-return': 'off',
+    },
   },
 
   // Site code runs in the browser.
