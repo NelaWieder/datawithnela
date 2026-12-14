@@ -129,7 +129,9 @@ tests/                  # Playwright: QA, kontrakt danych, skaner przechowywania
   1. _Niezbędne_ (zawsze aktywne): zapis decyzji o zgodzie, `consent_id`, wybór motywu (tylko gdy użytkownik sam przełączy; domyślnie motyw z `prefers-color-scheme` bez żadnego zapisu), cookies bezpieczeństwa Cloudflare, jeśli wystąpią.
   2. _Statystyki_ (GA4 przez GTM i sGTM): steruje `analytics_storage`.
   3. _Nagrania sesji i mapy ciepła_ (Microsoft Clarity): osobna zgoda, bo nagrywanie zachowania jest bardziej inwazyjne niż statystyki.
-     Brak kategorii marketingowej. `ad_storage`, `ad_user_data`, `ad_personalization` na stałe `denied`.
+
+  Brak kategorii marketingowej. `ad_storage`, `ad_user_data`, `ad_personalization` na stałe `denied`.
+
 - **Clarity i Consent Mode:** Clarity sama czyta sygnał `analytics_storage` z Google Consent Mode. Dlatego zgoda na Statystyki **nie może** uruchomić Clarity: skrypt Clarity ładujemy wyłącznie po zgodzie z kategorii 3 (twarda blokada), a po załadowaniu przekazujemy jej sygnał przez Clarity Consent API. Maskowanie treści w trybie Strict.
 - **Baner:** nieblokująca karta w rogu. Pierwsza warstwa: „Akceptuj wszystkie”, „Odrzuć wszystkie”, „Ustawienia”, przyciski akceptacji i odrzucenia równorzędne wizualnie. Druga warstwa: przełączniki per kategoria z jednozdaniowym opisem i linkiem do tabeli w polityce. Link „Ustawienia prywatności” w stopce; wycofanie zgody tak łatwe jak jej udzielenie. Domyślnie wszystko `denied` przed załadowaniem GTM.
 - **Dowód zgody (art. 7 ust. 1 RODO):** wiersz w D1 na każdą decyzję (także odmowę):
