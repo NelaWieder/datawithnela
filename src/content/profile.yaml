@@ -14,10 +14,10 @@ main:
     en: Gdańsk, Poland · Remote
   email: contact@datawithnela.com
   linkedin: https://www.linkedin.com/in/nela-wieder
-  portrait: ../assets/profile/portrait.jpg
+  portrait: ../assets/profile/portrait.png
   portraitAlt:
-    pl: Portret Neli Wieder, ciemne włosy, jasne tło
-    en: Portrait of Nela Wieder, dark hair, light background
+    pl: Portret Neli Wieder, ciemne włosy spięte z tyłu
+    en: Portrait of Nela Wieder with dark hair tied back
   languages:
     - name:
         pl: polski

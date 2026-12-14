@@ -27,14 +27,16 @@ const { lang, profile } = Astro.props;
       </p>
     </div>
   </div>
-  <Picture
-    src={profile.portrait}
-    alt={profile.portraitAlt[lang]}
-    formats={['avif', 'webp']}
-    widths={[240, 480]}
-    sizes="(min-width: 640px) 240px, 160px"
-    loading="eager"
-    fetchpriority="high"
-    class="w-40 rounded-sm sm:w-60"
-  />
+  <div class="w-40 shrink-0 overflow-hidden rounded-t-full bg-accent/15 pt-4 sm:w-60">
+    <Picture
+      src={profile.portrait}
+      alt={profile.portraitAlt[lang]}
+      formats={['avif', 'webp']}
+      widths={[240, 480]}
+      sizes="(min-width: 640px) 240px, 160px"
+      loading="eager"
+      fetchpriority="high"
+      class="w-full"
+    />
+  </div>
 </header>
