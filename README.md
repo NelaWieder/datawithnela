@@ -37,8 +37,16 @@ Requirements: Node.js 24 (see `.nvmrc`) and npm.
 ```sh
 npm ci            # install the exact versions from package-lock.json
 npm run dev       # start the development server at http://localhost:4321/en/
-npm run verify    # what CI runs: formatting, lint, type-check and build
+npm run verify    # formatting, lint, type-check, unit tests and build
+npm run pdf       # after a build: print the CV PDFs to dist/cv/ (max. two pages each)
 ```
+
+## Deployment
+
+Every push to `main` runs CI. When the `DEPLOY_ENABLED` repository variable is `true`,
+a second job publishes the exact files CI built, PDFs included, to Cloudflare Workers
+with `wrangler deploy`. It needs two repository secrets: `CLOUDFLARE_API_TOKEN` (a token
+limited to editing Workers) and `CLOUDFLARE_ACCOUNT_ID`.
 
 ## Licensing
 
