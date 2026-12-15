@@ -64,7 +64,7 @@ export default defineConfig(
 
   // Configuration files and build scripts run in Node.js.
   {
-    files: ['*.{js,mjs,ts}', 'scripts/**/*.ts', 'worker/**/*.test.ts'],
+    files: ['*.{js,mjs,ts}', 'scripts/**/*.ts', 'worker/**/*.test.ts', 'tests/**/*.ts'],
     languageOptions: { globals: globals.node },
   },
 
