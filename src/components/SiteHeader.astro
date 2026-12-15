@@ -4,7 +4,7 @@ import { routes, useTranslations, type Lang, type RouteKey } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
-  route: RouteKey;
+  route?: RouteKey | undefined;
 }
 
 const { lang, route } = Astro.props;
@@ -17,15 +17,17 @@ const other: Lang = lang === 'pl' ? 'en' : 'pl';
     datawithnela
   </a>
   <nav class="flex items-center gap-5 text-sm">
-    <a
-      href={routes[route][other]}
-      hreflang={other}
-      lang={other}
-      aria-label={t('nav.languageLabel')}
-      class="text-muted no-underline hover:text-ink"
-    >
-      {t('nav.language')}
-    </a>
+    {route && (
+      <a
+        href={routes[route][other]}
+        hreflang={other}
+        lang={other}
+        aria-label={t('nav.languageLabel')}
+        class="text-muted no-underline hover:text-ink"
+      >
+        {t('nav.language')}
+      </a>
+    )}
     <ThemeToggle lang={lang} />
   </nav>
 </header>

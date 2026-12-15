@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://datawithnela.com/sitemap-index.xml

@@ -35,7 +35,10 @@ jobs:
       - run: npm run format:check
       - run: npm run lint
       - run: npm run check
+      - run: npm test
       - run: npm run build
+      # Validates wrangler.jsonc and bundles the Worker without deploying anything.
+      - run: npm run deploy:check
 
       # The CV PDFs are printed by Chromium from the built pages. The script fails
       # when either PDF is longer than two A4 pages.

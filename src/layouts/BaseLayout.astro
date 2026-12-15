@@ -8,7 +8,8 @@ import { languages, routes, useTranslations, type Lang, type RouteKey } from '..
 
 interface Props {
   lang: Lang;
-  route: RouteKey;
+  /** Omitted on pages without a language counterpart, such as the 404 page. */
+  route?: RouteKey;
   title: string;
   description?: string;
 }
@@ -16,7 +17,7 @@ interface Props {
 const { lang, route, title, description } = Astro.props;
 const t = useTranslations(lang);
 const site = Astro.site ?? new URL('https://datawithnela.com');
-const canonical = new URL(routes[route][lang], site);
+const canonical = route ? new URL(routes[route][lang], site) : undefined;
 const pageDescription = description ?? t('meta.description');
 ---
 
@@ -27,15 +28,21 @@ const pageDescription = description ?? t('meta.description');
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={pageDescription} />
-    <link rel="canonical" href={canonical} />
-    {languages.map((alt) => (
-      <link rel="alternate" hreflang={alt} href={new URL(routes[route][alt], site)} />
-    ))}
-    <link rel="alternate" hreflang="x-default" href={new URL('/', site)} />
+    {route && canonical ? (
+      <>
+        <link rel="canonical" href={canonical} />
+        {languages.map((alt) => (
+          <link rel="alternate" hreflang={alt} href={new URL(routes[route][alt], site)} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={new URL('/', site)} />
+        <meta property="og:url" content={canonical} />
+      </>
+    ) : (
+      <meta name="robots" content="noindex" />
+    )}
     <meta property="og:type" content="profile" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={pageDescription} />
-    <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={lang === 'pl' ? 'pl_PL' : 'en_GB'} />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
