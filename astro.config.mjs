@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 // https://docs.astro.build/en/reference/configuration-reference/
@@ -19,6 +20,12 @@ export default defineConfig({
       redirectToDefaultLocale: false,
     },
   },
+  integrations: [
+    // sitemap-index.xml with the same hreflang codes as the pages (pl, en).
+    sitemap({
+      i18n: { defaultLocale: 'en', locales: { pl: 'pl', en: 'en' } },
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { routes } from '../i18n/ui';
+---
+
+<!--
+  One bilingual page: Cloudflare serves the same 404.html for every missing URL,
+  so it cannot know which language the visitor expected.
+-->
+<BaseLayout lang="en" title="Page not found · Nie znaleziono strony">
+  <div class="grid gap-12 pt-12 sm:grid-cols-2">
+    <section lang="pl" aria-labelledby="not-found-pl">
+      <h1 id="not-found-pl" class="text-3xl font-semibold text-ink">
+        Nie znaleziono strony
+      </h1>
+      <p class="mt-4">Ten adres nie istnieje albo został zmieniony.</p>
+      <p class="mt-4">
+        <a href={routes.home.pl}>Przejdź do CV po polsku</a>
+      </p>
+    </section>
+    <section aria-labelledby="not-found-en">
+      <h2 id="not-found-en" class="text-3xl font-semibold text-ink">
+        Page not found
+      </h2>
+      <p class="mt-4">This address does not exist or has changed.</p>
+      <p class="mt-4">
+        <a href={routes.home.en}>Go to the CV in English</a>
+      </p>
+    </section>
+  </div>
+</BaseLayout>
