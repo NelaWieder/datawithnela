@@ -46,9 +46,9 @@ export default defineConfig(
     languageOptions: { globals: globals.browser },
   },
 
-  // Configuration files run in Node.js.
+  // Configuration files and build scripts run in Node.js.
   {
-    files: ['*.{js,mjs,ts}'],
+    files: ['*.{js,mjs,ts}', 'scripts/**/*.ts'],
     languageOptions: { globals: globals.node },
   },
 

@@ -33,14 +33,15 @@ const recommendations = await getCollection('recommendations');
   <Hero lang={lang} profile={profile} />
 
   <Section id="about" title={t('section.about')}>
-    <div class="space-y-4 text-lg">
+    <div class="space-y-4 text-lg print:hidden">
       {profile.about.map((paragraph) => (
         <p>{paragraph[lang]}</p>
       ))}
     </div>
+    <p class="hidden print:block">{profile.aboutShort[lang]}</p>
   </Section>
 
-  <Section id="competencies" title={t('section.competencies')}>
+  <Section id="competencies" title={t('section.competencies')} class="print:hidden">
     <dl class="space-y-4">
       {profile.competencies.map((group) => (
         <div>
@@ -52,7 +53,7 @@ const recommendations = await getCollection('recommendations');
   </Section>
 
   <Section id="projects" title={t('section.projects')}>
-    <div class="space-y-10">
+    <div class="space-y-10 print:space-y-3">
       {projects.map((project) => (
         <ProjectCard lang={lang} project={project} />
       ))}
@@ -60,7 +61,7 @@ const recommendations = await getCollection('recommendations');
   </Section>
 
   <Section id="experience" title={t('section.experience')}>
-    <div class="space-y-8">
+    <div class="space-y-8 print:space-y-3">
       {experience.map((job) => (
         <ExperienceItem lang={lang} job={job} />
       ))}
