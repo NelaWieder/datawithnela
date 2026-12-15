@@ -16,7 +16,8 @@ concurrency:
 
 jobs:
   verify:
-    name: Format, lint, type-check, build and PDF
+    # The ruleset on main requires a check with this exact name; renaming it would block merges.
+    name: Format, lint, type-check and build
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
