@@ -1,0 +1,70 @@
+---
+id: '0003'
+title: 'Dowód zgody bez IP i user-agenta'
+summary: 'Każdą decyzję o zgodzie zapisujemy, żeby móc ją wykazać, ale bez adresu IP i danych przeglądarki. Gdy zapis się nie uda, strona i tak działa, a wybór odwiedzającego obowiązuje od razu.'
+status: proposed
+date: 2026-12-15
+featured: true
+---
+
+# ADR-0003: Dowód zgody bez IP i user-agenta
+
+## Kontekst
+
+Administrator musi umieć wykazać, że osoba wyraziła zgodę (art. 7 ust. 1
+RODO). Gotowe narzędzia do zgód często zapisują przy tym adres IP i
+user-agenta, czyli dane, które pozwalają powiązać wpis z konkretną osobą i
+same wymagają ochrony. Strona o prywatności nie powinna zbierać więcej
+danych do udowodnienia zgody, niż potrzeba.
+
+Zapis trafia do Cloudflare D1 przez `/api/consent`. Darmowy plan D1 ma
+dzienny limit zapisów, a po jego przekroczeniu zapisy są odrzucane do
+północy UTC. Awaria albo limit nie mogą zablokować strony.
+
+## Decyzja
+
+- Każda decyzja, także odmowa, to jeden wiersz w D1: losowy `consent_id`
+  (UUID), czas decyzji w UTC, wersja polityki, skrót treści banera, stan
+  każdej kategorii, język i rodzaj akcji (pierwszy wybór, zmiana,
+  wycofanie).
+- **Bez IP, user-agenta i fingerprintu.** `consent_id` jest danymi
+  pseudonimowymi: odwiedzający widzi go w ustawieniach prywatności i może
+  się na niego powołać.
+- Retencja 13 miesięcy, potem wiersze usuwa zadanie cron.
+- **Fail-open dla odwiedzającego:** gdy `/api/consent` nie odpowie, wybór
+  zapisuje się lokalnie i od razu działa. Odmowa działa zawsze, niezależnie
+  od API. Wpis dostaje znacznik „oczekuje” i jedną ponowną próbę przy
+  kolejnej odsłonie.
+- Endpoint chronią: walidacja schematem Zod, sprawdzenie nagłówka `Origin`,
+  reguła rate limiting w Cloudflare WAF i idempotencja po parze
+  `consent_id` + czas decyzji.
+
+## Rozważane alternatywy
+
+- **Zapis z IP i user-agentem.** Częsta praktyka, ale to dodatkowe dane
+  osobowe bez wyraźnej potrzeby. Pseudonimowy identyfikator wystarcza, by
+  powiązać decyzję z przeglądarką, która ją podjęła.
+- **Brak zapisu po stronie serwera.** Najprostsze, ale bez dowodu zgody.
+- **Fail-closed: blokada strony do czasu zapisu.** Dowód byłby pełniejszy,
+  ale awaria D1 odcięłaby odwiedzających od CV.
+
+## Konsekwencje i kompromisy
+
+- Przy awarii API albo po wyczerpaniu limitu powstaje luka w dowodach. To
+  znane i opisane ryzyko, ograniczone jedną ponowną próbą.
+- `consent_id` nie identyfikuje osoby, więc nie udowodni, kto dokładnie
+  wyraził zgodę. Udowadnia, że dana przeglądarka podjęła daną decyzję przy
+  danej wersji banera, i to wystarcza do wykazania zgody.
+- Wskaźnik akceptacji liczymy z D1, bo GA4 w trybie Basic nie widzi odmów
+  (ADR-0002).
+
+## Jak to sprawdzamy
+
+Status „propozycja”: decyzja zostanie przyjęta razem z wdrożeniem zgody
+(Release 2). Warunkiem przyjęcia są testy w CI:
+
+- test kontraktu: wiersz w D1 zawiera tylko pola z listy, bez IP i
+  user-agenta,
+- test fail-open: przy błędzie `/api/consent` baner się zamyka, a wybór
+  działa od razu,
+- test walidacji: nieznane pola i błędne wartości są odrzucane.

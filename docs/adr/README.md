@@ -10,7 +10,10 @@ considered, Consequences and trade-offs, and How we verify it. Records marked
 `featured: true` are presented on the Lab page; the build fails if a record
 exists in only one language.
 
-| ID                                          | Title                                                               | Status   |
-| :------------------------------------------ | :------------------------------------------------------------------ | :------- |
-| [0000](en/0000-licensing.md)                | Separate licences for code and personal content                     | Accepted |
-| [0004](en/0004-launch-without-analytics.md) | The site launched without analytics; measurement is added in layers | Accepted |
+| ID                                             | Title                                                               | Status   |
+| :--------------------------------------------- | :------------------------------------------------------------------ | :------- |
+| [0000](en/0000-licensing.md)                   | Separate licences for code and personal content                     | Accepted |
+| [0001](en/0001-separate-session-recordings.md) | Session recordings separated from statistics                        | Proposed |
+| [0002](en/0002-consent-mode-basic.md)          | Consent Mode Basic in production, Advanced on staging only          | Proposed |
+| [0003](en/0003-consent-proof-without-ip.md)    | Proof of consent without IP address or user agent                   | Proposed |
+| [0004](en/0004-launch-without-analytics.md)    | The site launched without analytics; measurement is added in layers | Accepted |
