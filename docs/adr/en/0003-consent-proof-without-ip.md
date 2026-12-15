@@ -1,0 +1,70 @@
+---
+id: '0003'
+title: 'Proof of consent without IP address or user agent'
+summary: 'Every consent decision is recorded so it can be demonstrated, but without the IP address or browser details. If recording fails, the site still works and the visitor’s choice applies immediately.'
+status: proposed
+date: 2026-12-15
+featured: true
+---
+
+# ADR-0003: Proof of consent without IP address or user agent
+
+## Context
+
+A controller must be able to demonstrate that a person consented (Article
+7(1) GDPR). Off-the-shelf consent tools often store the IP address and user
+agent for this, which is data that can link the record to a specific person
+and needs protecting in its own right. A site about privacy should not collect
+more data to prove consent than it needs.
+
+Records go to Cloudflare D1 through `/api/consent`. The D1 free plan has a
+daily write limit, and once it is reached, writes are rejected until midnight
+UTC. An outage or the limit must never block the site.
+
+## Decision
+
+- Every decision, including a refusal, is one row in D1: a random
+  `consent_id` (UUID), the decision time in UTC, the policy version, a hash
+  of the banner text, the state of each category, the language and the type
+  of action (first choice, update, withdrawal).
+- **No IP address, user agent or fingerprint.** The `consent_id` is
+  pseudonymous data: visitors see it in their privacy settings and can refer
+  to it.
+- Retention is 13 months, after which a cron job deletes the rows.
+- **Fail-open for the visitor:** if `/api/consent` does not respond, the
+  choice is stored locally and applies immediately. A refusal always works,
+  regardless of the API. The record is marked as pending and retried once on
+  the next page view.
+- The endpoint is protected by Zod schema validation, an `Origin` header
+  check, a Cloudflare WAF rate limiting rule and idempotency on the pair
+  `consent_id` + decision time.
+
+## Alternatives considered
+
+- **Recording IP address and user agent.** Common practice, but it adds
+  personal data without a clear need. A pseudonymous identifier is enough to
+  link a decision to the browser that made it.
+- **No server-side record.** Simplest, but leaves no proof of consent.
+- **Fail-closed: blocking the site until the record is stored.** More
+  complete evidence, but a D1 outage would cut visitors off from the CV.
+
+## Consequences and trade-offs
+
+- An API outage or an exhausted limit creates a gap in the evidence. This is
+  a known, documented risk, reduced by one retry.
+- The `consent_id` does not identify a person, so it cannot prove exactly
+  who consented. It proves that a given browser made a given decision for a
+  given banner version, which is enough to demonstrate consent.
+- The acceptance rate is calculated from D1, because GA4 in Basic mode does
+  not see refusals (ADR-0002).
+
+## How we verify it
+
+Status "proposed": the decision will be accepted together with consent
+handling (Release 2). Acceptance requires tests in CI:
+
+- a contract test: a D1 row contains only the listed fields, with no IP
+  address or user agent,
+- a fail-open test: when `/api/consent` fails, the banner closes and the
+  choice applies immediately,
+- a validation test: unknown fields and invalid values are rejected.
