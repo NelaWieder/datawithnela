@@ -2,7 +2,8 @@
 import { Picture } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import EmailCopy from '../EmailCopy.astro';
-import type { Lang } from '../../i18n/ui';
+import { pdfPath } from '../../lib/pdf';
+import { useTranslations, type Lang } from '../../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -10,24 +11,46 @@ interface Props {
 }
 
 const { lang, profile } = Astro.props;
+const t = useTranslations(lang);
+const siteHost = (Astro.site ?? new URL('https://datawithnela.com')).host;
+const linkedin = new URL(profile.linkedin);
+const linkedinHost = `${linkedin.host.replace(/^www\./, '')}${linkedin.pathname.replace(/\/$/, '')}`;
 ---
 
-<header class="flex flex-col-reverse gap-8 pt-6 sm:flex-row sm:items-center sm:justify-between sm:pt-12">
+<header class="flex flex-col-reverse gap-8 pt-6 sm:flex-row sm:items-center sm:justify-between sm:pt-12 print:flex-row print:items-start print:gap-6 print:pt-0">
   <div class="max-w-xl">
-    <p class="font-serif text-lg text-accent italic">{profile.tagline[lang]}</p>
-    <h1 class="mt-2 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">{profile.name}</h1>
+    <p class="font-serif text-lg text-accent italic print:hidden">{profile.tagline[lang]}</p>
+    <h1 class="mt-2 text-4xl font-semibold tracking-tight text-ink sm:text-5xl print:mt-0 print:text-3xl">
+      {profile.name}
+    </h1>
     <p class="mt-3 text-lg text-ink">{profile.headline[lang]}</p>
     <p class="mt-1 text-muted">{profile.location[lang]}</p>
-    <div class="mt-6 space-y-2">
+    <!-- In the PDF links cannot be clicked on paper, so the contact details are printed as text. -->
+    <p class="hidden print:mt-2 print:flex print:flex-wrap print:gap-x-3">
+      {[profile.email, siteHost, linkedinHost].map((item) => (
+        <span class="whitespace-nowrap">{item}</span>
+      ))}
+    </p>
+    <div class="mt-6 space-y-2 print:hidden">
       <EmailCopy lang={lang} email={profile.email} />
-      <p>
+      <p class="flex flex-wrap gap-x-5 gap-y-2">
         <a href={profile.linkedin} rel="me">
           LinkedIn
+        </a>
+        <a href={pdfPath(lang)} download>
+          {t('contact.pdf')}
         </a>
       </p>
     </div>
   </div>
-  <div class="w-40 shrink-0 overflow-hidden rounded-t-full bg-accent/15 pt-4 sm:w-60">
+  <!-- Photo in the Polish PDF only: a CV photo is expected in Poland, not in UK/IE/NL recruiting. -->
+  <div
+    class:list={[
+      'w-40 shrink-0 overflow-hidden rounded-t-full bg-accent/15 pt-4 sm:w-60',
+      'print:w-24 print:bg-transparent print:pt-0',
+      { 'print:hidden': lang === 'en' },
+    ]}
+  >
     <Picture
       src={profile.portrait}
       alt={profile.portraitAlt[lang]}

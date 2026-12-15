@@ -16,9 +16,10 @@ concurrency:
 
 jobs:
   verify:
+    # The ruleset on main requires a check with this exact name; renaming it would block merges.
     name: Format, lint, type-check and build
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       # Actions are pinned to full commit SHAs; Dependabot keeps them up to date.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -35,3 +36,14 @@ jobs:
       - run: npm run lint
       - run: npm run check
       - run: npm run build
+
+      # The CV PDFs are printed by Chromium from the built pages. The script fails
+      # when either PDF is longer than two A4 pages.
+      - run: npx playwright install --with-deps chromium
+      - run: npm run pdf
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cv-pdf
+          path: dist/cv/
+          retention-days: 14

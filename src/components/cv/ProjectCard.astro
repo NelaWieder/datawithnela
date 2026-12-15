@@ -19,11 +19,15 @@ const parts = [
 ] as const;
 ---
 
-<article aria-labelledby={`project-${project.id}`} class="border-t border-line pt-6">
-  <h3 id={`project-${project.id}`} class="text-xl font-semibold text-ink">
+<article
+  aria-labelledby={`project-${project.id}`}
+  class="border-t border-line pt-6 print:break-inside-avoid print:border-0 print:pt-0"
+>
+  <h3 id={`project-${project.id}`} class="text-xl font-semibold text-ink print:text-base">
     {data.title[lang]}
   </h3>
-  <dl class="mt-4 space-y-3">
+  <p class="hidden print:block">{data.printSummary[lang]}</p>
+  <dl class="mt-4 space-y-3 print:hidden">
     {parts.map(([label, text]) => (
       <div class="sm:grid sm:grid-cols-[8rem_1fr] sm:gap-4">
         <dt class="text-sm font-medium text-muted">{t(label)}</dt>
@@ -31,7 +35,7 @@ const parts = [
       </div>
     ))}
   </dl>
-  <ul class="mt-4 flex flex-wrap gap-2" aria-label={t('project.tools')}>
+  <ul class="mt-4 flex flex-wrap gap-2 print:hidden" aria-label={t('project.tools')}>
     {data.tools.map((tool) => (
       <li class="rounded-full border border-line px-3 py-0.5 text-sm text-muted">{tool}</li>
     ))}
