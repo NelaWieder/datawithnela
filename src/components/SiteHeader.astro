@@ -1,6 +1,6 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
-import { routes, useTranslations, type Lang, type RouteKey } from '../i18n/ui';
+import { routes, useTranslations, type Lang, type RouteKey, type UiKey } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -10,13 +10,26 @@ interface Props {
 const { lang, route } = Astro.props;
 const t = useTranslations(lang);
 const other: Lang = lang === 'pl' ? 'en' : 'pl';
+const sections = [
+  { route: 'home', label: 'nav.cv' },
+  { route: 'lab', label: 'nav.lab' },
+] as const satisfies readonly { route: RouteKey; label: UiKey }[];
 ---
 
 <header class="mx-auto flex max-w-3xl items-center justify-between px-5 py-6 sm:px-8 print:hidden">
   <a href={routes.home[lang]} class="font-serif text-lg text-ink no-underline">
     datawithnela
   </a>
-  <nav class="flex items-center gap-5 text-sm">
+  <nav aria-label={t('nav.main')} class="flex items-center gap-5 text-sm">
+    {sections.map((section) => (
+      <a
+        href={routes[section.route][lang]}
+        aria-current={route === section.route ? 'page' : undefined}
+        class="text-muted no-underline hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline"
+      >
+        {t(section.label)}
+      </a>
+    ))}
     {route && (
       <a
         href={routes[route][other]}

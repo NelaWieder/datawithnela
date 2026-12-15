@@ -4,10 +4,13 @@ Each significant decision in this project is recorded here, in English (`en/`)
 and Polish (`pl/`). The Lab pages of the site render these files directly, so
 the published documentation and the repository cannot drift apart.
 
-Every record follows the same structure: a one-sentence summary for a
-non-technical reader, then Context, Decision, Alternatives considered,
-Consequences and trade-offs, and How we verify it.
+Every record follows the same structure: front matter with a one-sentence
+summary for a non-technical reader, then Context, Decision, Alternatives
+considered, Consequences and trade-offs, and How we verify it. Records marked
+`featured: true` are presented on the Lab page; the build fails if a record
+exists in only one language.
 
-| ID                           | Title                                           | Status   |
-| :--------------------------- | :---------------------------------------------- | :------- |
-| [0000](en/0000-licensing.md) | Separate licences for code and personal content | Accepted |
+| ID                                          | Title                                                               | Status   |
+| :------------------------------------------ | :------------------------------------------------------------------ | :------- |
+| [0000](en/0000-licensing.md)                | Separate licences for code and personal content                     | Accepted |
+| [0004](en/0004-launch-without-analytics.md) | The site launched without analytics; measurement is added in layers | Accepted |

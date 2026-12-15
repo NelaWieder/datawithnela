@@ -12,7 +12,7 @@ async function storageKeys(page: Page) {
   }));
 }
 
-for (const path of ['/pl/', '/en/']) {
+for (const path of ['/pl/', '/en/', '/pl/lab/', '/en/lab/']) {
   test(`${path} stores nothing and calls no other domain before any interaction`, async ({
     page,
     context,
