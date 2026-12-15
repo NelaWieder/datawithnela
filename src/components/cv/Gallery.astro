@@ -1,0 +1,186 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { useTranslations, type Lang } from '../../i18n/ui';
+
+type Shot = NonNullable<CollectionEntry<'projects'>['data']['gallery']>[number];
+
+interface Props {
+  lang: Lang;
+  id: string;
+  shots: Shot[];
+}
+
+const { lang, id, shots } = Astro.props;
+const t = useTranslations(lang);
+
+// Full-size previews: original width (never upscaled), WebP at high quality so that
+// chart labels stay sharp. They are also the link targets when JavaScript is off.
+const previews = await Promise.all(
+  shots.map((shot) => getImage({ src: shot.src, format: 'webp', quality: 90 })),
+);
+---
+
+<div data-gallery class="mt-6 print:hidden">
+  <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3" aria-label={t('project.gallery')}>
+    {shots.map((shot, index) => (
+      <li>
+        <figure>
+          <a
+            href={previews[index]?.src}
+            data-gallery-item={index}
+            data-caption={shot.caption[lang]}
+            class="block no-underline"
+          >
+            <Image
+              src={shot.src}
+              alt={shot.alt[lang]}
+              widths={[320, 640]}
+              sizes="(min-width: 640px) 240px, 50vw"
+              class="aspect-video w-full rounded-sm border border-line object-cover object-top"
+            />
+          </a>
+          <figcaption class="mt-1 text-sm text-muted">{shot.caption[lang]}</figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+
+  <!--
+    Native <dialog> opened with showModal(): the browser traps focus inside it,
+    closes it on Escape and returns focus to the thumbnail that opened it.
+  -->
+  <dialog
+    aria-labelledby={`${id}-caption`}
+    data-position-template={t('gallery.position')}
+    class="m-auto max-h-[95vh] w-[min(95vw,1100px)] max-w-none rounded-sm bg-surface p-0 text-ink backdrop:bg-black/75"
+  >
+    <figure class="flex flex-col">
+      <img
+        alt=""
+        data-gallery-image
+        class="max-h-[78vh] w-full bg-paper object-contain"
+        decoding="async"
+      />
+      <figcaption class="flex flex-wrap items-center gap-x-4 gap-y-2 p-4">
+        <span id={`${id}-caption`} class="font-medium" data-gallery-caption></span>
+        <span class="text-sm text-muted" aria-live="polite" data-gallery-position></span>
+        <span class="ml-auto flex gap-2">
+          <button
+            type="button"
+            data-gallery-step="-1"
+            aria-label={t('gallery.previous')}
+            class="grid size-10 cursor-pointer place-items-center rounded-full border border-line hover:text-accent"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              class="size-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="m15 18-6-6 6-6"></path>
+            </svg>
+          </button>
+          <button
+            type="button"
+            data-gallery-step="1"
+            aria-label={t('gallery.next')}
+            class="grid size-10 cursor-pointer place-items-center rounded-full border border-line hover:text-accent"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              class="size-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="m9 18 6-6-6-6"></path>
+            </svg>
+          </button>
+          <button
+            type="button"
+            data-gallery-close
+            autofocus
+            aria-label={t('gallery.close')}
+            class="grid size-10 cursor-pointer place-items-center rounded-full border border-line hover:text-accent"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              class="size-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </span>
+      </figcaption>
+    </figure>
+  </dialog>
+</div>
+
+<script>
+  for (const gallery of document.querySelectorAll<HTMLElement>('[data-gallery]')) {
+    const dialog = gallery.querySelector('dialog');
+    const image = gallery.querySelector<HTMLImageElement>('[data-gallery-image]');
+    const caption = gallery.querySelector<HTMLElement>('[data-gallery-caption]');
+    const position = gallery.querySelector<HTMLElement>('[data-gallery-position]');
+    const items = [...gallery.querySelectorAll<HTMLAnchorElement>('[data-gallery-item]')];
+    if (!dialog || !image || !caption || !position || items.length === 0) continue;
+
+    const template = dialog.dataset.positionTemplate ?? '{current} / {total}';
+    let current = 0;
+
+    const show = (index: number): void => {
+      current = (index + items.length) % items.length;
+      const item = items[current];
+      const thumbnail = item?.querySelector('img');
+      if (!item || !thumbnail) return;
+      image.src = item.href;
+      image.alt = thumbnail.alt;
+      caption.textContent = item.dataset.caption ?? '';
+      position.textContent = template
+        .replace('{current}', String(current + 1))
+        .replace('{total}', String(items.length));
+    };
+
+    items.forEach((item, index) => {
+      item.addEventListener('click', (event) => {
+        // Modified clicks keep the browser default (for example, open in a new tab).
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+        event.preventDefault();
+        show(index);
+        dialog.showModal();
+      });
+    });
+
+    for (const button of dialog.querySelectorAll<HTMLButtonElement>('[data-gallery-step]')) {
+      button.addEventListener('click', () => {
+        show(current + Number(button.dataset.galleryStep));
+      });
+    }
+
+    dialog.querySelector('[data-gallery-close]')?.addEventListener('click', () => {
+      dialog.close();
+    });
+
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') show(current - 1);
+      if (event.key === 'ArrowRight') show(current + 1);
+    });
+
+    // A click on the backdrop lands on the <dialog> element itself, outside its content.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    dialog.addEventListener('close', () => {
+      image.removeAttribute('src');
+    });
+  }
+</script>

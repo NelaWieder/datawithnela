@@ -1,6 +1,6 @@
 ---
-import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import Gallery from './Gallery.astro';
 import { useTranslations, type Lang } from '../../i18n/ui';
 
 interface Props {
@@ -36,27 +36,5 @@ const parts = [
       <li class="rounded-full border border-line px-3 py-0.5 text-sm text-muted">{tool}</li>
     ))}
   </ul>
-  {data.gallery && (
-    <ul
-      class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 print:hidden"
-      aria-label={t('project.gallery')}
-    >
-      {data.gallery.map((shot) => (
-        <li>
-          <figure>
-            <a href={shot.src.src} class="block no-underline">
-              <Image
-                src={shot.src}
-                alt={shot.alt[lang]}
-                widths={[320, 640]}
-                sizes="(min-width: 640px) 240px, 50vw"
-                class="aspect-video w-full rounded-sm border border-line object-cover object-top"
-              />
-            </a>
-            <figcaption class="mt-1 text-sm text-muted">{shot.caption[lang]}</figcaption>
-          </figure>
-        </li>
-      ))}
-    </ul>
-  )}
+  {data.gallery && <Gallery lang={lang} id={`gallery-${project.id}`} shots={data.gallery} />}
 </article>

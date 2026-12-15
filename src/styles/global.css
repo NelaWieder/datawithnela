@@ -61,6 +61,11 @@
     @apply text-accent underline decoration-1 underline-offset-4 hover:decoration-2;
   }
 
+  /* The page behind an open modal (gallery preview) does not scroll. */
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+
   :focus-visible {
     @apply rounded-sm outline-2 outline-offset-2 outline-accent;
   }
