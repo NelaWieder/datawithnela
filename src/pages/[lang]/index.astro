@@ -41,12 +41,14 @@ const recommendations = await getCollection('recommendations');
     <p class="hidden print:block">{profile.aboutShort[lang]}</p>
   </Section>
 
-  <Section id="competencies" title={t('section.competencies')} class="print:hidden">
-    <dl class="space-y-4">
+  <Section id="competencies" title={t('section.competencies')}>
+    <dl class="space-y-4 print:space-y-0.5">
       {profile.competencies.map((group) => (
         <div>
-          <dt class="font-medium text-ink">{group.area[lang]}</dt>
-          <dd class="text-muted">{group.items[lang]}</dd>
+          <dt class="font-medium text-ink print:inline print:after:content-[':_']">
+            {group.area[lang]}
+          </dt>
+          <dd class="text-muted print:inline">{group.items[lang]}</dd>
         </div>
       ))}
     </dl>

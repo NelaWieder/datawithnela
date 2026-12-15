@@ -11,7 +11,7 @@ const { id, title, class: className } = Astro.props;
 <section aria-labelledby={`${id}-title`} class:list={['mt-16 sm:mt-20 print:mt-5', className]}>
   <h2
     id={`${id}-title`}
-    class="mb-6 text-2xl font-semibold text-ink sm:text-3xl print:mb-2 print:text-lg"
+    class="mb-6 text-2xl font-semibold text-ink sm:text-3xl print:mb-2 print:text-lg print:break-after-avoid"
   >
     {title}
   </h2>

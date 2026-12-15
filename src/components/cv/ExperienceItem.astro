@@ -19,7 +19,8 @@ const expanded = data.print === 'full';
 <article
   aria-labelledby={`job-${job.id}`}
   class:list={[
-    'border-t border-line pt-6 print:break-inside-avoid print:border-0 print:pt-0',
+    'border-t border-line pt-6 print:border-0 print:pt-0',
+    { 'print:break-inside-avoid': !expanded },
     { 'print:hidden': data.print === 'hidden' },
   ]}
 >

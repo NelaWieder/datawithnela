@@ -1,7 +1,7 @@
 # CLAUDE.md — datawithnela.com
 
 > Instrukcja dla Claude'a pracującego w tym repozytorium. Źródło prawdy o celach, architekturze i zasadach.
-> Wersja: 1.3 (2026-12-14). Zmiany w tym pliku tylko za zgodą Neli, z podniesieniem wersji i wpisem w historii na końcu.
+> Wersja: 1.4 (2026-12-15). Zmiany w tym pliku tylko za zgodą Neli, z podniesieniem wersji i wpisem w historii na końcu.
 
 ## 1. Po co istnieje ten projekt
 
@@ -168,7 +168,7 @@ tests/                  # Playwright: QA, kontrakt danych, skaner przechowywania
 
 - Generowany przez Playwright w CI z tych samych stron `/pl/` i `/en/`, opcje `tagged` i `outline` (dostępny, przeszukiwalny PDF), A4, zawsze motyw jasny, jedna kolumna (czytelność dla ATS).
 - **Cel: maksymalnie 2 strony A4.** Test w CI liczy strony i jest czerwony przy 3+.
-- **Trafia do PDF:** nagłówek (imię, pozycjonowanie, lokalizacja, e-mail, `datawithnela.com`, URL LinkedIn jako widoczny tekst), O mnie w skrócie, Doświadczenie (COI pełne; pozostałe role w wersji skróconej, rozwinięcia **nie** drukują się), 3 projekty w 2–3 zdaniach, Wykształcenie, 4 główne certyfikaty, języki.
+- **Trafia do PDF:** nagłówek (imię, pozycjonowanie, lokalizacja, e-mail, `datawithnela.com`, URL LinkedIn jako widoczny tekst), O mnie w skrócie, Kompetencje (słowa kluczowe dla ATS), Doświadczenie (COI pełne; pozostałe role w wersji skróconej, rozwinięcia **nie** drukują się), 3 projekty w 2–3 zdaniach, Wykształcenie, 4 główne certyfikaty, języki.
 - **Nie trafia do PDF:** nawigacja, przełączniki, baner, przyciski „Rozwiń”, galeria zrzutów, rekomendacje, odnośniki do `/lab` poza jednym zdaniem w nagłówku.
 - **Zdjęcie:** w PDF PL tak (standard polskiego rynku), w PDF EN nie (norma rynków UK/IE/NL i rekrutacji międzynarodowej).
 - Zasada w kodzie: treść „do druku” oznaczamy w danych (`print: 'full' | 'short' | 'hidden'`), nie w osobnym szablonie.
@@ -213,6 +213,7 @@ Editorial minimalism z banera „Dane, którym można ufać.”:
 
 ## Historia zmian
 
+- **1.4 (2026-12-15):** Kompetencje trafiają do PDF (słowa kluczowe dla systemów ATS).
 - **1.3 (2026-12-14):** treści CV w YAML (`src/content/*.yaml`) ze ścisłym schematem; rekomendacje bez nazwisk, tylko z rolami, jako dosłowne fragmenty.
 - **1.2 (2026-12-13):** zasada eksperta i mentora, workflow Git i GitHub, autorstwo commitów, licencje; usunięte sformułowania zbyt osobiste jak na publiczne repo.
 - **1.1 (2026-12-13):** format ADR i lista pierwszych ADR-ów, ADR-0001 o oddzieleniu nagrań sesji od statystyk.
