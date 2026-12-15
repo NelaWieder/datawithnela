@@ -9,10 +9,11 @@ on:
 permissions:
   contents: read
 
-# A newer push to the same branch cancels the run that is already in progress.
+# A newer push to a pull request cancels the run in progress. Runs on main are
+# never cancelled, so a deployment cannot be interrupted halfway.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   verify:
@@ -45,8 +46,48 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run pdf
 
+      # The built site, PDFs included: reviewers can download it, and the deploy
+      # job publishes exactly these files instead of building them again.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: cv-pdf
-          path: dist/cv/
+          name: site
+          path: dist/
           retention-days: 14
+
+  deploy:
+    name: Deploy to Cloudflare
+    needs: verify
+    # Only for pushes to main, and only after the DEPLOY_ENABLED repository
+    # variable is set to "true". Until then the job is skipped, not failed.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # A newer deployment never runs in parallel with an older one.
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    environment:
+      name: production
+      url: https://datawithnela.com/
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: dist/
+
+      # The token is limited to editing Workers on this one account.
+      - run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
