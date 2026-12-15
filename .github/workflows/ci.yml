@@ -41,9 +41,12 @@ jobs:
       # Validates wrangler.jsonc and bundles the Worker without deploying anything.
       - run: npm run deploy:check
 
+      - run: npx playwright install --with-deps chromium
+      # Accessibility (axe, WCAG 2.2 AA) and privacy guards: nothing stored on the
+      # device and no request to another domain before the visitor interacts.
+      - run: npm run test:e2e
       # The CV PDFs are printed by Chromium from the built pages. The script fails
       # when either PDF is longer than two A4 pages.
-      - run: npx playwright install --with-deps chromium
       - run: npm run pdf
 
       # The built site, PDFs included: reviewers can download it, and the deploy
