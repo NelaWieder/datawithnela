@@ -1,0 +1,78 @@
+# Privacy policy texts. The tables of device storage and service providers are
+# rendered from src/data/vendors.ts, and the version and date come from
+# src/data/consent-config.ts, so they are never copied here by hand.
+
+main:
+  title:
+    pl: Polityka prywatności
+    en: Privacy policy
+  description:
+    pl: Jakie dane przetwarza datawithnela.com, w jakim celu, komu je powierzam i jakie masz prawa.
+    en: What data datawithnela.com processes, for what purpose, who processes it on my behalf and what your rights are.
+  sections:
+    - id: summary
+      heading:
+        pl: W skrócie
+        en: In short
+      paragraphs:
+        - pl: Ta strona nie używa narzędzi analitycznych, reklamowych ani nagrywających sesje. Nie ma formularzy i nie zakłada kont. Jedyny zapis w Twojej przeglądarce to wybrany motyw, i to tylko wtedy, gdy przełączysz go samodzielnie.
+          en: This site uses no analytics, advertising or session recording tools. It has no forms and no accounts. The only thing stored in your browser is the theme you choose, and only if you switch it yourself.
+    - id: controller
+      heading:
+        pl: Administrator danych
+        en: Data controller
+      paragraphs:
+        - pl: 'Administratorką danych jest Nela Wieder. Kontakt we wszystkich sprawach dotyczących prywatności: contact@datawithnela.com.'
+          en: 'The data controller is Nela Wieder. For any privacy matter, contact: contact@datawithnela.com.'
+    - id: visits
+      heading:
+        pl: Odwiedziny strony
+        en: Visiting the site
+      paragraphs:
+        - pl: Żeby wyświetlić stronę, Twoja przeglądarka łączy się z serwerami Cloudflare. Cloudflare przetwarza przy tym adres IP i dane techniczne żądania, żeby dostarczyć stronę i chronić ją przed atakami. Nie zapisuję tych danych i nie łączę ich z innymi informacjami.
+          en: To display the site, your browser connects to Cloudflare's servers. Cloudflare processes your IP address and technical request data to deliver the site and protect it from attacks. I do not store this data or combine it with any other information.
+        - pl: Podstawa prawna to mój prawnie uzasadniony interes, czyli bezpieczne udostępnienie strony (art. 6 ust. 1 lit. f RODO).
+          en: The legal basis is my legitimate interest in providing the site securely (Article 6(1)(f) GDPR).
+    - id: email
+      heading:
+        pl: Korespondencja e-mail
+        en: Email correspondence
+      paragraphs:
+        - pl: Jeśli napiszesz na adres contact@datawithnela.com, przetwarzam Twój adres e-mail, treść wiadomości i dane, które podasz, żeby odpowiedzieć i prowadzić rozmowę, na przykład o współpracy.
+          en: If you write to contact@datawithnela.com, I process your email address, the message and any details you share, in order to reply and continue the conversation, for example about working together.
+        - pl: Podstawa prawna to mój prawnie uzasadniony interes w odpowiedzi na wiadomość (art. 6 ust. 1 lit. f RODO), a jeśli rozmowa dotyczy zawarcia umowy, także działania przed jej zawarciem (art. 6 ust. 1 lit. b RODO). Korespondencję przechowuję do zakończenia rozmowy, a potem nie dłużej niż 3 lata, na wypadek ewentualnych roszczeń.
+          en: The legal basis is my legitimate interest in replying (Article 6(1)(f) GDPR) and, if the conversation concerns a contract, steps taken before entering into it (Article 6(1)(b) GDPR). I keep the correspondence until the conversation ends and then for no longer than 3 years, in case of any claims.
+    - id: storage
+      heading:
+        pl: Zapisy w Twoim urządzeniu
+        en: Storage on your device
+      table: storage
+      paragraphs:
+        - pl: Poniższa tabela wymienia wszystko, co strona zapisuje w Twojej przeglądarce, nie tylko cookies. Jest generowana z tego samego pliku, który sprawdza automatyczny test, więc nie może się rozminąć z działaniem strony.
+          en: The table below lists everything the site stores in your browser, not only cookies. It is generated from the same file that an automated test checks, so it cannot drift from what the site actually does.
+        - pl: Zapis motywu nie wymaga zgody, bo jest niezbędny do działania funkcji, o którą prosisz (art. 399 ust. 3 pkt 2 Prawa komunikacji elektronicznej). Możesz go usunąć, czyszcząc dane strony w przeglądarce.
+          en: Storing the theme does not require consent, because it is necessary for a feature you request yourself (Article 399(3)(2) of the Polish Electronic Communications Law). You can remove it by clearing the site data in your browser.
+    - id: processors
+      heading:
+        pl: Komu powierzam dane
+        en: Service providers
+      table: processors
+      paragraphs:
+        - pl: Korzystam z usług dostawców, którzy przetwarzają dane w moim imieniu. Przy przekazaniu danych poza Europejski Obszar Gospodarczy stosowane są zabezpieczenia wymienione w tabeli.
+          en: I use service providers that process data on my behalf. Where data is transferred outside the European Economic Area, the safeguards listed in the table apply.
+    - id: rights
+      heading:
+        pl: Twoje prawa
+        en: Your rights
+      paragraphs:
+        - pl: Masz prawo dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania i przeniesienia, a także prawo sprzeciwu wobec przetwarzania opartego na prawnie uzasadnionym interesie. Napisz na contact@datawithnela.com, a odpowiem w ciągu miesiąca.
+          en: You have the right to access, rectify and erase your data, to restrict its processing and to data portability, as well as the right to object to processing based on legitimate interest. Write to contact@datawithnela.com and I will reply within one month.
+        - pl: Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa).
+          en: You can also lodge a complaint with the Polish supervisory authority, the President of the Personal Data Protection Office (UODO, ul. Stawki 2, 00-193 Warsaw), or with the authority in your country.
+    - id: changes
+      heading:
+        pl: Zmiany polityki
+        en: Changes to this policy
+      paragraphs:
+        - pl: Każda zmiana tej polityki dostaje nowy numer wersji. Pełna historia zmian jest publiczna w repozytorium strony na GitHubie.
+          en: Every change to this policy gets a new version number. The full history of changes is public in the site's repository on GitHub.

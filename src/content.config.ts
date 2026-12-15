@@ -141,6 +141,25 @@ const lab = defineCollection({
   }),
 });
 
+const privacy = defineCollection({
+  loader: file('src/content/privacy.yaml'),
+  schema: z.object({
+    title: localized,
+    description: localized,
+    sections: z
+      .array(
+        z.strictObject({
+          id: z.string().regex(/^[a-z-]+$/),
+          heading: localized,
+          paragraphs: z.array(localized).min(1),
+          // A table rendered from src/data/vendors.ts after the paragraphs.
+          table: z.enum(['storage', 'processors']).optional(),
+        }),
+      )
+      .min(1),
+  }),
+});
+
 /**
  * Architecture Decision Records, one Markdown file per language in docs/adr/{pl,en}/.
  * The Lab page renders them directly, so the published reasoning is the same file
@@ -168,5 +187,6 @@ export const collections = {
   certificates,
   recommendations,
   lab,
+  privacy,
   adr,
 };
