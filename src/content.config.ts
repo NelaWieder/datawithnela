@@ -132,13 +132,31 @@ const recommendations = defineCollection({
   }),
 });
 
+const lab = defineCollection({
+  loader: file('src/content/lab.yaml'),
+  schema: z.object({
+    title: localized,
+    description: localized,
+    intro: z.array(localized).min(1),
+  }),
+});
+
+/**
+ * Architecture Decision Records, one Markdown file per language in docs/adr/{pl,en}/.
+ * The Lab page renders them directly, so the published reasoning is the same file
+ * that is reviewed in pull requests.
+ */
 const adr = defineCollection({
   loader: glob({ pattern: '*/[0-9][0-9][0-9][0-9]-*.md', base: 'docs/adr' }),
-  schema: z.object({
+  schema: z.strictObject({
     id: z.string().regex(/^\d{4}$/),
-    title: z.string(),
+    title: z.string().trim().min(1),
+    // One sentence for a non-technical reader, shown above the full record.
+    summary: z.string().trim().min(1),
     status: z.enum(['proposed', 'accepted', 'superseded', 'deprecated']),
     date: z.coerce.date(),
+    // Featured records are presented on the Lab page; technical ones stay in the repository.
+    featured: z.boolean(),
   }),
 });
 
@@ -149,5 +167,6 @@ export const collections = {
   education,
   certificates,
   recommendations,
+  lab,
   adr,
 };

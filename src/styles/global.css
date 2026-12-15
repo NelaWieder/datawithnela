@@ -105,3 +105,37 @@
     text-decoration: none;
   }
 }
+
+/*
+ * Rendered Markdown of ADRs on the Lab page. Headings arrive as h4 (see
+ * src/lib/rehype-adr-headings.ts), so they sit under the record's own h3.
+ */
+@layer components {
+  .adr-body {
+    h4 {
+      @apply mt-6 mb-2 font-serif text-lg font-semibold text-ink;
+    }
+
+    p,
+    ul,
+    ol {
+      @apply my-3;
+    }
+
+    ul {
+      @apply list-disc pl-6;
+    }
+
+    ol {
+      @apply list-decimal pl-6;
+    }
+
+    li {
+      @apply my-1;
+    }
+
+    code {
+      @apply rounded-sm bg-paper px-1 py-0.5 text-[0.9em];
+    }
+  }
+}

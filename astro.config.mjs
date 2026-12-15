@@ -2,6 +2,8 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import { satteri } from '@astrojs/markdown-satteri';
+import { adrHeadings } from './src/lib/adr-headings.ts';
 
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
@@ -26,6 +28,10 @@ export default defineConfig({
       i18n: { defaultLocale: 'en', locales: { pl: 'pl', en: 'en' } },
     }),
   ],
+  markdown: {
+    // ADRs are rendered inside the Lab page, so their headings move down the outline.
+    processor: satteri({ hastPlugins: [adrHeadings()] }),
+  },
   vite: {
     plugins: [tailwindcss()],
   },

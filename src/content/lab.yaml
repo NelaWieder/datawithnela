@@ -1,0 +1,15 @@
+# Texts of the Privacy & Analytics Lab page. The architecture decisions shown there
+# come from docs/adr/, not from this file.
+
+main:
+  title:
+    pl: Privacy & Analytics Lab
+    en: Privacy & Analytics Lab
+  description:
+    pl: 'Jak projektuję pomiar w modelu privacy-first na tej stronie: decyzje, kompromisy i testy, które je potwierdzają.'
+    en: 'How I design privacy-first measurement on this site: decisions, trade-offs and the tests that prove them.'
+  intro:
+    - pl: Ta strona jest też moim laboratorium. Pokazuję tu, jak buduję pomiar krok po kroku, zaczynając od strony, która niczego nie mierzy, a kończąc na pełnym przepływie danych od zgody do analizy.
+      en: This site is also my lab. It shows how I build measurement step by step, starting from a page that measures nothing and ending with a complete data flow from consent to analysis.
+    - pl: Każdą ważną decyzję zapisuję jako Architecture Decision Record (ADR). To krótki dokument, który mówi, co wybrałam, jakie miałam alternatywy, co tracę i jak sprawdzam, że rozwiązanie działa. Teksty poniżej to te same pliki, które są w publicznym repozytorium.
+      en: I record every significant decision as an Architecture Decision Record (ADR), a short document stating what I chose, which alternatives I considered, what I give up and how I check that the solution works. The texts below are the same files that live in the public repository.

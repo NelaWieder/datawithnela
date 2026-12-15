@@ -11,6 +11,9 @@ export const ui = {
     'meta.description':
       'Nela Wieder: Product & Digital Analytics, pomiar privacy-first, data governance i RODO. CV i Privacy & Analytics Lab.',
     'nav.skip': 'Przejdź do treści',
+    'nav.main': 'Główna nawigacja',
+    'nav.cv': 'CV',
+    'nav.lab': 'Lab',
     'nav.language': 'English',
     'theme.toLight': 'Włącz jasny motyw',
     'theme.toDark': 'Włącz ciemny motyw',
@@ -44,11 +47,23 @@ export const ui = {
     'contact.pdf': 'Pobierz CV (PDF)',
     'footer.rights': 'Treści: wszelkie prawa zastrzeżone. Kod: licencja MIT.',
     'footer.source': 'Kod źródłowy',
+    'lab.decisions': 'Decyzje architektoniczne',
+    'lab.adr': 'ADR',
+    'lab.decided': 'Decyzja z',
+    'lab.details': 'Pełne uzasadnienie: kontekst, alternatywy i testy',
+    'lab.repository': 'Wszystkie ADR-y, także techniczne, są w repozytorium',
+    'adr.status.proposed': 'propozycja',
+    'adr.status.accepted': 'przyjęta',
+    'adr.status.superseded': 'zastąpiona',
+    'adr.status.deprecated': 'wycofana',
   },
   en: {
     'meta.description':
       'Nela Wieder: Product & Digital Analytics, privacy-first measurement, data governance and GDPR. CV and Privacy & Analytics Lab.',
     'nav.skip': 'Skip to content',
+    'nav.main': 'Main navigation',
+    'nav.cv': 'CV',
+    'nav.lab': 'Lab',
     'nav.language': 'Polski',
     'theme.toLight': 'Switch to light theme',
     'theme.toDark': 'Switch to dark theme',
@@ -83,6 +98,15 @@ export const ui = {
     'contact.pdf': 'Download CV (PDF)',
     'footer.rights': 'Content: all rights reserved. Code: MIT License.',
     'footer.source': 'Source code',
+    'lab.decisions': 'Architecture decisions',
+    'lab.adr': 'ADR',
+    'lab.decided': 'Decided on',
+    'lab.details': 'Full reasoning: context, alternatives and tests',
+    'lab.repository': 'All ADRs, including technical ones, are in the repository',
+    'adr.status.proposed': 'proposed',
+    'adr.status.accepted': 'accepted',
+    'adr.status.superseded': 'superseded',
+    'adr.status.deprecated': 'deprecated',
   },
 } as const satisfies Record<Lang, Record<string, string>>;
 
@@ -95,6 +119,7 @@ export function useTranslations(lang: Lang) {
 /** Paths of the same page in each language, used by the language switch and hreflang. */
 export const routes = {
   home: { pl: '/pl/', en: '/en/' },
+  lab: { pl: '/pl/lab/', en: '/en/lab/' },
 } as const satisfies Record<string, Record<Lang, string>>;
 
 export type RouteKey = keyof typeof routes;

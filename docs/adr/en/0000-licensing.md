@@ -1,14 +1,13 @@
 ---
 id: '0000'
 title: 'Separate licences for code and personal content'
+summary: 'Anyone may reuse the code of this site, but nobody may reuse my CV, my photographs or my writing as their own.'
 status: accepted
 date: 2026-12-13
+featured: false
 ---
 
 # ADR-0000: Separate licences for code and personal content
-
-> **In one sentence:** anyone may reuse the code of this site, but nobody may
-> reuse my CV, my photographs or my writing as their own.
 
 ## Context
 
