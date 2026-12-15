@@ -1,0 +1,20 @@
+// Cloudflare Workers configuration (CLAUDE.md, section 3).
+// https://developers.cloudflare.com/workers/static-assets/
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "datawithnela",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-12-14",
+  "assets": {
+    "directory": "./dist/",
+    "binding": "ASSETS",
+    // The Worker runs only for the root URL; everything else is a static file.
+    "run_worker_first": ["/"],
+    "not_found_handling": "404-page",
+  },
+  // Only the custom domain serves the site; no public *.workers.dev copy.
+  "workers_dev": false,
+  // Privacy-first also for tooling: no usage telemetry from Wrangler.
+  "send_metrics": false,
+  "routes": [{ "pattern": "datawithnela.com", "custom_domain": true }],
+}

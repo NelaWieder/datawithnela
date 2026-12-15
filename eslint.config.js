@@ -46,9 +46,25 @@ export default defineConfig(
     languageOptions: { globals: globals.browser },
   },
 
+  // node:test registers tests through promises it tracks itself, so a bare
+  // `test(...)` call is safe (typescript-eslint documents this exception).
+  {
+    files: ['**/*.test.ts'],
+    rules: {
+      '@typescript-eslint/no-floating-promises': [
+        'error',
+        {
+          allowForKnownSafeCalls: [
+            { from: 'package', package: 'node:test', name: ['test', 'describe', 'it', 'suite'] },
+          ],
+        },
+      ],
+    },
+  },
+
   // Configuration files and build scripts run in Node.js.
   {
-    files: ['*.{js,mjs,ts}', 'scripts/**/*.ts'],
+    files: ['*.{js,mjs,ts}', 'scripts/**/*.ts', 'worker/**/*.test.ts'],
     languageOptions: { globals: globals.node },
   },
 
