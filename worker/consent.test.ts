@@ -136,7 +136,7 @@ test('decisions from the future or past the retention period are rejected', asyn
   assert.equal(future.status, 400);
 
   const tooOld = await handleConsent(
-    post({ ...validRecord, decided_at: '2025-11-01T00:00:00.000Z' }),
+    post({ ...validRecord, decided_at: '2025-10-01T00:00:00.000Z' }),
     env(),
     now,
   );
@@ -189,13 +189,13 @@ test('a database failure returns 503 so the browser retries later', async () => 
   assert.equal(response.headers.get('Retry-After'), '3600');
 });
 
-test('the retention job deletes records older than 13 months', async () => {
+test('the retention job deletes records older than 14 months', async () => {
   const db = fakeDb();
   await deleteExpiredConsents(db, now);
   assert.deepEqual(db.calls, [
     {
       query: 'DELETE FROM consent_log WHERE decided_at < ?',
-      values: ['2025-11-18T20:00:00.000Z'],
+      values: ['2025-10-18T20:00:00.000Z'],
     },
   ]);
 });

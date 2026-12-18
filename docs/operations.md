@@ -32,7 +32,8 @@ npx wrangler d1 execute datawithnela --remote \
 ```
 
 Retention is enforced by the Worker's daily cron trigger (03:17 UTC), which
-deletes rows older than 13 months. **Workers & Pages › datawithnela › Settings ›
+deletes rows older than 14 months (12 months of consent validity plus 2 months
+of GA4 event data). **Workers & Pages › datawithnela › Settings ›
 Trigger events** shows the schedule; the Worker's logs show each run.
 
 On the Free plan D1 accepts 100,000 writes a day; after that writes fail until
