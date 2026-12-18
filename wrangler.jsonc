@@ -8,10 +8,27 @@
   "assets": {
     "directory": "./dist/",
     "binding": "ASSETS",
-    // The Worker runs only for the root URL; everything else is a static file.
-    "run_worker_first": ["/"],
+    // The Worker runs only for the root URL and the API; everything else is a static file.
+    "run_worker_first": ["/", "/api/*"],
     "not_found_handling": "404-page",
   },
+  // Proof of consent (ADR-0003). The table is created by migrations/.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "datawithnela",
+      // Replaced with the real ID after `wrangler d1 create datawithnela` (docs/operations.md).
+      // scripts/check-release-config.ts stops a deployment while this placeholder is here.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "vars": {
+    // Origins allowed to post to /api/consent. Local development overrides this in .dev.vars.
+    "ALLOWED_ORIGINS": "https://datawithnela.com",
+  },
+  // Daily at 03:17 UTC: delete consent records past their 13-month retention.
+  "triggers": { "crons": ["17 3 * * *"] },
   // Only the custom domain serves the site; no public *.workers.dev copy.
   "workers_dev": false,
   // Privacy-first also for tooling: no usage telemetry from Wrangler.
