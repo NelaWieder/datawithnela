@@ -7,6 +7,7 @@ import {
 } from '../../data/consent-config';
 import { tags } from '../../data/tags';
 import { bannerHash } from '../../lib/banner-hash';
+import { siteVersion } from '../../lib/build-info';
 import { routes, useTranslations, type Lang } from '../../i18n/ui';
 
 interface Props {
@@ -33,6 +34,7 @@ const button =
   data-consent-banner
   data-policy-version={policy.version}
   data-banner-hash={bannerHash()}
+  data-site-version={siteVersion()}
   data-gtm-id={tags.gtmContainerId}
   data-max-age-days={CONSENT_MAX_AGE_DAYS}
   aria-labelledby="consent-title"
@@ -120,11 +122,12 @@ const button =
   if (banner) setUp(banner);
 
   function setUp(banner: HTMLElement): void {
-    const { policyVersion, bannerHash, gtmId, maxAgeDays } = banner.dataset;
-    if (!policyVersion || !bannerHash || !gtmId) return;
+    const { policyVersion, bannerHash, siteVersion, gtmId, maxAgeDays } = banner.dataset;
+    if (!policyVersion || !bannerHash || !siteVersion || !gtmId) return;
     const context = {
       policyVersion,
       bannerHash,
+      siteVersion,
       lang: document.documentElement.lang === 'pl' ? ('pl' as const) : ('en' as const),
       maxAgeDays: Number(maxAgeDays),
     };
@@ -182,21 +185,21 @@ const button =
       returnFocusTo = null;
     }
 
-    function choose(statistics: boolean): void {
-      const { consent, synced } = decide(statistics, context);
+    function choose(statistics: boolean, method: StoredConsent['method']): void {
+      const { consent, synced } = decide(statistics, method, context);
       apply(consent);
       close();
       void synced.then(showReceipt);
     }
 
     choice('accept')?.addEventListener('click', () => {
-      choose(true);
+      choose(true, 'accept_all');
     });
     choice('reject')?.addEventListener('click', () => {
-      choose(false);
+      choose(false, 'reject_all');
     });
     choice('save')?.addEventListener('click', () => {
-      choose(statisticsSwitch?.checked ?? false);
+      choose(statisticsSwitch?.checked ?? false, 'save_settings');
     });
     choice('settings')?.addEventListener('click', () => {
       open('settings');

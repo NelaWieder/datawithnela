@@ -26,12 +26,15 @@ export interface StoredConsent {
   statistics: boolean;
   lang: 'pl' | 'en';
   action: ConsentRecord['action'];
+  method: ConsentRecord['method'];
+  siteVersion: string;
   sync: SyncStatus;
 }
 
 export interface ConsentContext {
   policyVersion: string;
   bannerHash: string;
+  siteVersion: string;
   lang: 'pl' | 'en';
   maxAgeDays: number;
 }
@@ -47,6 +50,8 @@ function isStoredConsent(value: unknown): value is StoredConsent {
     typeof record.policyVersion === 'string' &&
     typeof record.bannerHash === 'string' &&
     typeof record.statistics === 'boolean' &&
+    typeof record.siteVersion === 'string' &&
+    typeof record.method === 'string' &&
     (record.sync === 'sent' || record.sync === 'pending' || record.sync === 'failed')
   );
 }
@@ -98,6 +103,8 @@ function toRecord(consent: StoredConsent): ConsentRecord {
     decided_at: consent.decidedAt,
     policy_version: consent.policyVersion,
     banner_hash: consent.bannerHash,
+    site_version: consent.siteVersion,
+    method: consent.method,
     statistics: consent.statistics ? 'granted' : 'denied',
     // No recordings tool yet (ADR-0001): the category is always denied.
     recordings: 'denied',
@@ -139,6 +146,7 @@ async function sendAndRecord(
  */
 export function decide(
   statistics: boolean,
+  method: ConsentRecord['method'],
   context: ConsentContext,
 ): { consent: StoredConsent; synced: Promise<StoredConsent> } {
   const previous = readConsent();
@@ -159,6 +167,8 @@ export function decide(
     statistics,
     lang: context.lang,
     action,
+    method,
+    siteVersion: context.siteVersion,
     sync: 'pending',
   };
   writeConsent(consent);

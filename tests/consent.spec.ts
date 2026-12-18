@@ -1,5 +1,5 @@
 import { expect, test, type Page, type Request } from '@playwright/test';
-import { consentColumns } from '../worker/consent';
+import { recordFields } from '../worker/consent';
 import {
   commonParameters,
   systemMessages,
@@ -77,13 +77,15 @@ test('rejecting stores only the decision and never contacts Google', async ({ pa
   await expect(banner(page)).toBeHidden();
   await expect.poll(() => stubs.consentBodies.length).toBe(1);
   const [record] = stubs.consentBodies;
-  expect(Object.keys(record ?? {}).sort()).toEqual([...consentColumns].sort());
+  expect(Object.keys(record ?? {}).sort()).toEqual([...recordFields].sort());
   expect(record).toMatchObject({
     statistics: 'denied',
     recordings: 'denied',
     lang: 'en',
     action: 'first_choice',
+    method: 'reject_all',
   });
+  expect(record?.site_version).toMatch(/^[0-9a-f]{7,40}$/);
 
   const keys = await page.evaluate(() => Object.keys(localStorage));
   expect(keys).toEqual(['consent']);
@@ -114,7 +116,11 @@ test('accepting loads GTM with statistics granted and advertising denied', async
       ad_personalization: 'denied',
     },
   ]);
-  expect(stubs.consentBodies[0]).toMatchObject({ statistics: 'granted', action: 'first_choice' });
+  expect(stubs.consentBodies[0]).toMatchObject({
+    statistics: 'granted',
+    action: 'first_choice',
+    method: 'accept_all',
+  });
 
   // The next page loads GTM straight away, without asking again.
   await page.goto('/pl/lab/');
@@ -223,7 +229,11 @@ test('withdrawing in the footer removes GA cookies and stops GTM', async ({ page
   await expect(page.locator('[data-consent-open]')).toBeFocused();
   expect(await context.cookies()).toEqual([]);
   await expect.poll(() => stubs.consentBodies.length).toBe(2);
-  expect(stubs.consentBodies[1]).toMatchObject({ statistics: 'denied', action: 'withdraw' });
+  expect(stubs.consentBodies[1]).toMatchObject({
+    statistics: 'denied',
+    action: 'withdraw',
+    method: 'save_settings',
+  });
   expect(stubs.consentBodies[1]?.consent_id).toBe(stubs.consentBodies[0]?.consent_id);
 
   await page.reload({ waitUntil: 'networkidle' });

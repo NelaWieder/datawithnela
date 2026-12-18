@@ -41,7 +41,7 @@ export const policyHistory: readonly [PolicyVersion, ...PolicyVersion[]] = [
     },
     fingerprint: {
       structure: '7384894284b2b374',
-      content: '2e2503fae1582866',
+      content: 'c30bbb289f3b1814',
     },
   },
   {
@@ -89,8 +89,8 @@ export const consentCategories = [
     id: 'statistics',
     name: { pl: 'Statystyki', en: 'Statistics' },
     description: {
-      pl: 'Google Analytics 4 pokazuje mi, które części strony są czytane, bez reklam i bez profilowania. Do tego czasu strona nie łączy się z Google.',
-      en: 'Google Analytics 4 shows me which parts of the site are read, with no advertising and no profiling. Until then the site does not connect to Google.',
+      pl: 'Google Analytics 4 pokazuje mi, które części strony są czytane, bez reklam i bez profilowania. Dane trafiają do Google jako podmiotu przetwarzającego, a cookies _ga działają 13 miesięcy. Bez tej zgody strona nie łączy się z Google.',
+      en: 'Google Analytics 4 shows me which parts of the site are read, with no advertising and no profiling. Google receives the data as a processor, and the _ga cookies last 13 months. Without this consent the site does not connect to Google.',
     },
   },
 ] as const satisfies readonly CategorySpec[];
