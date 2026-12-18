@@ -1,16 +1,15 @@
-# Excerpts from LinkedIn recommendations. Authors are described by role only, without names.
+# Excerpts from LinkedIn recommendations. Authors are described only by a general working
+# relationship, without names, job titles or employers. Each caption links to the
+# recommendations on LinkedIn, where the authors are named.
 # Quotes are verbatim excerpts: […] marks an omission, [text] an editorial clarification.
 # The originals are in Polish; English versions are translations and the site labels them so.
 # featured: true = one of the three always visible.
 
 bi-course-leader:
   order: 1
-  authorRole:
-    pl: Trener IT i ekspert Power BI
-    en: IT trainer and Power BI expert
   relation:
-    pl: prowadzący studia podyplomowe Analityk BI, Akademia Leona Koźmińskiego
-    en: lecturer on the BI Analyst postgraduate programme, Kozminski University
+    pl: Wykładowca na studiach podyplomowych
+    en: Lecturer, postgraduate studies
   date: 2026-11
   quote:
     pl: >-
@@ -27,12 +26,9 @@ bi-course-leader:
 
 product-lead-dryg:
   order: 2
-  authorRole:
-    pl: Product Designer i Product Discovery
-    en: Product designer, product discovery
   relation:
-    pl: przełożony (pośredni), dryg.pl
-    en: indirect manager, dryg.pl
+    pl: Przełożony
+    en: Manager
   date: 2022-12
   quote:
     pl: >-
@@ -49,12 +45,9 @@ product-lead-dryg:
 
 team-colleague-communications:
   order: 3
-  authorRole:
-    pl: Communications & PR Manager
-    en: Communications & PR Manager
   relation:
-    pl: współpraca w jednym zespole
-    en: worked in the same team
+    pl: Współpraca w zespole
+    en: Teammate
   date: 2022-12
   quote:
     pl: >-
@@ -69,12 +62,9 @@ team-colleague-communications:
 
 manager-dryg-agency:
   order: 4
-  authorRole:
-    pl: Specjalista HR i MarTech
-    en: HR and MarTech specialist
   relation:
-    pl: bezpośredni przełożony w dryg.pl, wcześniej współpraca w agencji
-    en: direct manager at dryg.pl, previously a colleague at the agency
+    pl: Bezpośredni przełożony
+    en: Direct manager
   date: 2022-12
   quote:
     pl: >-
@@ -88,12 +78,9 @@ manager-dryg-agency:
 
 manager-yetiz:
   order: 5
-  authorRole:
-    pl: Ekspert Google Ads, Google Partner
-    en: Google Ads expert, Google Partner
   relation:
-    pl: bezpośredni przełożony
-    en: direct manager
+    pl: Bezpośredni przełożony
+    en: Direct manager
   date: 2022-12
   quote:
     pl: >-
@@ -109,12 +96,9 @@ manager-yetiz:
 
 project-manager-yetiz:
   order: 6
-  authorRole:
-    pl: Project Manager, e-commerce i marketing cyfrowy
-    en: Project manager, e-commerce and digital marketing
   relation:
-    pl: współpraca w jednym zespole, Yetiz Interactive
-    en: worked in the same team, Yetiz Interactive
+    pl: Współpraca w zespole
+    en: Teammate
   date: 2022-12
   quote:
     pl: >-

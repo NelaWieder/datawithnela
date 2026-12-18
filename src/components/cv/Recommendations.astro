@@ -14,13 +14,14 @@ const t = useTranslations(lang);
 const sorted = recommendations.toSorted((a, b) => a.data.order - b.data.order);
 const featured = sorted.filter((entry) => entry.data.featured);
 const others = sorted.filter((entry) => !entry.data.featured);
+const source = `${linkedin.replace(/\/$/, '')}/details/recommendations/`;
 ---
 
 <div>
   <ul class="space-y-6">
     {featured.map(({ data }) => (
       <li>
-        <RecommendationQuote lang={lang} recommendation={data} />
+        <RecommendationQuote lang={lang} recommendation={data} source={source} />
       </li>
     ))}
   </ul>
@@ -30,15 +31,13 @@ const others = sorted.filter((entry) => !entry.data.featured);
       <ul class="mt-6 space-y-6">
         {others.map(({ data }) => (
           <li>
-            <RecommendationQuote lang={lang} recommendation={data} />
+            <RecommendationQuote lang={lang} recommendation={data} source={source} />
           </li>
         ))}
       </ul>
     </details>
   )}
   <p class="mt-6 text-sm text-muted">
-    <a href={`${linkedin.replace(/\/$/, '')}/details/recommendations/`}>
-      {t('recommendations.source')}
-    </a>
+    <a href={source}>{t('recommendations.source')}</a>
   </p>
 </div>

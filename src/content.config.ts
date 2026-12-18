@@ -122,8 +122,8 @@ const recommendations = defineCollection({
   loader: file('src/content/recommendations.yaml'),
   schema: z.object({
     order: z.number().int(),
-    // Authors are described by role only, without names (see CLAUDE.md, section 8).
-    authorRole: localized,
+    // Authors are described only by a general working relationship, such as "manager",
+    // without names, job titles or employers (see CLAUDE.md, section 8).
     relation: localized,
     date: yearMonth,
     // The originals are written in Polish; the English version is a translation and is labelled so.
