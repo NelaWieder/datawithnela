@@ -117,8 +117,8 @@ export const processingActivities: readonly ProcessingActivity[] = [
       },
     ],
     retention: {
-      pl: '13 miesięcy od decyzji. Potem codzienne zadanie na serwerze usuwa wpis automatycznie.',
-      en: '13 months from the decision. After that, a daily job on the server deletes the record automatically.',
+      pl: '14 miesięcy od decyzji: zgoda obowiązuje 12 miesięcy, a dane z Google Analytics znikają 2 miesiące później, więc dowód trwa tak długo jak dane zebrane na jego podstawie. Potem codzienne zadanie na serwerze usuwa wpis automatycznie.',
+      en: '14 months from the decision: consent is valid for 12 months and Google Analytics data is deleted 2 months later, so the proof lasts as long as the data collected under it. After that, a daily job on the server deletes the record automatically.',
     },
     recipients: ['cloudflare'],
   },

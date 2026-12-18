@@ -40,7 +40,9 @@ północy UTC. Awaria albo limit nie mogą zablokować strony.
 - **Bez IP, user-agenta i fingerprintu.** `consent_id` jest danymi
   pseudonimowymi: odwiedzający widzi go w ustawieniach prywatności i może
   się na niego powołać.
-- Retencja 13 miesięcy, potem wiersze usuwa zadanie cron.
+- Retencja 14 miesięcy: zgoda obowiązuje 12 miesięcy, a GA4 trzyma dane
+  zdarzeń jeszcze 2 miesiące. Dowód ma trwać tak długo jak przetwarzanie
+  oparte na zgodzie (EDPB 05/2020, pkt 107). Potem wiersze usuwa zadanie cron.
 - **Fail-open dla odwiedzającego:** gdy `/api/consent` nie odpowie, wybór
   zapisuje się lokalnie i od razu działa. Odmowa działa zawsze, niezależnie
   od API. Wpis dostaje znacznik „oczekuje” i jedną ponowną próbę przy
