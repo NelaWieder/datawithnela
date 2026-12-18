@@ -24,9 +24,9 @@ example of privacy-first measurement, designed and documented end to end.
 flowchart LR
   visitor([Visitor]) -->|page| worker
   agent([AI agent]) -->|page| worker
-  subgraph cf [Cloudflare, EU]
+  subgraph cf [Cloudflare]
     worker[Worker] -->|static HTML| assets[(Static assets)]
-    worker -->|"bots only: day, agent, path"| d1[(D1)]
+    worker -->|"bots only: day, agent, path"| d1[(D1, EU jurisdiction)]
     worker -->|"/api/consent: proof of consent"| d1
   end
   visitor -. "only after consent to Statistics" .-> gtm[GTM] --> ga4[GA4]
