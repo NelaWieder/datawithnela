@@ -1,0 +1,76 @@
+# Operations: what lives outside the repository
+
+Some parts of the site are settings in Cloudflare, not code. This page lists
+them, with the steps to set them up and how to check them. The deploy job runs
+`scripts/check-release-config.ts` first and stops while an ID from these steps
+is still a placeholder.
+
+## Consent log (D1)
+
+The Worker stores one proof-of-consent record per decision in Cloudflare D1
+(ADR-0003). The table is defined in `migrations/`.
+
+1. Create the database once:
+
+   ```sh
+   npx wrangler login
+   npx wrangler d1 create datawithnela
+   ```
+
+2. Copy the printed `database_id` into `wrangler.jsonc` (`d1_databases[0]`) in a
+   pull request. The ID is not a secret: it is useless without an API token.
+3. Give the GitHub Actions API token (`CLOUDFLARE_API_TOKEN`) the permission
+   **Account › D1 › Edit** next to **Workers Scripts › Edit**. The deploy job
+   applies new migrations with `wrangler d1 migrations apply --remote` before it
+   deploys the Worker.
+
+Check after the first deployment:
+
+```sh
+npx wrangler d1 execute datawithnela --remote \
+  --command "SELECT action, statistics, count(*) FROM consent_log GROUP BY 1, 2"
+```
+
+Retention is enforced by the Worker's daily cron trigger (03:17 UTC), which
+deletes rows older than 13 months. **Workers & Pages › datawithnela › Settings ›
+Trigger events** shows the schedule; the Worker's logs show each run.
+
+On the Free plan D1 accepts 100,000 writes a day; after that writes fail until
+00:00 UTC. The banner does not depend on the API (fail-open), and the browser
+retries a failed record once on the next page view.
+
+## Rate limiting for `/api/consent`
+
+The Free plan allows one rate limiting rule, counted per IP address over
+10 seconds. In **Security › WAF › Rate limiting rules**, create:
+
+- **Name:** `Consent API`
+- **If incoming requests match:** URI Path equals `/api/consent`
+- **Characteristics:** IP (the only option on Free)
+- **When rate exceeds:** 5 requests per 10 seconds
+- **Then:** Block, for 10 seconds
+
+A visitor sends one record per decision, so five in ten seconds is already
+unusual. Cloudflare counts per IP at its edge; the Worker itself never reads or
+stores the IP address.
+
+Check: send six quick requests from a terminal, the sixth gets HTTP 429.
+
+## Local development of the Worker
+
+```sh
+npm run build
+npx wrangler d1 migrations apply datawithnela --local
+echo 'ALLOWED_ORIGINS=http://localhost:8787' > .dev.vars
+npx wrangler dev --local --local-upstream localhost:8787
+```
+
+`--local-upstream` matters: without it `wrangler dev` rewrites the `Origin`
+header to the production host from `routes`, and the Origin check rejects every
+local request. `.dev.vars` is ignored by Git.
+
+Records written locally stay in `.wrangler/state/`:
+
+```sh
+npx wrangler d1 execute datawithnela --local --command "SELECT * FROM consent_log"
+```
