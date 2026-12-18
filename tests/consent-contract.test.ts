@@ -23,8 +23,8 @@ function tableColumns(sql: string): string[] {
     .map((line) => line.split(/\s+/)[0] ?? '');
 }
 
-test('the D1 table has exactly the fields the API accepts', () => {
-  assert.deepEqual(tableColumns(migration), consentColumns);
+test('the D1 table has exactly the fields the API writes', () => {
+  assert.deepEqual(tableColumns(migration).sort(), [...consentColumns].sort());
 });
 
 test('no field can hold an IP address, user agent or fingerprint', () => {

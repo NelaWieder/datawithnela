@@ -11,6 +11,8 @@ const validRecord = {
   decided_at: '2026-12-18T19:59:58.123Z',
   policy_version: '2.0',
   banner_hash: '0123456789abcdef',
+  site_version: 'fc972d8c0358602ad2807f5484c6b46a2fb068b1',
+  method: 'accept_all',
   statistics: 'granted',
   recordings: 'denied',
   lang: 'pl',
@@ -73,7 +75,7 @@ test('a valid record is stored once and answered with 204', async () => {
   assert.equal(testEnv.DB.calls.length, 1);
   const [call] = testEnv.DB.calls;
   assert.match(call?.query ?? '', /^INSERT OR IGNORE INTO consent_log/);
-  assert.deepEqual(call?.values, Object.values(validRecord));
+  assert.deepEqual(call?.values, [...Object.values(validRecord), now.toISOString()]);
 });
 
 test('the stored values never include the IP address or user agent', async () => {
@@ -102,6 +104,9 @@ test('invalid values are rejected', async () => {
     { decided_at: '2026-12-18T19:59:58+01:00' },
     { policy_version: 'latest' },
     { banner_hash: 'XYZ' },
+    { site_version: 'main' },
+    { method: 'click' },
+    { received_at: '2026-12-18T19:59:58.123Z' },
     { statistics: 'yes' },
     { recordings: true },
     { lang: 'de' },
@@ -201,4 +206,12 @@ test('monthsAgo counts calendar months in UTC', () => {
     // JavaScript rolls 31 February over to 3 March; one extra day of retention is harmless.
     '2026-03-03T12:00:00.000Z',
   );
+});
+
+test('the server records its own receipt time, which the browser cannot set', async () => {
+  const testEnv = env();
+  await handleConsent(post(validRecord), testEnv, now);
+  const values = testEnv.DB.calls[0]?.values ?? [];
+  assert.equal(values.at(-1), '2026-12-18T20:00:00.000Z');
+  assert.match(testEnv.DB.calls[0]?.query ?? '', /received_at\)/);
 });
