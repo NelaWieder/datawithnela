@@ -124,8 +124,8 @@ export const processingActivities: readonly ProcessingActivity[] = [
       },
     ],
     retention: {
-      pl: 'Do zakończenia rozmowy, a potem 3 lata od ostatniej wiadomości, na wypadek ewentualnych roszczeń lub wznowienia rozmowy. Po tym czasie skrypt uruchamiany co tydzień przenosi wątek do kosza, a Gmail usuwa go z kosza na stałe po 30 dniach. Możesz poprosić o wcześniejsze usunięcie.',
-      en: 'Until the conversation ends and then for 3 years from the last message, in case of claims or a follow-up. After that, a script that runs every week moves the thread to the trash, and Gmail deletes it permanently 30 days later. You can ask me to delete it sooner.',
+      pl: 'Do zakończenia rozmowy, a potem 3 lata od ostatniej wiadomości, na wypadek ewentualnych roszczeń lub wznowienia rozmowy. Po tym czasie skrypt uruchamiany co tydzień przenosi wiadomości wymienione przez adres kontaktowy do kosza, a Gmail usuwa je z kosza na stałe po 30 dniach. Możesz poprosić o wcześniejsze usunięcie.',
+      en: 'Until the conversation ends and then for 3 years from the last message, in case of claims or a follow-up. After that, a script that runs every week moves the messages exchanged through the contact address to the trash, and Gmail deletes them permanently 30 days later. You can ask me to delete it sooner.',
     },
     recipients: ['cloudflare', 'google', 'brevo'],
   },
