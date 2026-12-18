@@ -1,0 +1,64 @@
+# Release checklist
+
+The order of steps for the first deployment and for every release that
+changes what the site processes. Each step links to the page with the
+details. Deployment stays off until the last step of part 1.
+
+## 1. Before turning deployment on
+
+1. **D1 database** created in the EU jurisdiction and its ID in
+   `wrangler.jsonc` ([operations](operations.md#consent-log-d1)).
+   `node scripts/check-release-config.ts` passes.
+2. **API token** with _Workers Scripts: Edit_ and _D1: Edit_, saved with the
+   account ID as the repository secrets `CLOUDFLARE_API_TOKEN` and
+   `CLOUDFLARE_ACCOUNT_ID`.
+3. **Rate limiting rule** for `/api/consent`
+   ([operations](operations.md#rate-limiting-for-apiconsent)).
+4. **No injected scripts in Cloudflare:** Email Address Obfuscation, Rocket
+   Loader and automatic Web Analytics are off for the zone. Each would add
+   code or a request that the privacy policy does not list.
+5. **Policy date:** the newest entry in `policyHistory`
+   (`src/data/consent-config.ts`) has the release date as `effective`. Then
+   `npm run policy:fingerprint`, and `npm run banner:archive` if the banner
+   text changed ([privacy policy](privacy-policy.md#before-each-release)).
+6. **Pull requests merged** to `main` with CI green.
+7. **Repository variable** `DEPLOY_ENABLED` set to `true`. The next push to
+   `main` runs the deploy job: release config check, D1 migrations, deploy.
+
+## 2. Right after the deployment
+
+1. `https://datawithnela.com/` redirects to `/pl/` or `/en/` by browser
+   language; the PDFs open.
+2. **Headers:** the response for `/pl/` carries the headers from
+   `public/_headers` (browser developer tools, _Network_ tab, or
+   securityheaders.com).
+3. **Storage and domain scan on production.** It never gives consent, so it
+   sends nothing to analytics:
+
+   ```sh
+   SITE_URL=https://datawithnela.com npx playwright test tests/privacy.spec.ts
+   ```
+
+   A failure here, and not in CI, means Cloudflare added something (for
+   example a `__cf_bm` cookie from bot protection). Document it in
+   `src/data/vendors.ts` or switch the feature off.
+
+4. **Proof of consent:** make one choice on the banner, then check that the
+   record arrived:
+
+   ```sh
+   npx wrangler d1 execute datawithnela --remote \
+     --command "SELECT method, action, received_at FROM consent_log ORDER BY received_at DESC LIMIT 1"
+   ```
+
+5. **GTM Preview and GA4 DebugView**, then publish the container
+   ([GTM setup](gtm-setup.md#5-check-before-publishing-the-container)).
+6. **Search Console:** submit `sitemap-index.xml`.
+7. **Lighthouse** on `/pl/` and `/en/`: 95 or more in every category (R1
+   Definition of Done).
+
+## 3. Outside the site
+
+- Gmail retention script: switch `DELETION_ENABLED` on after the preview
+  run shows only messages to `contact@`
+  ([Gmail retention](../ops/gmail-retention/README.md)).
