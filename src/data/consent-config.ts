@@ -1,4 +1,5 @@
 import type { Lang } from '../i18n/ui';
+import type { ConsentCategory } from './vendors';
 
 type Localized = Record<Lang, string>;
 
@@ -32,6 +33,18 @@ export interface PolicyVersion {
 /** Newest first. Never edit a published entry: add a new one on top. */
 export const policyHistory: readonly [PolicyVersion, ...PolicyVersion[]] = [
   {
+    version: '2.0',
+    effective: '2026-12-18',
+    changes: {
+      pl: 'Baner zgody, Google Analytics 4 tylko po zgodzie na Statystyki i zapis dowodu decyzji o zgodzie bez adresu IP.',
+      en: 'A consent banner, Google Analytics 4 only after consent to Statistics, and a record of each consent decision without the IP address.',
+    },
+    fingerprint: {
+      structure: '7384894284b2b374',
+      content: '2e2503fae1582866',
+    },
+  },
+  {
     version: '1.0',
     effective: '2026-12-18',
     changes: {
@@ -47,3 +60,64 @@ export const policyHistory: readonly [PolicyVersion, ...PolicyVersion[]] = [
 
 /** The version in force. */
 export const policy = policyHistory[0];
+
+/** A consent decision older than this is asked for again (CLAUDE.md, section 6). */
+export const CONSENT_MAX_AGE_DAYS = 365;
+
+export interface CategorySpec {
+  id: ConsentCategory;
+  name: Localized;
+  /** One sentence shown next to the switch. */
+  description: Localized;
+}
+
+/**
+ * Categories the banner offers, in display order. Necessary is always on.
+ * Session recordings (ADR-0001) join the list only once a tool for them is
+ * chosen; offering a switch for nothing would not be honest.
+ */
+export const consentCategories = [
+  {
+    id: 'necessary',
+    name: { pl: 'Niezbędne', en: 'Necessary' },
+    description: {
+      pl: 'Zapamiętują Twój wybór dotyczący zgody i motyw, jeśli go zmienisz. Zawsze włączone.',
+      en: 'Remember your consent choice and the theme, if you change it. Always on.',
+    },
+  },
+  {
+    id: 'statistics',
+    name: { pl: 'Statystyki', en: 'Statistics' },
+    description: {
+      pl: 'Google Analytics 4 pokazuje mi, które części strony są czytane, bez reklam i bez profilowania. Do tego czasu strona nie łączy się z Google.',
+      en: 'Google Analytics 4 shows me which parts of the site are read, with no advertising and no profiling. Until then the site does not connect to Google.',
+    },
+  },
+] as const satisfies readonly CategorySpec[];
+
+/** Categories the visitor decides on (all except necessary). */
+export type OptionalCategory = Exclude<(typeof consentCategories)[number]['id'], 'necessary'>;
+
+/**
+ * Every word of the banner. Its hash goes into each consent record
+ * (banner_hash), so a record proves which text the visitor saw.
+ */
+export const bannerTexts = {
+  title: { pl: 'Prywatność na tej stronie', en: 'Privacy on this site' },
+  body: {
+    pl: 'Chcę wiedzieć, które części strony są dla Ciebie przydatne. Za Twoją zgodą użyję do tego Google Analytics 4. Bez zgody strona działa tak samo i nie łączy się z Google.',
+    en: 'I would like to know which parts of the site are useful to you. With your consent, I will use Google Analytics 4 for that. Without it, the site works the same and does not connect to Google.',
+  },
+  acceptAll: { pl: 'Akceptuj wszystkie', en: 'Accept all' },
+  rejectAll: { pl: 'Odrzuć wszystkie', en: 'Reject all' },
+  settings: { pl: 'Ustawienia', en: 'Settings' },
+  save: { pl: 'Zapisz wybór', en: 'Save my choice' },
+  details: {
+    pl: 'Szczegóły, w tym lista wszystkich zapisów w urządzeniu, są w polityce prywatności.',
+    en: 'Details, including a list of everything stored on your device, are in the privacy policy.',
+  },
+  withdraw: {
+    pl: 'Zgodę możesz zmienić albo wycofać w każdej chwili przez link „Ustawienia prywatności” w stopce.',
+    en: 'You can change or withdraw your consent at any time through the “Privacy settings” link in the footer.',
+  },
+} as const satisfies Record<string, Localized>;
