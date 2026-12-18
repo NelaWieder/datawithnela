@@ -1,7 +1,7 @@
 # CLAUDE.md — datawithnela.com
 
 > Instrukcja dla Claude'a pracującego w tym repozytorium. Źródło prawdy o celach, architekturze i zasadach.
-> Wersja: 1.5 (2026-12-15). Zmiany w tym pliku tylko za zgodą Neli, z podniesieniem wersji i wpisem w historii na końcu.
+> Wersja: 1.6 (2026-12-18). Zmiany w tym pliku tylko za zgodą Neli, z podniesieniem wersji i wpisem w historii na końcu.
 
 ## 1. Po co istnieje ten projekt
 
@@ -164,7 +164,7 @@ tests/                  # Playwright: QA, kontrakt danych, skaner przechowywania
 - **Projekty:** (1) privacy-first pomiar w skali sektora publicznego (COI, ogólnie), (2) analityka produktowa w startupie (dryg.pl: testy użyteczności, persony, retencja), (3) Power BI i data storytelling: raport „Wielkie Odwrócenie: Losy Rwandy i Madagaskaru” z **galerią zrzutów ekranu** (lightbox na natywnym `<dialog>`, bez iframe'a Microsoftu, który ładowałby stronę trzecią). Automatyzacja audytów cookies w Pythonie zostaje w opisie COI.
 - **Wersja EN:** pisze Claude na poziomie C1, naturalnym językiem branżowym (nie kalka z polskiego). Nela recenzuje.
 - **NDA:** z COI tylko ogólniki (skala, liczba serwisów, rodzaj problemów). Żadnych nazw wewnętrznych, liczb operacyjnych ani zrzutów.
-- **Rekomendacje:** dosłowne fragmenty (`[…]` oznacza pominięcie, `[tekst]` dopowiedzenie redakcyjne), **bez imion i nazwisk**, tylko rola autora i relacja (np. „przełożony, dryg.pl”), link do sekcji rekomendacji na LinkedIn. Wersja EN to tłumaczenie i strona to oznacza. Bez zdjęć osób trzecich. Na tym etapie autorzy nie są informowani. W pierwszej trójce: prowadzący studia BI (ALK), przełożony produktowy z dryg.pl i współpracowniczka z historią 33 pomysłów.
+- **Rekomendacje:** dosłowne fragmenty (`[…]` oznacza pominięcie, `[tekst]` dopowiedzenie redakcyjne), **bez imion, nazwisk, stanowisk i nazw firm**, tylko ogólna relacja (np. „przełożony”, „współpraca w zespole”); podpis cytatu prowadzi do sekcji rekomendacji na LinkedIn. Polityka prywatności opisuje to przetwarzanie (art. 14 RODO). Wersja EN to tłumaczenie i strona to oznacza. Bez zdjęć osób trzecich. Na tym etapie autorzy nie są informowani. W pierwszej trójce: prowadzący studia BI (ALK), przełożony produktowy z dryg.pl i współpracowniczka z historią 33 pomysłów.
 - **Pomijamy:** studia „Gen AI w praktyce” (nieukończone), telefon, adres, datę urodzenia.
 - **Zero AI slopu:** bez pustych superlatyw, bez „passionate”, „leverage”, „cutting-edge”, bez emoji w treściach.
 
@@ -218,6 +218,7 @@ Editorial minimalism z banera „Dane, którym można ufać.”:
 
 ## Historia zmian
 
+- **1.6 (2026-12-18):** rekomendacje tylko z ogólną relacją i linkiem do LinkedIn; korespondencja usuwana automatycznie po 3 latach (skrypt w `ops/gmail-retention/`).
 - **1.5 (2026-12-15):** GTM ładowany dopiero po zgodzie; R6: własna analityka (tylko po zgodzie) i dziennik agentów AI (ruch ludzki odrzucany w pamięci, bez IP, surowego UA i query stringów); atrybucja w R5 na publicznym zbiorze danych.
 - **1.4 (2026-12-15):** Kompetencje trafiają do PDF (słowa kluczowe dla systemów ATS).
 - **1.3 (2026-12-14):** treści CV w YAML (`src/content/*.yaml`) ze ścisłym schematem; rekomendacje bez nazwisk, tylko z rolami, jako dosłowne fragmenty.

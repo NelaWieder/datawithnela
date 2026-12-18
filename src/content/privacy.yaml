@@ -1,0 +1,149 @@
+# Privacy policy texts. Everything that describes what is processed is rendered
+# from data files, never copied here by hand:
+# - purposes, data, legal bases and retention: src/data/processing.ts
+# - device storage and recipients: src/data/vendors.ts
+# - version and change history: src/data/consent-config.ts
+#
+# A paragraph with `onlyIf: consent` appears only once some purpose relies on
+# consent (from Release 2), and `onlyIf: no-consent` only until then, so the
+# text cannot contradict the data. Email addresses and https:// links in the
+# texts become links on the page.
+
+main:
+  title:
+    pl: Polityka prywatności
+    en: Privacy policy
+  description:
+    pl: Jakie dane przetwarza datawithnela.com, w jakim celu, komu je przekazuję, co zapisuje w Twoim urządzeniu i jakie masz prawa.
+    en: What data datawithnela.com processes and why, who receives it, what is stored on your device and what your rights are.
+  sections:
+    - id: summary
+      heading:
+        pl: W skrócie
+        en: In short
+      items:
+        - pl: Strona nie używa narzędzi analitycznych, reklamowych ani nagrywających sesje. Nie ma formularzy ani kont.
+          en: The site uses no analytics, advertising or session recording tools. It has no forms and no accounts.
+          onlyIf: no-consent
+        - pl: Jedyny zapis w Twojej przeglądarce to wybrany motyw, i to tylko wtedy, gdy przełączysz go samodzielnie. Dlatego strona nie pokazuje banera cookies.
+          en: The only thing stored in your browser is the theme you choose, and only if you switch it yourself. That is why the site shows no cookie banner.
+          onlyIf: no-consent
+        - pl: Nie wiem, kim są osoby odwiedzające stronę. Twoje dane osobowe trafiają do mnie tylko wtedy, gdy do mnie napiszesz.
+          en: I do not know who visits the site. Your personal data reaches me only if you write to me.
+          onlyIf: no-consent
+        - pl: Nie sprzedaję danych, nie profiluję i nie podejmuję wobec Ciebie żadnych automatycznych decyzji.
+          en: I do not sell data, profile anyone or make automated decisions about you.
+        - pl: W każdej sprawie dotyczącej prywatności napisz na contact@datawithnela.com.
+          en: For any privacy matter, write to contact@datawithnela.com.
+
+    - id: controller
+      heading:
+        pl: Kto odpowiada za Twoje dane
+        en: Who is responsible for your data
+      paragraphs:
+        - pl: Administratorką danych jest Nela Wieder, autorka tej strony. Kontakt we wszystkich sprawach dotyczących prywatności, także w sprawie Twoich praw, to contact@datawithnela.com.
+          en: The data controller is Nela Wieder, the author of this site. For any privacy matter, including your rights, write to contact@datawithnela.com.
+        - pl: Nie wyznaczyłam inspektora ochrony danych, bo przy tej skali przetwarzania przepisy tego nie wymagają (art. 37 RODO). Odpowiadam osobiście.
+          en: I have not appointed a data protection officer, because the law does not require one at this scale of processing (Article 37 GDPR). I answer personally.
+
+    - id: purposes
+      heading:
+        pl: Jakie dane przetwarzam i dlaczego
+        en: What data I process and why
+      table: activities
+      paragraphs:
+        - pl: Poniżej każdy cel opisany jest osobno, razem z podstawą prawną z RODO, czasem przechowywania i listą firm, które biorą w nim udział.
+          en: Each purpose is described separately below, with its legal basis under the GDPR, how long the data is kept and which companies are involved.
+
+    - id: storage
+      heading:
+        pl: Cookies i inne zapisy w Twoim urządzeniu
+        en: Cookies and other storage on your device
+      table: storage
+      paragraphs:
+        - pl: Prawo wymaga informacji o każdym zapisie w urządzeniu, nie tylko o cookies, ale też o pamięci przeglądarki (localStorage, sessionStorage). Tabela poniżej wymienia wszystkie. Jest generowana z tego samego pliku, który sprawdza automatyczny test, więc nie może się rozminąć z działaniem strony.
+          en: The law requires information about everything stored on your device, not only cookies but also browser storage (localStorage, sessionStorage). The table below lists all of it. It is generated from the same file that an automated test checks, so it cannot drift from what the site actually does.
+        - pl: Zapis motywu nie wymaga zgody, bo jest niezbędny do działania funkcji, o którą prosisz, klikając przełącznik (art. 399 ust. 3 pkt 2 Prawa komunikacji elektronicznej, art. 5 ust. 3 dyrektywy ePrivacy). Możesz go usunąć w dowolnej chwili, czyszcząc dane strony w ustawieniach przeglądarki.
+          en: Storing the theme does not require consent, because it is strictly necessary for a feature you request yourself (Article 399(3)(2) of the Polish Electronic Communications Law, Article 5(3) of the ePrivacy Directive). You can remove it at any time by clearing the site data in your browser settings.
+
+    - id: recipients
+      heading:
+        pl: Komu przekazuję dane
+        en: Who receives your data
+      table: recipients
+      paragraphs:
+        - pl: 'Korzystam z usług kilku firm. Część z nich przetwarza dane wyłącznie na moje polecenie, na podstawie umowy powierzenia (art. 28 RODO). Pozostałe są osobnymi administratorami: same decydują o użyciu danych i odpowiadają za nie według własnych polityk prywatności, do których linki są w tabeli.'
+          en: 'I use the services of a few companies. Some of them process data only on my instructions, under a data processing agreement (Article 28 GDPR). The others are separate controllers: they decide how the data is used and are responsible for it under their own privacy policies, linked in the table.'
+        - pl: Część tych firm przetwarza dane poza Europejskim Obszarem Gospodarczym, głównie w USA. Przekazanie jest zabezpieczone decyzją Komisji Europejskiej o odpowiednim stopniu ochrony (EU-US Data Privacy Framework) albo standardowymi klauzulami umownymi zatwierdzonymi przez Komisję. Listę firm objętych tą decyzją znajdziesz na https://www.dataprivacyframework.gov/list, a kopię zabezpieczeń prześlę Ci na prośbę.
+          en: Some of these companies process data outside the European Economic Area, mainly in the USA. The transfer is protected by a European Commission adequacy decision (the EU-US Data Privacy Framework) or by standard contractual clauses approved by the Commission. The list of companies covered by that decision is at https://www.dataprivacyframework.gov/list, and I will send you a copy of the safeguards on request.
+
+    - id: rights
+      heading:
+        pl: Twoje prawa
+        en: Your rights
+      items:
+        - pl: 'Dostęp: możesz zapytać, czy i jakie Twoje dane przetwarzam, i dostać ich kopię.'
+          en: 'Access: you can ask whether and which of your data I process, and get a copy.'
+        - pl: 'Sprostowanie: możesz poprosić o poprawienie nieprawidłowych danych.'
+          en: 'Rectification: you can ask me to correct inaccurate data.'
+        - pl: 'Usunięcie: możesz poprosić o usunięcie danych, gdy nie ma już podstawy, by je przetwarzać.'
+          en: 'Erasure: you can ask me to delete data when there is no longer a reason to process it.'
+        - pl: 'Ograniczenie: możesz poprosić, żebym na czas wyjaśnienia sprawy tylko przechowywała dane.'
+          en: 'Restriction: you can ask me to only store the data while a matter is being clarified.'
+        - pl: 'Przeniesienie: dane przetwarzane na podstawie zgody lub umowy możesz dostać w powszechnie używanym formacie.'
+          en: 'Portability: data processed on the basis of consent or a contract can be given to you in a commonly used format.'
+        - pl: 'Cofnięcie zgody: w każdej chwili, przez link „Ustawienia prywatności” w stopce strony, tak samo łatwo, jak jej udzielenie. Cofnięcie zgody nie wpływa na zgodność z prawem przetwarzania sprzed jej cofnięcia.'
+          en: 'Withdrawing consent: at any time, through the “Privacy settings” link in the footer, as easily as you gave it. Withdrawal does not affect the lawfulness of processing before it.'
+          onlyIf: consent
+      paragraphs:
+        - pl: Żeby skorzystać z praw, napisz na contact@datawithnela.com. To nic nie kosztuje. Odpowiem w ciągu miesiąca. W wyjątkowo złożonej sprawie mogę przedłużyć ten termin o dwa miesiące, ale wtedy poinformuję Cię o tym w pierwszym miesiącu. Jeśli nie będę pewna, że wiadomość pochodzi od Ciebie, poproszę o potwierdzenie, ale tylko w minimalnym zakresie.
+          en: To exercise your rights, write to contact@datawithnela.com. It is free of charge. I will reply within one month. For an exceptionally complex request I may extend this by two months, and I will tell you so within the first month. If I am not sure the request comes from you, I will ask for confirmation, keeping it to the minimum.
+
+    - id: objection
+      heading:
+        pl: Prawo sprzeciwu
+        en: Right to object
+      paragraphs:
+        - pl: Gdy przetwarzam dane na podstawie mojego prawnie uzasadnionego interesu, możesz w każdej chwili wnieść sprzeciw z przyczyn związanych z Twoją szczególną sytuacją (art. 21 RODO). Wtedy przestanę przetwarzać te dane, chyba że wykażę ważne podstawy, które przeważają nad Twoimi interesami, albo dane są potrzebne do ustalenia, dochodzenia lub obrony roszczeń.
+          en: When I process data on the basis of my legitimate interest, you can object at any time on grounds relating to your particular situation (Article 21 GDPR). I will then stop processing that data unless I can demonstrate compelling grounds that override your interests, or the data is needed to establish, exercise or defend legal claims.
+
+    - id: complaint
+      heading:
+        pl: Skarga do organu nadzorczego
+        en: Complaint to a supervisory authority
+      paragraphs:
+        - pl: Jeśli uważasz, że przetwarzam Twoje dane niezgodnie z prawem, możesz złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stanisława Moniuszki 1A, 00-014 Warszawa, https://uodo.gov.pl) albo do organu ochrony danych w kraju, w którym mieszkasz lub pracujesz. Zachęcam jednak, by najpierw napisać do mnie, bo to zwykle najszybsza droga.
+          en: If you believe I process your data unlawfully, you can lodge a complaint with the Polish supervisory authority, the President of the Personal Data Protection Office (UODO, ul. Stanisława Moniuszki 1A, 00-014 Warsaw, https://uodo.gov.pl), or with the data protection authority in the country where you live or work. I encourage you to write to me first, as that is usually the quickest route.
+
+    - id: voluntary
+      heading:
+        pl: Czy musisz podawać dane
+        en: Do you have to provide data
+      paragraphs:
+        - pl: Nie. Przeglądanie strony nie wymaga podawania żadnych danych. Kontakt e-mail jest dobrowolny, ale bez Twojego adresu e-mail nie będę mogła odpowiedzieć.
+          en: No. Browsing the site does not require you to provide any data. Writing to me is voluntary, but without your email address I cannot reply.
+        - pl: Nie podejmuję wobec Ciebie decyzji opartych wyłącznie na zautomatyzowanym przetwarzaniu, w tym profilowaniu (art. 22 RODO).
+          en: I make no decisions about you based solely on automated processing, including profiling (Article 22 GDPR).
+
+    - id: links
+      heading:
+        pl: Linki do innych serwisów
+        en: Links to other services
+      paragraphs:
+        - pl: Strona zawiera linki do LinkedIn i GitHuba. Dopóki w nie nie klikniesz, te serwisy nie dostają od tej strony żadnych danych. Po kliknięciu obowiązują ich własne polityki prywatności.
+          en: The site links to LinkedIn and GitHub. Until you click one of these links, those services receive no data from this site. Once you follow a link, their own privacy policies apply.
+
+    - id: changes
+      heading:
+        pl: Zmiany polityki
+        en: Changes to this policy
+      table: history
+      paragraphs:
+        - pl: Każde nowe narzędzie na stronie pojawia się w tej polityce najpóźniej w dniu, w którym zaczyna działać, bo automatyczne testy blokują publikację zmiany, która zapisuje coś w przeglądarce albo łączy się z nową domeną, dopóki nie zostanie tu opisana. Każda zmiana dostaje nowy numer wersji. Wersja główna (np. 2.0) oznacza zmianę tego, co przetwarzam, a wersja pomocnicza (np. 1.1) zmianę samego opisu. Pełna historia jest publiczna w repozytorium strony na https://github.com/NelaWieder/datawithnela.
+          en: Every new tool on the site appears in this policy no later than the day it goes live, because automated tests block any change that stores something in the browser or contacts a new domain until it is described here. Every change gets a new version number. A major version (such as 2.0) means a change in what I process, a minor version (such as 1.1) a change in wording only. The full history is public in the site's repository at https://github.com/NelaWieder/datawithnela.
+        - pl: Gdy strona zacznie prosić o zgodę, zmiana wersji głównej będzie oznaczać ponowne pytanie o zgodę przy następnej wizycie.
+          en: Once the site asks for consent, a new major version will mean being asked for consent again on your next visit.
+          onlyIf: no-consent
+        - pl: Zmiana wersji głównej oznacza, że przy następnej wizycie strona ponownie zapyta Cię o zgodę.
+          en: A new major version means the site will ask for your consent again on your next visit.
+          onlyIf: consent

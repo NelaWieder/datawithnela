@@ -4,7 +4,17 @@ import { expect, test } from '@playwright/test';
 // WCAG 2.2 level AA, the target in CLAUDE.md, section 10.
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
-for (const path of ['/pl/', '/en/', '/pl/lab/', '/en/lab/', '/404.html']) {
+const pages = [
+  '/pl/',
+  '/en/',
+  '/pl/lab/',
+  '/en/lab/',
+  '/pl/polityka-prywatnosci/',
+  '/en/privacy-policy/',
+  '/404.html',
+];
+
+for (const path of pages) {
   for (const colorScheme of ['light', 'dark'] as const) {
     test(`${path} has no WCAG 2.2 AA violations in the ${colorScheme} theme`, async ({ page }) => {
       await page.emulateMedia({ colorScheme });

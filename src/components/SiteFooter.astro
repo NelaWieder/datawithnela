@@ -1,11 +1,12 @@
 ---
-import { useTranslations, type Lang } from '../i18n/ui';
+import { routes, useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
 }
 
-const t = useTranslations(Astro.props.lang);
+const { lang } = Astro.props;
+const t = useTranslations(lang);
 const year = new Date().getFullYear();
 ---
 
@@ -14,6 +15,9 @@ const year = new Date().getFullYear();
     <p>
       © {year} Nela Wieder. {t('footer.rights')}
     </p>
-    <a href="https://github.com/NelaWieder/datawithnela">{t('footer.source')}</a>
+    <p class="flex shrink-0 gap-5">
+      <a href={routes.privacy[lang]}>{t('footer.privacy')}</a>
+      <a href="https://github.com/NelaWieder/datawithnela">{t('footer.source')}</a>
+    </p>
   </div>
 </footer>

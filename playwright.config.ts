@@ -9,6 +9,8 @@ const executablePath = process.env.CHROMIUM_PATH;
  */
 export default defineConfig({
   testDir: './tests',
+  // tests/*.test.ts are Node unit tests (npm test), not browser tests.
+  testMatch: '**/*.spec.ts',
   forbidOnly: Boolean(process.env.CI),
   reporter: process.env.CI ? 'github' : 'list',
   use: {

@@ -1,0 +1,21 @@
+---
+/**
+ * Plain policy text in which email addresses and https:// links become links,
+ * so the YAML texts stay free of markup. A trailing full stop or comma is kept
+ * out of the link.
+ */
+interface Props {
+  text: string;
+}
+
+const pattern = /(https:\/\/[^\s,)]+[^\s,.)]|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g;
+
+const parts = Astro.props.text.split(pattern).map((part, index) => {
+  // split() with a capturing group puts the matches at odd indexes.
+  if (index % 2 === 0) return { text: part };
+  const href = part.startsWith('https://') ? part : `mailto:${part}`;
+  return { text: part.replace(/^https:\/\//, ''), href };
+});
+---
+
+{parts.map((part) => (part.href ? <a href={part.href}>{part.text}</a> : part.text))}
