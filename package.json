@@ -20,6 +20,7 @@
     "sync": "astro sync",
     "pdf": "node scripts/generate-pdf.ts",
     "policy:fingerprint": "node scripts/policy-fingerprint.ts",
+    "banner:archive": "node scripts/archive-banner.ts",
     "test": "node --test \"worker/**/*.test.ts\" \"tests/**/*.test.ts\"",
     "deploy:check": "wrangler deploy --dry-run",
     "test:e2e": "playwright test"
