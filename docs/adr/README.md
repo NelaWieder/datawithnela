@@ -18,3 +18,4 @@ exists in only one language.
 | [0003](en/0003-consent-proof-without-ip.md)    | Proof of consent without IP address or user agent                   | Proposed |
 | [0004](en/0004-launch-without-analytics.md)    | The site launched without analytics; measurement is added in layers | Accepted |
 | [0005](en/0005-privacy-policy-as-code.md)      | A privacy policy generated from data and guarded in CI              | Accepted |
+| [0006](en/0006-session-recording-tool.md)      | Choosing a session recording tool: not Microsoft Clarity            | Proposed |
