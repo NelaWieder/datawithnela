@@ -34,6 +34,8 @@ export const consentRecordSchema = z.strictObject({
   decided_at: z.iso.datetime({ offset: false, precision: 3 }),
   policy_version: z.string().regex(/^\d{1,3}\.\d{1,3}$/),
   banner_hash: z.string().regex(/^[0-9a-f]{16}$/),
+  site_version: z.string().regex(/^[0-9a-f]{7,40}$/),
+  method: z.enum(['accept_all', 'reject_all', 'save_settings']),
   statistics: consentState,
   recordings: consentState,
   lang: z.enum(['pl', 'en']),
@@ -42,8 +44,11 @@ export const consentRecordSchema = z.strictObject({
 
 export type ConsentRecord = z.infer<typeof consentRecordSchema>;
 
-/** Column order of consent_log, shared by the INSERT and the contract test. */
-export const consentColumns = Object.keys(consentRecordSchema.shape) as (keyof ConsentRecord)[];
+/** Fields the browser sends, in a fixed order. */
+export const recordFields = Object.keys(consentRecordSchema.shape) as (keyof ConsentRecord)[];
+
+/** Every column of consent_log: the browser's fields plus the server's receipt time. */
+export const consentColumns = [...recordFields, 'received_at'] as const;
 
 export interface ConsentEnv {
   DB: D1Database;
@@ -110,7 +115,7 @@ export async function handleConsent(
       `INSERT OR IGNORE INTO consent_log (${consentColumns.join(', ')})
        VALUES (${consentColumns.map(() => '?').join(', ')})`,
     )
-      .bind(...consentColumns.map((column) => record[column]))
+      .bind(...recordFields.map((field) => record[field]), now.toISOString())
       .run();
   } catch {
     // D1 unavailable or its daily write limit reached. 503 tells the browser to
