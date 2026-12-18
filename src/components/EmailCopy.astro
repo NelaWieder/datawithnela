@@ -27,6 +27,8 @@ const t = useTranslations(lang);
 </p>
 
 <script>
+  import { track } from '../lib/track';
+
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-email]')) {
     const status = button.parentElement?.querySelector<HTMLElement>('[data-copy-status]');
     const { copyEmail, labelCopied } = button.dataset;
@@ -37,6 +39,7 @@ const t = useTranslations(lang);
       navigator.clipboard.writeText(copyEmail).then(
         () => {
           status.textContent = labelCopied;
+          track('contact_email_copy', {});
         },
         () => {
           // Copying can be refused by the browser; the mailto link stays available.
