@@ -45,6 +45,26 @@ On the Free plan D1 accepts 100,000 writes a day; after that writes fail until
 00:00 UTC. The banner does not depend on the API (fail-open), and the browser
 retries a failed record once on the next page view.
 
+## AI agent log (D1)
+
+Daily request counts from known AI agents, per page (ADR-0007), in the
+`agent_visits` table of the same database. Nothing to set up: the deploy job
+applies the migration. The Worker deletes counts older than 25 months in the
+same daily cron run as the consent log.
+
+Which pages AI agents read, last 30 days:
+
+```sh
+npx wrangler d1 execute datawithnela --remote --command \
+  "SELECT agent, path, sum(hits) AS hits FROM agent_visits
+   WHERE day >= date('now', '-30 days') GROUP BY 1, 2 ORDER BY 3 DESC"
+```
+
+For verified bot traffic, compare with **AI Crawl Control** in the Cloudflare
+dashboard. If the Worker request limit of the Free plan (100,000 a day) ever
+comes close, set `run_worker_first` back to `["/", "/api/*"]`: pages are then
+served without the Worker and the log stops.
+
 ## Rate limiting for `/api/consent`
 
 The Free plan allows one rate limiting rule, counted per IP address over
