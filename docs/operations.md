@@ -10,12 +10,17 @@ is still a placeholder.
 The Worker stores one proof-of-consent record per decision in Cloudflare D1
 (ADR-0003). The table is defined in `migrations/`.
 
-1. Create the database once:
+1. Create the database once, restricted to the EU jurisdiction, so the
+   records are stored and processed only in the EU. The jurisdiction cannot be
+   changed after creation.
 
    ```sh
    npx wrangler login
-   npx wrangler d1 create datawithnela
+   npx wrangler d1 create datawithnela --jurisdiction eu
    ```
+
+   In the dashboard: **Storage & databases › D1 › Create**, name
+   `datawithnela`, **Data location › Specify jurisdiction › European Union**.
 
 2. Copy the printed `database_id` into `wrangler.jsonc` (`d1_databases[0]`) in a
    pull request. The ID is not a secret: it is useless without an API token.
