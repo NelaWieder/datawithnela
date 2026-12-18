@@ -1,7 +1,7 @@
 # CLAUDE.md — datawithnela.com
 
 > Instrukcja dla Claude'a pracującego w tym repozytorium. Źródło prawdy o celach, architekturze i zasadach.
-> Wersja: 1.6 (2026-12-18). Zmiany w tym pliku tylko za zgodą Neli, z podniesieniem wersji i wpisem w historii na końcu.
+> Wersja: 1.7 (2026-12-18). Zmiany w tym pliku tylko za zgodą Neli, z podniesieniem wersji i wpisem w historii na końcu.
 
 ## 1. Po co istnieje ten projekt
 
@@ -136,8 +136,8 @@ tests/                  # Playwright: QA, kontrakt danych, skaner przechowywania
 - **Clarity i Consent Mode:** Clarity sama czyta sygnał `analytics_storage` z Google Consent Mode. Dlatego zgoda na Statystyki **nie może** uruchomić Clarity: skrypt Clarity ładujemy wyłącznie po zgodzie z kategorii 3 (twarda blokada), a po załadowaniu przekazujemy jej sygnał przez Clarity Consent API. Maskowanie treści w trybie Strict.
 - **Baner:** nieblokująca karta w rogu. Pierwsza warstwa: „Akceptuj wszystkie”, „Odrzuć wszystkie”, „Ustawienia”, przyciski akceptacji i odrzucenia równorzędne wizualnie. Druga warstwa: przełączniki per kategoria z jednozdaniowym opisem i linkiem do tabeli w polityce. Link „Ustawienia prywatności” w stopce; wycofanie zgody tak łatwe jak jej udzielenie. GTM ładuje się **dopiero po zgodzie** na Statystyki (przed zgodą zero zapytań do domen Google), od razu z zapisanym stanem zgody.
 - **Dowód zgody (art. 7 ust. 1 RODO):** wiersz w D1 na każdą decyzję (także odmowę):
-  `consent_id` (losowy UUID, przechowywany też w przeglądarce użytkownika), `decided_at` (UTC), `policy_version`, `banner_hash`, `statistics` (granted/denied), `recordings` (granted/denied), `lang`, `action` (first_choice/update/withdraw).
-  Bez IP, bez user-agenta, bez fingerprintu. `consent_id` to dane pseudonimowe: opisane w polityce, retencja 13 miesięcy, usuwane cronem. Użytkownik widzi swój `consent_id` w ustawieniach prywatności, żeby móc się na niego powołać.
+  `consent_id` (losowy UUID, przechowywany też w przeglądarce użytkownika), `decided_at` (UTC, zegar przeglądarki), `received_at` (UTC, zegar serwera), `policy_version`, `banner_hash` (dokładny tekst każdej wersji w `docs/consent-banners/`), `site_version` (commit kodu banera), `method` (accept_all/reject_all/save_settings), `statistics` (granted/denied), `recordings` (granted/denied), `lang`, `action` (first_choice/update/withdraw). Zakres zgodny z wytycznymi EDPB 05/2020 (pkt 108) i rekomendacją CNIL.
+  Bez IP, bez user-agenta, bez fingerprintu. `consent_id` to dane pseudonimowe: opisane w polityce, retencja 14 miesięcy (12 miesięcy ważności zgody + 2 miesiące danych w GA4), usuwane cronem. Użytkownik widzi swój `consent_id` w ustawieniach prywatności, żeby móc się na niego powołać.
 - **Fail-open dla użytkownika, fail-closed dla danych:** jeśli `/api/consent` zwróci błąd, przekroczy czas albo D1 osiągnie dzienny limit, baner **nigdy nie blokuje strony**. Wybór zapisuje się lokalnie i natychmiast aktualizuje Consent Mode oraz blokady. Wpis dowodowy dostaje lokalny znacznik `pending` i jedna ponowna próba następuje przy kolejnej odsłonie. Odmowa zawsze działa natychmiast, niezależnie od API. Luka dowodowa przy awarii jest znanym, opisanym w ADR ryzykiem.
 - **Ponowne pytanie o zgodę:** po 12 miesiącach albo po zmianie `policy_version`.
 - **Cloudflare:** wyłączone wstrzykiwanie skryptów (Email Obfuscation, Rocket Loader, automatyczne Web Analytics); każde cookie Cloudflare (np. `__cf_bm`) musi być w `vendors.ts`.
@@ -218,6 +218,7 @@ Editorial minimalism z banera „Dane, którym można ufać.”:
 
 ## Historia zmian
 
+- **1.7 (2026-12-18):** pełny zakres dowodu zgody (czas serwera, przycisk, wersja kodu, archiwum tekstów banera); retencja dowodów 14 miesięcy zamiast 13.
 - **1.6 (2026-12-18):** rekomendacje tylko z ogólną relacją i linkiem do LinkedIn; korespondencja usuwana automatycznie po 3 latach (skrypt w `ops/gmail-retention/`).
 - **1.5 (2026-12-15):** GTM ładowany dopiero po zgodzie; R6: własna analityka (tylko po zgodzie) i dziennik agentów AI (ruch ludzki odrzucany w pamięci, bez IP, surowego UA i query stringów); atrybucja w R5 na publicznym zbiorze danych.
 - **1.4 (2026-12-15):** Kompetencje trafiają do PDF (słowa kluczowe dla systemów ATS).
