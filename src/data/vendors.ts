@@ -9,6 +9,105 @@ type Localized = Record<Lang, string>;
 export type ConsentCategory = 'necessary' | 'statistics' | 'recordings';
 
 /**
+ * Every outside company that receives personal data because of this site.
+ *
+ * Article 13(1)(e) GDPR requires naming the recipients, and Article 13(1)(f)
+ * the safeguards for transfers outside the EEA. The privacy policy renders this
+ * list, processing.ts must reference every entry (tests/policy.test.ts), and
+ * the Playwright privacy test fails when the browser contacts a host that is
+ * not listed in `domains`.
+ */
+export interface Vendor {
+  /** Stable identifier used by processing.ts and deviceStorage. */
+  id: string;
+  /** Legal entity that receives the data, as named in its own terms. */
+  name: string;
+  seat: Localized;
+  /**
+   * "processor": processes data on my instructions under a data processing
+   * agreement (Article 28 GDPR). "controller": decides on its own how the data
+   * is used, under its own privacy policy.
+   */
+  role: 'processor' | 'controller';
+  service: Localized;
+  data: Localized;
+  /** Where the data is processed and the legal safeguard for non-EEA transfers. */
+  transfers: Localized;
+  /** The vendor's own privacy notice, linked from the policy. */
+  privacyUrl: string;
+  /**
+   * Hosts the visitor's browser contacts for this vendor. Empty when the
+   * vendor only works on the server side or by email.
+   */
+  domains: readonly string[];
+}
+
+export const vendors = [
+  {
+    id: 'cloudflare',
+    name: 'Cloudflare, Inc.',
+    seat: { pl: 'USA', en: 'USA' },
+    role: 'processor',
+    service: {
+      pl: 'Hosting strony, ochrona przed atakami, zbiorcze statystyki ruchu po stronie serwera i przekazywanie poczty z adresu contact@datawithnela.com do mojej skrzynki.',
+      en: 'Site hosting, protection against attacks, aggregate server-side traffic statistics and forwarding of email from contact@datawithnela.com to my mailbox.',
+    },
+    data: {
+      pl: 'Adres IP i dane techniczne żądania (np. adres odwiedzanej podstrony, typ przeglądarki). Przy poczcie: adres nadawcy i treść wiadomości w drodze do skrzynki oraz dziennik dostarczenia (nadawca, odbiorca, status).',
+      en: 'IP address and technical request data (such as the page requested and the browser type). For email: the sender’s address and the message in transit to the mailbox, and a delivery log (sender, recipient, status).',
+    },
+    transfers: {
+      pl: 'Sieć serwerów na całym świecie, w tym w USA. Zabezpieczenia: EU-US Data Privacy Framework, a w razie jego utraty standardowe klauzule umowne (umowa powierzenia Cloudflare).',
+      en: 'A global server network, including the USA. Safeguards: the EU-US Data Privacy Framework and, should it lapse, standard contractual clauses (Cloudflare’s data processing addendum).',
+    },
+    privacyUrl: 'https://www.cloudflare.com/privacypolicy/',
+    domains: [],
+  },
+  {
+    id: 'google',
+    name: 'Google Ireland Limited',
+    seat: { pl: 'Irlandia', en: 'Ireland' },
+    role: 'controller',
+    service: {
+      pl: 'Skrzynka Gmail, do której trafiają wiadomości wysłane na adres kontaktowy. To konto prywatne, a nie Google Workspace, więc Google przetwarza dane jako osobny administrator, na zasadach własnej polityki prywatności.',
+      en: 'The Gmail mailbox that receives messages sent to the contact address. It is a personal account, not Google Workspace, so Google processes the data as a separate controller, under its own privacy policy.',
+    },
+    data: {
+      pl: 'Treść wiadomości, adres e-mail i dane podane w korespondencji.',
+      en: 'Message content, email address and any details shared in the correspondence.',
+    },
+    transfers: {
+      pl: 'Google przekazuje dane m.in. do USA, do Google LLC, na podstawie EU-US Data Privacy Framework i standardowych klauzul umownych.',
+      en: 'Google transfers data to, among others, Google LLC in the USA, under the EU-US Data Privacy Framework and standard contractual clauses.',
+    },
+    privacyUrl: 'https://policies.google.com/privacy',
+    domains: [],
+  },
+  {
+    id: 'brevo',
+    name: 'Brevo SAS',
+    seat: { pl: 'Francja', en: 'France' },
+    role: 'processor',
+    service: {
+      pl: 'Serwer wysyłkowy (SMTP), przez który wychodzą moje odpowiedzi z adresu contact@datawithnela.com.',
+      en: 'The outgoing mail (SMTP) server that sends my replies from contact@datawithnela.com.',
+    },
+    data: {
+      pl: 'Adres e-mail odbiorcy, treść odpowiedzi i dziennik wysyłki.',
+      en: 'The recipient’s email address, the content of the reply and a sending log.',
+    },
+    transfers: {
+      pl: 'Serwery w Unii Europejskiej. Jeśli podwykonawca Brevo przetwarza dane poza EOG, stosowane są standardowe klauzule umowne.',
+      en: 'Servers in the European Union. Where a Brevo sub-processor handles data outside the EEA, standard contractual clauses apply.',
+    },
+    privacyUrl: 'https://www.brevo.com/legal/privacypolicy/',
+    domains: [],
+  },
+] as const satisfies readonly Vendor[];
+
+export type VendorId = (typeof vendors)[number]['id'];
+
+/**
  * Every value the site writes to, or reads from, the visitor's device.
  *
  * Article 399 of the Polish Electronic Communications Law and Article 5(3) of
@@ -20,7 +119,8 @@ export type ConsentCategory = 'necessary' | 'statistics' | 'recordings';
 export interface DeviceStorage {
   key: string;
   type: 'cookie' | 'localStorage' | 'sessionStorage';
-  vendor: string;
+  /** "self" for the site's own code, otherwise a vendor id. */
+  vendor: 'self' | VendorId;
   category: ConsentCategory;
   purpose: Localized;
   /** When the value is written. */
@@ -32,7 +132,7 @@ export const deviceStorage: readonly DeviceStorage[] = [
   {
     key: 'theme',
     type: 'localStorage',
-    vendor: 'datawithnela.com',
+    vendor: 'self',
     category: 'necessary',
     purpose: {
       pl: 'Zapamiętuje wybrany przez Ciebie motyw: jasny albo ciemny.',
@@ -45,71 +145,6 @@ export const deviceStorage: readonly DeviceStorage[] = [
     retention: {
       pl: 'Do czasu wyczyszczenia danych strony w przeglądarce.',
       en: 'Until you clear the site data in your browser.',
-    },
-  },
-];
-
-/**
- * Service providers that process personal data on the site's behalf, and what
- * they process. Listed in the privacy policy.
- */
-export interface Processor {
-  name: string;
-  /** Registered seat, for transparency about where the provider is based. */
-  seat: Localized;
-  service: Localized;
-  data: Localized;
-  /** Legal mechanism for transfers outside the EEA, if any. */
-  transfers: Localized;
-}
-
-export const processors: readonly Processor[] = [
-  {
-    name: 'Cloudflare, Inc.',
-    seat: { pl: 'USA', en: 'USA' },
-    service: {
-      pl: 'Hosting strony, ochrona przed atakami, przekazywanie poczty na adres contact@datawithnela.com.',
-      en: 'Site hosting, protection against attacks, forwarding of email sent to contact@datawithnela.com.',
-    },
-    data: {
-      pl: 'Adres IP i dane techniczne żądania (np. typ przeglądarki); treść i nadawca wiadomości e-mail w drodze do skrzynki.',
-      en: 'IP address and technical request data (such as the browser type); content and sender of emails in transit to the mailbox.',
-    },
-    transfers: {
-      pl: 'EU-US Data Privacy Framework i standardowe klauzule umowne.',
-      en: 'EU-US Data Privacy Framework and standard contractual clauses.',
-    },
-  },
-  {
-    name: 'Google LLC',
-    seat: { pl: 'USA', en: 'USA' },
-    service: {
-      pl: 'Skrzynka pocztowa, do której trafiają wiadomości wysłane na adres kontaktowy.',
-      en: 'Mailbox that receives messages sent to the contact address.',
-    },
-    data: {
-      pl: 'Treść wiadomości, adres e-mail i dane podane w korespondencji.',
-      en: 'Message content, email address and any details shared in the correspondence.',
-    },
-    transfers: {
-      pl: 'EU-US Data Privacy Framework i standardowe klauzule umowne.',
-      en: 'EU-US Data Privacy Framework and standard contractual clauses.',
-    },
-  },
-  {
-    name: 'Sendinblue SAS (Brevo)',
-    seat: { pl: 'Francja', en: 'France' },
-    service: {
-      pl: 'Wysyłka odpowiedzi z adresu contact@datawithnela.com.',
-      en: 'Sending replies from contact@datawithnela.com.',
-    },
-    data: {
-      pl: 'Adres e-mail odbiorcy i treść odpowiedzi.',
-      en: 'Recipient’s email address and the content of the reply.',
-    },
-    transfers: {
-      pl: 'Dane przetwarzane w Unii Europejskiej.',
-      en: 'Data processed in the European Union.',
     },
   },
 ];

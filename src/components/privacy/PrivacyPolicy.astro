@@ -2,8 +2,10 @@
 import { getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Section from '../Section.astro';
-import { policy } from '../../data/consent-config';
-import { deviceStorage, processors } from '../../data/vendors';
+import LinkedText from './LinkedText.astro';
+import { policy, policyHistory } from '../../data/consent-config';
+import { legalBasisArticle, processingActivities } from '../../data/processing';
+import { deviceStorage, vendors } from '../../data/vendors';
 import { useTranslations, type Lang } from '../../i18n/ui';
 
 interface Props {
@@ -17,16 +19,30 @@ const entry = await getEntry('privacy', 'main');
 if (!entry) throw new Error('src/content/privacy.yaml must define the "main" entry.');
 const { title, description, sections } = entry.data;
 
-const effective = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
+// Texts marked onlyIf follow the data, so the policy never claims "no consent
+// banner" once a purpose relies on consent, and the other way round.
+const usesConsent = processingActivities.some((activity) =>
+  activity.bases.some(({ basis }) => basis === 'consent'),
+);
+const visible = <T extends { onlyIf?: 'consent' | 'no-consent' | undefined }>(
+  texts: readonly T[] = [],
+) => texts.filter(({ onlyIf }) => !onlyIf || (onlyIf === 'consent' ? usesConsent : !usesConsent));
+
+const dateFormat = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
   dateStyle: 'long',
   timeZone: 'UTC',
-}).format(new Date(`${policy.effective}T00:00:00Z`));
+});
+const formatDate = (day: string) => dateFormat.format(new Date(`${day}T00:00:00Z`));
 const version = t('privacy.version')
   .replace('{version}', policy.version)
-  .replace('{date}', effective);
+  .replace('{date}', formatDate(policy.effective));
+
+const vendorName = new Map<string, string>(vendors.map((vendor) => [vendor.id, vendor.name]));
 
 const cell = 'border-b border-line px-3 py-2 align-top';
 const head = `${cell} text-left font-medium text-ink`;
+const tableWrapper = 'mt-6 overflow-x-auto';
+const definitionList = 'mt-3 grid gap-x-6 gap-y-3 sm:grid-cols-[12rem_1fr]';
 ---
 
 <BaseLayout
@@ -38,17 +54,87 @@ const head = `${cell} text-left font-medium text-ink`;
   <h1 class="pt-6 text-4xl font-semibold text-ink sm:text-5xl">{title[lang]}</h1>
   <p class="mt-3 text-sm text-muted">{version}</p>
 
+  <nav aria-labelledby="toc-title" class="mt-8">
+    <h2 id="toc-title" class="text-sm font-medium text-ink">
+      {t('privacy.toc')}
+    </h2>
+    <ol class="mt-2 list-decimal space-y-1 pl-5 text-sm">
+      {sections.map((section) => (
+        <li>
+          <a href={`#${section.id}`}>{section.heading[lang]}</a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+
   {sections.map((section) => (
     <Section id={section.id} title={section.heading[lang]}>
-      <div class="space-y-4">
-        {section.paragraphs.map((paragraph) => (
-          <p>{paragraph[lang]}</p>
-        ))}
-      </div>
+      {section.items && (
+        <ul class="list-disc space-y-2 pl-5">
+          {visible(section.items).map((item) => (
+            <li>
+              <LinkedText text={item[lang]} />
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {section.paragraphs && (
+        <div class:list={['space-y-4', { 'mt-4': section.items }]}>
+          {visible(section.paragraphs).map((paragraph) => (
+            <p>
+              <LinkedText text={paragraph[lang]} />
+            </p>
+          ))}
+        </div>
+      )}
+
+      {section.table === 'activities' && (
+        <div class="mt-8 space-y-10">
+          {processingActivities.map((activity) => (
+            <article aria-labelledby={`activity-${activity.id}`}>
+              <h3 id={`activity-${activity.id}`} class="text-xl font-semibold text-ink">
+                {activity.purpose[lang]}
+              </h3>
+              <dl class={definitionList}>
+                <dt class="font-medium text-ink">{t('privacy.activity.data')}</dt>
+                <dd>{activity.data[lang]}</dd>
+
+                {activity.source && (
+                  <>
+                    <dt class="font-medium text-ink">{t('privacy.activity.source')}</dt>
+                    <dd>{activity.source[lang]}</dd>
+                  </>
+                )}
+
+                <dt class="font-medium text-ink">{t('privacy.activity.basis')}</dt>
+                <dd class="space-y-2">
+                  {activity.bases.map(({ basis, explanation }) => (
+                    <p>
+                      <strong class="font-medium">{t(`privacy.basis.${basis}`)}</strong>
+                      {` (${t('privacy.basis.article').replace('{letter}', legalBasisArticle[basis])}). `}
+                      {explanation[lang]}
+                    </p>
+                  ))}
+                </dd>
+
+                <dt class="font-medium text-ink">{t('privacy.activity.retention')}</dt>
+                <dd>{activity.retention[lang]}</dd>
+
+                <dt class="font-medium text-ink">{t('privacy.activity.recipients')}</dt>
+                <dd>
+                  {activity.recipients.map((id) => vendorName.get(id)).join('; ')}{' '}
+                  <a href="#recipients">({t('privacy.activity.more')})</a>
+                </dd>
+              </dl>
+            </article>
+          ))}
+        </div>
+      )}
 
       {section.table === 'storage' && (
         <div
-          class="mt-6 overflow-x-auto"
+          class={tableWrapper}
           tabindex="0"
           role="region"
           aria-labelledby={`${section.id}-caption`}
@@ -95,44 +181,66 @@ const head = `${cell} text-left font-medium text-ink`;
         </div>
       )}
 
-      {section.table === 'processors' && (
+      {section.table === 'recipients' && (
+        <div class="mt-8 space-y-10">
+          {vendors.map((vendor) => (
+            <article aria-labelledby={`vendor-${vendor.id}`}>
+              <h3 id={`vendor-${vendor.id}`} class="text-xl font-semibold text-ink">
+                {vendor.name} ({vendor.seat[lang]})
+              </h3>
+              <dl class={definitionList}>
+                <dt class="font-medium text-ink">{t('privacy.recipients.role')}</dt>
+                <dd>{t(`privacy.role.${vendor.role}`)}</dd>
+                <dt class="font-medium text-ink">{t('privacy.recipients.service')}</dt>
+                <dd>{vendor.service[lang]}</dd>
+                <dt class="font-medium text-ink">{t('privacy.recipients.data')}</dt>
+                <dd>{vendor.data[lang]}</dd>
+                <dt class="font-medium text-ink">{t('privacy.recipients.transfers')}</dt>
+                <dd>{vendor.transfers[lang]}</dd>
+                <dt class="font-medium text-ink">{t('privacy.recipients.policy')}</dt>
+                <dd>
+                  <a href={vendor.privacyUrl}>{vendor.privacyUrl.replace(/^https:\/\//, '')}</a>
+                </dd>
+              </dl>
+            </article>
+          ))}
+        </div>
+      )}
+
+      {section.table === 'history' && (
         <div
-          class="mt-6 overflow-x-auto"
+          class={tableWrapper}
           tabindex="0"
           role="region"
           aria-labelledby={`${section.id}-caption`}
         >
-          <table class="w-full min-w-xl border-collapse text-sm">
+          <table class="w-full border-collapse text-sm">
             <caption id={`${section.id}-caption`} class="sr-only">
-              {t('privacy.processors.caption')}
+              {t('privacy.history.caption')}
             </caption>
             <thead>
               <tr>
                 <th scope="col" class={head}>
-                  {t('privacy.processors.name')}
+                  {t('privacy.history.version')}
                 </th>
                 <th scope="col" class={head}>
-                  {t('privacy.processors.service')}
+                  {t('privacy.history.effective')}
                 </th>
                 <th scope="col" class={head}>
-                  {t('privacy.processors.data')}
-                </th>
-                <th scope="col" class={head}>
-                  {t('privacy.processors.transfers')}
+                  {t('privacy.history.changes')}
                 </th>
               </tr>
             </thead>
             <tbody>
-              {processors.map((processor) => (
+              {policyHistory.map((entry) => (
                 <tr>
                   <th scope="row" class={`${cell} text-left font-normal`}>
-                    {processor.name}
+                    {entry.version}
                   </th>
-                  <td class={cell}>{processor.service[lang]}</td>
-                  <td class={cell}>{processor.data[lang]}</td>
                   <td class={cell}>
-                    {processor.seat[lang]}. {processor.transfers[lang]}
+                    <time datetime={entry.effective}>{formatDate(entry.effective)}</time>
                   </td>
+                  <td class={cell}>{entry.changes[lang]}</td>
                 </tr>
               ))}
             </tbody>

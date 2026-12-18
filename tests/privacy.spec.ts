@@ -1,5 +1,5 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
-import { deviceStorage } from '../src/data/vendors';
+import { deviceStorage, vendors } from '../src/data/vendors';
 
 /**
  * R1 promise (CLAUDE.md, section 12): the site writes nothing to the visitor's
@@ -74,5 +74,29 @@ test('everything stored on the device is documented in the privacy policy', asyn
     for (const item of await storedItems(page, context)) {
       expect(documented, `${item} on ${path} is missing from src/data/vendors.ts`).toContain(item);
     }
+  }
+});
+
+test('every domain the browser contacts is documented in the privacy policy', async ({
+  page,
+  baseURL,
+}) => {
+  const ownHost = new URL(baseURL ?? '').host;
+  const documented = new Set<string>(vendors.flatMap((vendor) => vendor.domains));
+  const contacted = new Map<string, string>();
+  page.on('request', (request) => {
+    const url = new URL(request.url());
+    if (url.protocol !== 'data:' && url.host !== ownHost) contacted.set(url.host, page.url());
+  });
+
+  for (const path of pages) {
+    await page.goto(path, { waitUntil: 'networkidle' });
+    await page.locator('[data-theme-toggle]').click();
+  }
+
+  for (const [host, from] of contacted) {
+    expect(documented.has(host), `${host} (from ${from}) is missing from vendors[].domains`).toBe(
+      true,
+    );
   }
 });
