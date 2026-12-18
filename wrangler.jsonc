@@ -27,7 +27,7 @@
     // Origins allowed to post to /api/consent. Local development overrides this in .dev.vars.
     "ALLOWED_ORIGINS": "https://datawithnela.com",
   },
-  // Daily at 03:17 UTC: delete consent records past their 13-month retention.
+  // Daily at 03:17 UTC: delete consent records past their 14-month retention.
   "triggers": { "crons": ["17 3 * * *"] },
   // Only the custom domain serves the site; no public *.workers.dev copy.
   "workers_dev": false,
