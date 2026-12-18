@@ -10,5 +10,5 @@ export const GTM_PLACEHOLDER = 'GTM-XXXXXXX';
 
 export const tags = {
   /** Google Tag Manager web container; it holds the GA4 tags (docs/gtm-setup.md). */
-  gtmContainerId: GTM_PLACEHOLDER as string,
+  gtmContainerId: 'GTM-PKWPN25W' as string,
 };
