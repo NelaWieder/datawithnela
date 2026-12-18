@@ -65,3 +65,6 @@ blocks the merge until the data and the behaviour agree.
 - Check that the vendors' entities, transfer mechanisms and privacy policy URLs
   are still current (for example the status of the EU-US Data Privacy Framework).
 - Make sure the effective date of the newest version is the release date.
+- Check the settings outside the repository that the policy relies on, listed
+  in [`ops/gmail-retention/README.md`](../ops/gmail-retention/README.md): the
+  Gmail deletion script and Brevo's log retention.

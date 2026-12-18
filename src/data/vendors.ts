@@ -93,8 +93,8 @@ export const vendors = [
       en: 'The outgoing mail (SMTP) server that sends my replies from contact@datawithnela.com.',
     },
     data: {
-      pl: 'Adres e-mail odbiorcy, treść odpowiedzi i dziennik wysyłki.',
-      en: 'The recipient’s email address, the content of the reply and a sending log.',
+      pl: 'Adres e-mail odbiorcy i treść odpowiedzi w trakcie wysyłki. Potem tylko dziennik wysyłki bez treści wiadomości, przechowywany przez miesiąc.',
+      en: 'The recipient’s email address and the content of the reply while it is being sent. After that, only a sending log without the message content, kept for one month.',
     },
     transfers: {
       pl: 'Serwery w Unii Europejskiej. Jeśli podwykonawca Brevo przetwarza dane poza EOG, stosowane są standardowe klauzule umowne.',

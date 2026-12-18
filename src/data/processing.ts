@@ -124,8 +124,8 @@ export const processingActivities: readonly ProcessingActivity[] = [
       },
     ],
     retention: {
-      pl: 'Do zakończenia rozmowy, a potem najwyżej 3 lata, na wypadek ewentualnych roszczeń lub wznowienia rozmowy. Możesz poprosić o wcześniejsze usunięcie.',
-      en: 'Until the conversation ends and then for no longer than 3 years, in case of claims or a follow-up. You can ask me to delete it sooner.',
+      pl: 'Do zakończenia rozmowy, a potem 3 lata od ostatniej wiadomości, na wypadek ewentualnych roszczeń lub wznowienia rozmowy. Po tym czasie skrypt uruchamiany co tydzień przenosi wątek do kosza, a Gmail usuwa go z kosza na stałe po 30 dniach. Możesz poprosić o wcześniejsze usunięcie.',
+      en: 'Until the conversation ends and then for 3 years from the last message, in case of claims or a follow-up. After that, a script that runs every week moves the thread to the trash, and Gmail deletes it permanently 30 days later. You can ask me to delete it sooner.',
     },
     recipients: ['cloudflare', 'google', 'brevo'],
   },
@@ -136,8 +136,8 @@ export const processingActivities: readonly ProcessingActivity[] = [
       en: 'Quotes from professional recommendations',
     },
     data: {
-      pl: 'Fragment rekomendacji, rola autorki lub autora, nasza relacja zawodowa (np. przełożony, dryg.pl) i data. Nie publikuję imion, nazwisk ani zdjęć. Ze względu na rolę i miejsce pracy osoby, które znają autora, mogą go jednak rozpoznać.',
-      en: 'An excerpt from the recommendation, the author’s role, our working relationship (for example, manager at dryg.pl) and the date. I do not publish names or photos. Because of the role and workplace, people who know the author may still recognise them.',
+      pl: 'Fragment rekomendacji, ogólne określenie naszej relacji zawodowej (np. przełożony, współpraca w zespole) i data. Na stronie nie publikuję imion, nazwisk, stanowisk, nazw firm ani zdjęć. Podpis cytatu prowadzi do rekomendacji na LinkedIn, gdzie autorki i autorzy są podpisani tak, jak sami je opublikowali.',
+      en: 'An excerpt from the recommendation, a general description of our working relationship (for example, manager or teammate) and the date. On this site I publish no names, job titles, employers or photos. The caption links to the recommendations on LinkedIn, where the authors appear as they chose to publish them.',
     },
     source: {
       pl: 'Rekomendacje opublikowane na moim profilu LinkedIn.',
