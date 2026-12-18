@@ -2,7 +2,7 @@
 id: '0002'
 title: 'Consent Mode Basic in production, Advanced on staging only'
 summary: 'Until a visitor agrees to statistics, the site does not connect to Google. The mode that sends Google signals even without consent is tested only on a staging site, with synthetic traffic.'
-status: proposed
+status: accepted
 date: 2026-12-15
 featured: true
 ---
@@ -51,10 +51,14 @@ those thresholds, so Advanced mode would bring risk without benefit.
 
 ## How we verify it
 
-Status "proposed": the decision will be accepted together with consent
-handling and GA4 (Release 2). Acceptance requires Playwright tests in CI:
+Accepted in Release 2 for production. The staging part with Advanced mode
+arrives with server-side GTM (Release 4). Playwright tests in CI
+(`tests/consent.spec.ts`, `tests/privacy.spec.ts`):
 
-- before consent and after declining: no requests to Google domains,
+- before a decision and after declining: no requests to Google domains,
+  also after reloading the page,
 - after consent to Statistics: GTM loads, and the first `consent` command in
   `dataLayer` has `analytics_storage: granted` and every advertising signal
-  `denied`.
+  `denied`,
+- after consent is withdrawn: the GA4 cookies are removed, and GTM does not
+  load on the next page.

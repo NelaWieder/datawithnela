@@ -2,7 +2,7 @@
 id: '0003'
 title: 'Proof of consent without IP address or user agent'
 summary: 'Every consent decision is recorded so it can be demonstrated, but without the IP address or browser details. If recording fails, the site still works and the visitor’s choice applies immediately.'
-status: proposed
+status: accepted
 date: 2026-12-15
 featured: true
 ---
@@ -60,11 +60,15 @@ UTC. An outage or the limit must never block the site.
 
 ## How we verify it
 
-Status "proposed": the decision will be accepted together with consent
-handling (Release 2). Acceptance requires tests in CI:
+Accepted in Release 2. Tests in CI:
 
-- a contract test: a D1 row contains only the listed fields, with no IP
-  address or user agent,
-- a fail-open test: when `/api/consent` fails, the banner closes and the
-  choice applies immediately,
-- a validation test: unknown fields and invalid values are rejected.
+- a contract test (`tests/consent-contract.test.ts`): the D1 table columns
+  are exactly the fields the API accepts, and none can hold an IP address,
+  a user agent or a browser fingerprint,
+- API tests (`worker/consent.test.ts`): unknown fields, invalid values, a
+  foreign `Origin` and dates outside the retention period are rejected, and
+  the stored values contain neither the IP address nor the user agent from
+  the request headers,
+- fail-open tests (`tests/consent.spec.ts`): when `/api/consent` fails, the
+  banner closes, the choice applies immediately, and the record is retried
+  exactly once on the next page view.

@@ -2,7 +2,7 @@
 id: '0003'
 title: 'Dowód zgody bez IP i user-agenta'
 summary: 'Każdą decyzję o zgodzie zapisujemy, żeby móc ją wykazać, ale bez adresu IP i danych przeglądarki. Gdy zapis się nie uda, strona i tak działa, a wybór odwiedzającego obowiązuje od razu.'
-status: proposed
+status: accepted
 date: 2026-12-15
 featured: true
 ---
@@ -60,11 +60,14 @@ północy UTC. Awaria albo limit nie mogą zablokować strony.
 
 ## Jak to sprawdzamy
 
-Status „propozycja”: decyzja zostanie przyjęta razem z wdrożeniem zgody
-(Release 2). Warunkiem przyjęcia są testy w CI:
+Decyzja przyjęta w Release 2. Testy w CI:
 
-- test kontraktu: wiersz w D1 zawiera tylko pola z listy, bez IP i
-  user-agenta,
-- test fail-open: przy błędzie `/api/consent` baner się zamyka, a wybór
-  działa od razu,
-- test walidacji: nieznane pola i błędne wartości są odrzucane.
+- test kontraktu (`tests/consent-contract.test.ts`): kolumny tabeli w D1
+  są dokładnie polami, które przyjmuje API, i żadna nie może przechowywać
+  IP, user-agenta ani odcisku przeglądarki,
+- testy API (`worker/consent.test.ts`): nieznane pola, błędne wartości,
+  obcy `Origin` i daty spoza okresu przechowywania są odrzucane, a
+  zapisane wartości nie zawierają IP ani user-agenta z nagłówków żądania,
+- testy fail-open (`tests/consent.spec.ts`): przy błędzie `/api/consent`
+  baner się zamyka, wybór działa od razu, a wpis jest ponawiany dokładnie
+  raz przy kolejnej odsłonie.
