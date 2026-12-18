@@ -6,9 +6,11 @@ import type { Lang } from '../../i18n/ui';
 interface Props {
   lang: Lang;
   recommendation: CollectionEntry<'recommendations'>['data'];
+  /** The recommendations section of the LinkedIn profile, where the author is named. */
+  source: string;
 }
 
-const { lang, recommendation } = Astro.props;
+const { lang, recommendation, source } = Astro.props;
 ---
 
 <figure class="border-l-2 border-accent pl-5">
@@ -16,7 +18,7 @@ const { lang, recommendation } = Astro.props;
     <p>{recommendation.quote[lang]}</p>
   </blockquote>
   <figcaption class="mt-2 text-sm text-muted">
-    {recommendation.authorRole[lang]}, {recommendation.relation[lang]} ·{' '}
+    <a href={source}>{recommendation.relation[lang]}</a> ·{' '}
     {formatYearMonth(recommendation.date, lang)}
   </figcaption>
 </figure>

@@ -122,8 +122,8 @@ const recommendations = defineCollection({
   loader: file('src/content/recommendations.yaml'),
   schema: z.object({
     order: z.number().int(),
-    // Authors are described by role only, without names (see CLAUDE.md, section 8).
-    authorRole: localized,
+    // Authors are described only by a general working relationship, such as "manager",
+    // without names, job titles or employers (see CLAUDE.md, section 8).
     relation: localized,
     date: yearMonth,
     // The originals are written in Polish; the English version is a translation and is labelled so.
@@ -141,6 +141,15 @@ const lab = defineCollection({
   }),
 });
 
+/**
+ * A policy text that can depend on the data: `consent` shows it only once some
+ * purpose in src/data/processing.ts relies on consent, `no-consent` only until
+ * then. This keeps sentences such as "the site shows no cookie banner" true.
+ */
+const policyText = localized.extend({
+  onlyIf: z.enum(['consent', 'no-consent']).optional(),
+});
+
 const privacy = defineCollection({
   loader: file('src/content/privacy.yaml'),
   schema: z.object({
@@ -148,13 +157,18 @@ const privacy = defineCollection({
     description: localized,
     sections: z
       .array(
-        z.strictObject({
-          id: z.string().regex(/^[a-z-]+$/),
-          heading: localized,
-          paragraphs: z.array(localized).min(1),
-          // A table rendered from src/data/vendors.ts after the paragraphs.
-          table: z.enum(['storage', 'processors']).optional(),
-        }),
+        z
+          .strictObject({
+            id: z.string().regex(/^[a-z-]+$/),
+            heading: localized,
+            items: z.array(policyText).min(1).optional(),
+            paragraphs: z.array(policyText).min(1).optional(),
+            // Rendered from src/data/ after the section's own texts.
+            table: z.enum(['activities', 'storage', 'recipients', 'history']).optional(),
+          })
+          .refine((section) => section.items ?? section.paragraphs ?? section.table, {
+            error: 'A section needs items, paragraphs or a table.',
+          }),
       )
       .min(1),
   }),
