@@ -23,10 +23,20 @@ UTC. An outage or the limit must never block the site.
 
 ## Decision
 
-- Every decision, including a refusal, is one row in D1: a random
-  `consent_id` (UUID), the decision time in UTC, the policy version, a hash
-  of the banner text, the state of each category, the language and the type
-  of action (first choice, update, withdrawal).
+- Every decision, including a refusal, is one row in D1. It answers the
+  questions of EDPB Guidelines 05/2020 (paragraph 108) and the ICO checklist:
+  - who: a random `consent_id` (UUID),
+  - when: the decision time by the browser's clock and the receipt time by
+    the server's clock, both in UTC,
+  - what the visitor was shown: the policy version and a hash of the banner
+    text, with the exact text for every hash kept in `docs/consent-banners/`,
+  - how: the control used (accept all, reject all, saved settings) and the
+    Git commit of the site build, i.e. the public, timestamped code of the
+    banner (the CNIL's recommended form of proof),
+  - what was chosen: the state of each category, the language and the type
+    of action (first choice, update, withdrawal).
+- Merely pointing to a correct website configuration is not enough proof
+  (EDPB, paragraph 108), which is why text and code versions are recorded.
 - **No IP address, user agent or fingerprint.** The `consent_id` is
   pseudonymous data: visitors see it in their privacy settings and can refer
   to it.

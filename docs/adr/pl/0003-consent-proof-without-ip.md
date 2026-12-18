@@ -23,10 +23,20 @@ północy UTC. Awaria albo limit nie mogą zablokować strony.
 
 ## Decyzja
 
-- Każda decyzja, także odmowa, to jeden wiersz w D1: losowy `consent_id`
-  (UUID), czas decyzji w UTC, wersja polityki, skrót treści banera, stan
-  każdej kategorii, język i rodzaj akcji (pierwszy wybór, zmiana,
-  wycofanie).
+- Każda decyzja, także odmowa, to jeden wiersz w D1. Odpowiada na pytania
+  z wytycznych EDPB 05/2020 (pkt 108) i listy kontrolnej ICO:
+  - kto: losowy `consent_id` (UUID),
+  - kiedy: czas decyzji według zegara przeglądarki i czas zapisu według
+    zegara serwera, oba w UTC,
+  - co osoba zobaczyła: wersja polityki i skrót treści banera, a dokładny
+    tekst dla każdego skrótu jest zachowany w `docs/consent-banners/`,
+  - jak: użyty przycisk (akceptuj wszystkie, odrzuć wszystkie, zapisz
+    ustawienia) i commit Gita, z którego zbudowano stronę, czyli publiczny
+    kod banera ze znacznikiem czasu (forma dowodu zalecana przez CNIL),
+  - co wybrała: stan każdej kategorii, język i rodzaj akcji (pierwszy
+    wybór, zmiana, wycofanie).
+- Samo wskazanie na poprawną konfigurację strony nie wystarcza jako dowód
+  (EDPB, pkt 108), dlatego zapisujemy wersję tekstu i kodu.
 - **Bez IP, user-agenta i fingerprintu.** `consent_id` jest danymi
   pseudonimowymi: odwiedzający widzi go w ustawieniach prywatności i może
   się na niego powołać.
