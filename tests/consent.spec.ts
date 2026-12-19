@@ -79,6 +79,7 @@ test('rejecting stores only the decision and never contacts Google', async ({ pa
   const [record] = stubs.consentBodies;
   expect(Object.keys(record ?? {}).sort()).toEqual([...recordFields].sort());
   expect(record).toMatchObject({
+    preferences: 'denied',
     statistics: 'denied',
     recordings: 'denied',
     lang: 'en',
@@ -117,6 +118,7 @@ test('accepting loads GTM with statistics granted and advertising denied', async
     },
   ]);
   expect(stubs.consentBodies[0]).toMatchObject({
+    preferences: 'granted',
     statistics: 'granted',
     action: 'first_choice',
     method: 'accept_all',
@@ -253,6 +255,7 @@ test('a new major policy version asks again and loads nothing until then', async
         decidedAt: new Date().toISOString(),
         policyVersion,
         bannerHash: '0123456789abcdef',
+        preferences: false,
         statistics: true,
         lang: 'en',
         action: 'first_choice',
@@ -279,6 +282,7 @@ test('a decision older than 6 months asks again', async ({ page }) => {
         decidedAt,
         policyVersion,
         bannerHash: '0123456789abcdef',
+        preferences: false,
         statistics: true,
         lang: 'en',
         action: 'first_choice',
@@ -290,4 +294,28 @@ test('a decision older than 6 months asks again', async ({ page }) => {
 
   await expect(banner(page)).toBeVisible();
   expect(stubs.gtmRequests).toEqual([]);
+});
+
+test('the theme lasts for the visit without consent and between visits only with it', async ({
+  page,
+}) => {
+  await stub(page);
+  await page.goto('/en/');
+  await banner(page).locator('[data-consent-choice="reject"]').click();
+  await page.locator('[data-theme-toggle]').click();
+  const theme = await page.evaluate(() => document.documentElement.dataset.theme);
+  expect(await page.evaluate(() => sessionStorage.getItem('theme'))).toBe(theme);
+  expect(await page.evaluate(() => localStorage.getItem('theme'))).toBeNull();
+
+  // Consent to Preferences keeps the current choice across visits.
+  await page.locator('[data-consent-open]').click();
+  await banner(page).locator('input[name="preferences"]').check();
+  await banner(page).locator('[data-consent-choice="save"]').click();
+  expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe(theme);
+
+  // Withdrawing it removes the stored theme at once.
+  await page.locator('[data-consent-open]').click();
+  await banner(page).locator('input[name="preferences"]').uncheck();
+  await banner(page).locator('[data-consent-choice="save"]').click();
+  expect(await page.evaluate(() => localStorage.getItem('theme'))).toBeNull();
 });

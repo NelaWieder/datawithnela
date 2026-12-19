@@ -152,9 +152,11 @@ const button =
     isCurrent,
     readConsent,
     retryPending,
+    type Choices,
     type StoredConsent,
   } from '../../lib/consent';
   import { deleteAnalyticsCookies, isGtmLoaded, loadGtm, updateGtmConsent } from '../../lib/gtm';
+  import { applyThemeConsent } from '../../lib/theme';
 
   const banner = document.querySelector<HTMLElement>('[data-consent-banner]');
   if (banner) setUp(banner);
@@ -177,6 +179,9 @@ const button =
       banner.querySelector<HTMLButtonElement>(`[data-consent-choice="${name}"]`);
     const tabs = [...banner.querySelectorAll<HTMLButtonElement>('[data-consent-tab]')];
     const statisticsSwitch = settings?.querySelector<HTMLInputElement>('input[name="statistics"]');
+    const preferencesSwitch = settings?.querySelector<HTMLInputElement>(
+      'input[name="preferences"]',
+    );
     let returnFocusTo: HTMLElement | null = null;
 
     function apply(consent: StoredConsent): void {
@@ -218,6 +223,7 @@ const button =
       }
       if (layer === 'settings') {
         if (statisticsSwitch) statisticsSwitch.checked = stored?.statistics ?? false;
+        if (preferencesSwitch) preferencesSwitch.checked = stored?.preferences ?? false;
         showReceipt(stored);
       }
       banner.hidden = false;
@@ -229,21 +235,28 @@ const button =
       returnFocusTo = null;
     }
 
-    function choose(statistics: boolean, method: StoredConsent['method']): void {
-      const { consent, synced } = decide(statistics, method, context);
+    function choose(choices: Choices, method: StoredConsent['method']): void {
+      const { consent, synced } = decide(choices, method, context);
+      applyThemeConsent(consent.preferences);
       apply(consent);
       close();
       void synced.then(showReceipt);
     }
 
     choice('accept')?.addEventListener('click', () => {
-      choose(true, 'accept_all');
+      choose({ preferences: true, statistics: true }, 'accept_all');
     });
     choice('reject')?.addEventListener('click', () => {
-      choose(false, 'reject_all');
+      choose({ preferences: false, statistics: false }, 'reject_all');
     });
     choice('save')?.addEventListener('click', () => {
-      choose(statisticsSwitch?.checked ?? false, 'save_settings');
+      choose(
+        {
+          preferences: preferencesSwitch?.checked ?? false,
+          statistics: statisticsSwitch?.checked ?? false,
+        },
+        'save_settings',
+      );
     });
     choice('settings')?.addEventListener('click', () => {
       open('settings');
