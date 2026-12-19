@@ -11,6 +11,7 @@
  * Bots announce themselves in the user agent and can lie about it. The log
  * counts what a client claims to be; ADR-0007 explains why that is enough here.
  */
+import { takeFromBudget } from './budget.ts';
 import { monthsAgo } from './consent.ts';
 import type { D1Database } from './d1.ts';
 
@@ -86,13 +87,18 @@ export function loggedPath(url: URL, status: number): string {
   return url.pathname;
 }
 
-/** One upsert per request: the row for (day, agent, path) counts its hits. */
+/**
+ * One upsert per request: the row for (day, agent, path) counts its hits,
+ * within the daily write budget (worker/budget.ts). Anyone can claim to be a
+ * bot, so a flood of fake bot requests stops at the budget.
+ */
 export async function recordAgentVisit(
   db: D1Database,
   family: AgentFamily,
   path: string,
   now: Date = new Date(),
 ): Promise<void> {
+  if (!(await takeFromBudget(db, 'agent_visits', now))) return;
   const day = now.toISOString().slice(0, 10);
   await db
     .prepare(

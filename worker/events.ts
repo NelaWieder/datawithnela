@@ -8,21 +8,18 @@
  * dropped and unknown pages are counted as '(other)', so the table cannot grow
  * beyond a few hundred rows a day, whatever a script sends.
  *
- * The endpoint writes at most DAILY_WRITE_CAP rows a day. D1's free plan
- * allows 100,000 writes a day for the whole database, and the consent records
- * must always have room (ADR-0003).
+ * Each counted event first takes one hit from the daily write budget
+ * (worker/budget.ts), so the consent records always have room in D1.
  */
 import { z } from 'zod';
 import { commonParameters, trackingPlan, type ParameterSpec } from '../src/data/tracking-plan.ts';
+import { takeFromBudget } from './budget.ts';
 import { monthsAgo } from './consent.ts';
 import type { D1Database } from './d1.ts';
 import { readJsonPost, reply } from './http.ts';
 
 /** Daily counts are kept as long as the AI agent log, then deleted by the cron job. */
 export const SITE_EVENTS_RETENTION_MONTHS = 25;
-
-/** A fifth of D1's free daily writes; the rest stays for consent records and the agent log. */
-export const DAILY_WRITE_CAP = 20_000;
 
 export const OTHER_PAGE = '(other)';
 
@@ -90,17 +87,18 @@ export async function handleEvents(
   if (!parsed.success) return reply(400);
   const { event, path, parameters } = parsed.data;
 
-  const day = now.toISOString().slice(0, 10);
   try {
-    // One statement: the row is added or counted up only while the day's
-    // total is under the cap. Reading today's rows is cheap, writing is not.
+    if (!(await takeFromBudget(env.DB, 'site_events', now))) return reply(204);
     await env.DB.prepare(
-      `INSERT INTO site_events (day, event, path, detail, hits)
-       SELECT ?, ?, ?, ?, 1
-       WHERE (SELECT COALESCE(SUM(hits), 0) FROM site_events WHERE day = ?) < ?
+      `INSERT INTO site_events (day, event, path, detail, hits) VALUES (?, ?, ?, ?, 1)
        ON CONFLICT (day, event, path, detail) DO UPDATE SET hits = hits + 1`,
     )
-      .bind(day, event, countedPage(path), countedDetail(event, parameters), day, DAILY_WRITE_CAP)
+      .bind(
+        now.toISOString().slice(0, 10),
+        event,
+        countedPage(path),
+        countedDetail(event, parameters),
+      )
       .run();
   } catch {
     // D1 unavailable or out of writes. Statistics are never worth a retry or

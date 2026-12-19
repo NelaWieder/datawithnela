@@ -69,9 +69,17 @@ served without the Worker and the log stops.
 
 Daily counts of page views and tracking-plan events, sent only with consent to
 Statistics (ADR-0009), in the `site_events` table. Nothing to set up: the
-deploy job applies the migration. The endpoint stops writing for the day after
-20,000 rows, so consent records always have room in D1's daily writes. The cron
-job deletes counts older than 25 months.
+deploy job applies the migration. The cron job deletes counts older than
+25 months.
+
+Both counters, this one and the AI agent log, take at most 10,000 counted hits
+a day each from a daily write budget (`write_budget` table), so consent records
+always have room in D1's daily writes. Days on which a budget ran out:
+
+```sh
+npx wrangler d1 execute datawithnela --remote --command \
+  "SELECT day, scope, writes FROM write_budget WHERE writes >= 10000"
+```
 
 Page views per page, last 30 days, to compare with the GA4 Pages report:
 

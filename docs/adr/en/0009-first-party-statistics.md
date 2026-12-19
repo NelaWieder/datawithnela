@@ -38,8 +38,13 @@ Conditions set before the design:
   and unknown pages are counted as `(other)`, so the table stays at a few
   hundred rows a day.
 - The endpoint uses the same checks as `/api/consent` (method, Origin,
-  content type, size, strict schema) and writes at most 20,000 rows a day,
-  a fifth of D1's free daily writes, so consent records always have room.
+  content type, size, strict schema).
+- A **daily write budget** (`worker/budget.ts`, table `write_budget`) caps
+  this counter and the AI agent log at 10,000 counted hits a day each. A hit
+  costs two writes, so both together use at most 40% of D1's 100,000 free
+  daily writes and consent records always have room. Checking the budget
+  reads one row, so it stays cheap. This also closes a gap in ADR-0007:
+  anyone can send requests claiming to be a bot.
 - Counts are deleted after 25 months, like the AI agent log.
 
 ## Alternatives considered
@@ -63,7 +68,9 @@ Conditions set before the design:
 - Blocking extensions that block `/api/events` too will lower both counts;
   the gap then shows only what GA4 loses on its own.
 - An abusive script can inflate counts, but it cannot add rows beyond the
-  known pages and values, nor use up the database's writes.
+  known pages and values, nor use up the database's writes. Once a budget is
+  spent, the rest of that day is not counted, so the comparison with GA4
+  must leave such days out (they are listed in `write_budget`).
 - The WAF rate limiting rule should cover `/api/events` as well as
   `/api/consent` (docs/operations.md).
 
@@ -72,6 +79,9 @@ Conditions set before the design:
 - `worker/events.test.ts`: allowed requests add one to a daily count; other
   origins, methods, bodies and oversized requests write nothing; free text
   and unknown pages are never stored; the cron job deletes old counts.
+- `worker/budget.test.ts`: the budget runs on SQLite, the engine of D1:
+  allowed hits until the daily limit, then none; separate budgets per counter
+  and day.
 - `tests/site-events-contract.test.ts`: the table has exactly five aggregate
   columns and none that could hold an identifier, IP address or timestamp.
 - `tests/consent.spec.ts`: no request to `/api/events` before consent or

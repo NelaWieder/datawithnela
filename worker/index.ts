@@ -12,6 +12,7 @@ import {
   loggedPath,
   recordAgentVisit,
 } from './agents.ts';
+import { deleteOldBudgets } from './budget.ts';
 import { deleteExpiredConsents, handleConsent, type ConsentEnv } from './consent.ts';
 import { deleteExpiredSiteEvents, handleEvents } from './events.ts';
 import { negotiateLanguage } from './negotiate-language.ts';
@@ -69,6 +70,7 @@ export default {
         deleteExpiredConsents(env.DB),
         deleteExpiredAgentVisits(env.DB),
         deleteExpiredSiteEvents(env.DB),
+        deleteOldBudgets(env.DB),
       ]),
     );
   },

@@ -4,7 +4,6 @@ import type { D1Database, D1PreparedStatement } from './d1.ts';
 import {
   countedDetail,
   countedPage,
-  DAILY_WRITE_CAP,
   deleteExpiredSiteEvents,
   handleEvents,
   OTHER_PAGE,
@@ -15,7 +14,11 @@ interface Call {
   values: unknown[];
 }
 
-function fakeDb(options: { fail?: boolean } = {}): D1Database & { calls: Call[] } {
+/** A D1 stand-in; `budgetLeft` is how many hits the daily write budget still allows. */
+function fakeDb(
+  options: { fail?: boolean; budgetLeft?: number } = {},
+): D1Database & { calls: Call[] } {
+  let budgetLeft = options.budgetLeft ?? Infinity;
   const calls: Call[] = [];
   return {
     calls,
@@ -28,8 +31,13 @@ function fakeDb(options: { fail?: boolean } = {}): D1Database & { calls: Call[] 
         },
         run() {
           if (options.fail) return Promise.reject(new Error('D1_ERROR: too many writes'));
+          if (query.includes('write_budget') && query.startsWith('INSERT')) {
+            const changes = budgetLeft > 0 ? 1 : 0;
+            budgetLeft -= changes;
+            return Promise.resolve({ meta: { changes } });
+          }
           calls.push(call);
-          return Promise.resolve({});
+          return Promise.resolve({ meta: { changes: 1 } });
         },
       };
       return statement;
@@ -54,7 +62,7 @@ const pageView = {
   parameters: { page_language: 'pl', theme_mode: 'dark' },
 };
 
-test('a page view adds one to its daily count, capped for the day', async () => {
+test('a page view adds one to its daily count', async () => {
   const db = fakeDb();
   const response = await handleEvents(post(pageView), { DB: db, ALLOWED_ORIGINS: origin }, now);
   assert.equal(response.status, 204);
@@ -64,8 +72,6 @@ test('a page view adds one to its daily count, capped for the day', async () => 
     'page_view',
     '/pl/lab/',
     'page_language=pl&theme_mode=dark',
-    '2027-03-10',
-    DAILY_WRITE_CAP,
   ]);
   assert.match(db.calls.at(0)?.query ?? '', /ON CONFLICT .* DO UPDATE SET hits = hits \+ 1/s);
 });
@@ -105,6 +111,14 @@ test('only parameters with a fixed list of values are counted', () => {
   );
   assert.equal(countedDetail('select_content', { content_type: 'not-in-the-plan' }), '');
   assert.equal(countedDetail('page_view', { theme_mode: 'light', extra: 'x' }), 'theme_mode=light');
+});
+
+test('once the daily write budget is spent, events are dropped silently', async () => {
+  const db = fakeDb({ budgetLeft: 1 });
+  const env = { DB: db, ALLOWED_ORIGINS: origin };
+  assert.equal((await handleEvents(post(pageView), env, now)).status, 204);
+  assert.equal((await handleEvents(post(pageView), env, now)).status, 204);
+  assert.equal(db.calls.length, 1);
 });
 
 test('a D1 failure is invisible to the visitor', async () => {

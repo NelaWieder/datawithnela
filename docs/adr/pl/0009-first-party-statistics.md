@@ -38,9 +38,13 @@ Warunki ustalone przed projektem:
   tekstem są odrzucane, a nieznane adresy liczone jako `(other)`, więc tabela
   rośnie o najwyżej kilkaset wierszy dziennie.
 - Endpoint ma te same zabezpieczenia co `/api/consent` (metoda, Origin, typ
-  treści, rozmiar, ścisły schemat) i zapisuje najwyżej 20 000 wierszy
-  dziennie, czyli jedną piątą darmowego limitu zapisów D1, żeby dla dowodów
-  zgody zawsze zostało miejsce.
+  treści, rozmiar, ścisły schemat).
+- **Dzienny budżet zapisów** (`worker/budget.ts`, tabela `write_budget`)
+  ogranicza ten licznik i dziennik agentów AI do 10 000 zliczeń dziennie
+  każdy. Jedno zliczenie to dwa zapisy, więc razem zużywają najwyżej 40%
+  ze 100 000 darmowych zapisów D1 i dla dowodów zgody zawsze zostaje miejsce.
+  Sprawdzenie budżetu czyta jeden wiersz, więc pozostaje tanie. To zamyka też
+  lukę w ADR-0007: każdy może wysyłać żądania, podając się za bota.
 - Liczniki są usuwane po 25 miesiącach, tak jak dziennik agentów AI.
 
 ## Rozważane alternatywy
@@ -64,7 +68,9 @@ Warunki ustalone przed projektem:
 - Rozszerzenia blokujące także `/api/events` obniżą obie liczby; rozbieżność
   pokaże wtedy tylko to, co GA4 traci sam.
 - Złośliwy skrypt może zawyżyć liczniki, ale nie doda wierszy spoza znanych
-  podstron i wartości ani nie wyczerpie zapisów bazy.
+  podstron i wartości ani nie wyczerpie zapisów bazy. Po wyczerpaniu budżetu
+  reszta dnia nie jest liczona, więc porównanie z GA4 musi pomijać takie dni
+  (widać je w tabeli `write_budget`).
 - Reguła WAF Rate Limiting powinna obejmować `/api/events` obok
   `/api/consent` (docs/operations.md).
 
@@ -74,6 +80,8 @@ Warunki ustalone przed projektem:
   licznika; inne originy, metody, treści i zbyt duże żądania nic nie zapisują;
   dowolny tekst i nieznane adresy nigdy nie trafiają do bazy; cron usuwa stare
   liczniki.
+- `worker/budget.test.ts`: budżet działa na SQLite, silniku D1: zliczenia
+  do dziennego limitu, potem żadne; osobny budżet dla licznika i dnia.
 - `tests/site-events-contract.test.ts`: tabela ma dokładnie pięć kolumn
   zbiorczych i żadnej, która mogłaby przechować identyfikator, IP albo czas.
 - `tests/consent.spec.ts`: żadnego żądania do `/api/events` przed zgodą ani
