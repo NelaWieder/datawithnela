@@ -42,7 +42,10 @@ const vendorName = new Map<string, string>(vendors.map((vendor) => [vendor.id, v
 const cell = 'border-b border-line px-3 py-2 align-top';
 const head = `${cell} text-left font-medium text-ink`;
 const tableWrapper = 'mt-6 overflow-x-auto';
-const definitionList = 'mt-3 grid gap-x-6 gap-y-3 sm:grid-cols-[12rem_1fr]';
+// minmax(0, 1fr) and wrap-anywhere let a long address in a cell wrap at 320 px
+// instead of widening the whole grid (WCAG 1.4.10 Reflow).
+const definitionList =
+  'mt-3 grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-3 wrap-anywhere sm:grid-cols-[12rem_minmax(0,1fr)]';
 ---
 
 <BaseLayout
