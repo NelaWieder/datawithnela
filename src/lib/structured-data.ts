@@ -20,10 +20,16 @@ export interface StructuredDataInput {
     name: string;
     jobTitle: string;
     email: string;
-    linkedin: string;
     image: URL;
     locality: string;
     languages: string[];
+    /** One sentence for AI answers and knowledge panels: who this is and what she does. */
+    description: string;
+    /** Skill areas from the CV's competencies, in the page's language. */
+    knowsAbout: string[];
+    /** Profiles elsewhere that belong to the same person (LinkedIn, GitHub). */
+    sameAs: string[];
+    alumniOf: string[];
   };
 }
 
@@ -50,9 +56,12 @@ export function structuredData(input: StructuredDataInput): Record<string, unkno
         name: person.name,
         url: site.href,
         jobTitle: person.jobTitle,
+        description: person.description,
         email: `mailto:${person.email}`,
         image: person.image.href,
-        sameAs: [person.linkedin],
+        sameAs: person.sameAs,
+        knowsAbout: person.knowsAbout,
+        alumniOf: person.alumniOf.map((name) => ({ '@type': 'EducationalOrganization', name })),
         address: {
           '@type': 'PostalAddress',
           addressLocality: person.locality,

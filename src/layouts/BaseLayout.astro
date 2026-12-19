@@ -5,7 +5,7 @@ import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import ConsentBanner from '../components/consent/ConsentBanner.astro';
-import { getEntry } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import { getImage } from 'astro:assets';
 import { usesConsent } from '../data/processing';
 import { structuredData } from '../lib/structured-data';
@@ -44,7 +44,16 @@ const jsonLd = structuredData({
     // "Product & Digital Analytics · pomiar privacy-first" → the role before the dot.
     jobTitle: profile.headline[lang].split(' · ')[0] ?? profile.headline[lang],
     email: profile.email,
-    linkedin: profile.linkedin,
+    description: profile.aboutShort[lang],
+    knowsAbout: profile.competencies.flatMap((competency) => competency.items[lang].split(', ')),
+    sameAs: [profile.linkedin, 'https://github.com/NelaWieder'],
+    alumniOf: [
+      ...new Set(
+        (await getCollection('education'))
+          .toSorted((a, b) => a.data.order - b.data.order)
+          .map((school) => school.data.institution[lang]),
+      ),
+    ],
     image: new URL(portrait.src, site),
     locality: 'Gdańsk',
     languages: profile.languages.map((language) => language.name.en),

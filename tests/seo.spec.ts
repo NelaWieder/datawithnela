@@ -60,6 +60,11 @@ for (const path of indexed) {
       'Person',
       path === '/pl/' || path === '/en/' ? 'ProfilePage' : 'WebPage',
     ]);
+    // The facts an AI answer or knowledge panel needs about the person.
+    const person = data['@graph'][1];
+    expect(person?.description).toEqual(expect.any(String));
+    expect(person?.knowsAbout).toEqual(expect.arrayContaining([expect.any(String)]));
+    expect(person?.sameAs).toContain('https://github.com/NelaWieder');
     const pageNode = data['@graph'][2];
     expect(pageNode?.url).toBe(canonical);
     // Every reference points to a node defined in the same graph.
