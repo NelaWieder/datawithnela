@@ -1,0 +1,15 @@
+# HTTP response headers for static files served by Cloudflare Workers Static Assets.
+# https://developers.cloudflare.com/workers/static-assets/headers/
+# Checked by tests/security-headers.test.ts.
+
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: accelerometer=(), browsing-topics=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
+  Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests
+
+# Build output with a content hash in the file name never changes, so browsers may keep it for a year.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
