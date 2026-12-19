@@ -39,7 +39,7 @@ const common = Object.entries(commonParameters as Record<string, ParameterSpec>)
 <BaseLayout
   lang={lang}
   route="lab"
-  title={`${lab.title[lang]} · Nela Wieder`}
+  title={`${lab.title[lang]}: ${t('lab.titleTopic')} · Nela Wieder`}
   description={lab.description[lang]}
 >
   <h1 class="pt-6 text-4xl font-semibold text-ink sm:text-5xl">{lab.title[lang]}</h1>
