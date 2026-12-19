@@ -100,8 +100,8 @@ export const consentCategories = [
     id: 'statistics',
     name: { pl: 'Statystyki', en: 'Statistics' },
     description: {
-      pl: 'Google Analytics 4 mierzy, które sekcje są czytane, bez reklam i profilowania. Google przetwarza dane w moim imieniu, a pliki cookie _ga są przechowywane 13 miesięcy.',
-      en: 'Google Analytics 4 measures which sections are read, with no advertising or profiling. Google processes the data on my behalf, and the _ga cookies are kept for 13 months.',
+      pl: 'Google Analytics 4 mierzy, które sekcje są czytane, bez reklam i profilowania. Google przetwarza dane w moim imieniu, a pliki cookie _ga i _ga_<ID> są przechowywane 13 miesięcy.',
+      en: 'Google Analytics 4 measures which sections are read, with no advertising or profiling. Google processes the data on my behalf, and the _ga and _ga_<ID> cookies are kept for 13 months.',
     },
   },
 ] as const satisfies readonly CategorySpec[];
