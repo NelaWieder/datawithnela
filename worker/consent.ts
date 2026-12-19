@@ -16,10 +16,12 @@ import type { D1Database } from './d1.ts';
 
 /**
  * Rows older than this are deleted by the daily cron job (CLAUDE.md, section 6).
- * A decision is valid for 12 months and GA4 keeps event data for 2 more, so the
- * proof outlives the last data collected under it (EDPB Guidelines 05/2020, 107).
+ * Three years covers the limitation period for damages claims and the time in
+ * which a complaint about a visit can realistically arise; German supervisory
+ * authorities recommend keeping proof for the limitation periods (DSK,
+ * Orientierungshilfe Werbung, 3.7). A record is pseudonymous and tiny.
  */
-export const RETENTION_MONTHS = 14;
+export const RETENTION_MONTHS = 36;
 
 /** Consent records are a few hundred bytes; anything larger is not ours. */
 const MAX_BODY_BYTES = 1024;
