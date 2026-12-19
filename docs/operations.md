@@ -82,6 +82,25 @@ stores the IP address.
 
 Check: send six quick requests from a terminal, the sixth gets HTTP 429.
 
+## Preview in a GitHub Codespace
+
+A private preview of the whole site, Worker and consent API included, without
+a local setup or a terminal. On GitHub: **Code › Codespaces › Create codespace
+on main** (or on a pull request's branch). `.devcontainer/devcontainer.json`
+installs dependencies, then `npm run preview:codespace` builds the site,
+applies the D1 migrations to a local database and starts `wrangler dev`. The
+browser opens the forwarded port 8787 when it is ready.
+
+- The forwarded address is private by default: only the signed-in owner can
+  open it.
+- Consent records stay in the Codespace (`.wrangler/state/`), never in the
+  production D1.
+- The CV PDFs are not built here; download them from the `site` artifact of
+  the latest CI run.
+- GitHub Free includes 120 core hours a month; a 2-core Codespace uses 2 per
+  hour. Stop it after testing (**Codespaces › Stop codespace**); it also
+  stops after 30 minutes without activity.
+
 ## Local development of the Worker
 
 ```sh
