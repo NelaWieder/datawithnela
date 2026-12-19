@@ -56,8 +56,8 @@ details. Deployment stays off until the last step of part 1.
 6. **Search Console:** the domain property is verified by a DNS TXT record
    (done on 2026-12-19). After publication, submit `sitemap-index.xml` under
    _Sitemaps_ and check _Pages_ for indexing errors a few days later.
-7. **Bing Webmaster Tools:** add the site by importing it from Search Console
-   (no separate verification), then submit `sitemap-index.xml`. Bing also feeds
+7. **Bing Webmaster Tools:** the site is added, imported from Search Console
+   (done on 2026-12-19). After publication, submit `sitemap-index.xml`. Bing also feeds
    Copilot and DuckDuckGo.
 8. **AI crawlers:** Cloudflare settings match `robots.txt`
    ([operations](operations.md#ai-crawler-access-adr-0010)).
