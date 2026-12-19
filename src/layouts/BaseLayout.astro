@@ -5,7 +5,10 @@ import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import ConsentBanner from '../components/consent/ConsentBanner.astro';
+import { getCollection, getEntry } from 'astro:content';
+import { getImage } from 'astro:assets';
 import { usesConsent } from '../data/processing';
+import { structuredData } from '../lib/structured-data';
 import { languages, routes, useTranslations, type Lang, type RouteKey } from '../i18n/ui';
 
 interface Props {
@@ -21,6 +24,41 @@ const t = useTranslations(lang);
 const site = Astro.site ?? new URL('https://datawithnela.com');
 const canonical = route ? new URL(routes[route][lang], site) : undefined;
 const pageDescription = description ?? t('meta.description');
+
+const profileEntry = await getEntry('profile', 'main');
+if (!profileEntry) throw new Error('src/content/profile.yaml must define the "main" entry.');
+const profile = profileEntry.data;
+const portrait = await getImage({ src: profile.portrait, width: 400, format: 'jpg' });
+
+// Link previews on LinkedIn, X and messengers (public/og/, `npm run og`).
+const ogImage = new URL(`/og/datawithnela-${lang}.png`, site);
+const jsonLd = structuredData({
+  lang,
+  site,
+  url: canonical,
+  title,
+  description: pageDescription,
+  isProfilePage: route === 'home',
+  person: {
+    name: profile.name,
+    // "Product & Digital Analytics · pomiar privacy-first" → the role before the dot.
+    jobTitle: profile.headline[lang].split(' · ')[0] ?? profile.headline[lang],
+    email: profile.email,
+    description: profile.aboutShort[lang],
+    knowsAbout: profile.competencies.flatMap((competency) => competency.items[lang].split(', ')),
+    sameAs: [profile.linkedin, 'https://github.com/NelaWieder'],
+    alumniOf: [
+      ...new Set(
+        (await getCollection('education'))
+          .toSorted((a, b) => a.data.order - b.data.order)
+          .map((school) => school.data.institution[lang]),
+      ),
+    ],
+    image: new URL(portrait.src, site),
+    locality: 'Gdańsk',
+    languages: profile.languages.map((language) => language.name.en),
+  },
+});
 ---
 
 <!doctype html>
@@ -46,6 +84,20 @@ const pageDescription = description ?? t('meta.description');
     <meta property="og:title" content={title} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:locale" content={lang === 'pl' ? 'pl_PL' : 'en_GB'} />
+    <meta property="og:locale:alternate" content={lang === 'pl' ? 'en_GB' : 'pl_PL'} />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${profile.name}: ${profile.tagline[lang]}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')}
+      />
+    )}
     <meta name="color-scheme" content="light dark" />
     <!-- Browser toolbar colour on phones: the page background of each theme. -->
     <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)" />
