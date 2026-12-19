@@ -2,7 +2,7 @@
 id: '0002'
 title: 'Consent Mode w trybie Basic na produkcji, Advanced tylko na stagingu'
 summary: 'Dopóki odwiedzający nie zgodzi się na statystyki, strona nie łączy się z Google. Tryb, który wysyła Google sygnały także bez zgody, testujemy wyłącznie na stronie testowej, na sztucznym ruchu.'
-status: proposed
+status: accepted
 date: 2026-12-15
 featured: true
 ---
@@ -51,10 +51,14 @@ tych progów, więc Advanced dawałby ryzyko bez korzyści.
 
 ## Jak to sprawdzamy
 
-Status „propozycja”: decyzja zostanie przyjęta razem z wdrożeniem zgody i
-GA4 (Release 2). Warunkiem przyjęcia są testy Playwright w CI:
+Decyzja przyjęta w Release 2 dla produkcji. Część o stagingu z trybem
+Advanced wejdzie razem z sGTM (Release 4). Testy Playwright w CI
+(`tests/consent.spec.ts`, `tests/privacy.spec.ts`):
 
-- przed zgodą i po odmowie: zero żądań do domen Google,
-- po zgodzie na Statystyki: GTM się ładuje, a pierwsze polecenie
-  `consent` w `dataLayer` ma `analytics_storage: granted` i wszystkie
-  sygnały reklamowe `denied`.
+- przed decyzją i po odmowie: zero żądań do domen Google, także po
+  ponownym wczytaniu strony,
+- po zgodzie na Statystyki: GTM się ładuje, a pierwsze polecenie `consent`
+  w `dataLayer` ma `analytics_storage: granted` i wszystkie sygnały
+  reklamowe `denied`,
+- po wycofaniu zgody: cookies GA4 znikają, a na kolejnej stronie GTM się
+  nie ładuje.

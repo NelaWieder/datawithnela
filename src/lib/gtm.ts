@@ -1,0 +1,85 @@
+/**
+ * Google Tag Manager in Consent Mode v2 Basic (ADR-0002): GTM is loaded only
+ * after consent to Statistics, and the first consent command it sees already
+ * carries the visitor's choice. Advertising signals are always denied.
+ */
+
+type DataLayerMessage = Record<string, unknown> | IArguments;
+
+declare global {
+  interface Window {
+    dataLayer?: DataLayerMessage[];
+  }
+}
+
+const GTM_ORIGIN = 'https://www.googletagmanager.com';
+const ADVERTISING_DENIED = {
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied',
+} as const;
+
+function dataLayer(): DataLayerMessage[] {
+  window.dataLayer ??= [];
+  return window.dataLayer;
+}
+
+/**
+ * The gtag() command format. GTM recognises consent commands only when they
+ * are pushed as an `arguments` object, not as an array.
+ */
+function gtag(
+  command: 'consent',
+  action: 'default' | 'update',
+  state: Record<string, string>,
+): void;
+function gtag(): void {
+  // eslint-disable-next-line prefer-rest-params -- GTM requires the arguments object itself.
+  dataLayer().push(arguments);
+}
+
+export function isGtmLoaded(): boolean {
+  return document.querySelector(`script[src^="${GTM_ORIGIN}/gtm.js"]`) !== null;
+}
+
+export function loadGtm(containerId: string): void {
+  if (isGtmLoaded()) return;
+  gtag('consent', 'default', { analytics_storage: 'granted', ...ADVERTISING_DENIED });
+  dataLayer().push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = `${GTM_ORIGIN}/gtm.js?id=${encodeURIComponent(containerId)}`;
+  document.head.append(script);
+}
+
+/** Tells tags already running on this page that consent changed. */
+export function updateGtmConsent(statistics: boolean): void {
+  if (!isGtmLoaded()) return;
+  gtag('consent', 'update', {
+    analytics_storage: statistics ? 'granted' : 'denied',
+    ...ADVERTISING_DENIED,
+  });
+  dataLayer().push({ event: 'consent_update', consent_statistics: statistics });
+}
+
+/** Pushes a message only when GTM runs, so nothing queues up without consent. */
+export function pushToDataLayer(message: Record<string, unknown>): void {
+  if (isGtmLoaded()) dataLayer().push(message);
+}
+
+/**
+ * Removes GA4's first-party cookies after consent is withdrawn. GA4 sets them
+ * on the registrable domain (.datawithnela.com), so both forms are cleared.
+ */
+export function deleteAnalyticsCookies(): void {
+  const names = document.cookie
+    .split(';')
+    .map((cookie) => cookie.split('=')[0]?.trim() ?? '')
+    .filter((name) => name === '_ga' || name.startsWith('_ga_'));
+  const domain = location.hostname.split('.').slice(-2).join('.');
+  for (const name of names) {
+    document.cookie = `${name}=; Max-Age=0; path=/`;
+    document.cookie = `${name}=; Max-Age=0; path=/; domain=.${domain}`;
+  }
+}

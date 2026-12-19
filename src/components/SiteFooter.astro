@@ -1,4 +1,5 @@
 ---
+import { usesConsent } from '../data/processing';
 import { routes, useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -17,6 +18,16 @@ const year = new Date().getFullYear();
     </p>
     <p class="flex shrink-0 gap-5">
       <a href={routes.privacy[lang]}>{t('footer.privacy')}</a>
+      {usesConsent && (
+        <button
+          type="button"
+          hidden
+          data-consent-open
+          class="cursor-pointer text-accent underline decoration-1 underline-offset-4 hover:decoration-2"
+        >
+          {t('footer.consent')}
+        </button>
+      )}
       <a href="https://github.com/NelaWieder/datawithnela">{t('footer.source')}</a>
     </p>
   </div>

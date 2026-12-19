@@ -1,0 +1,293 @@
+import { expect, test, type Page, type Request } from '@playwright/test';
+import { recordFields } from '../worker/consent';
+import {
+  commonParameters,
+  systemMessages,
+  trackingPlan,
+  type ParameterSpec,
+} from '../src/data/tracking-plan';
+
+/**
+ * The consent banner and what it allows (ADR-0002, ADR-0003). Google Tag
+ * Manager and /api/consent are replaced with stubs, so the tests check what
+ * the site asks for without contacting Google or needing the Worker.
+ */
+
+const GTM = 'https://www.googletagmanager.com/**';
+
+interface Stubs {
+  gtmRequests: string[];
+  googleRequests: string[];
+  consentBodies: Record<string, unknown>[];
+}
+
+async function stub(page: Page, apiStatus = 204): Promise<Stubs> {
+  const stubs: Stubs = { gtmRequests: [], googleRequests: [], consentBodies: [] };
+  page.on('request', (request: Request) => {
+    const { hostname } = new URL(request.url());
+    if (/google|doubleclick/.test(hostname)) stubs.googleRequests.push(request.url());
+  });
+  await page.route(GTM, async (route) => {
+    stubs.gtmRequests.push(route.request().url());
+    await route.fulfill({ contentType: 'text/javascript', body: '/* GTM stub */' });
+  });
+  await page.route('**/api/consent', async (route) => {
+    stubs.consentBodies.push(route.request().postDataJSON() as Record<string, unknown>);
+    await route.fulfill({ status: apiStatus });
+  });
+  return stubs;
+}
+
+const banner = (page: Page) => page.locator('[data-consent-banner]');
+
+async function storedConsent(page: Page): Promise<Record<string, unknown> | null> {
+  return page.evaluate(() => {
+    const raw = localStorage.getItem('consent');
+    return raw ? (JSON.parse(raw) as Record<string, unknown>) : null;
+  });
+}
+
+async function dataLayer(page: Page): Promise<unknown[]> {
+  return page.evaluate(() =>
+    // Consent commands are `arguments` objects; turn them into arrays to compare.
+    (window.dataLayer ?? []).map((item) =>
+      Object.prototype.toString.call(item) === '[object Arguments]'
+        ? Array.from(item as ArrayLike<unknown>)
+        : item,
+    ),
+  );
+}
+
+test('the banner asks first and offers accept and reject with equal weight', async ({ page }) => {
+  const stubs = await stub(page);
+  await page.goto('/pl/', { waitUntil: 'networkidle' });
+
+  await expect(banner(page)).toBeVisible();
+  const accept = banner(page).locator('[data-consent-choice="accept"]');
+  const reject = banner(page).locator('[data-consent-choice="reject"]');
+  expect(await accept.getAttribute('class')).toBe(await reject.getAttribute('class'));
+  expect(stubs.googleRequests).toEqual([]);
+});
+
+test('rejecting stores only the decision and never contacts Google', async ({ page }) => {
+  const stubs = await stub(page);
+  await page.goto('/en/');
+  await banner(page).locator('[data-consent-choice="reject"]').click();
+
+  await expect(banner(page)).toBeHidden();
+  await expect.poll(() => stubs.consentBodies.length).toBe(1);
+  const [record] = stubs.consentBodies;
+  expect(Object.keys(record ?? {}).sort()).toEqual([...recordFields].sort());
+  expect(record).toMatchObject({
+    statistics: 'denied',
+    recordings: 'denied',
+    lang: 'en',
+    action: 'first_choice',
+    method: 'reject_all',
+  });
+  expect(record?.site_version).toMatch(/^[0-9a-f]{7,40}$/);
+
+  const keys = await page.evaluate(() => Object.keys(localStorage));
+  expect(keys).toEqual(['consent']);
+
+  await page.reload({ waitUntil: 'networkidle' });
+  await expect(banner(page)).toBeHidden();
+  expect(stubs.gtmRequests).toEqual([]);
+  expect(stubs.googleRequests).toEqual([]);
+});
+
+test('accepting loads GTM with statistics granted and advertising denied', async ({ page }) => {
+  const stubs = await stub(page);
+  await page.goto('/pl/');
+  await banner(page).locator('[data-consent-choice="accept"]').click();
+
+  await expect.poll(() => stubs.gtmRequests.length).toBe(1);
+  expect(stubs.gtmRequests[0]).toMatch(/gtm\.js\?id=GTM-/);
+
+  const layer = await dataLayer(page);
+  const firstConsent = layer.find((item) => Array.isArray(item) && item[0] === 'consent');
+  expect(firstConsent).toEqual([
+    'consent',
+    'default',
+    {
+      analytics_storage: 'granted',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+    },
+  ]);
+  expect(stubs.consentBodies[0]).toMatchObject({
+    statistics: 'granted',
+    action: 'first_choice',
+    method: 'accept_all',
+  });
+
+  // The next page loads GTM straight away, without asking again.
+  await page.goto('/pl/lab/');
+  await expect(banner(page)).toBeHidden();
+  await expect.poll(() => stubs.gtmRequests.length).toBe(2);
+});
+
+test('every dataLayer event follows the tracking plan', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await stub(page);
+  await page.goto('/en/');
+  await banner(page).locator('[data-consent-choice="accept"]').click();
+
+  await page.locator('[data-theme-toggle]').click();
+  await page.locator('details[data-track-content] summary').first().click();
+  await page.locator('[data-copy-email]').click();
+  await page.locator('[data-gallery-item]').first().click();
+  await page.locator('[data-gallery-close]').click();
+
+  const events = (await dataLayer(page)).filter(
+    (item): item is Record<string, unknown> =>
+      typeof item === 'object' && item !== null && !Array.isArray(item) && 'event' in item,
+  );
+  const sent = new Set(events.map((item) => item.event));
+  for (const name of Object.keys(trackingPlan)) {
+    expect(sent, `${name} was not sent`).toContain(name);
+  }
+
+  for (const message of events) {
+    const name = String(message.event);
+    if (name.startsWith('gtm.') || (systemMessages as readonly string[]).includes(name)) continue;
+    const spec = (trackingPlan as Record<string, { parameters: Record<string, ParameterSpec> }>)[
+      name
+    ];
+    expect(spec, `event "${name}" is not in src/data/tracking-plan.ts`).toBeDefined();
+    const allowed: Record<string, ParameterSpec> = { ...spec?.parameters, ...commonParameters };
+    for (const [key, value] of Object.entries(message)) {
+      if (key === 'event' || key === 'gtm.uniqueEventId') continue;
+      const parameter = allowed[key];
+      expect(parameter, `"${name}" sends "${key}", which is not in the plan`).toBeDefined();
+      if (parameter?.values) expect(parameter.values).toContain(value);
+    }
+  }
+});
+
+test('if the API fails, the choice still applies and is retried once', async ({ page }) => {
+  const stubs = await stub(page, 503);
+  await page.goto('/en/');
+  await banner(page).locator('[data-consent-choice="accept"]').click();
+
+  await expect(banner(page)).toBeHidden();
+  await expect.poll(() => stubs.gtmRequests.length).toBe(1);
+  await expect.poll(async () => (await storedConsent(page))?.sync).toBe('pending');
+
+  // Next page view: one retry, which fails again.
+  await page.goto('/en/lab/', { waitUntil: 'networkidle' });
+  await expect.poll(async () => (await storedConsent(page))?.sync).toBe('failed');
+  expect(stubs.consentBodies).toHaveLength(2);
+
+  // No further retries after that.
+  await page.goto('/en/', { waitUntil: 'networkidle' });
+  expect(stubs.consentBodies).toHaveLength(2);
+});
+
+test('a pending record is sent on the next page view', async ({ page }) => {
+  let status = 503;
+  const bodies: unknown[] = [];
+  await page.route(GTM, (route) => route.fulfill({ contentType: 'text/javascript', body: '' }));
+  await page.route('**/api/consent', async (route) => {
+    bodies.push(route.request().postDataJSON());
+    await route.fulfill({ status });
+  });
+
+  await page.goto('/pl/');
+  await banner(page).locator('[data-consent-choice="reject"]').click();
+  await expect.poll(async () => (await storedConsent(page))?.sync).toBe('pending');
+
+  status = 204;
+  await page.goto('/pl/lab/');
+  await expect.poll(async () => (await storedConsent(page))?.sync).toBe('sent');
+  expect(bodies[1]).toEqual(bodies[0]);
+});
+
+test('withdrawing in the footer removes GA cookies and stops GTM', async ({ page, context }) => {
+  const stubs = await stub(page);
+  await page.goto('/en/');
+  await banner(page).locator('[data-consent-choice="accept"]').click();
+  await expect.poll(() => stubs.gtmRequests.length).toBe(1);
+  // GA4 itself is stubbed, so set the cookies it would create.
+  await page.evaluate(() => {
+    document.cookie = '_ga=GA1.1.123.456; path=/';
+    document.cookie = '_ga_TEST123=GS1.1.789; path=/';
+  });
+
+  await page.locator('[data-consent-open]').click();
+  await expect(banner(page)).toBeVisible();
+  await expect(banner(page).locator('[data-consent-id]')).toHaveText(
+    String((await storedConsent(page))?.consentId),
+  );
+  const statistics = banner(page).locator('input[name="statistics"]');
+  await expect(statistics).toBeChecked();
+  await statistics.uncheck();
+  await banner(page).locator('[data-consent-choice="save"]').click();
+
+  await expect(banner(page)).toBeHidden();
+  await expect(page.locator('[data-consent-open]')).toBeFocused();
+  expect(await context.cookies()).toEqual([]);
+  await expect.poll(() => stubs.consentBodies.length).toBe(2);
+  expect(stubs.consentBodies[1]).toMatchObject({
+    statistics: 'denied',
+    action: 'withdraw',
+    method: 'save_settings',
+  });
+  expect(stubs.consentBodies[1]?.consent_id).toBe(stubs.consentBodies[0]?.consent_id);
+
+  await page.reload({ waitUntil: 'networkidle' });
+  expect(stubs.gtmRequests).toHaveLength(1);
+});
+
+test('a new major policy version asks again and loads nothing until then', async ({ page }) => {
+  const stubs = await stub(page);
+  await page.goto('/en/');
+  const current = (await banner(page).getAttribute('data-policy-version')) ?? '1.0';
+  const previousMajor = `${String(Number(current.split('.')[0]) - 1)}.0`;
+  await page.evaluate((policyVersion) => {
+    localStorage.setItem(
+      'consent',
+      JSON.stringify({
+        consentId: '3f0c8e9a-6b1d-4c2e-9a7f-1b2c3d4e5f60',
+        decidedAt: new Date().toISOString(),
+        policyVersion,
+        bannerHash: '0123456789abcdef',
+        statistics: true,
+        lang: 'en',
+        action: 'first_choice',
+        sync: 'sent',
+      }),
+    );
+  }, previousMajor);
+  await page.reload({ waitUntil: 'networkidle' });
+
+  await expect(banner(page)).toBeVisible();
+  expect(stubs.gtmRequests).toEqual([]);
+});
+
+test('a decision older than 12 months asks again', async ({ page }) => {
+  const stubs = await stub(page);
+  await page.goto('/en/');
+  const version = await banner(page).getAttribute('data-policy-version');
+  await page.evaluate((policyVersion) => {
+    const decidedAt = new Date(Date.now() - 366 * 24 * 60 * 60 * 1000).toISOString();
+    localStorage.setItem(
+      'consent',
+      JSON.stringify({
+        consentId: '3f0c8e9a-6b1d-4c2e-9a7f-1b2c3d4e5f60',
+        decidedAt,
+        policyVersion,
+        bannerHash: '0123456789abcdef',
+        statistics: true,
+        lang: 'en',
+        action: 'first_choice',
+        sync: 'sent',
+      }),
+    );
+  }, version);
+  await page.reload({ waitUntil: 'networkidle' });
+
+  await expect(banner(page)).toBeVisible();
+  expect(stubs.gtmRequests).toEqual([]);
+});

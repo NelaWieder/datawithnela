@@ -1,0 +1,233 @@
+---
+import {
+  CONSENT_MAX_AGE_DAYS,
+  bannerTexts,
+  consentCategories,
+  policy,
+} from '../../data/consent-config';
+import { tags } from '../../data/tags';
+import { bannerHash } from '../../lib/banner-hash';
+import { siteVersion } from '../../lib/build-info';
+import { routes, useTranslations, type Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const text = (key: keyof typeof bannerTexts) => bannerTexts[key][lang];
+const storageTable = `${routes.privacy[lang]}#storage`;
+
+// Accept and reject look the same on purpose: neither choice is nudged (EDPB 03/2022).
+const button =
+  'cursor-pointer rounded-full border border-accent px-4 py-2 text-sm font-medium text-accent hover:bg-accent hover:text-paper';
+---
+
+<!--
+  Non-blocking consent card (CLAUDE.md, section 6). It is hidden until the
+  script finds no valid decision, so without JavaScript nothing analytical
+  ever loads and the card never shows.
+-->
+<section
+  hidden
+  data-consent-banner
+  data-policy-version={policy.version}
+  data-banner-hash={bannerHash()}
+  data-site-version={siteVersion()}
+  data-gtm-id={tags.gtmContainerId}
+  data-max-age-days={CONSENT_MAX_AGE_DAYS}
+  aria-labelledby="consent-title"
+  class="fixed inset-x-3 bottom-3 z-40 max-h-[85vh] overflow-y-auto rounded-xl border border-line bg-surface p-5 text-sm shadow-xl sm:right-5 sm:bottom-5 sm:left-auto sm:max-w-md print:hidden"
+>
+  <h2 id="consent-title" tabindex="-1" class="text-lg font-semibold text-ink">
+    {text('title')}
+  </h2>
+
+  <div data-consent-layer="summary">
+    <p class="mt-2">{text('body')}</p>
+    <p class="mt-2 text-muted">{text('withdraw')}</p>
+  </div>
+
+  <form data-consent-layer="settings" hidden class="mt-3">
+    <fieldset class="space-y-3">
+      <legend class="sr-only">{text('settings')}</legend>
+      {consentCategories.map((category) => (
+        <label class="flex items-start gap-3">
+          <input
+            type="checkbox"
+            name={category.id}
+            class="mt-1 size-4 accent-accent"
+            checked={category.id === 'necessary'}
+            disabled={category.id === 'necessary'}
+          />
+          <span>
+            <span class="block font-medium text-ink">{category.name[lang]}</span>
+            <span class="block text-muted">{category.description[lang]}</span>
+          </span>
+        </label>
+      ))}
+    </fieldset>
+    <p class="mt-3">
+      <a href={storageTable}>{text('details')}</a>
+    </p>
+    <dl
+      data-consent-receipt
+      hidden
+      class="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-muted"
+    >
+      <dt>{t('consent.id')}</dt>
+      <dd>
+        <code data-consent-id class="break-all"></code>
+      </dd>
+      <dt>{t('consent.decided')}</dt>
+      <dd data-consent-decided></dd>
+      <dt>{t('consent.sync')}</dt>
+      <dd
+        data-consent-sync
+        data-label-sent={t('consent.sync.sent')}
+        data-label-pending={t('consent.sync.pending')}
+        data-label-failed={t('consent.sync.failed')}
+      ></dd>
+    </dl>
+  </form>
+
+  <div class="mt-4 flex flex-wrap gap-2">
+    <button type="button" class={button} data-consent-choice="accept">
+      {text('acceptAll')}
+    </button>
+    <button type="button" class={button} data-consent-choice="reject">
+      {text('rejectAll')}
+    </button>
+    <button type="button" class={button} data-consent-choice="settings">
+      {text('settings')}
+    </button>
+    <button type="button" class={button} data-consent-choice="save" hidden>
+      {text('save')}
+    </button>
+  </div>
+</section>
+
+<script>
+  import {
+    decide,
+    isCurrent,
+    readConsent,
+    retryPending,
+    type StoredConsent,
+  } from '../../lib/consent';
+  import { deleteAnalyticsCookies, isGtmLoaded, loadGtm, updateGtmConsent } from '../../lib/gtm';
+
+  const banner = document.querySelector<HTMLElement>('[data-consent-banner]');
+  if (banner) setUp(banner);
+
+  function setUp(banner: HTMLElement): void {
+    const { policyVersion, bannerHash, siteVersion, gtmId, maxAgeDays } = banner.dataset;
+    if (!policyVersion || !bannerHash || !siteVersion || !gtmId) return;
+    const context = {
+      policyVersion,
+      bannerHash,
+      siteVersion,
+      lang: document.documentElement.lang === 'pl' ? ('pl' as const) : ('en' as const),
+      maxAgeDays: Number(maxAgeDays),
+    };
+
+    const summary = banner.querySelector<HTMLElement>('[data-consent-layer="summary"]');
+    const settings = banner.querySelector<HTMLFormElement>('[data-consent-layer="settings"]');
+    const title = banner.querySelector<HTMLElement>('#consent-title');
+    const choice = (name: string) =>
+      banner.querySelector<HTMLButtonElement>(`[data-consent-choice="${name}"]`);
+    const statisticsSwitch = settings?.querySelector<HTMLInputElement>('input[name="statistics"]');
+    let returnFocusTo: HTMLElement | null = null;
+
+    function apply(consent: StoredConsent): void {
+      if (consent.statistics && !isGtmLoaded()) {
+        loadGtm(gtmId ?? '');
+        return;
+      }
+      // GTM already runs on this page: tell its tags about the change.
+      updateGtmConsent(consent.statistics);
+      if (!consent.statistics) deleteAnalyticsCookies();
+    }
+
+    function showReceipt(consent: StoredConsent | null): void {
+      const receipt = banner.querySelector<HTMLElement>('[data-consent-receipt]');
+      if (!receipt || !consent) return;
+      const sync = receipt.querySelector<HTMLElement>('[data-consent-sync]');
+      const id = receipt.querySelector('[data-consent-id]');
+      const decided = receipt.querySelector('[data-consent-decided]');
+      if (id) id.textContent = consent.consentId;
+      if (decided) decided.textContent = new Date(consent.decidedAt).toLocaleString(context.lang);
+      if (sync)
+        sync.textContent =
+          sync.dataset[`label${consent.sync.replace(/^./, (c) => c.toUpperCase())}`] ?? '';
+      receipt.hidden = false;
+    }
+
+    function open(layer: 'summary' | 'settings'): void {
+      const stored = readConsent();
+      if (summary) summary.hidden = layer !== 'summary';
+      if (settings) settings.hidden = layer !== 'settings';
+      const save = choice('save');
+      const settingsButton = choice('settings');
+      if (save) save.hidden = layer !== 'settings';
+      if (settingsButton) settingsButton.hidden = layer === 'settings';
+      if (layer === 'settings') {
+        if (statisticsSwitch) statisticsSwitch.checked = stored?.statistics ?? false;
+        showReceipt(stored);
+      }
+      banner.hidden = false;
+    }
+
+    function close(): void {
+      banner.hidden = true;
+      returnFocusTo?.focus();
+      returnFocusTo = null;
+    }
+
+    function choose(statistics: boolean, method: StoredConsent['method']): void {
+      const { consent, synced } = decide(statistics, method, context);
+      apply(consent);
+      close();
+      void synced.then(showReceipt);
+    }
+
+    choice('accept')?.addEventListener('click', () => {
+      choose(true, 'accept_all');
+    });
+    choice('reject')?.addEventListener('click', () => {
+      choose(false, 'reject_all');
+    });
+    choice('save')?.addEventListener('click', () => {
+      choose(statisticsSwitch?.checked ?? false, 'save_settings');
+    });
+    choice('settings')?.addEventListener('click', () => {
+      open('settings');
+      title?.focus();
+    });
+
+    // The footer link reopens the settings, so withdrawing is as easy as consenting.
+    for (const link of document.querySelectorAll<HTMLButtonElement>('[data-consent-open]')) {
+      link.hidden = false;
+      link.addEventListener('click', () => {
+        returnFocusTo = link;
+        open('settings');
+        title?.focus();
+      });
+    }
+
+    banner.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && returnFocusTo) close();
+    });
+
+    const stored = readConsent();
+    if (stored && isCurrent(stored, context)) {
+      apply(stored);
+      void retryPending();
+    } else {
+      // No decision, an expired one or a new major policy version: nothing
+      // analytical runs until the visitor decides again.
+      open('summary');
+    }
+  }
+</script>

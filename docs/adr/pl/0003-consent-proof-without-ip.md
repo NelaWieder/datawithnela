@@ -2,7 +2,7 @@
 id: '0003'
 title: 'Dowód zgody bez IP i user-agenta'
 summary: 'Każdą decyzję o zgodzie zapisujemy, żeby móc ją wykazać, ale bez adresu IP i danych przeglądarki. Gdy zapis się nie uda, strona i tak działa, a wybór odwiedzającego obowiązuje od razu.'
-status: proposed
+status: accepted
 date: 2026-12-15
 featured: true
 ---
@@ -23,14 +23,26 @@ północy UTC. Awaria albo limit nie mogą zablokować strony.
 
 ## Decyzja
 
-- Każda decyzja, także odmowa, to jeden wiersz w D1: losowy `consent_id`
-  (UUID), czas decyzji w UTC, wersja polityki, skrót treści banera, stan
-  każdej kategorii, język i rodzaj akcji (pierwszy wybór, zmiana,
-  wycofanie).
+- Każda decyzja, także odmowa, to jeden wiersz w D1. Odpowiada na pytania
+  z wytycznych EDPB 05/2020 (pkt 108) i listy kontrolnej ICO:
+  - kto: losowy `consent_id` (UUID),
+  - kiedy: czas decyzji według zegara przeglądarki i czas zapisu według
+    zegara serwera, oba w UTC,
+  - co osoba zobaczyła: wersja polityki i skrót treści banera, a dokładny
+    tekst dla każdego skrótu jest zachowany w `docs/consent-banners/`,
+  - jak: użyty przycisk (akceptuj wszystkie, odrzuć wszystkie, zapisz
+    ustawienia) i commit Gita, z którego zbudowano stronę, czyli publiczny
+    kod banera ze znacznikiem czasu (forma dowodu zalecana przez CNIL),
+  - co wybrała: stan każdej kategorii, język i rodzaj akcji (pierwszy
+    wybór, zmiana, wycofanie).
+- Samo wskazanie na poprawną konfigurację strony nie wystarcza jako dowód
+  (EDPB, pkt 108), dlatego zapisujemy wersję tekstu i kodu.
 - **Bez IP, user-agenta i fingerprintu.** `consent_id` jest danymi
   pseudonimowymi: odwiedzający widzi go w ustawieniach prywatności i może
   się na niego powołać.
-- Retencja 13 miesięcy, potem wiersze usuwa zadanie cron.
+- Retencja 14 miesięcy: zgoda obowiązuje 12 miesięcy, a GA4 trzyma dane
+  zdarzeń jeszcze 2 miesiące. Dowód ma trwać tak długo jak przetwarzanie
+  oparte na zgodzie (EDPB 05/2020, pkt 107). Potem wiersze usuwa zadanie cron.
 - **Fail-open dla odwiedzającego:** gdy `/api/consent` nie odpowie, wybór
   zapisuje się lokalnie i od razu działa. Odmowa działa zawsze, niezależnie
   od API. Wpis dostaje znacznik „oczekuje” i jedną ponowną próbę przy
@@ -60,11 +72,14 @@ północy UTC. Awaria albo limit nie mogą zablokować strony.
 
 ## Jak to sprawdzamy
 
-Status „propozycja”: decyzja zostanie przyjęta razem z wdrożeniem zgody
-(Release 2). Warunkiem przyjęcia są testy w CI:
+Decyzja przyjęta w Release 2. Testy w CI:
 
-- test kontraktu: wiersz w D1 zawiera tylko pola z listy, bez IP i
-  user-agenta,
-- test fail-open: przy błędzie `/api/consent` baner się zamyka, a wybór
-  działa od razu,
-- test walidacji: nieznane pola i błędne wartości są odrzucane.
+- test kontraktu (`tests/consent-contract.test.ts`): kolumny tabeli w D1
+  są dokładnie polami, które przyjmuje API, i żadna nie może przechowywać
+  IP, user-agenta ani odcisku przeglądarki,
+- testy API (`worker/consent.test.ts`): nieznane pola, błędne wartości,
+  obcy `Origin` i daty spoza okresu przechowywania są odrzucane, a
+  zapisane wartości nie zawierają IP ani user-agenta z nagłówków żądania,
+- testy fail-open (`tests/consent.spec.ts`): przy błędzie `/api/consent`
+  baner się zamyka, wybór działa od razu, a wpis jest ponawiany dokładnie
+  raz przy kolejnej odsłonie.

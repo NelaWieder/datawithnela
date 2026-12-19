@@ -1,5 +1,5 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
-import { deviceStorage, vendors } from '../src/data/vendors';
+import { deviceStorage, matchesStorageKey, vendors } from '../src/data/vendors';
 
 /**
  * R1 promise (CLAUDE.md, section 12): the site writes nothing to the visitor's
@@ -66,13 +66,16 @@ test('everything stored on the device is documented in the privacy policy', asyn
   page,
   context,
 }) => {
-  const documented = deviceStorage.map((item) => `${item.type}:${item.key}`);
-
   for (const path of pages) {
     await page.goto(path);
     await page.locator('[data-theme-toggle]').click();
     for (const item of await storedItems(page, context)) {
-      expect(documented, `${item} on ${path} is missing from src/data/vendors.ts`).toContain(item);
+      const [type, ...rest] = item.split(':');
+      const key = rest.join(':');
+      const documented = deviceStorage.some(
+        (entry) => entry.type === type && matchesStorageKey(entry, key),
+      );
+      expect(documented, `${item} on ${path} is missing from src/data/vendors.ts`).toBe(true);
     }
   }
 });
