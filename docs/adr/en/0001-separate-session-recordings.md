@@ -2,7 +2,7 @@
 id: '0001'
 title: 'Session recordings separated from statistics'
 summary: 'Consenting to statistics is not consenting to having your visit recorded. Session recordings therefore have their own consent, and without it their script is never loaded.'
-status: proposed
+status: accepted
 date: 2026-12-15
 featured: true
 ---
@@ -62,8 +62,14 @@ separate consent harder:
 
 ## How we verify it
 
-Status "proposed": the decision will be accepted together with the Clarity
-implementation (Release 3). Acceptance requires a Playwright test in CI:
+**Update (19 December 2026):** accepted. The recording tool is Mouseflow
+instead of Clarity (ADR-0006). Mouseflow does not read Google Consent Mode
+signals, so the trap described above does not apply to it, but the rule stays
+the same: a separate consent and a hard block on the script. The tests in
+`tests/consent.spec.ts` check it for Mouseflow ("Clarity" below now means the
+recording tool).
+
+The original acceptance condition, a Playwright test in CI:
 
 - consent to Statistics only: no requests to Clarity domains,
 - everything declined: no requests to Clarity or Google domains,

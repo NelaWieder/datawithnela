@@ -4,8 +4,8 @@ type Localized = Record<Lang, string>;
 
 /**
  * Consent categories (CLAUDE.md, section 6). "preferences" keeps a theme the
- * visitor chose across visits (ADR-0008). "recordings" is reserved for session
- * recordings (ADR-0001) and unused until a tool for them is chosen.
+ * visitor chose across visits (ADR-0008). "recordings" covers session
+ * recordings and heatmaps (ADR-0001, ADR-0006).
  */
 export type ConsentCategory = 'necessary' | 'preferences' | 'statistics' | 'recordings';
 
@@ -129,6 +129,26 @@ export const vendors = [
       'region1.analytics.google.com',
     ],
   },
+  {
+    id: 'mouseflow',
+    name: 'Mouseflow ApS',
+    seat: { pl: 'Dania', en: 'Denmark' },
+    role: 'processor',
+    service: {
+      pl: 'Mouseflow: nagrania sesji i mapy ciepła, tylko po Twojej osobnej zgodzie na nagrania. Mouseflow działa na podstawie umowy powierzenia jako podmiot przetwarzający.',
+      en: 'Mouseflow: session recordings and heatmaps, only after your separate consent to recordings. Mouseflow acts as a processor under a data processing agreement.',
+    },
+    data: {
+      pl: 'Ruchy myszy, kliknięcia, przewijanie i odwiedzone podstrony, ogólne dane o urządzeniu i przeglądarce oraz przybliżona lokalizacja (kraj, region). Tekst wpisywany w pola nie jest zapisywany. Adres IP służy do ustalenia lokalizacji i nie jest zapisywany w całości.',
+      en: 'Mouse movements, clicks, scrolling and the pages visited, general device and browser information and approximate location (country, region). Text typed into fields is not captured. The IP address is used to derive the location and is not stored in full.',
+    },
+    transfers: {
+      pl: 'Dane klientów z UE są przechowywane w UE (Google Cloud w Belgii). Wsparcie techniczne zapewnia też spółka zależna w USA. Zabezpieczenia: EU-US Data Privacy Framework i standardowe klauzule umowne.',
+      en: 'Data of EU customers is stored in the EU (Google Cloud in Belgium). Technical support is also provided by an affiliate in the USA. Safeguards: the EU-US Data Privacy Framework and standard contractual clauses.',
+    },
+    privacyUrl: 'https://mouseflow.com/legal/visitor/privacy-policy/',
+    domains: ['cdn.mouseflow.com', 'o2.mouseflow.com'],
+  },
 ] as const satisfies readonly Vendor[];
 
 export type VendorId = (typeof vendors)[number]['id'];
@@ -239,6 +259,36 @@ export const deviceStorage: readonly DeviceStorage[] = [
       en: 'Only after you consent to Statistics. Deleted when you withdraw consent.',
     },
     retention: { pl: '13 miesięcy.', en: '13 months.' },
+  },
+  {
+    key: 'mf_*',
+    type: 'cookie',
+    vendor: 'mouseflow',
+    category: 'recordings',
+    purpose: {
+      pl: 'Mouseflow: identyfikator bieżącego nagrania, który łączy odsłony jednej wizyty.',
+      en: 'Mouseflow: an identifier of the current recording that links the pages of one visit.',
+    },
+    trigger: {
+      pl: 'Tylko po zgodzie na nagrania sesji. Usuwane, gdy wycofasz zgodę.',
+      en: 'Only after you consent to session recordings. Deleted when you withdraw consent.',
+    },
+    retention: { pl: 'Do końca wizyty.', en: 'Until the end of the visit.' },
+  },
+  {
+    key: 'mf_user',
+    type: 'cookie',
+    vendor: 'mouseflow',
+    category: 'recordings',
+    purpose: {
+      pl: 'Mouseflow: znacznik tak lub nie, czy to Twoja kolejna wizyta.',
+      en: 'Mouseflow: a yes-or-no flag showing whether this is a repeat visit.',
+    },
+    trigger: {
+      pl: 'Tylko po zgodzie na nagrania sesji. Usuwane, gdy wycofasz zgodę.',
+      en: 'Only after you consent to session recordings. Deleted when you withdraw consent.',
+    },
+    retention: { pl: '90 dni.', en: '90 days.' },
   },
 ];
 

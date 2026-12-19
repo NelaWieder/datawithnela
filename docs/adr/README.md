@@ -13,7 +13,7 @@ exists in only one language.
 | ID                                             | Title                                                               | Status   |
 | :--------------------------------------------- | :------------------------------------------------------------------ | :------- |
 | [0000](en/0000-licensing.md)                   | Separate licences for code and personal content                     | Accepted |
-| [0001](en/0001-separate-session-recordings.md) | Session recordings separated from statistics                        | Proposed |
+| [0001](en/0001-separate-session-recordings.md) | Session recordings separated from statistics                        | Accepted |
 | [0002](en/0002-consent-mode-basic.md)          | Consent Mode Basic in production, Advanced on staging only          | Accepted |
 | [0003](en/0003-consent-proof-without-ip.md)    | Proof of consent without IP address or user agent                   | Accepted |
 | [0004](en/0004-launch-without-analytics.md)    | The site launched without analytics; measurement is added in layers | Accepted |

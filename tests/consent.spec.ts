@@ -14,19 +14,34 @@ import {
  */
 
 const GTM = 'https://www.googletagmanager.com/**';
+const MOUSEFLOW = 'https://cdn.mouseflow.com/**';
 
 interface Stubs {
   gtmRequests: string[];
   googleRequests: string[];
+  mouseflowRequests: string[];
   consentBodies: Record<string, unknown>[];
 }
 
 async function stub(page: Page, apiStatus = 204): Promise<Stubs> {
-  const stubs: Stubs = { gtmRequests: [], googleRequests: [], consentBodies: [] };
+  const stubs: Stubs = {
+    gtmRequests: [],
+    googleRequests: [],
+    mouseflowRequests: [],
+    consentBodies: [],
+  };
   page.on('request', (request: Request) => {
     const { hostname } = new URL(request.url());
     if (/google|doubleclick/.test(hostname)) stubs.googleRequests.push(request.url());
+    if (hostname.endsWith('mouseflow.com')) stubs.mouseflowRequests.push(request.url());
   });
+  // Stands in for the Mouseflow script: sets the cookies the real one would.
+  await page.route(MOUSEFLOW, (route) =>
+    route.fulfill({
+      contentType: 'text/javascript',
+      body: 'document.cookie = "mf_user=1; path=/"; document.cookie = "mf_test=abc; path=/";',
+    }),
+  );
   await page.route(GTM, async (route) => {
     stubs.gtmRequests.push(route.request().url());
     await route.fulfill({ contentType: 'text/javascript', body: '/* GTM stub */' });
@@ -120,6 +135,7 @@ test('accepting loads GTM with statistics granted and advertising denied', async
   expect(stubs.consentBodies[0]).toMatchObject({
     preferences: 'granted',
     statistics: 'granted',
+    recordings: 'granted',
     action: 'first_choice',
     method: 'accept_all',
   });
@@ -229,7 +245,11 @@ test('withdrawing in the footer removes GA cookies and stops GTM', async ({ page
 
   await expect(banner(page)).toBeHidden();
   await expect(page.locator('[data-consent-open]')).toBeFocused();
-  expect(await context.cookies()).toEqual([]);
+  // Recordings stay granted, so only Mouseflow's cookies remain.
+  expect((await context.cookies()).map((cookie) => cookie.name).sort()).toEqual([
+    'mf_test',
+    'mf_user',
+  ]);
   await expect.poll(() => stubs.consentBodies.length).toBe(2);
   expect(stubs.consentBodies[1]).toMatchObject({
     statistics: 'denied',
@@ -257,8 +277,11 @@ test('a new major policy version asks again and loads nothing until then', async
         bannerHash: '0123456789abcdef',
         preferences: false,
         statistics: true,
+        recordings: true,
         lang: 'en',
         action: 'first_choice',
+        method: 'accept_all',
+        siteVersion: '0000000',
         sync: 'sent',
       }),
     );
@@ -267,6 +290,7 @@ test('a new major policy version asks again and loads nothing until then', async
 
   await expect(banner(page)).toBeVisible();
   expect(stubs.gtmRequests).toEqual([]);
+  expect(stubs.mouseflowRequests).toEqual([]);
 });
 
 test('a decision older than 6 months asks again', async ({ page }) => {
@@ -284,8 +308,11 @@ test('a decision older than 6 months asks again', async ({ page }) => {
         bannerHash: '0123456789abcdef',
         preferences: false,
         statistics: true,
+        recordings: true,
         lang: 'en',
         action: 'first_choice',
+        method: 'accept_all',
+        siteVersion: '0000000',
         sync: 'sent',
       }),
     );
@@ -294,6 +321,50 @@ test('a decision older than 6 months asks again', async ({ page }) => {
 
   await expect(banner(page)).toBeVisible();
   expect(stubs.gtmRequests).toEqual([]);
+  expect(stubs.mouseflowRequests).toEqual([]);
+});
+
+test('consent to Statistics alone never loads Mouseflow', async ({ page }) => {
+  const stubs = await stub(page);
+  await page.goto('/pl/');
+  await banner(page).locator('[data-consent-choice="settings"]').click();
+  await banner(page).locator('input[name="statistics"]').check();
+  await banner(page).locator('[data-consent-choice="save"]').click();
+
+  await expect.poll(() => stubs.gtmRequests.length).toBe(1);
+  await page.goto('/pl/lab/', { waitUntil: 'networkidle' });
+  expect(stubs.mouseflowRequests).toEqual([]);
+  expect(stubs.consentBodies[0]).toMatchObject({ statistics: 'granted', recordings: 'denied' });
+});
+
+test('consent to recordings loads Mouseflow and withdrawing it stops it', async ({
+  page,
+  context,
+}) => {
+  const stubs = await stub(page);
+  await page.goto('/en/');
+  await banner(page).locator('[data-consent-choice="settings"]').click();
+  await banner(page).locator('input[name="recordings"]').check();
+  await banner(page).locator('[data-consent-choice="save"]').click();
+
+  await expect.poll(() => stubs.mouseflowRequests.length).toBe(1);
+  expect(stubs.mouseflowRequests[0]).toMatch(
+    /^https:\/\/cdn\.mouseflow\.com\/projects\/[0-9a-f-]{36}\.js$/,
+  );
+  expect(stubs.gtmRequests).toEqual([]);
+  await expect
+    .poll(async () => (await context.cookies()).map((c) => c.name).sort())
+    .toEqual(['mf_test', 'mf_user']);
+
+  await page.locator('[data-consent-open]').click();
+  await banner(page).locator('input[name="recordings"]').uncheck();
+  await banner(page).locator('[data-consent-choice="save"]').click();
+
+  expect(await context.cookies()).toEqual([]);
+  await expect.poll(() => stubs.consentBodies.length).toBe(2);
+  expect(stubs.consentBodies[1]).toMatchObject({ recordings: 'denied', action: 'withdraw' });
+  await page.reload({ waitUntil: 'networkidle' });
+  expect(stubs.mouseflowRequests).toHaveLength(1);
 });
 
 test('the theme lasts for the visit without consent and between visits only with it', async ({

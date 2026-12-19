@@ -68,7 +68,8 @@ with `wrangler deploy`, after applying new D1 migrations. It needs two repositor
 `CLOUDFLARE_API_TOKEN` (a token limited to editing Workers and D1) and `CLOUDFLARE_ACCOUNT_ID`.
 Settings that live in Cloudflare rather than in code, such as the D1 database and the rate
 limiting rule, are described in [`docs/operations.md`](docs/operations.md), and the GTM and
-GA4 configuration in [`docs/gtm-setup.md`](docs/gtm-setup.md). The order of all steps for a
+GA4 configuration in [`docs/gtm-setup.md`](docs/gtm-setup.md), Mouseflow in
+[`docs/mouseflow-setup.md`](docs/mouseflow-setup.md). The order of all steps for a
 release is in [`docs/release-checklist.md`](docs/release-checklist.md).
 
 ## Licensing
