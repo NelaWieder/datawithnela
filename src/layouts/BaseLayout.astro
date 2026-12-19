@@ -47,6 +47,9 @@ const pageDescription = description ?? t('meta.description');
     <meta property="og:description" content={pageDescription} />
     <meta property="og:locale" content={lang === 'pl' ? 'pl_PL' : 'en_GB'} />
     <meta name="color-scheme" content="light dark" />
+    <!-- Browser toolbar colour on phones: the page background of each theme. -->
+    <meta name="theme-color" content="#f7f6f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1715" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <!--
       Applies a theme the visitor chose earlier before the first paint, so the page
@@ -56,7 +59,12 @@ const pageDescription = description ?? t('meta.description');
     <script is:inline>
       try {
         const theme = localStorage.getItem('theme') ?? sessionStorage.getItem('theme');
-        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.dataset.theme = theme;
+          const color = theme === 'dark' ? '#0f1715' : '#f7f6f2';
+          for (const meta of document.querySelectorAll('meta[name="theme-color"]'))
+            meta.content = color;
+        }
       } catch {
         /* Storage can be unavailable (for example in strict privacy modes); the OS theme applies. */
       }
