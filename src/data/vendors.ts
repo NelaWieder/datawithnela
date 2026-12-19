@@ -3,8 +3,8 @@ import type { Lang } from '../i18n/ui';
 type Localized = Record<Lang, string>;
 
 /**
- * Consent categories (CLAUDE.md, section 6). Only "necessary" is in use until
- * Release 2 adds the consent banner.
+ * Consent categories (CLAUDE.md, section 6). "recordings" is reserved for
+ * session recordings (ADR-0001) and unused until a tool for them is chosen.
  */
 export type ConsentCategory = 'necessary' | 'statistics' | 'recordings';
 
@@ -103,6 +103,31 @@ export const vendors = [
     privacyUrl: 'https://www.brevo.com/legal/privacypolicy/',
     domains: [],
   },
+  {
+    id: 'google-analytics',
+    name: 'Google Ireland Limited',
+    seat: { pl: 'Irlandia', en: 'Ireland' },
+    role: 'processor',
+    service: {
+      pl: 'Google Analytics 4 i Google Tag Manager: statystyki korzystania ze strony, tylko po Twojej zgodzie na Statystyki. Google działa na podstawie Google Ads Data Processing Terms jako podmiot przetwarzający. Sygnały reklamowe są na stałe wyłączone.',
+      en: 'Google Analytics 4 and Google Tag Manager: statistics on how the site is used, only after you consent to Statistics. Google acts as a processor under the Google Ads Data Processing Terms. Advertising signals are permanently switched off.',
+    },
+    data: {
+      pl: 'Pseudonimowy identyfikator z cookie, odwiedzone podstrony, zdarzenia z planu pomiaru opisanego na stronie Lab, ogólne informacje o urządzeniu i przeglądarce oraz przybliżona lokalizacja (kraj, region). Adres IP służy tylko do ustalenia lokalizacji i jest odrzucany: Google nie zapisuje adresów IP osób z UE.',
+      en: 'A pseudonymous identifier from a cookie, the pages visited, the events of the measurement plan shown on the Lab page, general device and browser information and approximate location (country, region). The IP address is used only to derive the location and is then discarded: Google does not store IP addresses of people in the EU.',
+    },
+    transfers: {
+      pl: 'Dane z UE trafiają najpierw na serwery Google w UE, a potem do Google LLC w USA. Zabezpieczenia: EU-US Data Privacy Framework i standardowe klauzule umowne.',
+      en: 'Data from the EU first reaches Google servers in the EU and is then processed by Google LLC in the USA. Safeguards: the EU-US Data Privacy Framework and standard contractual clauses.',
+    },
+    privacyUrl: 'https://business.safety.google/adsprocessorterms/',
+    domains: [
+      'www.googletagmanager.com',
+      'www.google-analytics.com',
+      'region1.google-analytics.com',
+      'region1.analytics.google.com',
+    ],
+  },
 ] as const satisfies readonly Vendor[];
 
 export type VendorId = (typeof vendors)[number]['id'];
@@ -117,6 +142,7 @@ export type VendorId = (typeof vendors)[number]['id'];
  * that is missing here, so the published table cannot fall behind the code.
  */
 export interface DeviceStorage {
+  /** A trailing * stands for a part set at run time, e.g. _ga_* for _ga_<container-id>. */
   key: string;
   type: 'cookie' | 'localStorage' | 'sessionStorage';
   /** "self" for the site's own code, otherwise a vendor id. */
@@ -147,4 +173,57 @@ export const deviceStorage: readonly DeviceStorage[] = [
       en: 'Until you clear the site data in your browser.',
     },
   },
+  {
+    key: 'consent',
+    type: 'localStorage',
+    vendor: 'self',
+    category: 'necessary',
+    purpose: {
+      pl: 'Zapamiętuje Twoją decyzję w sprawie zgody i jej identyfikator (consent_id), żeby nie pytać przy każdej odsłonie i żeby wycofanie działało od razu.',
+      en: 'Remembers your consent decision and its identifier (consent_id), so you are not asked on every page and a withdrawal takes effect at once.',
+    },
+    trigger: {
+      pl: 'Gdy wybierzesz jedną z opcji na banerze zgody.',
+      en: 'When you choose an option on the consent banner.',
+    },
+    retention: {
+      pl: 'Do czasu wyczyszczenia danych strony. Po 6 miesiącach albo po zmianie zasad przetwarzania strona pyta ponownie.',
+      en: 'Until you clear the site data. After 6 months, or when what is processed changes, the site asks again.',
+    },
+  },
+  {
+    key: '_ga',
+    type: 'cookie',
+    vendor: 'google-analytics',
+    category: 'statistics',
+    purpose: {
+      pl: 'Google Analytics 4: pseudonimowy identyfikator, który pozwala odróżnić kolejne wizyty tej samej przeglądarki.',
+      en: 'Google Analytics 4: a pseudonymous identifier that tells repeat visits of the same browser apart.',
+    },
+    trigger: {
+      pl: 'Tylko po zgodzie na Statystyki. Usuwane, gdy wycofasz zgodę.',
+      en: 'Only after you consent to Statistics. Deleted when you withdraw consent.',
+    },
+    retention: { pl: '13 miesięcy.', en: '13 months.' },
+  },
+  {
+    key: '_ga_*',
+    type: 'cookie',
+    vendor: 'google-analytics',
+    category: 'statistics',
+    purpose: {
+      pl: 'Google Analytics 4: stan bieżącej sesji (numer i początek wizyty).',
+      en: 'Google Analytics 4: the state of the current session (visit number and start).',
+    },
+    trigger: {
+      pl: 'Tylko po zgodzie na Statystyki. Usuwane, gdy wycofasz zgodę.',
+      en: 'Only after you consent to Statistics. Deleted when you withdraw consent.',
+    },
+    retention: { pl: '13 miesięcy.', en: '13 months.' },
+  },
 ];
+
+/** Whether a stored key matches an entry, honouring a trailing * wildcard. */
+export function matchesStorageKey(entry: Pick<DeviceStorage, 'key'>, key: string): boolean {
+  return entry.key.endsWith('*') ? key.startsWith(entry.key.slice(0, -1)) : entry.key === key;
+}

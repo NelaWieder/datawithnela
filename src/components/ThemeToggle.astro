@@ -29,6 +29,8 @@ const t = useTranslations(Astro.props.lang);
 </button>
 
 <script>
+  import { track } from '../lib/track';
+
   // The choice is stored only when the visitor presses the button (an essential,
   // user-requested setting). Without a click the page follows the OS theme.
   const STORAGE_KEY = 'theme';
@@ -58,6 +60,7 @@ const t = useTranslations(Astro.props.lang);
         // Storage unavailable: the theme still changes for this page view.
       }
       updateLabels();
+      track('ui_preference_change', { preference_type: 'theme', preference_value: next });
     });
   }
 

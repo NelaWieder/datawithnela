@@ -4,6 +4,8 @@ import '@fontsource-variable/inter';
 import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import ConsentBanner from '../components/consent/ConsentBanner.astro';
+import { usesConsent } from '../data/processing';
 import { languages, routes, useTranslations, type Lang, type RouteKey } from '../i18n/ui';
 
 interface Props {
@@ -71,5 +73,26 @@ const pageDescription = description ?? t('meta.description');
       <slot />
     </main>
     <SiteFooter lang={lang} />
+    {usesConsent && <ConsentBanner lang={lang} />}
   </body>
 </html>
+
+<script>
+  import { track } from '../lib/track';
+
+  // Opening a collapsed section is a select_content event (src/data/tracking-plan.ts).
+  const contentTypes = ['experience_details', 'certificates', 'recommendations'] as const;
+  type ContentType = (typeof contentTypes)[number];
+  const isContentType = (value: string | undefined): value is ContentType =>
+    contentTypes.some((type) => type === value);
+
+  for (const details of document.querySelectorAll<HTMLDetailsElement>(
+    'details[data-track-content]',
+  )) {
+    details.addEventListener('toggle', () => {
+      const { trackContent, trackId } = details.dataset;
+      if (!details.open || !isContentType(trackContent)) return;
+      track('select_content', { content_type: trackContent, content_id: trackId ?? '' });
+    });
+  }
+</script>

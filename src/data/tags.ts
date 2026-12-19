@@ -1,0 +1,14 @@
+/**
+ * IDs of the tag containers the site loads after consent. They are public by
+ * nature: every visitor's browser sees them in the request URL.
+ *
+ * The placeholder lets the code, the policy and the tests be finished before
+ * the accounts exist. scripts/check-release-config.ts stops a deployment while
+ * it is still here, so a placeholder can never go live.
+ */
+export const GTM_PLACEHOLDER = 'GTM-XXXXXXX';
+
+export const tags = {
+  /** Google Tag Manager web container; it holds the GA4 tags (docs/gtm-setup.md). */
+  gtmContainerId: 'GTM-PKWPN25W' as string,
+};

@@ -98,6 +98,57 @@ export const processingActivities: readonly ProcessingActivity[] = [
     recipients: ['cloudflare'],
   },
   {
+    id: 'consent-proof',
+    purpose: {
+      pl: 'Dowód Twojej decyzji w sprawie zgody',
+      en: 'Proof of your consent decision',
+    },
+    data: {
+      pl: 'Losowy identyfikator zgody (consent_id) zapisany w Twojej przeglądarce, czas decyzji według Twojej przeglądarki i czas zapisu na serwerze, wersja polityki, skrót tekstu banera wyświetlonego w chwili decyzji, wersja kodu strony, użyty przycisk (akceptuj wszystkie, odrzuć wszystkie, zapisz ustawienia), wybór dla każdej kategorii, język strony i rodzaj decyzji (pierwszy wybór, zmiana, wycofanie). Bez adresu IP, bez informacji o przeglądarce i bez odcisku urządzenia. Identyfikator zgody widzisz w ustawieniach prywatności. Jeśli mi go podasz, prześlę Ci historię Twoich decyzji.',
+      en: 'A random consent identifier (consent_id) stored in your browser, the time of the decision by your browser’s clock and the time the server stored it, the policy version, a hash of the banner text shown when you decided, the version of the site code, the button used (accept all, reject all, save settings), your choice for each category, the page language and the type of decision (first choice, change, withdrawal). No IP address, no browser details and no device fingerprint. You can see your consent ID in the privacy settings. If you send it to me, I will send you the history of your decisions.',
+    },
+    bases: [
+      {
+        basis: 'legal-obligation',
+        explanation: {
+          pl: 'RODO wymaga, żebym umiała wykazać, że osoba wyraziła zgodę (art. 7 ust. 1 RODO). Odmowę zapisuję tak samo, żeby wynik był rzetelny.',
+          en: 'The GDPR requires me to be able to demonstrate that a person consented (Article 7(1) GDPR). Refusals are recorded the same way, so the record is complete.',
+        },
+      },
+    ],
+    retention: {
+      pl: '3 lata od decyzji, czyli okres, w którym można dochodzić roszczeń związanych ze zgodą. Wpis zostaje także po wycofaniu zgody, bo dowodzi, jakie były Twoje wcześniejsze decyzje. Potem codzienne zadanie na serwerze usuwa go automatycznie.',
+      en: '3 years from the decision, the period in which claims related to consent can be pursued. The record stays after you withdraw consent, because it proves what your earlier decisions were. After that, a daily job on the server deletes it automatically.',
+    },
+    recipients: ['cloudflare'],
+  },
+  {
+    id: 'statistics',
+    purpose: {
+      pl: 'Statystyki korzystania ze strony (Google Analytics 4)',
+      en: 'Statistics on how the site is used (Google Analytics 4)',
+    },
+    data: {
+      pl: 'Pseudonimowy identyfikator z cookie, odwiedzone podstrony, zdarzenia z planu pomiaru (np. rozwinięcie szczegółów doświadczenia, zmiana motywu), ogólne dane o urządzeniu i przeglądarce, przybliżona lokalizacja i źródło wejścia. Nie łączę tych danych z Twoją tożsamością i nie używam ich do reklam. W raportach widzę zestawienia, nie pojedyncze osoby.',
+      en: 'A pseudonymous identifier from a cookie, the pages visited, the events of the measurement plan (such as opening experience details or switching the theme), general device and browser data, approximate location and how you arrived. I do not link this data to your identity and do not use it for advertising. In the reports I see totals, not individual people.',
+    },
+    bases: [
+      {
+        basis: 'consent',
+        explanation: {
+          pl: 'Google Analytics ładuje się dopiero po Twojej zgodzie na Statystyki. Bez niej strona nie łączy się z Google.',
+          en: 'Google Analytics loads only after you consent to Statistics. Without it the site does not connect to Google.',
+        },
+      },
+    ],
+    consentCategory: 'statistics',
+    retention: {
+      pl: 'Dane o zdarzeniach Google Analytics usuwa po 2 miesiącach. Zostają tylko zbiorcze raporty, bez identyfikatorów. Cookies wygasają po 13 miesiącach albo znikają, gdy wycofasz zgodę.',
+      en: 'Google Analytics deletes event-level data after 2 months. Only aggregate reports without identifiers remain. The cookies expire after 13 months or are removed when you withdraw consent.',
+    },
+    recipients: ['google-analytics'],
+  },
+  {
     id: 'correspondence',
     purpose: {
       pl: 'Odpowiedź na wiadomość e-mail',
@@ -159,3 +210,11 @@ export const processingActivities: readonly ProcessingActivity[] = [
     recipients: ['cloudflare'],
   },
 ];
+
+/**
+ * True once any purpose relies on consent. The consent banner, the footer link
+ * and the consent-related policy texts appear only then.
+ */
+export const usesConsent = processingActivities.some((activity) =>
+  activity.bases.some(({ basis }) => basis === 'consent'),
+);

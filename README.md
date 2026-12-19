@@ -18,6 +18,25 @@ example of privacy-first measurement, designed and documented end to end.
 - **Decisions, not just tools.** Every architectural choice is recorded as an
   Architecture Decision Record (ADR) with the alternatives and trade-offs.
 
+## Architecture
+
+```mermaid
+flowchart LR
+  visitor([Visitor]) -->|page| worker
+  agent([AI agent]) -->|page| worker
+  subgraph cf [Cloudflare]
+    worker[Worker] -->|static HTML| assets[(Static assets)]
+    worker -->|"bots only: day, agent, path"| d1[(D1, EU jurisdiction)]
+    worker -->|"/api/consent: proof of consent"| d1
+  end
+  visitor -. "only after consent to Statistics" .-> gtm[GTM] --> ga4[GA4]
+```
+
+Every page is a static file. The Worker redirects `/` by browser language,
+stores proof of consent without IP address or user agent (ADR-0003), and
+counts AI agent visits without recording people (ADR-0007). Google Tag
+Manager is not requested at all before consent (ADR-0002).
+
 ## Planned stack
 
 | Layer                 | Choice                                                                                     |
@@ -26,7 +45,7 @@ example of privacy-first measurement, designed and documented end to end.
 | Hosting and API       | Cloudflare Workers with Static Assets, Cloudflare D1                                       |
 | Tests and PDF         | Playwright (TypeScript), GitHub Actions                                                    |
 | Measurement           | Custom consent banner, Google Consent Mode v2 (Basic), GTM, server-side GTM, GA4, BigQuery |
-| Behavioural analytics | Microsoft Clarity, behind its own separate consent                                         |
+| Behavioural analytics | Session recordings behind their own consent; tool under review (ADR-0001)                  |
 
 The full rationale is in [`docs/adr`](docs/adr).
 
@@ -45,8 +64,12 @@ npm run pdf       # after a build: print the CV PDFs to dist/cv/ (max. two pages
 
 Every push to `main` runs CI. When the `DEPLOY_ENABLED` repository variable is `true`,
 a second job publishes the exact files CI built, PDFs included, to Cloudflare Workers
-with `wrangler deploy`. It needs two repository secrets: `CLOUDFLARE_API_TOKEN` (a token
-limited to editing Workers) and `CLOUDFLARE_ACCOUNT_ID`.
+with `wrangler deploy`, after applying new D1 migrations. It needs two repository secrets:
+`CLOUDFLARE_API_TOKEN` (a token limited to editing Workers and D1) and `CLOUDFLARE_ACCOUNT_ID`.
+Settings that live in Cloudflare rather than in code, such as the D1 database and the rate
+limiting rule, are described in [`docs/operations.md`](docs/operations.md), and the GTM and
+GA4 configuration in [`docs/gtm-setup.md`](docs/gtm-setup.md). The order of all steps for a
+release is in [`docs/release-checklist.md`](docs/release-checklist.md).
 
 ## Licensing
 

@@ -31,6 +31,18 @@ main:
         - pl: Nie wiem, kim są osoby odwiedzające stronę. Twoje dane osobowe trafiają do mnie tylko wtedy, gdy do mnie napiszesz.
           en: I do not know who visits the site. Your personal data reaches me only if you write to me.
           onlyIf: no-consent
+        - pl: Statystyki (Google Analytics 4) włączam tylko za Twoją zgodą. Bez niej strona nie łączy się z Google. Nie używam narzędzi reklamowych ani nagrywania sesji, a sygnały reklamowe Google są na stałe wyłączone.
+          en: Statistics (Google Analytics 4) are switched on only with your consent. Without it, the site does not connect to Google. I use no advertising or session recording tools, and Google's advertising signals are permanently off.
+          onlyIf: consent
+        - pl: Przed Twoją decyzją strona niczego nie zapisuje w przeglądarce. Potem zapisuje tylko to, co niezbędne (Twoją decyzję i motyw, jeśli go zmienisz), a cookies Google Analytics wyłącznie po zgodzie.
+          en: Before you decide, the site stores nothing in your browser. After that it stores only what is necessary (your decision and the theme, if you change it), and Google Analytics cookies only with your consent.
+          onlyIf: consent
+        - pl: Nie wiem, kim są osoby odwiedzające stronę. Statystyki widzę jako zestawienia, a Twoje dane osobowe trafiają do mnie tylko wtedy, gdy do mnie napiszesz.
+          en: I do not know who visits the site. I see statistics as totals, and your personal data reaches me only if you write to me.
+          onlyIf: consent
+        - pl: Zgodę zmienisz albo wycofasz w każdej chwili przez link „Ustawienia prywatności” w stopce. Tam też widzisz swój identyfikator zgody.
+          en: You can change or withdraw your consent at any time through the “Privacy settings” link in the footer, where you can also see your consent ID.
+          onlyIf: consent
         - pl: Nie sprzedaję danych, nie profiluję i nie podejmuję wobec Ciebie żadnych automatycznych decyzji.
           en: I do not sell data, profile anyone or make automated decisions about you.
         - pl: W każdej sprawie dotyczącej prywatności napisz na contact@datawithnela.com.
@@ -54,6 +66,8 @@ main:
       paragraphs:
         - pl: Poniżej każdy cel opisany jest osobno, razem z podstawą prawną z RODO, czasem przechowywania i listą firm, które biorą w nim udział.
           en: Each purpose is described separately below, with its legal basis under the GDPR, how long the data is kept and which companies are involved.
+        - pl: 'Strona liczy też, ile razy znane boty i asystenci AI (np. GPTBot, ClaudeBot, ChatGPT-User) czytają poszczególne podstrony. Serwer porównuje nagłówek przeglądarki z listą nazw botów w pamięci i przy żądaniach ludzi niczego nie zapisuje. Dla botów zapisuje tylko dzienną sumę: datę, nazwę bota i adres podstrony bez parametrów, bez adresu IP i bez pełnego nagłówka. To nie są dane osobowe, ale opisuję ten pomiar dla przejrzystości. Sumy usuwam po 25 miesiącach.'
+          en: 'The site also counts how often known bots and AI assistants (such as GPTBot, ClaudeBot and ChatGPT-User) read each page. The server compares the browser header with a list of bot names in memory and stores nothing for requests made by people. For bots it stores only a daily total: the date, the bot name and the page address without parameters, with no IP address and no full header. This is not personal data, but I describe it for transparency. The totals are deleted after 25 months.'
 
     - id: storage
       heading:
@@ -65,6 +79,11 @@ main:
           en: The law requires information about everything stored on your device, not only cookies but also browser storage (localStorage, sessionStorage). The table below lists all of it. It is generated from the same file that an automated test checks, so it cannot drift from what the site actually does.
         - pl: Zapis motywu nie wymaga zgody, bo jest niezbędny do działania funkcji, o którą prosisz, klikając przełącznik (art. 399 ust. 3 pkt 2 Prawa komunikacji elektronicznej, art. 5 ust. 3 dyrektywy ePrivacy). Możesz go usunąć w dowolnej chwili, czyszcząc dane strony w ustawieniach przeglądarki.
           en: Storing the theme does not require consent, because it is strictly necessary for a feature you request yourself (Article 399(3)(2) of the Polish Electronic Communications Law, Article 5(3) of the ePrivacy Directive). You can remove it at any time by clearing the site data in your browser settings.
+        - pl: 'Warunki zapisów możesz też ustawić w swojej przeglądarce: zablokować cookies (wszystkie albo tylko stron trzecich), usuwać je przy każdym zamknięciu przeglądarki albo w dowolnej chwili wyczyścić dane tej strony. Instrukcję znajdziesz w pomocy swojej przeglądarki, zwykle w ustawieniach prywatności. Jeśli zablokujesz zapisy, strona nie zapamięta Twojej decyzji i zapyta o nią przy kolejnej wizycie.'
+          en: 'You can also set conditions for storage in your browser: block cookies (all of them or only third-party ones), delete them whenever you close the browser, or clear this site’s data at any time. Your browser’s help pages explain how, usually under privacy settings. If you block storage, the site cannot remember your decision and will ask again on your next visit.'
+        - pl: Tak samo zapis Twojej decyzji o zgodzie nie wymaga zgody, bo bez niego strona nie mogłaby uszanować Twojego wyboru. Pozostałe zapisy z tabeli powstają wyłącznie po zgodzie na wskazaną kategorię i znikają, gdy ją wycofasz.
+          en: Likewise, storing your consent decision requires no consent, because without it the site could not respect your choice. Everything else in the table is stored only after you consent to its category and is removed when you withdraw it.
+          onlyIf: consent
 
     - id: recipients
       heading:

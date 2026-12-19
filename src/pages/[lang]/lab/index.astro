@@ -4,6 +4,7 @@ import { getEntry, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Section from '../../../components/Section.astro';
 import { getAdrs } from '../../../lib/adr';
+import { commonParameters, trackingPlan, type ParameterSpec } from '../../../data/tracking-plan';
 import { languages, useTranslations, type Lang } from '../../../i18n/ui';
 
 export const getStaticPaths = (() =>
@@ -26,6 +27,13 @@ const dateFormat = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
   timeZone: 'UTC',
 });
 const repository = 'https://github.com/NelaWieder/datawithnela/tree/main/docs/adr';
+const planSource = 'https://github.com/NelaWieder/datawithnela/blob/main/src/data/tracking-plan.ts';
+const events = Object.entries(trackingPlan).map(([name, spec]) => ({
+  name,
+  ...spec,
+  parameters: Object.entries(spec.parameters as Record<string, ParameterSpec>),
+}));
+const common = Object.entries(commonParameters as Record<string, ParameterSpec>);
 ---
 
 <BaseLayout
@@ -73,6 +81,52 @@ const repository = 'https://github.com/NelaWieder/datawithnela/tree/main/docs/ad
     </div>
     <p class="mt-10 text-sm text-muted">
       <a href={repository}>{t('lab.repository')}</a>
+    </p>
+  </Section>
+
+  <Section id="tracking-plan" title={t('lab.plan')}>
+    <p>{t('lab.plan.intro')}</p>
+    <div class="mt-8 space-y-8">
+      {events.map((event) => (
+        <article aria-labelledby={`event-${event.name}`}>
+          <h3 id={`event-${event.name}`} class="font-mono text-lg text-ink">
+            {event.name}
+            <span class="ml-2 font-sans text-sm font-normal text-muted">
+              {t(`lab.plan.kind.${event.kind}`)}
+            </span>
+          </h3>
+          <p class="mt-2">{event.description[lang]}</p>
+          <p class="mt-1 text-muted">
+            <strong class="font-medium text-ink">{t('lab.plan.question')}:</strong>{' '}
+            {event.question[lang]}
+          </p>
+          {event.parameters.length > 0 && (
+            <ul class="mt-2 list-disc space-y-1 pl-5">
+              {event.parameters.map(([name, parameter]) => (
+                <li>
+                  <code>{name}</code>: {parameter.description[lang]}
+                  {parameter.values && (
+                    <span class="text-muted"> ({parameter.values.join(', ')})</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+        </article>
+      ))}
+    </div>
+    <p class="mt-8">
+      {t('lab.plan.common')}{' '}
+      {common.map(([name, parameter], index) => (
+        <>
+          {index > 0 && ', '}
+          <code>{name}</code> ({parameter.description[lang].replace(/\.$/, '').toLowerCase()})
+        </>
+      ))}
+      .
+    </p>
+    <p class="mt-4 text-sm text-muted">
+      <a href={planSource}>{t('lab.plan.source')}</a>
     </p>
   </Section>
 </BaseLayout>

@@ -1,0 +1,120 @@
+import type { Lang } from '../i18n/ui';
+
+type Localized = Record<Lang, string>;
+
+/**
+ * The data contract of the site: every event the site may send to the
+ * dataLayer, with its parameters and business meaning. src/lib/track.ts is the
+ * only way to send an event, and its types come from this file, so an event
+ * outside the plan does not compile. tests/consent.spec.ts also checks the
+ * dataLayer in a real browser. The Lab page renders this plan.
+ *
+ * Event names follow GA4: recommended events where one exists, snake_case
+ * otherwise, and nothing that Enhanced Measurement already collects
+ * (page_view, scroll, outbound click, file_download).
+ */
+export interface ParameterSpec {
+  /** Allowed values; omitted for free text. */
+  values?: readonly string[];
+  description: Localized;
+}
+
+export interface EventSpec {
+  kind: 'recommended' | 'custom';
+  description: Localized;
+  /** The question the event helps answer. */
+  question: Localized;
+  parameters: Readonly<Record<string, ParameterSpec>>;
+}
+
+export const trackingPlan = {
+  select_content: {
+    kind: 'recommended',
+    description: {
+      pl: 'Otwarcie treści schowanej na pierwszy rzut oka: szczegółów doświadczenia, pełnej listy certyfikatów, pozostałych rekomendacji albo zrzutu ekranu w galerii.',
+      en: 'Opening content that is hidden at first glance: experience details, the full list of certificates, more recommendations or a screenshot in the gallery.',
+    },
+    question: {
+      pl: 'Które części CV warto rozwinąć, a które mogą zostać krótkie?',
+      en: 'Which parts of the CV are worth expanding, and which can stay short?',
+    },
+    parameters: {
+      content_type: {
+        values: ['experience_details', 'certificates', 'recommendations', 'gallery_image'],
+        description: { pl: 'Rodzaj treści.', en: 'Type of content.' },
+      },
+      content_id: {
+        description: {
+          pl: 'Który element: firma, numer zrzutu albo nazwa listy.',
+          en: 'Which item: the company, the screenshot number or the list name.',
+        },
+      },
+    },
+  },
+  contact_email_copy: {
+    kind: 'custom',
+    description: {
+      pl: 'Skopiowanie adresu e-mail przyciskiem „Kopiuj adres”.',
+      en: 'Copying the email address with the “Copy address” button.',
+    },
+    question: {
+      pl: 'Czy odwiedzający chcą się skontaktować? Kliknięcie w link mailto mierzy GA4 samo, kopiowania już nie.',
+      en: 'Do visitors intend to get in touch? GA4 measures mailto clicks on its own, but not copying.',
+    },
+    parameters: {},
+  },
+  ui_preference_change: {
+    kind: 'custom',
+    description: {
+      pl: 'Zmiana motywu albo języka strony.',
+      en: 'Switching the theme or the language of the site.',
+    },
+    question: {
+      pl: 'Czy ciemny motyw i wersja angielska są używane na tyle, by je dalej rozwijać?',
+      en: 'Are the dark theme and the English version used enough to keep investing in them?',
+    },
+    parameters: {
+      preference_type: {
+        values: ['theme', 'language'],
+        description: { pl: 'Co zmieniono.', en: 'What was changed.' },
+      },
+      preference_value: {
+        values: ['light', 'dark', 'pl', 'en'],
+        description: { pl: 'Nowa wartość.', en: 'The new value.' },
+      },
+    },
+  },
+} as const satisfies Record<string, EventSpec>;
+
+/** Parameters added to every event by src/lib/track.ts. */
+export const commonParameters = {
+  page_language: {
+    values: ['pl', 'en'],
+    description: { pl: 'Język strony.', en: 'Language of the page.' },
+  },
+  theme_mode: {
+    values: ['light', 'dark'],
+    description: {
+      pl: 'Motyw widoczny w chwili zdarzenia.',
+      en: 'The theme shown when the event happened.',
+    },
+  },
+} as const satisfies Record<string, ParameterSpec>;
+
+/**
+ * dataLayer messages that are not analytics events: GTM's own lifecycle
+ * (gtm.*) and the consent trigger, which only tells GTM to re-evaluate tags.
+ * consent_update is deliberately not a metric: GA4 in Basic mode never sees
+ * refusals, so acceptance rates come from the consent log in D1 (ADR-0002).
+ */
+export const systemMessages = ['consent_update'] as const;
+
+export type EventName = keyof typeof trackingPlan;
+
+type ParameterValue<Spec> = Spec extends { values: readonly (infer Value)[] } ? Value : string;
+
+export type EventParameters<Name extends EventName> = {
+  -readonly [Key in keyof (typeof trackingPlan)[Name]['parameters']]: ParameterValue<
+    (typeof trackingPlan)[Name]['parameters'][Key]
+  >;
+};
