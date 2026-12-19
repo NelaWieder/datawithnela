@@ -120,8 +120,8 @@ export type OptionalCategory = Exclude<(typeof consentCategories)[number]['id'],
 export const bannerTexts = {
   title: { pl: 'Prywatność na tej stronie', en: 'Privacy on this site' },
   body: {
-    pl: 'Chcę wiedzieć, które części strony są dla Ciebie przydatne. Za Twoją zgodą użyję do tego Google Analytics 4. Bez zgody strona działa tak samo i nie łączy się z Google.',
-    en: 'I would like to know which parts of the site are useful to you. With your consent, I will use Google Analytics 4 for that. Without it, the site works the same and does not connect to Google.',
+    pl: 'Chcę wiedzieć, które części strony są dla Ciebie przydatne. Za Twoją zgodą użyję do tego Google Analytics 4. Dopóki nie wybierzesz, nic się nie włącza. Bez zgody strona działa tak samo i nie łączy się z Google.',
+    en: 'I would like to know which parts of the site are useful to you. With your consent, I will use Google Analytics 4 for that. Until you choose, nothing is switched on. Without consent, the site works the same and does not connect to Google.',
   },
   acceptAll: { pl: 'Akceptuj wszystkie', en: 'Accept all' },
   rejectAll: { pl: 'Odrzuć wszystkie', en: 'Reject all' },
@@ -130,6 +130,10 @@ export const bannerTexts = {
   details: {
     pl: 'Szczegóły, w tym lista wszystkich zapisów w urządzeniu, są w polityce prywatności.',
     en: 'Details, including a list of everything stored on your device, are in the privacy policy.',
+  },
+  browser: {
+    pl: 'Zapisy w urządzeniu możesz też zablokować albo usunąć w ustawieniach przeglądarki.',
+    en: 'You can also block or delete what is stored on your device in your browser settings.',
   },
   withdraw: {
     pl: 'Zgodę możesz zmienić albo wycofać w każdej chwili przez link „Ustawienia prywatności” w stopce.',
