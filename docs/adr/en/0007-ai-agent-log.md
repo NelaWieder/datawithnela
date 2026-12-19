@@ -2,7 +2,7 @@
 id: '0007'
 title: 'An AI agent log that never records people'
 summary: 'The site counts how often AI agents such as ChatGPT or Claude read each page, as daily totals per bot. Requests from people are recognised in memory and dropped, so nothing about a visitor is ever written.'
-status: proposed
+status: accepted
 date: 2026-12-18
 featured: false
 ---
@@ -75,8 +75,8 @@ Conditions set before the design (CLAUDE.md, section 7):
   people's included, but only compared with a list in memory and never
   stored. Assistant fetches such as `ChatGPT-User` come from the operator's
   servers, not from a person's device. The table holds no data about any
-  person, so the privacy policy needs no new purpose; whether to mention the
-  log there for transparency is an open question for review.
+  person, so the privacy policy needs no new purpose. For transparency it
+  still describes the log, since version 2.1.
 - **The list ages.** New agents appear every few months. The list is data in
   one file, with a test that no token can be mistaken for another.
 

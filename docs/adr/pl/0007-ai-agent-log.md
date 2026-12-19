@@ -2,7 +2,7 @@
 id: '0007'
 title: 'Dziennik agentów AI, który nigdy nie zapisuje ludzi'
 summary: 'Strona liczy, jak często agenci AI, np. ChatGPT czy Claude, czytają każdą podstronę, jako dzienne sumy dla każdego bota. Żądania ludzi są rozpoznawane w pamięci i odrzucane, więc o odwiedzających nic nie jest zapisywane.'
-status: proposed
+status: accepted
 date: 2026-12-18
 featured: false
 ---
@@ -76,8 +76,8 @@ Warunki ustalone przed projektem (CLAUDE.md, sekcja 7):
   także ludzi, ale tylko porównywany z listą w pamięci i nigdy nie zapisywany.
   Pobrania przez asystentów, np. `ChatGPT-User`, przychodzą z serwerów
   operatora, nie z urządzenia człowieka. Tabela nie zawiera danych o żadnej
-  osobie, więc polityka prywatności nie potrzebuje nowego celu; czy wspomnieć
-  o dzienniku dla przejrzystości, to otwarte pytanie do przeglądu.
+  osobie, więc polityka prywatności nie potrzebuje nowego celu. Dla
+  przejrzystości i tak opisuje dziennik, od wersji 2.1.
 - **Lista się starzeje.** Nowi agenci pojawiają się co kilka miesięcy. Lista
   to dane w jednym pliku, z testem, że żaden token nie zostanie pomylony
   z innym.
