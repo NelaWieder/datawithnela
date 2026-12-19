@@ -1,0 +1,66 @@
+{
+  "hash": "9ab47d8735b47e24",
+  "archivedOn": "2026-12-19",
+  "bannerTexts": {
+    "title": {
+      "pl": "Dbam o Twoją prywatność",
+      "en": "Your privacy comes first"
+    },
+    "body": {
+      "pl": "Za Twoją zgodą korzystam z Google Analytics 4, żeby sprawdzić, które części strony są najczęściej czytane. Dane nie służą do reklam ani profilowania. Do czasu Twojej decyzji żadne narzędzie analityczne nie jest uruchamiane, a odmowa nie ogranicza działania strony.",
+      "en": "With your consent, I use Google Analytics 4 to see which parts of this site are read most. The data is not used for advertising or profiling. No analytics tool runs until you decide, and declining does not limit the site in any way."
+    },
+    "acceptAll": {
+      "pl": "Akceptuj wszystkie",
+      "en": "Accept all"
+    },
+    "rejectAll": {
+      "pl": "Odrzuć wszystkie",
+      "en": "Reject all"
+    },
+    "settings": {
+      "pl": "Ustawienia",
+      "en": "Settings"
+    },
+    "save": {
+      "pl": "Zapisz wybór",
+      "en": "Save my choice"
+    },
+    "details": {
+      "pl": "Pełna lista zapisów w urządzeniu znajduje się w polityce prywatności.",
+      "en": "The full list of what is stored on your device is in the privacy policy."
+    },
+    "browser": {
+      "pl": "Zapisy w urządzeniu możesz również blokować lub usuwać w ustawieniach przeglądarki.",
+      "en": "You can also block or delete what is stored on your device in your browser settings."
+    },
+    "withdraw": {
+      "pl": "Decyzję możesz zmienić lub wycofać w każdej chwili w „Ustawieniach prywatności” w stopce strony.",
+      "en": "You can change or withdraw your decision at any time under “Privacy settings” in the footer."
+    }
+  },
+  "consentCategories": [
+    {
+      "id": "necessary",
+      "name": {
+        "pl": "Niezbędne",
+        "en": "Necessary"
+      },
+      "description": {
+        "pl": "Zapamiętują Twoją decyzję o zgodzie oraz wybrany motyw. Są zawsze aktywne, bo bez nich strona nie zapamiętałaby wyboru.",
+        "en": "Remember your consent decision and the theme you chose. Always active, because without them the site could not remember your choice."
+      }
+    },
+    {
+      "id": "statistics",
+      "name": {
+        "pl": "Statystyki",
+        "en": "Statistics"
+      },
+      "description": {
+        "pl": "Google Analytics 4 mierzy, które sekcje strony są czytane, bez reklam i profilowania. Google przetwarza dane w moim imieniu jako podmiot przetwarzający, a pliki cookie _ga są przechowywane 13 miesięcy. Bez tej zgody strona nie łączy się z Google.",
+        "en": "Google Analytics 4 measures which sections of the site are read, with no advertising or profiling. Google processes the data on my behalf as a processor, and the _ga cookies are kept for 13 months. Without this consent the site does not connect to Google."
+      }
+    }
+  ]
+}
