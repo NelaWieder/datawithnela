@@ -89,7 +89,7 @@ export const ui = {
     'lab.decisions': 'Decyzje architektoniczne',
     'lab.plan': 'Plan pomiaru',
     'lab.plan.intro':
-      'Strona wysyła do Google Analytics tylko poniższe zdarzenia i tylko po zgodzie na Statystyki. Lista jest kontraktem danych: kod nie skompiluje się ze zdarzeniem spoza niej, a test w przeglądarce sprawdza każdy komunikat w dataLayer.',
+      'Strona wysyła do Google Analytics tylko poniższe zdarzenia i tylko po zgodzie na Statystyki. Te same zdarzenia, razem z wyświetleniami stron, zlicza też własny serwer jako dzienne sumy (ADR-0009), żeby można było porównać oba źródła. Lista jest kontraktem danych: kod nie skompiluje się ze zdarzeniem spoza niej, a test w przeglądarce sprawdza każdy komunikat w dataLayer.',
     'lab.plan.question': 'Na jakie pytanie odpowiada',
     'lab.plan.kind.recommended': 'zdarzenie rekomendowane GA4',
     'lab.plan.kind.custom': 'zdarzenie własne',
@@ -187,7 +187,7 @@ export const ui = {
     'lab.decisions': 'Architecture decisions',
     'lab.plan': 'Measurement plan',
     'lab.plan.intro':
-      'The site sends only the events below to Google Analytics, and only after consent to Statistics. The list is a data contract: code with an event outside it does not compile, and a browser test checks every dataLayer message.',
+      'The site sends only the events below to Google Analytics, and only after consent to Statistics. The site’s own server also counts the same events, together with page views, as daily totals (ADR-0009), so the two sources can be compared. The list is a data contract: code with an event outside it does not compile, and a browser test checks every dataLayer message.',
     'lab.plan.question': 'The question it answers',
     'lab.plan.kind.recommended': 'GA4 recommended event',
     'lab.plan.kind.custom': 'custom event',
