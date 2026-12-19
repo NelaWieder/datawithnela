@@ -1,7 +1,7 @@
 # CLAUDE.md — datawithnela.com
 
 > Instrukcja dla Claude'a pracującego w tym repozytorium. Źródło prawdy o celach, architekturze i zasadach.
-> Wersja: 1.8 (2026-12-19). Zmiany w tym pliku tylko za zgodą Neli, z podniesieniem wersji i wpisem w historii na końcu.
+> Wersja: 1.9 (2026-12-19). Zmiany w tym pliku tylko za zgodą Neli, z podniesieniem wersji i wpisem w historii na końcu.
 
 ## 1. Po co istnieje ten projekt
 
@@ -134,7 +134,7 @@ tests/                  # Playwright: QA, kontrakt danych, skaner przechowywania
   Brak kategorii marketingowej. `ad_storage`, `ad_user_data`, `ad_personalization` na stałe `denied`.
 
 - **Clarity i Consent Mode:** Clarity sama czyta sygnał `analytics_storage` z Google Consent Mode. Dlatego zgoda na Statystyki **nie może** uruchomić Clarity: skrypt Clarity ładujemy wyłącznie po zgodzie z kategorii 3 (twarda blokada), a po załadowaniu przekazujemy jej sygnał przez Clarity Consent API. Maskowanie treści w trybie Strict.
-- **Baner:** nieblokująca karta w rogu. Pierwsza warstwa: „Akceptuj wszystkie”, „Odrzuć wszystkie”, „Ustawienia”, przyciski akceptacji i odrzucenia równorzędne wizualnie. Druga warstwa: przełączniki per kategoria z jednozdaniowym opisem i linkiem do tabeli w polityce. Link „Ustawienia prywatności” w stopce; wycofanie zgody tak łatwe jak jej udzielenie. GTM ładuje się **dopiero po zgodzie** na Statystyki (przed zgodą zero zapytań do domen Google), od razu z zapisanym stanem zgody.
+- **Baner:** nieblokujący; na komputerze niski pasek na dole strony (tekst po lewej, przyciski po prawej), na telefonie karta przy dolnej krawędzi. Treść jasna, krótka i profesjonalna; szczegóły (np. ustawienia przeglądarki) w polityce. Dwie zakładki: „Zgoda” (krótki opis, przyciski „Odrzuć wszystkie”, „Dostosuj”, „Akceptuj wszystkie”) i „Szczegóły” (przełączniki per kategoria z jednozdaniowym opisem, link do polityki, „Zapisz wybór”). Wszystkie przyciski tej samej wielkości i wyglądu. Link „Ustawienia prywatności” w stopce; wycofanie zgody tak łatwe jak jej udzielenie. GTM ładuje się **dopiero po zgodzie** na Statystyki (przed zgodą zero zapytań do domen Google), od razu z zapisanym stanem zgody.
 - **Dowód zgody (art. 7 ust. 1 RODO):** wiersz w D1 na każdą decyzję (także odmowę):
   `consent_id` (losowy UUID, przechowywany też w przeglądarce użytkownika), `decided_at` (UTC, zegar przeglądarki), `received_at` (UTC, zegar serwera), `policy_version`, `banner_hash` (dokładny tekst każdej wersji w `docs/consent-banners/`), `site_version` (commit kodu banera), `method` (accept_all/reject_all/save_settings), `statistics` (granted/denied), `recordings` (granted/denied), `lang`, `action` (first_choice/update/withdraw). Zakres zgodny z wytycznymi EDPB 05/2020 (pkt 108) i rekomendacją CNIL.
   Bez IP, bez user-agenta, bez fingerprintu. `consent_id` to dane pseudonimowe: opisane w polityce, retencja 3 lata od decyzji (okres przedawnienia roszczeń, zgodnie z wytycznymi DSK), także po wycofaniu zgody, usuwane cronem. Podstawa: art. 6 ust. 1 lit. c w zw. z art. 7 ust. 1 RODO. Użytkownik widzi swój `consent_id` w ustawieniach prywatności, żeby móc się na niego powołać.
@@ -218,6 +218,7 @@ Editorial minimalism z banera „Dane, którym można ufać.”:
 
 ## Historia zmian
 
+- **1.9 (2026-12-19):** baner na komputerze jako pasek na dole strony zamiast karty w rogu; dwie zakładki (Zgoda, Szczegóły) i krótsza treść.
 - **1.8 (2026-12-19):** po weryfikacji wymagań: ważność zgody i odmowy 6 miesięcy zamiast 12, retencja dowodu zgody 3 lata zamiast 14 miesięcy.
 - **1.7 (2026-12-18):** pełny zakres dowodu zgody (czas serwera, przycisk, wersja kodu, archiwum tekstów banera); retencja dowodów 14 miesięcy zamiast 13.
 - **1.6 (2026-12-18):** rekomendacje tylko z ogólną relacją i linkiem do LinkedIn; korespondencja usuwana automatycznie po 3 latach (skrypt w `ops/gmail-retention/`).

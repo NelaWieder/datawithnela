@@ -84,16 +84,16 @@ export const consentCategories = [
     id: 'necessary',
     name: { pl: 'Niezbędne', en: 'Necessary' },
     description: {
-      pl: 'Zapamiętują Twoją decyzję o zgodzie oraz wybrany motyw. Są zawsze aktywne, bo bez nich strona nie zapamiętałaby wyboru.',
-      en: 'Remember your consent decision and the theme you chose. Always active, because without them the site could not remember your choice.',
+      pl: 'Zapamiętują Twoją decyzję o zgodzie i wybrany motyw. Zawsze aktywne.',
+      en: 'Remember your consent decision and the theme you chose. Always active.',
     },
   },
   {
     id: 'statistics',
     name: { pl: 'Statystyki', en: 'Statistics' },
     description: {
-      pl: 'Google Analytics 4 mierzy, które sekcje strony są czytane, bez reklam i profilowania. Google przetwarza dane w moim imieniu jako podmiot przetwarzający, a pliki cookie _ga są przechowywane 13 miesięcy. Bez tej zgody strona nie łączy się z Google.',
-      en: 'Google Analytics 4 measures which sections of the site are read, with no advertising or profiling. Google processes the data on my behalf as a processor, and the _ga cookies are kept for 13 months. Without this consent the site does not connect to Google.',
+      pl: 'Google Analytics 4 mierzy, które sekcje są czytane, bez reklam i profilowania. Google przetwarza dane w moim imieniu, a pliki cookie _ga są przechowywane 13 miesięcy.',
+      en: 'Google Analytics 4 measures which sections are read, with no advertising or profiling. Google processes the data on my behalf, and the _ga cookies are kept for 13 months.',
     },
   },
 ] as const satisfies readonly CategorySpec[];
@@ -108,23 +108,21 @@ export type OptionalCategory = Exclude<(typeof consentCategories)[number]['id'],
 export const bannerTexts = {
   title: { pl: 'Dbam o Twoją prywatność', en: 'Your privacy comes first' },
   body: {
-    pl: 'Za Twoją zgodą korzystam z Google Analytics 4, żeby sprawdzić, które części strony są najczęściej czytane. Dane nie służą do reklam ani profilowania. Do czasu Twojej decyzji żadne narzędzie analityczne nie jest uruchamiane, a odmowa nie ogranicza działania strony.',
-    en: 'With your consent, I use Google Analytics 4 to see which parts of this site are read most. The data is not used for advertising or profiling. No analytics tool runs until you decide, and declining does not limit the site in any way.',
+    pl: 'Za Twoją zgodą korzystam z Google Analytics 4, żeby sprawdzić, które części strony są czytane. Nie służy to reklamom ani profilowaniu. Do czasu Twojej decyzji nic nie jest uruchamiane, a odmowa nie ogranicza działania strony.',
+    en: 'With your consent, I use Google Analytics 4 to see which parts of this site are read. It is not used for advertising or profiling. Nothing runs until you decide, and declining does not limit the site.',
   },
   acceptAll: { pl: 'Akceptuj wszystkie', en: 'Accept all' },
   rejectAll: { pl: 'Odrzuć wszystkie', en: 'Reject all' },
-  settings: { pl: 'Ustawienia', en: 'Settings' },
+  settings: { pl: 'Dostosuj', en: 'Customise' },
+  tabConsent: { pl: 'Zgoda', en: 'Consent' },
+  tabDetails: { pl: 'Szczegóły', en: 'Details' },
   save: { pl: 'Zapisz wybór', en: 'Save my choice' },
   details: {
-    pl: 'Pełna lista zapisów w urządzeniu znajduje się w polityce prywatności.',
-    en: 'The full list of what is stored on your device is in the privacy policy.',
-  },
-  browser: {
-    pl: 'Zapisy w urządzeniu możesz również blokować lub usuwać w ustawieniach przeglądarki.',
-    en: 'You can also block or delete what is stored on your device in your browser settings.',
+    pl: 'Więcej w polityce prywatności',
+    en: 'More in the privacy policy',
   },
   withdraw: {
-    pl: 'Decyzję możesz zmienić lub wycofać w każdej chwili w „Ustawieniach prywatności” w stopce strony.',
-    en: 'You can change or withdraw your decision at any time under “Privacy settings” in the footer.',
+    pl: 'Decyzję zmienisz w każdej chwili w stopce strony.',
+    en: 'You can change your decision at any time in the footer.',
   },
 } as const satisfies Record<string, Localized>;

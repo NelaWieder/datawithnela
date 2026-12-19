@@ -21,11 +21,12 @@ const storageTable = `${routes.privacy[lang]}#storage`;
 
 // Accept and reject look the same on purpose: neither choice is nudged (EDPB 03/2022).
 const button =
-  'grow basis-36 cursor-pointer rounded-full border border-accent px-3 py-2 whitespace-nowrap text-sm font-medium text-accent hover:bg-accent hover:text-paper';
+  'grow basis-36 lg:grow-0 lg:basis-auto cursor-pointer rounded-full border border-accent px-3 py-2 whitespace-nowrap text-sm font-medium text-accent hover:bg-accent hover:text-paper';
 ---
 
 <!--
-  Non-blocking consent card (CLAUDE.md, section 6). It is hidden until the
+  Non-blocking consent banner: a bar at the bottom on desktop, a card on
+  smaller screens (CLAUDE.md, section 6). It is hidden until the
   script finds no valid decision, so without JavaScript nothing analytical
   ever loads and the card never shows.
 -->
@@ -38,74 +39,110 @@ const button =
   data-gtm-id={tags.gtmContainerId}
   data-max-age-days={CONSENT_MAX_AGE_DAYS}
   aria-labelledby="consent-title"
-  class="fixed inset-x-3 bottom-3 z-40 max-h-[85vh] overflow-y-auto rounded-xl border border-line bg-surface p-5 text-sm shadow-xl sm:right-5 sm:bottom-5 sm:left-auto sm:max-w-md print:hidden"
+  class="fixed inset-x-3 bottom-3 z-40 max-h-[85vh] overflow-y-auto rounded-xl border border-line bg-surface p-5 text-sm shadow-xl sm:right-5 sm:bottom-5 sm:left-auto sm:max-w-md lg:inset-x-0 lg:bottom-0 lg:max-w-none lg:rounded-none lg:border-x-0 lg:border-b-0 lg:px-8 print:hidden"
 >
-  <h2 id="consent-title" tabindex="-1" class="text-lg font-semibold text-ink">
-    {text('title')}
-  </h2>
+  <div class="lg:mx-auto lg:grid lg:max-w-5xl lg:grid-cols-[1fr_15rem] lg:items-end lg:gap-10">
+    <div>
+      <h2 id="consent-title" tabindex="-1" class="text-lg font-semibold text-ink">
+        {text('title')}
+      </h2>
 
-  <div data-consent-layer="summary">
-    <p class="mt-2">{text('body')}</p>
-    <p class="mt-2 text-muted">{text('withdraw')}</p>
-  </div>
+      <div
+        role="tablist"
+        aria-labelledby="consent-title"
+        class="mt-3 flex gap-6 border-b border-line"
+      >
+        {(['summary', 'settings'] as const).map((layer) => (
+          <button
+            type="button"
+            role="tab"
+            id={`consent-tab-${layer}`}
+            aria-controls={`consent-panel-${layer}`}
+            aria-selected={layer === 'summary' ? 'true' : 'false'}
+            tabindex={layer === 'summary' ? 0 : -1}
+            data-consent-tab={layer}
+            class="-mb-px cursor-pointer border-b-2 border-transparent pb-2 font-medium text-muted aria-selected:border-accent aria-selected:text-ink"
+          >
+            {text(layer === 'summary' ? 'tabConsent' : 'tabDetails')}
+          </button>
+        ))}
+      </div>
 
-  <form data-consent-layer="settings" hidden class="mt-3">
-    <fieldset class="space-y-3">
-      <legend class="sr-only">{text('settings')}</legend>
-      {consentCategories.map((category) => (
-        <label class="flex items-start gap-3">
-          <input
-            type="checkbox"
-            name={category.id}
-            class="mt-1 size-4 accent-accent"
-            checked={category.id === 'necessary'}
-            disabled={category.id === 'necessary'}
-          />
-          <span>
-            <span class="block font-medium text-ink">{category.name[lang]}</span>
-            <span class="block text-muted">{category.description[lang]}</span>
-          </span>
-        </label>
-      ))}
-    </fieldset>
-    <p class="mt-3">
-      <a href={storageTable}>{text('details')}</a>
-    </p>
-    <p class="mt-2 text-muted">{text('browser')}</p>
-    <dl
-      data-consent-receipt
-      hidden
-      class="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-muted"
-    >
-      <dt>{t('consent.id')}</dt>
-      <dd>
-        <code data-consent-id class="break-all"></code>
-      </dd>
-      <dt>{t('consent.decided')}</dt>
-      <dd data-consent-decided></dd>
-      <dt>{t('consent.sync')}</dt>
-      <dd
-        data-consent-sync
-        data-label-sent={t('consent.sync.sent')}
-        data-label-pending={t('consent.sync.pending')}
-        data-label-failed={t('consent.sync.failed')}
-      ></dd>
-    </dl>
-  </form>
+      <div
+        data-consent-layer="summary"
+        role="tabpanel"
+        id="consent-panel-summary"
+        aria-labelledby="consent-tab-summary"
+        class="mt-3"
+      >
+        <p>{text('body')}</p>
+        <p class="mt-2 text-muted">{text('withdraw')}</p>
+      </div>
 
-  <div class="mt-4 flex flex-wrap gap-2">
-    <button type="button" class={button} data-consent-choice="accept">
-      {text('acceptAll')}
-    </button>
-    <button type="button" class={button} data-consent-choice="reject">
-      {text('rejectAll')}
-    </button>
-    <button type="button" class={button} data-consent-choice="settings">
-      {text('settings')}
-    </button>
-    <button type="button" class={button} data-consent-choice="save" hidden>
-      {text('save')}
-    </button>
+      <form
+        data-consent-layer="settings"
+        role="tabpanel"
+        id="consent-panel-settings"
+        aria-labelledby="consent-tab-settings"
+        hidden
+        class="mt-3"
+      >
+        <fieldset class="space-y-3">
+          <legend class="sr-only">{text('tabDetails')}</legend>
+          {consentCategories.map((category) => (
+            <label class="flex items-start gap-3">
+              <input
+                type="checkbox"
+                name={category.id}
+                class="mt-1 size-4 accent-accent"
+                checked={category.id === 'necessary'}
+                disabled={category.id === 'necessary'}
+              />
+              <span>
+                <span class="block font-medium text-ink">{category.name[lang]}</span>
+                <span class="block text-muted">{category.description[lang]}</span>
+              </span>
+            </label>
+          ))}
+        </fieldset>
+        <p class="mt-3">
+          <a href={storageTable}>{text('details')}</a>
+        </p>
+        <dl
+          data-consent-receipt
+          hidden
+          class="mt-3 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-muted"
+        >
+          <dt>{t('consent.id')}</dt>
+          <dd>
+            <code data-consent-id class="break-all"></code>
+          </dd>
+          <dt>{t('consent.decided')}</dt>
+          <dd data-consent-decided></dd>
+          <dt>{t('consent.sync')}</dt>
+          <dd
+            data-consent-sync
+            data-label-sent={t('consent.sync.sent')}
+            data-label-pending={t('consent.sync.pending')}
+            data-label-failed={t('consent.sync.failed')}
+          ></dd>
+        </dl>
+      </form>
+    </div>
+    <div class="mt-4 flex flex-wrap gap-2 lg:mt-0 lg:flex-col">
+      <button type="button" class={button} data-consent-choice="reject">
+        {text('rejectAll')}
+      </button>
+      <button type="button" class={button} data-consent-choice="settings">
+        {text('settings')}
+      </button>
+      <button type="button" class={button} data-consent-choice="save" hidden>
+        {text('save')}
+      </button>
+      <button type="button" class={button} data-consent-choice="accept">
+        {text('acceptAll')}
+      </button>
+    </div>
   </div>
 </section>
 
@@ -138,6 +175,7 @@ const button =
     const title = banner.querySelector<HTMLElement>('#consent-title');
     const choice = (name: string) =>
       banner.querySelector<HTMLButtonElement>(`[data-consent-choice="${name}"]`);
+    const tabs = [...banner.querySelectorAll<HTMLButtonElement>('[data-consent-tab]')];
     const statisticsSwitch = settings?.querySelector<HTMLInputElement>('input[name="statistics"]');
     let returnFocusTo: HTMLElement | null = null;
 
@@ -173,6 +211,11 @@ const button =
       const settingsButton = choice('settings');
       if (save) save.hidden = layer !== 'settings';
       if (settingsButton) settingsButton.hidden = layer === 'settings';
+      for (const tab of tabs) {
+        const selected = tab.dataset.consentTab === layer;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      }
       if (layer === 'settings') {
         if (statisticsSwitch) statisticsSwitch.checked = stored?.statistics ?? false;
         showReceipt(stored);
@@ -206,6 +249,19 @@ const button =
       open('settings');
       title?.focus();
     });
+
+    // Tabs follow the WAI-ARIA tabs pattern: click, or arrow keys between tabs.
+    for (const [index, tab] of tabs.entries()) {
+      tab.addEventListener('click', () => {
+        open(tab.dataset.consentTab === 'settings' ? 'settings' : 'summary');
+      });
+      tab.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        const next = tabs[(index + 1) % tabs.length];
+        next?.click();
+        next?.focus();
+      });
+    }
 
     // The footer link reopens the settings, so withdrawing is as easy as consenting.
     for (const link of document.querySelectorAll<HTMLButtonElement>('[data-consent-open]')) {
