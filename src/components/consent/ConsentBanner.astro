@@ -157,6 +157,7 @@ const button =
   } from '../../lib/consent';
   import { deleteAnalyticsCookies, isGtmLoaded, loadGtm, updateGtmConsent } from '../../lib/gtm';
   import { applyThemeConsent } from '../../lib/theme';
+  import { trackPageView } from '../../lib/track';
 
   const banner = document.querySelector<HTMLElement>('[data-consent-banner]');
   if (banner) setUp(banner);
@@ -187,6 +188,7 @@ const button =
     function apply(consent: StoredConsent): void {
       if (consent.statistics && !isGtmLoaded()) {
         loadGtm(gtmId ?? '');
+        trackPageView();
         return;
       }
       // GTM already runs on this page: tell its tags about the change.

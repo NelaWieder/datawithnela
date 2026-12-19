@@ -12,8 +12,8 @@ details. Deployment stays off until the last step of part 1.
 2. **API token** with _Workers Scripts: Edit_ and _D1: Edit_, saved with the
    account ID as the repository secrets `CLOUDFLARE_API_TOKEN` and
    `CLOUDFLARE_ACCOUNT_ID`.
-3. **Rate limiting rule** for `/api/consent`
-   ([operations](operations.md#rate-limiting-for-apiconsent)).
+3. **Rate limiting rule** for `/api/*`
+   ([operations](operations.md#rate-limiting-for-api)).
 4. **No injected scripts in Cloudflare:** Email Address Obfuscation, Rocket
    Loader and automatic Web Analytics are off for the zone. Each would add
    code or a request that the privacy policy does not list.

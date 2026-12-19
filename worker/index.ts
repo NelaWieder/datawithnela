@@ -4,7 +4,7 @@
  * /api/*, and passes every other page through from static assets, counting
  * requests from known AI agents on the way (ADR-0007). Content-hashed build
  * files under /_astro/ never reach it. A daily cron job applies the retention
- * periods of both D1 tables.
+ * periods of the D1 tables.
  */
 import {
   classifyUserAgent,
@@ -13,6 +13,7 @@ import {
   recordAgentVisit,
 } from './agents.ts';
 import { deleteExpiredConsents, handleConsent, type ConsentEnv } from './consent.ts';
+import { deleteExpiredSiteEvents, handleEvents } from './events.ts';
 import { negotiateLanguage } from './negotiate-language.ts';
 
 interface Env extends ConsentEnv {
@@ -39,6 +40,7 @@ function redirectByLanguage(request: Request, url: URL): Response {
 function route(request: Request, env: Env, url: URL): Promise<Response> | Response {
   if (url.pathname === '/') return redirectByLanguage(request, url);
   if (url.pathname === '/api/consent') return handleConsent(request, env);
+  if (url.pathname === '/api/events') return handleEvents(request, env);
   if (url.pathname.startsWith('/api/')) {
     return new Response(null, { status: 404, headers: { 'Cache-Control': 'no-store' } });
   }
@@ -63,7 +65,11 @@ export default {
 
   scheduled(_controller: unknown, env: Env, context: ExecutionContext): void {
     context.waitUntil(
-      Promise.all([deleteExpiredConsents(env.DB), deleteExpiredAgentVisits(env.DB)]),
+      Promise.all([
+        deleteExpiredConsents(env.DB),
+        deleteExpiredAgentVisits(env.DB),
+        deleteExpiredSiteEvents(env.DB),
+      ]),
     );
   },
 };

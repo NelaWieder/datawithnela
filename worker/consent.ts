@@ -13,6 +13,7 @@
  */
 import { z } from 'zod';
 import type { D1Database } from './d1.ts';
+import { readJsonPost, reply } from './http.ts';
 
 /**
  * Rows older than this are deleted by the daily cron job (CLAUDE.md, section 6).
@@ -63,10 +64,6 @@ export interface ConsentEnv {
   ALLOWED_ORIGINS: string;
 }
 
-function reply(status: number, headers: Record<string, string> = {}): Response {
-  return new Response(null, { status, headers: { 'Cache-Control': 'no-store', ...headers } });
-}
-
 /** The date `months` calendar months before `now`, in UTC. */
 export function monthsAgo(now: Date, months: number): Date {
   const date = new Date(now);
@@ -74,41 +71,15 @@ export function monthsAgo(now: Date, months: number): Date {
   return date;
 }
 
-function isAllowedOrigin(origin: string | null, allowed: string): boolean {
-  if (!origin) return false;
-  return allowed
-    .split(',')
-    .map((value) => value.trim())
-    .includes(origin);
-}
-
 export async function handleConsent(
   request: Request,
   env: ConsentEnv,
   now: Date = new Date(),
 ): Promise<Response> {
-  if (request.method !== 'POST') return reply(405, { Allow: 'POST' });
+  const body = await readJsonPost(request, env.ALLOWED_ORIGINS, MAX_BODY_BYTES);
+  if ('response' in body) return body.response;
 
-  // Browsers always send Origin on a cross-site or same-site POST from a script.
-  // This stops other websites from writing records through a visitor's browser;
-  // scripts outside a browser are limited by the WAF rule instead.
-  if (!isAllowedOrigin(request.headers.get('Origin'), env.ALLOWED_ORIGINS)) return reply(403);
-
-  if (!request.headers.get('Content-Type')?.startsWith('application/json')) return reply(415);
-
-  const declaredLength = Number(request.headers.get('Content-Length') ?? 0);
-  if (declaredLength > MAX_BODY_BYTES) return reply(413);
-  const body = await request.text();
-  if (new TextEncoder().encode(body).byteLength > MAX_BODY_BYTES) return reply(413);
-
-  let json: unknown;
-  try {
-    json = JSON.parse(body);
-  } catch {
-    return reply(400);
-  }
-
-  const parsed = consentRecordSchema.safeParse(json);
+  const parsed = consentRecordSchema.safeParse(body.json);
   if (!parsed.success) return reply(400);
   const record = parsed.data;
 
