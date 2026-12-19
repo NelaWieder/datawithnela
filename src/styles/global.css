@@ -161,3 +161,18 @@
     }
   }
 }
+
+/*
+ * Navigation links and buttons look small but react to a 44 px tall touch
+ * area (WCAG 2.5.5, Apple's minimum): an invisible pseudo-element extends
+ * the hit area without moving anything on the page.
+ */
+@utility tap-target {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: max(-12px, calc((100% - 44px) / 2)) -4px;
+  }
+}
