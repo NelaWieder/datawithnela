@@ -1,7 +1,7 @@
 # CLAUDE.md — datawithnela.com
 
 > Instrukcja dla Claude'a pracującego w tym repozytorium. Źródło prawdy o celach, architekturze i zasadach.
-> Wersja: 1.9 (2026-12-19). Zmiany w tym pliku tylko za zgodą Neli, z podniesieniem wersji i wpisem w historii na końcu.
+> Wersja: 1.10 (2026-12-19). Zmiany w tym pliku tylko za zgodą Neli, z podniesieniem wersji i wpisem w historii na końcu.
 
 ## 1. Po co istnieje ten projekt
 
@@ -156,6 +156,16 @@ tests/                  # Playwright: QA, kontrakt danych, skaner przechowywania
 - **Dziennik agentów AI (R6):** Worker rozpoznaje w pamięci znane boty i agentów AI po user-agencie. Ruch ludzki jest odrzucany w locie, bez żadnego zapisu. Dla botów do D1 trafiają tylko agregaty: dzień, rodzina bota (np. `GPTBot`), ścieżka **bez query stringa**. Bez IP i surowego user-agenta. Uzupełnieniem jest Cloudflare AI Crawl Control (Free).
 - **Atrybucja (R5):** modele last click, pozycyjny i Markov w SQL/Pythonie na publicznym zbiorze GA4 sample e-commerce w BigQuery, bo ruch strony nie daje mocy statystycznej.
 
+## 7a. SEO (wymaganie docelowe)
+
+SEO jest pełnoprawnym celem projektu i obszarem nauki Neli, nie dodatkiem. Każda zmiana strony sprawdza, czy nie pogarsza widoczności.
+
+- Techniczne: semantyczny HTML, unikalne `title` i `meta description` per strona i język, `hreflang` i kanoniczne URL-e, sitemapa, `robots.txt`, szybkie ładowanie (Core Web Vitals, Lighthouse SEO 100).
+- Dane strukturalne JSON-LD (`Person`, `WebSite`, `ProfilePage`) generowane z tych samych danych co treść, walidowane w CI.
+- Udostępnianie: Open Graph i karta X/LinkedIn z obrazem podglądu.
+- Pomiar: Google Search Console (zapytania, indeksowanie); wnioski opisane na `/lab`.
+- Privacy first: nic z SEO nie dodaje zapisów w urządzeniu ani zasobów stron trzecich bez wpisu w `vendors.ts`.
+
 ## 8. Treści i copywriting
 
 - **Narracja:** Problem lub pytanie, jak spięła ludzi i architekturę, efekt. Nie lista narzędzi.
@@ -218,6 +228,7 @@ Editorial minimalism z banera „Dane, którym można ufać.”:
 
 ## Historia zmian
 
+- **1.10 (2026-12-19):** SEO jako wymaganie docelowe (sekcja 7a).
 - **1.9 (2026-12-19):** baner na komputerze jako pasek na dole strony zamiast karty w rogu; dwie zakładki (Zgoda, Szczegóły) i krótsza treść.
 - **1.8 (2026-12-19):** po weryfikacji wymagań: ważność zgody i odmowy 6 miesięcy zamiast 12, retencja dowodu zgody 3 lata zamiast 14 miesięcy.
 - **1.7 (2026-12-18):** pełny zakres dowodu zgody (czas serwera, przycisk, wersja kodu, archiwum tekstów banera); retencja dowodów 14 miesięcy zamiast 13.
