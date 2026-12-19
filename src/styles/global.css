@@ -49,6 +49,28 @@
   html {
     @apply bg-paper font-sans text-ink antialiased;
     text-size-adjust: 100%;
+    /* Long words, addresses and code break instead of widening the page at 320 px (WCAG 1.4.10). */
+    overflow-wrap: break-word;
+  }
+
+  /* Room for the open consent banner, set by its script (WCAG 2.4.11). */
+  @media screen {
+    html {
+      scroll-padding-bottom: var(--banner-space, 0);
+    }
+
+    body {
+      padding-bottom: var(--banner-space, 0);
+    }
+  }
+
+  /* Fewer one-word last lines on screen; print keeps the tighter wrap so the CV fits on two pages. */
+  @media screen {
+    p,
+    li,
+    dd {
+      text-wrap: pretty;
+    }
   }
 
   h1,
@@ -156,5 +178,20 @@
     th {
       @apply bg-paper font-semibold text-ink;
     }
+  }
+}
+
+/*
+ * Navigation links and buttons look small but react to a 44 px tall touch
+ * area (WCAG 2.5.5, Apple's minimum): an invisible pseudo-element extends
+ * the hit area without moving anything on the page.
+ */
+@utility tap-target {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: max(-12px, calc((100% - 44px) / 2)) -4px;
   }
 }

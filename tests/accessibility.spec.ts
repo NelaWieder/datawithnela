@@ -81,3 +81,76 @@ test('the consent settings are accessible when open', async ({ page }) => {
 
   expect(violations).toEqual([]);
 });
+
+// WCAG 1.4.12 Text Spacing: the values a visitor's style sheet may apply.
+const textSpacing = `* { line-height: 1.5 !important; letter-spacing: 0.12em !important;
+  word-spacing: 0.16em !important } p { margin-bottom: 2em !important }`;
+
+for (const path of pages) {
+  test(`${path} reflows at 320 px, also with increased text spacing`, async ({ page }) => {
+    // 320 CSS px is a 1280 px window zoomed to 400% (WCAG 1.4.10 Reflow).
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(path);
+    const scrollsSideways = () =>
+      page.evaluate(
+        () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+      );
+    expect(await scrollsSideways()).toBe(false);
+
+    await page.addStyleTag({ content: textSpacing });
+    expect(await scrollsSideways()).toBe(false);
+  });
+}
+
+for (const viewport of [
+  { width: 1280, height: 800 },
+  { width: 390, height: 844 },
+]) {
+  test(`keyboard focus never hides behind the open banner at ${String(viewport.width)} px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/pl/');
+    const banner = page.locator('[data-consent-banner]');
+    await expect(banner).toBeVisible();
+
+    // Tab through the whole page once; WCAG 2.4.11 Focus Not Obscured.
+    for (let step = 0; step < 120; step++) {
+      await page.keyboard.press('Tab');
+      const hidden = await page.evaluate(() => {
+        const element = document.activeElement;
+        const box = document.querySelector('[data-consent-banner]');
+        if (!element || !box || box.contains(element) || element === document.body) return null;
+        const focus = element.getBoundingClientRect();
+        const cover = box.getBoundingClientRect();
+        const covered =
+          focus.top >= cover.top &&
+          focus.bottom <= cover.bottom &&
+          focus.left >= cover.left &&
+          focus.right <= cover.right;
+        return covered ? element.outerHTML.slice(0, 60) : null;
+      });
+      expect(hidden, `"${String(hidden)}" is hidden behind the banner`).toBeNull();
+    }
+  });
+}
+
+test('header and footer controls have a 44 px touch area on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/pl/');
+  const controls = page.locator('header nav a, header nav button, footer a, footer button');
+  await expect(controls).not.toHaveCount(0);
+
+  const touchHeights = await controls.evaluateAll((elements) =>
+    elements
+      .filter((element) => !(element as HTMLElement).hidden)
+      .map((element) => {
+        const area = getComputedStyle(element, '::after');
+        const height = area.position === 'absolute' ? parseFloat(area.height) : 0;
+        return { text: element.textContent.trim(), height: Math.max(height, element.clientHeight) };
+      }),
+  );
+  for (const { text, height } of touchHeights) {
+    expect(height, `"${text}" is too small to tap`).toBeGreaterThanOrEqual(44);
+  }
+});

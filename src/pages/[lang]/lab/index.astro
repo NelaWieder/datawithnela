@@ -45,7 +45,7 @@ const common = Object.entries(commonParameters as Record<string, ParameterSpec>)
 <BaseLayout
   lang={lang}
   route="lab"
-  title={`${lab.title[lang]} · Nela Wieder`}
+  title={`${lab.title[lang]}: ${t('lab.titleTopic')} · Nela Wieder`}
   description={lab.description[lang]}
 >
   <h1 class="pt-6 text-4xl font-semibold text-ink sm:text-5xl">{lab.title[lang]}</h1>
@@ -89,6 +89,9 @@ const common = Object.entries(commonParameters as Record<string, ParameterSpec>)
           <details class="mt-4 rounded-md border border-line bg-surface">
             <summary class="cursor-pointer px-4 py-3 font-medium text-accent">
               {t('lab.details')}
+              <span class="sr-only">
+                : {t('lab.adr')}-{adr.data.id}
+              </span>
             </summary>
             <div class="md-body border-t border-line px-4 py-2">
               <Content />
@@ -107,9 +110,12 @@ const common = Object.entries(commonParameters as Record<string, ParameterSpec>)
     <div class="mt-8 space-y-8">
       {events.map((event) => (
         <article aria-labelledby={`event-${event.name}`}>
-          <h3 id={`event-${event.name}`} class="font-mono text-lg text-ink">
+          <h3
+            id={`event-${event.name}`}
+            class="flex flex-wrap items-baseline gap-x-2 font-mono text-lg text-ink"
+          >
             {event.name}
-            <span class="ml-2 font-sans text-sm font-normal text-muted">
+            <span class="font-sans text-sm font-normal text-muted">
               {t(`lab.plan.kind.${event.kind}`)}
             </span>
           </h3>
