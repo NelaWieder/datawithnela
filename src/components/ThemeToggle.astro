@@ -56,6 +56,10 @@ const t = useTranslations(Astro.props.lang);
     button.addEventListener('click', () => {
       const next = current() === 'dark' ? 'light' : 'dark';
       root.dataset.theme = next;
+      // A theme chosen by hand overrides the system one for the toolbar colour too.
+      for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
+        meta.content = next === 'dark' ? '#0f1715' : '#f7f6f2';
+      }
       storeTheme(next, readConsent()?.preferences === true);
       updateLabels();
       track('ui_preference_change', { preference_type: 'theme', preference_value: next });

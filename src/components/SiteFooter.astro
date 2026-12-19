@@ -16,7 +16,7 @@ const year = new Date().getFullYear();
     <p>
       © {year} Nela Wieder. {t('footer.rights')}
     </p>
-    <p class="flex shrink-0 gap-5">
+    <p class="flex shrink-0 flex-wrap items-baseline gap-x-5 gap-y-3 whitespace-nowrap">
       <a href={routes.privacy[lang]}>{t('footer.privacy')}</a>
       {usesConsent && (
         <button
