@@ -86,6 +86,7 @@ export const ui = {
     'privacy.history.version': 'Wersja',
     'privacy.history.effective': 'Obowiązuje od',
     'privacy.history.changes': 'Co się zmieniło',
+    'lab.caseStudy.details': 'Całe case study: przebieg, dowód zgody, kompromisy i testy',
     'lab.decisions': 'Decyzje architektoniczne',
     'lab.plan': 'Plan pomiaru',
     'lab.plan.intro':
@@ -184,6 +185,7 @@ export const ui = {
     'privacy.history.version': 'Version',
     'privacy.history.effective': 'Effective from',
     'privacy.history.changes': 'What changed',
+    'lab.caseStudy.details': 'The full case study: flow, proof of consent, trade-offs and tests',
     'lab.decisions': 'Architecture decisions',
     'lab.plan': 'Measurement plan',
     'lab.plan.intro':

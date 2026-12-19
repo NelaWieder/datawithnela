@@ -4,6 +4,7 @@ import { getEntry, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Section from '../../../components/Section.astro';
 import { getAdrs } from '../../../lib/adr';
+import { getLabArticle } from '../../../lib/lab-articles';
 import { commonParameters, trackingPlan, type ParameterSpec } from '../../../data/tracking-plan';
 import { languages, useTranslations, type Lang } from '../../../i18n/ui';
 
@@ -16,6 +17,11 @@ const t = useTranslations(lang);
 const labEntry = await getEntry('lab', 'main');
 if (!labEntry) throw new Error('src/content/lab.yaml must define the "main" entry.');
 const lab = labEntry.data;
+
+const caseStudy = await getLabArticle('consent-case-study', lang);
+const { Content: CaseStudy } = await render(caseStudy);
+const ai = await getLabArticle('ai', lang);
+const { Content: AiText } = await render(ai);
 
 const featured = (await getAdrs(lang)).filter((adr) => adr.data.featured);
 const records = await Promise.all(
@@ -49,6 +55,18 @@ const common = Object.entries(commonParameters as Record<string, ParameterSpec>)
     ))}
   </div>
 
+  <Section id="case-study" title={caseStudy.data.title}>
+    <p class="text-lg">{caseStudy.data.summary}</p>
+    <details class="mt-4 rounded-md border border-line bg-surface">
+      <summary class="cursor-pointer px-4 py-3 font-medium text-accent">
+        {t('lab.caseStudy.details')}
+      </summary>
+      <div class="md-body border-t border-line px-4 py-2">
+        <CaseStudy />
+      </div>
+    </details>
+  </Section>
+
   <Section id="decisions" title={t('lab.decisions')}>
     <div class="space-y-10">
       {records.map(({ adr, Content }) => (
@@ -72,7 +90,7 @@ const common = Object.entries(commonParameters as Record<string, ParameterSpec>)
             <summary class="cursor-pointer px-4 py-3 font-medium text-accent">
               {t('lab.details')}
             </summary>
-            <div class="adr-body border-t border-line px-4 py-2">
+            <div class="md-body border-t border-line px-4 py-2">
               <Content />
             </div>
           </details>
@@ -128,5 +146,11 @@ const common = Object.entries(commonParameters as Record<string, ParameterSpec>)
     <p class="mt-4 text-sm text-muted">
       <a href={planSource}>{t('lab.plan.source')}</a>
     </p>
+  </Section>
+
+  <Section id="ai" title={ai.data.title}>
+    <div class="md-body text-lg">
+      <AiText />
+    </div>
   </Section>
 </BaseLayout>
