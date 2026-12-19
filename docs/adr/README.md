@@ -19,3 +19,4 @@ exists in only one language.
 | [0004](en/0004-launch-without-analytics.md)    | The site launched without analytics; measurement is added in layers | Accepted |
 | [0005](en/0005-privacy-policy-as-code.md)      | A privacy policy generated from data and guarded in CI              | Accepted |
 | [0007](en/0007-ai-agent-log.md)                | An AI agent log that never records people                           | Accepted |
+| [0008](en/0008-theme-preferences-consent.md)   | A theme from the system setting, remembered only with consent       | Accepted |

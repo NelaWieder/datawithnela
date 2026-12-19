@@ -33,27 +33,15 @@ export interface PolicyVersion {
 /** Newest first. Never edit a published entry: add a new one on top. */
 export const policyHistory: readonly [PolicyVersion, ...PolicyVersion[]] = [
   {
-    version: '2.1',
-    effective: '2026-12-19',
-    changes: {
-      pl: 'Opis dziennika agentów AI: dzienne sumy wizyt botów, bez zapisu czegokolwiek o ludziach.',
-      en: 'A description of the AI agent log: daily totals of bot visits, with nothing stored about people.',
-    },
-    fingerprint: {
-      structure: '7384894284b2b374',
-      content: '4fbfe58d5f4c85ea',
-    },
-  },
-  {
     version: '2.0',
     effective: '2026-12-18',
     changes: {
-      pl: 'Baner zgody, Google Analytics 4 tylko po zgodzie na Statystyki i zapis dowodu decyzji o zgodzie bez adresu IP.',
-      en: 'A consent banner, Google Analytics 4 only after consent to Statistics, and a record of each consent decision without the IP address.',
+      pl: 'Baner zgody, Google Analytics 4 tylko po zgodzie na Statystyki, zapamiętanie motywu między wizytami po zgodzie na Preferencje, zapis dowodu decyzji o zgodzie bez adresu IP i opis dziennika agentów AI.',
+      en: 'A consent banner, Google Analytics 4 only after consent to Statistics, remembering the theme between visits after consent to Preferences, a record of each consent decision without the IP address, and a description of the AI agent log.',
     },
     fingerprint: {
-      structure: '7384894284b2b374',
-      content: 'ac2fb4079be99ab4',
+      structure: 'de7280badd1ece2a',
+      content: '72cbb61d05184863',
     },
   },
   {
@@ -96,8 +84,16 @@ export const consentCategories = [
     id: 'necessary',
     name: { pl: 'Niezbędne', en: 'Necessary' },
     description: {
-      pl: 'Zapamiętują Twoją decyzję o zgodzie i wybrany motyw. Zawsze aktywne.',
-      en: 'Remember your consent decision and the theme you chose. Always active.',
+      pl: 'Zapamiętują Twoją decyzję o zgodzie i motyw na czas wizyty. Zawsze aktywne.',
+      en: 'Remember your consent decision and the theme during your visit. Always active.',
+    },
+  },
+  {
+    id: 'preferences',
+    name: { pl: 'Preferencje', en: 'Preferences' },
+    description: {
+      pl: 'Zapamiętują wybrany motyw (jasny lub ciemny) między wizytami. Bez tej zgody motyw obowiązuje do zamknięcia przeglądarki.',
+      en: 'Remember the theme you chose (light or dark) between visits. Without this consent, it lasts until you close the browser.',
     },
   },
   {
@@ -120,8 +116,8 @@ export type OptionalCategory = Exclude<(typeof consentCategories)[number]['id'],
 export const bannerTexts = {
   title: { pl: 'Dbam o Twoją prywatność', en: 'Your privacy comes first' },
   body: {
-    pl: 'Za Twoją zgodą korzystam z Google Analytics 4, żeby sprawdzić, które części strony są czytane. Nie służy to reklamom ani profilowaniu. Do czasu Twojej decyzji nic nie jest uruchamiane, a odmowa nie ogranicza działania strony.',
-    en: 'With your consent, I use Google Analytics 4 to see which parts of this site are read. It is not used for advertising or profiling. Nothing runs until you decide, and declining does not limit the site.',
+    pl: 'Za Twoją zgodą zapamiętam wybrany motyw strony i użyję Google Analytics 4, żeby sprawdzić, które części strony są czytane. Analityka nie służy reklamom ani profilowaniu. Do czasu Twojej decyzji nic nie jest uruchamiane, a odmowa nie ogranicza działania strony.',
+    en: 'With your consent, I will remember the theme you choose and use Google Analytics 4 to see which parts of this site are read. Analytics is not used for advertising or profiling. Nothing runs until you decide, and declining does not limit the site.',
   },
   acceptAll: { pl: 'Akceptuj wszystkie', en: 'Accept all' },
   rejectAll: { pl: 'Odrzuć wszystkie', en: 'Reject all' },

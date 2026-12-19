@@ -43,11 +43,14 @@ for (const path of pages) {
   });
 }
 
-test('the theme switch stores only the chosen theme', async ({ page, context }) => {
+test('without consent the theme switch stores the theme only for the visit', async ({
+  page,
+  context,
+}) => {
   await page.goto('/en/');
   await page.locator('[data-theme-toggle]').click();
 
-  expect(await storageKeys(page)).toEqual({ local: ['theme'], session: [] });
+  expect(await storageKeys(page)).toEqual({ local: [], session: ['theme'] });
   expect(await context.cookies()).toEqual([]);
 });
 

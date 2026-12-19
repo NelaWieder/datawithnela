@@ -13,6 +13,7 @@ const validRecord = {
   banner_hash: '0123456789abcdef',
   site_version: 'fc972d8c0358602ad2807f5484c6b46a2fb068b1',
   method: 'accept_all',
+  preferences: 'granted',
   statistics: 'granted',
   recordings: 'denied',
   lang: 'pl',

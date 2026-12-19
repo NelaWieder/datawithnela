@@ -23,6 +23,7 @@ export interface StoredConsent {
   decidedAt: string;
   policyVersion: string;
   bannerHash: string;
+  preferences: boolean;
   statistics: boolean;
   lang: 'pl' | 'en';
   action: ConsentRecord['action'];
@@ -49,6 +50,7 @@ function isStoredConsent(value: unknown): value is StoredConsent {
     typeof record.decidedAt === 'string' &&
     typeof record.policyVersion === 'string' &&
     typeof record.bannerHash === 'string' &&
+    typeof record.preferences === 'boolean' &&
     typeof record.statistics === 'boolean' &&
     typeof record.siteVersion === 'string' &&
     typeof record.method === 'string' &&
@@ -105,6 +107,7 @@ function toRecord(consent: StoredConsent): ConsentRecord {
     banner_hash: consent.bannerHash,
     site_version: consent.siteVersion,
     method: consent.method,
+    preferences: consent.preferences ? 'granted' : 'denied',
     statistics: consent.statistics ? 'granted' : 'denied',
     // No recordings tool yet (ADR-0001): the category is always denied.
     recordings: 'denied',
@@ -144,8 +147,14 @@ async function sendAndRecord(
  * Records a new decision and returns it immediately; the proof is sent in the
  * background. The caller applies the decision without waiting for the server.
  */
+/** The visitor's choice for each optional category. */
+export interface Choices {
+  preferences: boolean;
+  statistics: boolean;
+}
+
 export function decide(
-  statistics: boolean,
+  choices: Choices,
   method: ConsentRecord['method'],
   context: ConsentContext,
 ): { consent: StoredConsent; synced: Promise<StoredConsent> } {
@@ -153,7 +162,7 @@ export function decide(
   const hadValidDecision = previous !== null && isCurrent(previous, context);
   const action: ConsentRecord['action'] = !hadValidDecision
     ? 'first_choice'
-    : previous.statistics && !statistics
+    : (previous.statistics && !choices.statistics) || (previous.preferences && !choices.preferences)
       ? 'withdraw'
       : 'update';
 
@@ -164,7 +173,7 @@ export function decide(
     decidedAt: new Date().toISOString(),
     policyVersion: context.policyVersion,
     bannerHash: context.bannerHash,
-    statistics,
+    ...choices,
     lang: context.lang,
     action,
     method,

@@ -3,10 +3,11 @@ import type { Lang } from '../i18n/ui';
 type Localized = Record<Lang, string>;
 
 /**
- * Consent categories (CLAUDE.md, section 6). "recordings" is reserved for
- * session recordings (ADR-0001) and unused until a tool for them is chosen.
+ * Consent categories (CLAUDE.md, section 6). "preferences" keeps a theme the
+ * visitor chose across visits (ADR-0008). "recordings" is reserved for session
+ * recordings (ADR-0001) and unused until a tool for them is chosen.
  */
-export type ConsentCategory = 'necessary' | 'statistics' | 'recordings';
+export type ConsentCategory = 'necessary' | 'preferences' | 'statistics' | 'recordings';
 
 /**
  * Every outside company that receives personal data because of this site.
@@ -157,20 +158,38 @@ export interface DeviceStorage {
 export const deviceStorage: readonly DeviceStorage[] = [
   {
     key: 'theme',
-    type: 'localStorage',
+    type: 'sessionStorage',
     vendor: 'self',
     category: 'necessary',
     purpose: {
-      pl: 'Zapamiętuje wybrany przez Ciebie motyw: jasny albo ciemny.',
-      en: 'Remembers the theme you chose: light or dark.',
+      pl: 'Utrzymuje wybrany przez Ciebie motyw (jasny albo ciemny) na kolejnych podstronach podczas wizyty.',
+      en: 'Keeps the theme you chose (light or dark) on the following pages during your visit.',
     },
     trigger: {
       pl: 'Dopiero gdy przełączysz motyw. Bez tego strona korzysta z ustawień systemu i niczego nie zapisuje.',
       en: 'Only when you switch the theme yourself. Otherwise the site follows your system setting and stores nothing.',
     },
     retention: {
-      pl: 'Do czasu wyczyszczenia danych strony w przeglądarce.',
-      en: 'Until you clear the site data in your browser.',
+      pl: 'Do zamknięcia karty lub przeglądarki.',
+      en: 'Until you close the tab or browser.',
+    },
+  },
+  {
+    key: 'theme',
+    type: 'localStorage',
+    vendor: 'self',
+    category: 'preferences',
+    purpose: {
+      pl: 'Zapamiętuje wybrany przez Ciebie motyw między wizytami.',
+      en: 'Remembers the theme you chose between visits.',
+    },
+    trigger: {
+      pl: 'Gdy przełączysz motyw i masz zgodę na Preferencje.',
+      en: 'When you switch the theme and have consented to Preferences.',
+    },
+    retention: {
+      pl: 'Do wycofania zgody na Preferencje albo wyczyszczenia danych strony.',
+      en: 'Until you withdraw consent to Preferences or clear the site data.',
     },
   },
   {

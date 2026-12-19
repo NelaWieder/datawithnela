@@ -1,5 +1,5 @@
 {
-  "hash": "c9d59790c8d24fa7",
+  "hash": "2a594ae36277da90",
   "archivedOn": "2026-12-19",
   "bannerTexts": {
     "title": {
@@ -7,8 +7,8 @@
       "en": "Your privacy comes first"
     },
     "body": {
-      "pl": "Za Twoją zgodą korzystam z Google Analytics 4, żeby sprawdzić, które części strony są czytane. Nie służy to reklamom ani profilowaniu. Do czasu Twojej decyzji nic nie jest uruchamiane, a odmowa nie ogranicza działania strony.",
-      "en": "With your consent, I use Google Analytics 4 to see which parts of this site are read. It is not used for advertising or profiling. Nothing runs until you decide, and declining does not limit the site."
+      "pl": "Za Twoją zgodą zapamiętam wybrany motyw strony i użyję Google Analytics 4, żeby sprawdzić, które części strony są czytane. Analityka nie służy reklamom ani profilowaniu. Do czasu Twojej decyzji nic nie jest uruchamiane, a odmowa nie ogranicza działania strony.",
+      "en": "With your consent, I will remember the theme you choose and use Google Analytics 4 to see which parts of this site are read. Analytics is not used for advertising or profiling. Nothing runs until you decide, and declining does not limit the site."
     },
     "acceptAll": {
       "pl": "Akceptuj wszystkie",
@@ -51,8 +51,19 @@
         "en": "Necessary"
       },
       "description": {
-        "pl": "Zapamiętują Twoją decyzję o zgodzie i wybrany motyw. Zawsze aktywne.",
-        "en": "Remember your consent decision and the theme you chose. Always active."
+        "pl": "Zapamiętują Twoją decyzję o zgodzie i motyw na czas wizyty. Zawsze aktywne.",
+        "en": "Remember your consent decision and the theme during your visit. Always active."
+      }
+    },
+    {
+      "id": "preferences",
+      "name": {
+        "pl": "Preferencje",
+        "en": "Preferences"
+      },
+      "description": {
+        "pl": "Zapamiętują wybrany motyw (jasny lub ciemny) między wizytami. Bez tej zgody motyw obowiązuje do zamknięcia przeglądarki.",
+        "en": "Remember the theme you chose (light or dark) between visits. Without this consent, it lasts until you close the browser."
       }
     },
     {

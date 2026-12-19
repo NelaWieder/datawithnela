@@ -29,11 +29,13 @@ const t = useTranslations(Astro.props.lang);
 </button>
 
 <script>
+  import { readConsent } from '../lib/consent';
+  import { storeTheme } from '../lib/theme';
   import { track } from '../lib/track';
 
-  // The choice is stored only when the visitor presses the button (an essential,
-  // user-requested setting). Without a click the page follows the OS theme.
-  const STORAGE_KEY = 'theme';
+  // Nothing is stored until the visitor presses the button; until then the page
+  // follows the system theme. A choice lasts for the visit, and across visits
+  // only with consent to Preferences (ADR-0008).
   const root = document.documentElement;
   const dark = window.matchMedia('(prefers-color-scheme: dark)');
 
@@ -54,11 +56,7 @@ const t = useTranslations(Astro.props.lang);
     button.addEventListener('click', () => {
       const next = current() === 'dark' ? 'light' : 'dark';
       root.dataset.theme = next;
-      try {
-        localStorage.setItem(STORAGE_KEY, next);
-      } catch {
-        // Storage unavailable: the theme still changes for this page view.
-      }
+      storeTheme(next, readConsent()?.preferences === true);
       updateLabels();
       track('ui_preference_change', { preference_type: 'theme', preference_value: next });
     });

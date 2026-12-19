@@ -76,7 +76,7 @@ Conditions set before the design (CLAUDE.md, section 7):
   stored. Assistant fetches such as `ChatGPT-User` come from the operator's
   servers, not from a person's device. The table holds no data about any
   person, so the privacy policy needs no new purpose. For transparency it
-  still describes the log, since version 2.1.
+  still describes the log (from version 2.0).
 - **The list ages.** New agents appear every few months. The list is data in
   one file, with a test that no token can be mistaken for another.
 

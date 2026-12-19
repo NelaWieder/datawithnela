@@ -50,11 +50,12 @@ const pageDescription = description ?? t('meta.description');
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <!--
       Applies a theme the visitor chose earlier before the first paint, so the page
-      never flashes in the wrong colours. It only reads; nothing is stored here.
+      never flashes in the wrong colours: the one kept across visits (with consent
+      to Preferences) or the one chosen during this visit. It only reads.
     -->
     <script is:inline>
       try {
-        const theme = localStorage.getItem('theme');
+        const theme = localStorage.getItem('theme') ?? sessionStorage.getItem('theme');
         if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
       } catch {
         /* Storage can be unavailable (for example in strict privacy modes); the OS theme applies. */
