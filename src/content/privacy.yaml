@@ -66,6 +66,8 @@ main:
       paragraphs:
         - pl: Poniżej każdy cel opisany jest osobno, razem z podstawą prawną z RODO, czasem przechowywania i listą firm, które biorą w nim udział.
           en: Each purpose is described separately below, with its legal basis under the GDPR, how long the data is kept and which companies are involved.
+        - pl: 'Strona liczy też, ile razy znane boty i asystenci AI (np. GPTBot, ClaudeBot, ChatGPT-User) czytają poszczególne podstrony. Serwer porównuje nagłówek przeglądarki z listą nazw botów w pamięci i przy żądaniach ludzi niczego nie zapisuje. Dla botów zapisuje tylko dzienną sumę: datę, nazwę bota i adres podstrony bez parametrów, bez adresu IP i bez pełnego nagłówka. To nie są dane osobowe, ale opisuję ten pomiar dla przejrzystości. Sumy usuwam po 25 miesiącach.'
+          en: 'The site also counts how often known bots and AI assistants (such as GPTBot, ClaudeBot and ChatGPT-User) read each page. The server compares the browser header with a list of bot names in memory and stores nothing for requests made by people. For bots it stores only a daily total: the date, the bot name and the page address without parameters, with no IP address and no full header. This is not personal data, but I describe it for transparency. The totals are deleted after 25 months.'
 
     - id: storage
       heading:

@@ -33,6 +33,18 @@ export interface PolicyVersion {
 /** Newest first. Never edit a published entry: add a new one on top. */
 export const policyHistory: readonly [PolicyVersion, ...PolicyVersion[]] = [
   {
+    version: '2.1',
+    effective: '2026-12-19',
+    changes: {
+      pl: 'Opis dziennika agentów AI: dzienne sumy wizyt botów, bez zapisu czegokolwiek o ludziach.',
+      en: 'A description of the AI agent log: daily totals of bot visits, with nothing stored about people.',
+    },
+    fingerprint: {
+      structure: '7384894284b2b374',
+      content: '4fbfe58d5f4c85ea',
+    },
+  },
+  {
     version: '2.0',
     effective: '2026-12-18',
     changes: {

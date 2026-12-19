@@ -1,9 +1,17 @@
 /**
  * The only server code of the site (CLAUDE.md, section 3). Every page is a
- * static file. This Worker runs first for the root URL, which it redirects to
- * /pl/ or /en/, and for /api/*. A daily cron job applies the retention period
- * of the consent log. All other requests are served straight from static assets.
+ * static file. The Worker redirects the root URL to /pl/ or /en/, answers
+ * /api/*, and passes every other page through from static assets, counting
+ * requests from known AI agents on the way (ADR-0007). Content-hashed build
+ * files under /_astro/ never reach it. A daily cron job applies the retention
+ * periods of both D1 tables.
  */
+import {
+  classifyUserAgent,
+  deleteExpiredAgentVisits,
+  loggedPath,
+  recordAgentVisit,
+} from './agents.ts';
 import { deleteExpiredConsents, handleConsent, type ConsentEnv } from './consent.ts';
 import { negotiateLanguage } from './negotiate-language.ts';
 
@@ -28,18 +36,34 @@ function redirectByLanguage(request: Request, url: URL): Response {
   });
 }
 
+function route(request: Request, env: Env, url: URL): Promise<Response> | Response {
+  if (url.pathname === '/') return redirectByLanguage(request, url);
+  if (url.pathname === '/api/consent') return handleConsent(request, env);
+  if (url.pathname.startsWith('/api/')) {
+    return new Response(null, { status: 404, headers: { 'Cache-Control': 'no-store' } });
+  }
+  return env.ASSETS.fetch(request);
+}
+
 export default {
-  fetch(request: Request, env: Env): Promise<Response> | Response {
+  async fetch(request: Request, env: Env, context: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
-    if (url.pathname === '/') return redirectByLanguage(request, url);
-    if (url.pathname === '/api/consent') return handleConsent(request, env);
-    if (url.pathname.startsWith('/api/')) {
-      return new Response(null, { status: 404, headers: { 'Cache-Control': 'no-store' } });
+    const response = await route(request, env, url);
+
+    // The user agent is classified in memory. A person's request ends here
+    // with nothing written; a known bot's request adds one to a daily counter.
+    const agent = classifyUserAgent(request.headers.get('User-Agent'));
+    if (agent && !url.pathname.startsWith('/api/')) {
+      const path = loggedPath(url, response.status);
+      // After the response, and never at its expense: a failed write is dropped.
+      context.waitUntil(recordAgentVisit(env.DB, agent, path).catch(() => undefined));
     }
-    return env.ASSETS.fetch(request);
+    return response;
   },
 
   scheduled(_controller: unknown, env: Env, context: ExecutionContext): void {
-    context.waitUntil(deleteExpiredConsents(env.DB));
+    context.waitUntil(
+      Promise.all([deleteExpiredConsents(env.DB), deleteExpiredAgentVisits(env.DB)]),
+    );
   },
 };
