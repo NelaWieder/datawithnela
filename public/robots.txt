@@ -1,6 +1,7 @@
 # datawithnela.com welcomes search engines and AI assistants, including those
 # that train models: everything here is public on purpose. Decision and
-# reasoning: ADR-0010 on /en/lab/. Summary for AI agents: /llms.txt
+# reasoning: docs/adr/en/0010-open-to-ai-search.md in the source repository.
+# Summary for AI agents: /llms.txt
 
 User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=yes

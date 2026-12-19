@@ -4,7 +4,7 @@ title: 'Open to AI search and AI training, measured rather than assumed'
 summary: 'More recruiters now ask an AI assistant instead of a search engine, so every AI crawler, training ones included, may read the site. A plain-text summary at /llms.txt and structured data help assistants describe the CV correctly, and the AI agent log shows which of these they actually use.'
 status: accepted
 date: 2026-12-19
-featured: true
+featured: false
 ---
 
 # ADR-0010: Open to AI search and AI training, measured rather than assumed
@@ -54,7 +54,7 @@ Two further facts shaped the decision:
   training categories, and managed robots.txt stays off
   (docs/operations.md).
 - **Measured, not assumed.** The AI agent log (ADR-0007) already counts bot
-  requests per path, `/llms.txt` included. After a few months the Lab can
+  requests per path, `/llms.txt` included. After a few months the counts
   show which crawlers came and whether any of them read `llms.txt`.
 
 ## Alternatives considered
