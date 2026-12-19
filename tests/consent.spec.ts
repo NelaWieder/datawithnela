@@ -266,12 +266,12 @@ test('a new major policy version asks again and loads nothing until then', async
   expect(stubs.gtmRequests).toEqual([]);
 });
 
-test('a decision older than 12 months asks again', async ({ page }) => {
+test('a decision older than 6 months asks again', async ({ page }) => {
   const stubs = await stub(page);
   await page.goto('/en/');
   const version = await banner(page).getAttribute('data-policy-version');
   await page.evaluate((policyVersion) => {
-    const decidedAt = new Date(Date.now() - 366 * 24 * 60 * 60 * 1000).toISOString();
+    const decidedAt = new Date(Date.now() - 183 * 24 * 60 * 60 * 1000).toISOString();
     localStorage.setItem(
       'consent',
       JSON.stringify({
