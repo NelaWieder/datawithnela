@@ -1,8 +1,8 @@
 ---
 id: '0006'
 title: 'Choosing a session recording tool: not Microsoft Clarity'
-summary: 'Recordings must not feed anyone’s advertising profiles. Clarity’s terms allow Microsoft to do exactly that, so the site will use a tool that only processes data on my instructions, or no recordings at all.'
-status: proposed
+summary: 'Recordings must not feed anyone’s advertising profiles. Clarity’s terms allow Microsoft to do exactly that, so the site uses Mouseflow, which processes data only on my instructions.'
+status: accepted
 date: 2026-12-18
 featured: false
 ---
@@ -37,18 +37,20 @@ Requirements for the tool:
    masks page content.
 5. No server to run (a VPS was rejected in CLAUDE.md).
 
-## Decision (proposed)
+## Decision
 
 - **Microsoft Clarity is rejected** for this site.
-- First candidate: **Mouseflow** (free plan: 500 sessions a month, one month
+- **Mouseflow is chosen** (decided on 2026-12-19). Free plan: 500 sessions a month, one month
   of data history; EU customer data stored in the EU; data processing
   agreement). It is a dedicated recording and heatmap tool, and one month of
   retention is a privacy advantage, not a limit, at this traffic.
-- Second candidate: **PostHog Cloud EU** (free plan: 5,000 recordings a month;
-  EU cloud chosen at sign-up; PostHog, Inc. acts as processor under its DPA,
-  with the EU-US Data Privacy Framework and standard contractual clauses).
-- Until the choice is confirmed, the banner offers no recordings category:
-  a switch for a tool that does not exist would not be honest.
+- **PostHog Cloud EU** stays the fallback (free plan: 5,000 recordings a
+  month; EU cloud chosen at sign-up; PostHog, Inc. acts as processor under
+  its DPA, with the EU-US Data Privacy Framework and standard contractual
+  clauses) if Mouseflow's terms turn out different from what is described
+  here.
+- Until Release 3 ships, the banner offers no recordings category: a switch
+  for a tool that is not installed would not be honest.
 
 Before implementation, the chosen vendor's current DPA, sub-processor list,
 cookies and consent mechanism are verified on its own pages and recorded in
@@ -59,16 +61,16 @@ cookies and consent mechanism are verified on its own pages and recorded in
 | Option                            | Role under GDPR                             | Data location                                 | Free plan                   | Assessment                                          |
 | :-------------------------------- | :------------------------------------------ | :-------------------------------------------- | :-------------------------- | :-------------------------------------------------- |
 | Microsoft Clarity                 | Independent controller; ad profiles allowed | Microsoft data centres                        | Unlimited                   | Rejected: conflicts with the purpose of the site    |
-| Mouseflow                         | Processor (DPA)                             | EU for EU customers; US affiliate for support | 500 sessions/month, 1 month | First candidate                                     |
-| PostHog Cloud EU                  | Processor (DPA, PostHog, Inc.)              | EU cloud; US sub-processors under DPF/SCC     | 5,000 recordings/month      | Second candidate; also a product analytics platform |
+| Mouseflow                         | Processor (DPA)                             | EU for EU customers; US affiliate for support | 500 sessions/month, 1 month | Chosen                                              |
+| PostHog Cloud EU                  | Processor (DPA, PostHog, Inc.)              | EU cloud; US sub-processors under DPF/SCC     | 5,000 recordings/month      | Fallback; also a product analytics platform         |
 | Hotjar (Contentsquare)            | Processor                                   | Ireland                                       | Free plan on Contentsquare  | Broader marketing platform than needed              |
 | Self-hosted (OpenReplay, PostHog) | No third party                              | Own server                                    | Software free, server not   | Best for privacy, but needs a server (VPS rejected) |
 | No recordings                     | None                                        | None                                          | n/a                         | Always acceptable; the Lab would then explain why   |
 
 ## Consequences and trade-offs
 
-- Release 3 waits for the choice; Release 2 ships with two categories.
-- A US company or US support access remains with both candidates, so the
+- Release 2 ships with two categories; Release 3 adds Mouseflow as the third.
+- Mouseflow keeps US support access, as would the fallback, so the
   policy will name the transfer safeguards, as it does for Cloudflare and
   Google.
 - At this traffic, recordings serve qualitative insight (usability), not
@@ -76,8 +78,7 @@ cookies and consent mechanism are verified on its own pages and recorded in
 
 ## How we verify it
 
-When the tool is chosen, ADR-0001 and this record are accepted together with
-the Release 3 tests: consent to Statistics only means no request to the
+ADR-0001 is accepted together with the Release 3 tests: consent to Statistics only means no request to the
 recording tool's domains; consent to recordings loads its script; after
 withdrawal the next page view loads nothing. The vendor's legal role and
 transfers are checked against its current terms before the policy is updated.
