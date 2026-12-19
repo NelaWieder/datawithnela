@@ -3,8 +3,8 @@ import { getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Section from '../Section.astro';
 import LinkedText from './LinkedText.astro';
-import { policy, policyHistory } from '../../data/consent-config';
-import { legalBasisArticle, processingActivities } from '../../data/processing';
+import { consentCategories, policy, policyHistory } from '../../data/consent-config';
+import { legalBasisArticle, processingActivities, usesConsent } from '../../data/processing';
 import { deviceStorage, vendors } from '../../data/vendors';
 import { useTranslations, type Lang } from '../../i18n/ui';
 
@@ -21,9 +21,6 @@ const { title, description, sections } = entry.data;
 
 // Texts marked onlyIf follow the data, so the policy never claims "no consent
 // banner" once a purpose relies on consent, and the other way round.
-const usesConsent = processingActivities.some((activity) =>
-  activity.bases.some(({ basis }) => basis === 'consent'),
-);
 const visible = <T extends { onlyIf?: 'consent' | 'no-consent' | undefined }>(
   texts: readonly T[] = [],
 ) => texts.filter(({ onlyIf }) => !onlyIf || (onlyIf === 'consent' ? usesConsent : !usesConsent));
@@ -37,6 +34,9 @@ const version = t('privacy.version')
   .replace('{version}', policy.version)
   .replace('{date}', formatDate(policy.effective));
 
+const categoryName = new Map<string, string>(
+  consentCategories.map((category) => [category.id, category.name[lang]]),
+);
 const vendorName = new Map<string, string>(vendors.map((vendor) => [vendor.id, vendor.name]));
 
 const cell = 'border-b border-line px-3 py-2 align-top';
@@ -139,7 +139,7 @@ const definitionList = 'mt-3 grid gap-x-6 gap-y-3 sm:grid-cols-[12rem_1fr]';
           role="region"
           aria-labelledby={`${section.id}-caption`}
         >
-          <table class="w-full min-w-xl border-collapse text-sm">
+          <table class="w-full min-w-2xl border-collapse text-sm">
             <caption id={`${section.id}-caption`} class="sr-only">
               {t('privacy.storage.caption')}
             </caption>
@@ -150,6 +150,9 @@ const definitionList = 'mt-3 grid gap-x-6 gap-y-3 sm:grid-cols-[12rem_1fr]';
                 </th>
                 <th scope="col" class={head}>
                   {t('privacy.storage.type')}
+                </th>
+                <th scope="col" class={head}>
+                  {t('privacy.storage.category')}
                 </th>
                 <th scope="col" class={head}>
                   {t('privacy.storage.purpose')}
@@ -171,6 +174,7 @@ const definitionList = 'mt-3 grid gap-x-6 gap-y-3 sm:grid-cols-[12rem_1fr]';
                   <td class={cell}>
                     <code>{item.type}</code>
                   </td>
+                  <td class={cell}>{categoryName.get(item.category) ?? item.category}</td>
                   <td class={cell}>{item.purpose[lang]}</td>
                   <td class={cell}>{item.trigger[lang]}</td>
                   <td class={cell}>{item.retention[lang]}</td>

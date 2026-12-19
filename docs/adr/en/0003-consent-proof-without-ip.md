@@ -2,7 +2,7 @@
 id: '0003'
 title: 'Proof of consent without IP address or user agent'
 summary: 'Every consent decision is recorded so it can be demonstrated, but without the IP address or browser details. If recording fails, the site still works and the visitor’s choice applies immediately.'
-status: proposed
+status: accepted
 date: 2026-12-15
 featured: true
 ---
@@ -23,14 +23,30 @@ UTC. An outage or the limit must never block the site.
 
 ## Decision
 
-- Every decision, including a refusal, is one row in D1: a random
-  `consent_id` (UUID), the decision time in UTC, the policy version, a hash
-  of the banner text, the state of each category, the language and the type
-  of action (first choice, update, withdrawal).
+- Every decision, including a refusal, is one row in D1. It answers the
+  questions of EDPB Guidelines 05/2020 (paragraph 108) and the ICO checklist:
+  - who: a random `consent_id` (UUID),
+  - when: the decision time by the browser's clock and the receipt time by
+    the server's clock, both in UTC,
+  - what the visitor was shown: the policy version and a hash of the banner
+    text, with the exact text for every hash kept in `docs/consent-banners/`,
+  - how: the control used (accept all, reject all, saved settings) and the
+    Git commit of the site build, i.e. the public, timestamped code of the
+    banner (the CNIL's recommended form of proof),
+  - what was chosen: the state of each category, the language and the type
+    of action (first choice, update, withdrawal).
+- Merely pointing to a correct website configuration is not enough proof
+  (EDPB, paragraph 108), which is why text and code versions are recorded.
 - **No IP address, user agent or fingerprint.** The `consent_id` is
   pseudonymous data: visitors see it in their privacy settings and can refer
   to it.
-- Retention is 13 months, after which a cron job deletes the rows.
+- A choice (a refusal too) is valid for 6 months, after which the site asks
+  again (CNIL good practice).
+- Proof is kept for 3 years from the decision, also after withdrawal. It
+  must exist for as long as claims or proceedings about the consent are
+  possible (DSK guidance, Orientierungshilfe Werbung, section 3.7). The
+  legal basis for keeping it is Article 6(1)(c) in conjunction with Article
+  7(1) GDPR, not the consent itself. After that, a cron job deletes the rows.
 - **Fail-open for the visitor:** if `/api/consent` does not respond, the
   choice is stored locally and applies immediately. A refusal always works,
   regardless of the API. The record is marked as pending and retried once on
@@ -60,11 +76,15 @@ UTC. An outage or the limit must never block the site.
 
 ## How we verify it
 
-Status "proposed": the decision will be accepted together with consent
-handling (Release 2). Acceptance requires tests in CI:
+Accepted in Release 2. Tests in CI:
 
-- a contract test: a D1 row contains only the listed fields, with no IP
-  address or user agent,
-- a fail-open test: when `/api/consent` fails, the banner closes and the
-  choice applies immediately,
-- a validation test: unknown fields and invalid values are rejected.
+- a contract test (`tests/consent-contract.test.ts`): the D1 table columns
+  are exactly the fields the API accepts, and none can hold an IP address,
+  a user agent or a browser fingerprint,
+- API tests (`worker/consent.test.ts`): unknown fields, invalid values, a
+  foreign `Origin` and dates outside the retention period are rejected, and
+  the stored values contain neither the IP address nor the user agent from
+  the request headers,
+- fail-open tests (`tests/consent.spec.ts`): when `/api/consent` fails, the
+  banner closes, the choice applies immediately, and the record is retried
+  exactly once on the next page view.

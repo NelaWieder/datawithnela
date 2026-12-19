@@ -50,3 +50,17 @@ test('an expanded architecture decision is accessible', async ({ page }) => {
 
   expect(violations).toEqual([]);
 });
+
+test('the consent settings are accessible when open', async ({ page }) => {
+  await page.goto('/pl/');
+  await page.locator('[data-consent-choice="settings"]').click();
+  await expect(page.locator('[data-consent-layer="settings"]')).toBeVisible();
+  await expect(page.locator('#consent-title')).toBeFocused();
+
+  const { violations } = await new AxeBuilder({ page })
+    .include('[data-consent-banner]')
+    .withTags(tags)
+    .analyze();
+
+  expect(violations).toEqual([]);
+});

@@ -125,6 +125,8 @@ const previews = await Promise.all(
 </div>
 
 <script>
+  import { track } from '../../lib/track';
+
   for (const gallery of document.querySelectorAll<HTMLElement>('[data-gallery]')) {
     const dialog = gallery.querySelector('dialog');
     const image = gallery.querySelector<HTMLImageElement>('[data-gallery-image]');
@@ -156,6 +158,7 @@ const previews = await Promise.all(
         event.preventDefault();
         show(index);
         dialog.showModal();
+        track('select_content', { content_type: 'gallery_image', content_id: String(index + 1) });
       });
     });
 
