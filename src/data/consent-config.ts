@@ -96,16 +96,16 @@ export const consentCategories = [
     id: 'necessary',
     name: { pl: 'Niezbędne', en: 'Necessary' },
     description: {
-      pl: 'Zapamiętują Twój wybór dotyczący zgody i motyw, jeśli go zmienisz. Zawsze włączone.',
-      en: 'Remember your consent choice and the theme, if you change it. Always on.',
+      pl: 'Zapamiętują Twoją decyzję o zgodzie oraz wybrany motyw. Są zawsze aktywne, bo bez nich strona nie zapamiętałaby wyboru.',
+      en: 'Remember your consent decision and the theme you chose. Always active, because without them the site could not remember your choice.',
     },
   },
   {
     id: 'statistics',
     name: { pl: 'Statystyki', en: 'Statistics' },
     description: {
-      pl: 'Google Analytics 4 pokazuje mi, które części strony są czytane, bez reklam i bez profilowania. Dane trafiają do Google jako podmiotu przetwarzającego, a cookies _ga działają 13 miesięcy. Bez tej zgody strona nie łączy się z Google.',
-      en: 'Google Analytics 4 shows me which parts of the site are read, with no advertising and no profiling. Google receives the data as a processor, and the _ga cookies last 13 months. Without this consent the site does not connect to Google.',
+      pl: 'Google Analytics 4 mierzy, które sekcje strony są czytane, bez reklam i profilowania. Google przetwarza dane w moim imieniu jako podmiot przetwarzający, a pliki cookie _ga są przechowywane 13 miesięcy. Bez tej zgody strona nie łączy się z Google.',
+      en: 'Google Analytics 4 measures which sections of the site are read, with no advertising or profiling. Google processes the data on my behalf as a processor, and the _ga cookies are kept for 13 months. Without this consent the site does not connect to Google.',
     },
   },
 ] as const satisfies readonly CategorySpec[];
@@ -118,25 +118,25 @@ export type OptionalCategory = Exclude<(typeof consentCategories)[number]['id'],
  * (banner_hash), so a record proves which text the visitor saw.
  */
 export const bannerTexts = {
-  title: { pl: 'Prywatność na tej stronie', en: 'Privacy on this site' },
+  title: { pl: 'Dbam o Twoją prywatność', en: 'Your privacy comes first' },
   body: {
-    pl: 'Chcę wiedzieć, które części strony są dla Ciebie przydatne. Za Twoją zgodą użyję do tego Google Analytics 4. Dopóki nie wybierzesz, nic się nie włącza. Bez zgody strona działa tak samo i nie łączy się z Google.',
-    en: 'I would like to know which parts of the site are useful to you. With your consent, I will use Google Analytics 4 for that. Until you choose, nothing is switched on. Without consent, the site works the same and does not connect to Google.',
+    pl: 'Za Twoją zgodą korzystam z Google Analytics 4, żeby sprawdzić, które części strony są najczęściej czytane. Dane nie służą do reklam ani profilowania. Do czasu Twojej decyzji żadne narzędzie analityczne nie jest uruchamiane, a odmowa nie ogranicza działania strony.',
+    en: 'With your consent, I use Google Analytics 4 to see which parts of this site are read most. The data is not used for advertising or profiling. No analytics tool runs until you decide, and declining does not limit the site in any way.',
   },
   acceptAll: { pl: 'Akceptuj wszystkie', en: 'Accept all' },
   rejectAll: { pl: 'Odrzuć wszystkie', en: 'Reject all' },
   settings: { pl: 'Ustawienia', en: 'Settings' },
   save: { pl: 'Zapisz wybór', en: 'Save my choice' },
   details: {
-    pl: 'Szczegóły, w tym lista wszystkich zapisów w urządzeniu, są w polityce prywatności.',
-    en: 'Details, including a list of everything stored on your device, are in the privacy policy.',
+    pl: 'Pełna lista zapisów w urządzeniu znajduje się w polityce prywatności.',
+    en: 'The full list of what is stored on your device is in the privacy policy.',
   },
   browser: {
-    pl: 'Zapisy w urządzeniu możesz też zablokować albo usunąć w ustawieniach przeglądarki.',
+    pl: 'Zapisy w urządzeniu możesz również blokować lub usuwać w ustawieniach przeglądarki.',
     en: 'You can also block or delete what is stored on your device in your browser settings.',
   },
   withdraw: {
-    pl: 'Zgodę możesz zmienić albo wycofać w każdej chwili przez link „Ustawienia prywatności” w stopce.',
-    en: 'You can change or withdraw your consent at any time through the “Privacy settings” link in the footer.',
+    pl: 'Decyzję możesz zmienić lub wycofać w każdej chwili w „Ustawieniach prywatności” w stopce strony.',
+    en: 'You can change or withdraw your decision at any time under “Privacy settings” in the footer.',
   },
 } as const satisfies Record<string, Localized>;
