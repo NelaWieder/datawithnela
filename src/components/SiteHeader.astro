@@ -25,7 +25,7 @@ const sections = [
       <a
         href={routes[section.route][lang]}
         aria-current={route === section.route ? 'page' : undefined}
-        class="text-muted no-underline hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline"
+        class="tap-target text-muted no-underline hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline"
       >
         {t(section.label)}
       </a>
@@ -36,7 +36,7 @@ const sections = [
         hreflang={other}
         lang={other}
         data-language-switch={other}
-        class="text-muted no-underline hover:text-ink"
+        class="tap-target text-muted no-underline hover:text-ink"
       >
         {t('nav.language')}
       </a>
