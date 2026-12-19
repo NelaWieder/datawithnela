@@ -5,7 +5,7 @@
  * Run: `node scripts/check-release-config.ts`.
  */
 import { readFileSync } from 'node:fs';
-import { GTM_PLACEHOLDER, tags } from '../src/data/tags.ts';
+import { GTM_PLACEHOLDER, MOUSEFLOW_PLACEHOLDER, tags } from '../src/data/tags.ts';
 
 const problems: string[] = [];
 
@@ -19,6 +19,13 @@ if (!databaseId || /^0{8}-/.test(databaseId)) {
 
 if (tags.gtmContainerId === GTM_PLACEHOLDER || !/^GTM-[A-Z0-9]{6,9}$/.test(tags.gtmContainerId)) {
   problems.push('src/data/tags.ts: set gtmContainerId to the ID of the GTM web container.');
+}
+
+if (
+  tags.mouseflowProjectId === MOUSEFLOW_PLACEHOLDER ||
+  !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(tags.mouseflowProjectId)
+) {
+  problems.push('src/data/tags.ts: set mouseflowProjectId to the ID of the Mouseflow website.');
 }
 
 if (problems.length > 0) {

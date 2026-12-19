@@ -31,11 +31,11 @@ main:
         - pl: Nie wiem, kim są osoby odwiedzające stronę. Twoje dane osobowe trafiają do mnie tylko wtedy, gdy do mnie napiszesz.
           en: I do not know who visits the site. Your personal data reaches me only if you write to me.
           onlyIf: no-consent
-        - pl: Statystyki (Google Analytics 4) włączam tylko za Twoją zgodą. Bez niej strona nie łączy się z Google. Nie używam narzędzi reklamowych ani nagrywania sesji, a sygnały reklamowe Google są na stałe wyłączone.
-          en: Statistics (Google Analytics 4) are switched on only with your consent. Without it, the site does not connect to Google. I use no advertising or session recording tools, and Google's advertising signals are permanently off.
+        - pl: Statystyki (Google Analytics 4) włączam tylko za Twoją zgodą. Bez niej strona nie łączy się z Google. Nagrania sesji (Mouseflow) mają osobną zgodę, więc zgoda na statystyki ich nie uruchamia. Nie używam narzędzi reklamowych, a sygnały reklamowe Google są na stałe wyłączone.
+          en: Statistics (Google Analytics 4) are switched on only with your consent. Without it, the site does not connect to Google. Session recordings (Mouseflow) have a separate consent, so consenting to statistics does not start them. I use no advertising tools, and Google's advertising signals are permanently off.
           onlyIf: consent
-        - pl: Przed Twoją decyzją strona niczego nie zapisuje w przeglądarce. Potem zapisuje tylko to, co niezbędne (Twoją decyzję i motyw na czas wizyty, jeśli go zmienisz). Motyw między wizytami i cookies Google Analytics zapisuje wyłącznie po zgodzie.
-          en: Before you decide, the site stores nothing in your browser. After that it stores only what is necessary (your decision and, for the visit, the theme if you change it). The theme between visits and Google Analytics cookies are stored only with your consent.
+        - pl: Przed Twoją decyzją strona niczego nie zapisuje w przeglądarce. Potem zapisuje tylko to, co niezbędne (Twoją decyzję i motyw na czas wizyty, jeśli go zmienisz). Motyw między wizytami oraz cookies Google Analytics i Mouseflow zapisuje wyłącznie po zgodzie.
+          en: Before you decide, the site stores nothing in your browser. After that it stores only what is necessary (your decision and, for the visit, the theme if you change it). The theme between visits and the Google Analytics and Mouseflow cookies are stored only with your consent.
           onlyIf: consent
         - pl: Nie wiem, kim są osoby odwiedzające stronę. Statystyki widzę jako zestawienia, a Twoje dane osobowe trafiają do mnie tylko wtedy, gdy do mnie napiszesz.
           en: I do not know who visits the site. I see statistics as totals, and your personal data reaches me only if you write to me.

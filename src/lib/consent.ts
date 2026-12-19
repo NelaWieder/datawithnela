@@ -25,6 +25,7 @@ export interface StoredConsent {
   bannerHash: string;
   preferences: boolean;
   statistics: boolean;
+  recordings: boolean;
   lang: 'pl' | 'en';
   action: ConsentRecord['action'];
   method: ConsentRecord['method'];
@@ -52,6 +53,7 @@ function isStoredConsent(value: unknown): value is StoredConsent {
     typeof record.bannerHash === 'string' &&
     typeof record.preferences === 'boolean' &&
     typeof record.statistics === 'boolean' &&
+    typeof record.recordings === 'boolean' &&
     typeof record.siteVersion === 'string' &&
     typeof record.method === 'string' &&
     (record.sync === 'sent' || record.sync === 'pending' || record.sync === 'failed')
@@ -109,8 +111,7 @@ function toRecord(consent: StoredConsent): ConsentRecord {
     method: consent.method,
     preferences: consent.preferences ? 'granted' : 'denied',
     statistics: consent.statistics ? 'granted' : 'denied',
-    // No recordings tool yet (ADR-0001): the category is always denied.
-    recordings: 'denied',
+    recordings: consent.recordings ? 'granted' : 'denied',
     lang: consent.lang,
     action: consent.action,
   };
@@ -143,16 +144,17 @@ async function sendAndRecord(
   return updated;
 }
 
-/**
- * Records a new decision and returns it immediately; the proof is sent in the
- * background. The caller applies the decision without waiting for the server.
- */
 /** The visitor's choice for each optional category. */
 export interface Choices {
   preferences: boolean;
   statistics: boolean;
+  recordings: boolean;
 }
 
+/**
+ * Records a new decision and returns it immediately; the proof is sent in the
+ * background. The caller applies the decision without waiting for the server.
+ */
 export function decide(
   choices: Choices,
   method: ConsentRecord['method'],
@@ -162,7 +164,9 @@ export function decide(
   const hadValidDecision = previous !== null && isCurrent(previous, context);
   const action: ConsentRecord['action'] = !hadValidDecision
     ? 'first_choice'
-    : (previous.statistics && !choices.statistics) || (previous.preferences && !choices.preferences)
+    : (['preferences', 'statistics', 'recordings'] as const).some(
+          (category) => previous[category] && !choices[category],
+        )
       ? 'withdraw'
       : 'update';
 

@@ -17,12 +17,14 @@ details. Deployment stays off until the last step of part 1.
 4. **No injected scripts in Cloudflare:** Email Address Obfuscation, Rocket
    Loader and automatic Web Analytics are off for the zone. Each would add
    code or a request that the privacy policy does not list.
-5. **Policy date:** the newest entry in `policyHistory`
+5. **Mouseflow** account in the EU, data processing agreement accepted and the
+   website ID in `src/data/tags.ts` ([Mouseflow setup](mouseflow-setup.md)).
+6. **Policy date:** the newest entry in `policyHistory`
    (`src/data/consent-config.ts`) has the release date as `effective`. Then
    `npm run policy:fingerprint`, and `npm run banner:archive` if the banner
    text changed ([privacy policy](privacy-policy.md#before-each-release)).
-6. **Pull requests merged** to `main` with CI green.
-7. **Repository variable** `DEPLOY_ENABLED` set to `true`. The next push to
+7. **Pull requests merged** to `main` with CI green.
+8. **Repository variable** `DEPLOY_ENABLED` set to `true`. The next push to
    `main` runs the deploy job: release config check, D1 migrations, deploy.
 
 ## 2. Right after the deployment
@@ -53,6 +55,8 @@ details. Deployment stays off until the last step of part 1.
 
 5. **GTM Preview and GA4 DebugView**, then publish the container
    ([GTM setup](gtm-setup.md#5-check-before-publishing-the-container)).
+   **Mouseflow:** the checks in
+   [Mouseflow setup](mouseflow-setup.md#4-check-after-deployment).
 6. **Search Console:** submit `sitemap-index.xml`.
 7. **Lighthouse** on `/pl/` and `/en/`: 95 or more in every category (R1
    Definition of Done).
