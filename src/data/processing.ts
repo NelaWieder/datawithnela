@@ -123,6 +123,32 @@ export const processingActivities: readonly ProcessingActivity[] = [
     recipients: ['cloudflare'],
   },
   {
+    id: 'preferences',
+    purpose: {
+      pl: 'Zapamiętanie wybranego motywu między wizytami',
+      en: 'Remembering the theme you chose between visits',
+    },
+    data: {
+      pl: 'Tylko wybrany motyw (jasny albo ciemny), zapisany w Twojej przeglądarce. Nie trafia na serwer ani do nikogo innego.',
+      en: 'Only the theme you chose (light or dark), stored in your browser. It is not sent to the server or anyone else.',
+    },
+    bases: [
+      {
+        basis: 'consent',
+        explanation: {
+          pl: 'Motyw jest zapamiętywany między wizytami dopiero po Twojej zgodzie na Preferencje. Bez niej obowiązuje do zamknięcia przeglądarki.',
+          en: 'The theme is remembered between visits only after you consent to Preferences. Without it, the theme lasts until you close the browser.',
+        },
+      },
+    ],
+    consentCategory: 'preferences',
+    retention: {
+      pl: 'Do wycofania zgody na Preferencje albo wyczyszczenia danych strony w przeglądarce.',
+      en: 'Until you withdraw consent to Preferences or clear the site data in your browser.',
+    },
+    recipients: [],
+  },
+  {
     id: 'statistics',
     purpose: {
       pl: 'Statystyki korzystania ze strony (Google Analytics 4)',

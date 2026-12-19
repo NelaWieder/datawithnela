@@ -77,7 +77,7 @@ Warunki ustalone przed projektem (CLAUDE.md, sekcja 7):
   Pobrania przez asystentów, np. `ChatGPT-User`, przychodzą z serwerów
   operatora, nie z urządzenia człowieka. Tabela nie zawiera danych o żadnej
   osobie, więc polityka prywatności nie potrzebuje nowego celu. Dla
-  przejrzystości i tak opisuje dziennik, od wersji 2.1.
+  przejrzystości i tak opisuje dziennik (od wersji 2.0).
 - **Lista się starzeje.** Nowi agenci pojawiają się co kilka miesięcy. Lista
   to dane w jednym pliku, z testem, że żaden token nie zostanie pomylony
   z innym.

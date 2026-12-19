@@ -42,6 +42,7 @@ export const consentRecordSchema = z.strictObject({
   banner_hash: z.string().regex(/^[0-9a-f]{16}$/),
   site_version: z.string().regex(/^[0-9a-f]{7,40}$/),
   method: z.enum(['accept_all', 'reject_all', 'save_settings']),
+  preferences: consentState,
   statistics: consentState,
   recordings: consentState,
   lang: z.enum(['pl', 'en']),

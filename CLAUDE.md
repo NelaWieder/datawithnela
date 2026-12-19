@@ -1,7 +1,7 @@
 # CLAUDE.md — datawithnela.com
 
 > Instrukcja dla Claude'a pracującego w tym repozytorium. Źródło prawdy o celach, architekturze i zasadach.
-> Wersja: 1.10 (2026-12-19). Zmiany w tym pliku tylko za zgodą Neli, z podniesieniem wersji i wpisem w historii na końcu.
+> Wersja: 1.11 (2026-12-19). Zmiany w tym pliku tylko za zgodą Neli, z podniesieniem wersji i wpisem w historii na końcu.
 
 ## 1. Po co istnieje ten projekt
 
@@ -127,7 +127,8 @@ tests/                  # Playwright: QA, kontrakt danych, skaner przechowywania
 - **Podstawa prawna:** art. 399 Prawa komunikacji elektronicznej (PL, od 10.11.2024), art. 5(3) ePrivacy, RODO (art. 7 ust. 1: obowiązek wykazania zgody), wytyczne EDPB 2/2023. Śledź Digital Omnibus (Rada: stanowisko 21.10.2026, wejście nie wcześniej niż 2027).
 - **Zasada nadrzędna: przejrzystość.** Każde narzędzie o innym stopniu ingerencji ma osobną, zrozumiałą zgodę.
 - **Kategorie:**
-  1. _Niezbędne_ (zawsze aktywne): zapis decyzji o zgodzie, `consent_id`, wybór motywu (tylko gdy użytkownik sam przełączy; domyślnie motyw z `prefers-color-scheme` bez żadnego zapisu), cookies bezpieczeństwa Cloudflare, jeśli wystąpią.
+  1. _Niezbędne_ (zawsze aktywne): zapis decyzji o zgodzie, `consent_id`, ręcznie wybrany motyw na czas wizyty (`sessionStorage`; domyślnie motyw z `prefers-color-scheme` bez żadnego zapisu), cookies bezpieczeństwa Cloudflare, jeśli wystąpią.
+     1a. _Preferencje_: zapamiętanie ręcznie wybranego motywu między wizytami (`localStorage`). ADR-0008.
   2. _Statystyki_ (GA4 przez GTM i sGTM oraz własna analityka w D1): steruje `analytics_storage`.
   3. _Nagrania sesji i mapy ciepła_ (Microsoft Clarity): osobna zgoda, bo nagrywanie zachowania jest bardziej inwazyjne niż statystyki.
 
@@ -228,6 +229,7 @@ Editorial minimalism z banera „Dane, którym można ufać.”:
 
 ## Historia zmian
 
+- **1.11 (2026-12-19):** kategoria Preferencje: motyw między wizytami tylko po zgodzie, na czas wizyty bez zgody (ADR-0008).
 - **1.10 (2026-12-19):** SEO jako wymaganie docelowe (sekcja 7a).
 - **1.9 (2026-12-19):** baner na komputerze jako pasek na dole strony zamiast karty w rogu; dwie zakładki (Zgoda, Szczegóły) i krótsza treść.
 - **1.8 (2026-12-19):** po weryfikacji wymagań: ważność zgody i odmowy 6 miesięcy zamiast 12, retencja dowodu zgody 3 lata zamiast 14 miesięcy.
