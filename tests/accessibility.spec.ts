@@ -51,6 +51,23 @@ test('an expanded architecture decision is accessible', async ({ page }) => {
   expect(violations).toEqual([]);
 });
 
+for (const viewport of [
+  { width: 1280, height: 800 },
+  { width: 390, height: 844 },
+]) {
+  test(`the expanded case study is accessible at ${String(viewport.width)}px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/pl/lab/');
+    const study = page.locator('#case-study-title + p + details');
+    await study.locator('summary').click();
+    await expect(study).toHaveAttribute('open');
+
+    const { violations } = await new AxeBuilder({ page }).include('main').withTags(tags).analyze();
+
+    expect(violations).toEqual([]);
+  });
+}
+
 test('the consent settings are accessible when open', async ({ page }) => {
   await page.goto('/pl/');
   await page.locator('[data-consent-choice="settings"]').click();

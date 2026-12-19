@@ -193,6 +193,20 @@ const adr = defineCollection({
   }),
 });
 
+/**
+ * Longer Lab texts (the consent case study, how I used AI), one Markdown file per
+ * language in docs/lab/{pl,en}/. Like ADRs, the page renders the same file that is
+ * reviewed in pull requests.
+ */
+const labArticles = defineCollection({
+  loader: glob({ pattern: '*/[a-z]*.md', base: 'docs/lab' }),
+  schema: z.strictObject({
+    title: z.string().trim().min(1),
+    // One sentence shown before the full text.
+    summary: z.string().trim().min(1),
+  }),
+});
+
 export const collections = {
   profile,
   experience,
@@ -203,4 +217,5 @@ export const collections = {
   lab,
   privacy,
   adr,
+  labArticles,
 };

@@ -86,6 +86,7 @@ export const ui = {
     'privacy.history.version': 'Wersja',
     'privacy.history.effective': 'Obowiązuje od',
     'privacy.history.changes': 'Co się zmieniło',
+    'lab.caseStudy.details': 'Całe case study: przebieg, dowód zgody, kompromisy i testy',
     'lab.decisions': 'Decyzje architektoniczne',
     // Keeps the Polish and English page titles distinct for search engines.
     'lab.titleTopic': 'decyzje i testy pomiaru',
@@ -186,6 +187,7 @@ export const ui = {
     'privacy.history.version': 'Version',
     'privacy.history.effective': 'Effective from',
     'privacy.history.changes': 'What changed',
+    'lab.caseStudy.details': 'The full case study: flow, proof of consent, trade-offs and tests',
     'lab.decisions': 'Architecture decisions',
     // Keeps the Polish and English page titles distinct for search engines.
     'lab.titleTopic': 'measurement decisions and tests',
