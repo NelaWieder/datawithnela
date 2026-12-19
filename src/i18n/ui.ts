@@ -86,7 +86,10 @@ export const ui = {
     'privacy.history.version': 'Wersja',
     'privacy.history.effective': 'Obowiązuje od',
     'privacy.history.changes': 'Co się zmieniło',
+    'lab.caseStudy.details': 'Całe case study: przebieg, dowód zgody, kompromisy i testy',
     'lab.decisions': 'Decyzje architektoniczne',
+    // Keeps the Polish and English page titles distinct for search engines.
+    'lab.titleTopic': 'decyzje i testy pomiaru',
     'lab.plan': 'Plan pomiaru',
     'lab.plan.intro':
       'Strona wysyła do Google Analytics tylko poniższe zdarzenia i tylko po zgodzie na Statystyki. Te same zdarzenia, razem z wyświetleniami stron, zlicza też własny serwer jako dzienne sumy (ADR-0009), żeby można było porównać oba źródła. Lista jest kontraktem danych: kod nie skompiluje się ze zdarzeniem spoza niej, a test w przeglądarce sprawdza każdy komunikat w dataLayer.',
@@ -184,7 +187,10 @@ export const ui = {
     'privacy.history.version': 'Version',
     'privacy.history.effective': 'Effective from',
     'privacy.history.changes': 'What changed',
+    'lab.caseStudy.details': 'The full case study: flow, proof of consent, trade-offs and tests',
     'lab.decisions': 'Architecture decisions',
+    // Keeps the Polish and English page titles distinct for search engines.
+    'lab.titleTopic': 'measurement decisions and tests',
     'lab.plan': 'Measurement plan',
     'lab.plan.intro':
       'The site sends only the events below to Google Analytics, and only after consent to Statistics. The site’s own server also counts the same events, together with page views, as daily totals (ADR-0009), so the two sources can be compared. The list is a data contract: code with an event outside it does not compile, and a browser test checks every dataLayer message.',

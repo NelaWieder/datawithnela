@@ -90,6 +90,27 @@ npx wrangler d1 execute datawithnela --remote --command \
    GROUP BY 1 ORDER BY 2 DESC"
 ```
 
+## AI crawler access (ADR-0010)
+
+`robots.txt` welcomes every AI crawler, training ones included. Cloudflare can
+override that at the edge, so check once after the domain goes live and after
+any change to bot settings:
+
+- **AI Crawl Control › Crawlers:** every AI crawler shows the action _Allow_.
+- **Security › Settings › AI Crawler and Agent access policies:** the Search,
+  Agent and Training categories are set to _Allow_.
+- **Managed robots.txt** stays off, so Cloudflare does not prepend its own
+  `Disallow` rules: `curl https://datawithnela.com/robots.txt` must match
+  `public/robots.txt`.
+
+How often AI crawlers read `/llms.txt` compared with the pages:
+
+```sh
+npx wrangler d1 execute datawithnela --remote --command \
+  "SELECT agent, sum(hits) AS hits FROM agent_visits
+   WHERE path = '/llms.txt' GROUP BY 1 ORDER BY 2 DESC"
+```
+
 ## Rate limiting for `/api/*`
 
 The Free plan allows one rate limiting rule, counted per IP address over
@@ -108,6 +129,25 @@ ten requests in ten seconds is already unusual. Cloudflare counts per IP at its 
 stores the IP address.
 
 Check: send six quick requests from a terminal, the sixth gets HTTP 429.
+
+## Preview in a GitHub Codespace
+
+A private preview of the whole site, Worker and consent API included, without
+a local setup or a terminal. On GitHub: **Code › Codespaces › Create codespace
+on main** (or on a pull request's branch). `.devcontainer/devcontainer.json`
+installs dependencies, then `npm run preview:codespace` builds the site,
+applies the D1 migrations to a local database and starts `wrangler dev`. The
+browser opens the forwarded port 8787 when it is ready.
+
+- The forwarded address is private by default: only the signed-in owner can
+  open it.
+- Consent records stay in the Codespace (`.wrangler/state/`), never in the
+  production D1.
+- The CV PDFs are not built here; download them from the `site` artifact of
+  the latest CI run.
+- GitHub Free includes 120 core hours a month; a 2-core Codespace uses 2 per
+  hour. Stop it after testing (**Codespaces › Stop codespace**); it also
+  stops after 30 minutes without activity.
 
 ## Local development of the Worker
 

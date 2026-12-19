@@ -22,3 +22,4 @@ exists in only one language.
 | [0007](en/0007-ai-agent-log.md)                | An AI agent log that never records people                           | Accepted |
 | [0008](en/0008-theme-preferences-consent.md)   | A theme from the system setting, remembered only with consent       | Accepted |
 | [0009](en/0009-first-party-statistics.md)      | First-party statistics as daily counts, next to GA4                 | Proposed |
+| [0010](en/0010-open-to-ai-search.md)           | Open to AI search and AI training, measured rather than assumed     | Accepted |
