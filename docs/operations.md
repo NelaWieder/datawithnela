@@ -65,6 +65,27 @@ dashboard. If the Worker request limit of the Free plan (100,000 a day) ever
 comes close, set `run_worker_first` back to `["/", "/api/*"]`: pages are then
 served without the Worker and the log stops.
 
+## AI crawler access (ADR-0010)
+
+`robots.txt` welcomes every AI crawler, training ones included. Cloudflare can
+override that at the edge, so check once after the domain goes live and after
+any change to bot settings:
+
+- **AI Crawl Control › Crawlers:** every AI crawler shows the action _Allow_.
+- **Security › Settings › AI Crawler and Agent access policies:** the Search,
+  Agent and Training categories are set to _Allow_.
+- **Managed robots.txt** stays off, so Cloudflare does not prepend its own
+  `Disallow` rules: `curl https://datawithnela.com/robots.txt` must match
+  `public/robots.txt`.
+
+How often AI crawlers read `/llms.txt` compared with the pages:
+
+```sh
+npx wrangler d1 execute datawithnela --remote --command \
+  "SELECT agent, sum(hits) AS hits FROM agent_visits
+   WHERE path = '/llms.txt' GROUP BY 1 ORDER BY 2 DESC"
+```
+
 ## Rate limiting for `/api/consent`
 
 The Free plan allows one rate limiting rule, counted per IP address over

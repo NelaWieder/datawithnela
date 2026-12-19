@@ -57,8 +57,15 @@ details. Deployment stays off until the last step of part 1.
 
 5. **GTM Preview and GA4 DebugView**, then publish the container
    ([GTM setup](gtm-setup.md#5-check-before-publishing-the-container)).
-6. **Search Console:** submit `sitemap-index.xml`.
-7. **Lighthouse** on `/pl/` and `/en/`: 95 or more in every category (R1
+6. **Search Console:** the domain property is verified by a DNS TXT record
+   (done on 2026-12-19). After publication, submit `sitemap-index.xml` under
+   _Sitemaps_ and check _Pages_ for indexing errors a few days later.
+7. **Bing Webmaster Tools:** the site is added, imported from Search Console
+   (done on 2026-12-19). After publication, submit `sitemap-index.xml`. Bing also feeds
+   Copilot and DuckDuckGo.
+8. **AI crawlers:** Cloudflare settings match `robots.txt`
+   ([operations](operations.md#ai-crawler-access-adr-0010)).
+9. **Lighthouse** on `/pl/` and `/en/`: 95 or more in every category (R1
    Definition of Done).
 
 ## 3. Outside the site
