@@ -187,8 +187,8 @@ export const deviceStorage: readonly DeviceStorage[] = [
       en: 'When you choose an option on the consent banner.',
     },
     retention: {
-      pl: 'Do czasu wyczyszczenia danych strony. Po 12 miesiącach albo po zmianie zasad przetwarzania strona pyta ponownie.',
-      en: 'Until you clear the site data. After 12 months, or when what is processed changes, the site asks again.',
+      pl: 'Do czasu wyczyszczenia danych strony. Po 6 miesiącach albo po zmianie zasad przetwarzania strona pyta ponownie.',
+      en: 'Until you clear the site data. After 6 months, or when what is processed changes, the site asks again.',
     },
   },
   {

@@ -40,9 +40,13 @@ UTC. An outage or the limit must never block the site.
 - **No IP address, user agent or fingerprint.** The `consent_id` is
   pseudonymous data: visitors see it in their privacy settings and can refer
   to it.
-- Retention is 14 months: consent is valid for 12 months and GA4 keeps
-  event data for 2 more. Proof must last as long as the processing based on
-  consent (EDPB 05/2020, paragraph 107). After that, a cron job deletes the rows.
+- A choice (a refusal too) is valid for 6 months, after which the site asks
+  again (CNIL good practice).
+- Proof is kept for 3 years from the decision, also after withdrawal. It
+  must exist for as long as claims or proceedings about the consent are
+  possible (DSK guidance, Orientierungshilfe Werbung, section 3.7). The
+  legal basis for keeping it is Article 6(1)(c) in conjunction with Article
+  7(1) GDPR, not the consent itself. After that, a cron job deletes the rows.
 - **Fail-open for the visitor:** if `/api/consent` does not respond, the
   choice is stored locally and applies immediately. A refusal always works,
   regardless of the API. The record is marked as pending and retried once on

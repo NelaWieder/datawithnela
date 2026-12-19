@@ -41,7 +41,7 @@ export const policyHistory: readonly [PolicyVersion, ...PolicyVersion[]] = [
     },
     fingerprint: {
       structure: '7384894284b2b374',
-      content: 'ed0aa25555b807e3',
+      content: 'ac2fb4079be99ab4',
     },
   },
   {
@@ -61,8 +61,11 @@ export const policyHistory: readonly [PolicyVersion, ...PolicyVersion[]] = [
 /** The version in force. */
 export const policy = policyHistory[0];
 
-/** A consent decision older than this is asked for again (CLAUDE.md, section 6). */
-export const CONSENT_MAX_AGE_DAYS = 365;
+/**
+ * A decision (also a refusal) older than this is asked for again: 6 months,
+ * the CNIL good practice (CLAUDE.md, section 6).
+ */
+export const CONSENT_MAX_AGE_DAYS = 182;
 
 export interface CategorySpec {
   id: ConsentCategory;
