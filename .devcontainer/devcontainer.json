@@ -1,0 +1,13 @@
+// A GitHub Codespace that builds the site and opens a private preview with the
+// Worker and a local D1 database (docs/operations.md). No terminal needed.
+{
+  "name": "datawithnela preview",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24-bookworm",
+  "postCreateCommand": "npm ci",
+  "postAttachCommand": "npm run preview:codespace",
+  "forwardPorts": [8787],
+  "portsAttributes": {
+    "8787": { "label": "Site preview", "onAutoForward": "openBrowser" }
+  },
+  "hostRequirements": { "cpus": 2 }
+}
