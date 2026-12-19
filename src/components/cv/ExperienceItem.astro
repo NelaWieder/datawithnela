@@ -54,7 +54,10 @@ const expanded = data.print === 'full';
         data-track-content="experience_details"
         data-track-id={job.id}
       >
-        <summary class="cursor-pointer text-accent">{t('experience.more')}</summary>
+        <summary class="cursor-pointer text-accent">
+          {t('experience.more')}
+          <span class="sr-only">: {data.company}</span>
+        </summary>
         <ul class="mt-3 list-disc space-y-1.5 pl-5 marker:text-accent">
           {data.highlights.map((item) => (
             <li>{item[lang]}</li>
