@@ -19,7 +19,7 @@
       "database_name": "datawithnela",
       // Replaced with the real ID after `wrangler d1 create datawithnela` (docs/operations.md).
       // scripts/check-release-config.ts stops a deployment while this placeholder is here.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "ca20cb31-57ae-401e-aafb-9691f7e4358f",
       "migrations_dir": "migrations",
     },
   ],
