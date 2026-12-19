@@ -21,7 +21,7 @@ const storageTable = `${routes.privacy[lang]}#storage`;
 
 // Accept and reject look the same on purpose: neither choice is nudged (EDPB 03/2022).
 const button =
-  'cursor-pointer rounded-full border border-accent px-4 py-2 text-sm font-medium text-accent hover:bg-accent hover:text-paper';
+  'grow basis-36 cursor-pointer rounded-full border border-accent px-3 py-2 whitespace-nowrap text-sm font-medium text-accent hover:bg-accent hover:text-paper';
 ---
 
 <!--
@@ -71,6 +71,7 @@ const button =
     <p class="mt-3">
       <a href={storageTable}>{text('details')}</a>
     </p>
+    <p class="mt-2 text-muted">{text('browser')}</p>
     <dl
       data-consent-receipt
       hidden
