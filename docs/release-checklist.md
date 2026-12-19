@@ -23,8 +23,12 @@ details. Deployment stays off until the last step of part 1.
    (`src/data/consent-config.ts`) has the release date as `effective`. Then
    `npm run policy:fingerprint`, and `npm run banner:archive` if the banner
    text changed ([privacy policy](privacy-policy.md#before-each-release)).
-7. **Pull requests merged** to `main` with CI green.
-8. **Repository variable** `DEPLOY_ENABLED` set to `true`. The next push to
+7. **Manual test** in the Codespace preview
+   ([operations](operations.md#preview-in-a-github-codespace)): both
+   languages, phone and desktop width, banner choices, the privacy settings
+   link in the footer, theme switch, keyboard only.
+8. **Pull requests merged** to `main` with CI green.
+9. **Repository variable** `DEPLOY_ENABLED` set to `true`. The next push to
    `main` runs the deploy job: release config check, D1 migrations, deploy.
 
 ## 2. Right after the deployment

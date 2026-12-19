@@ -64,3 +64,23 @@ test('the consent settings are accessible when open', async ({ page }) => {
 
   expect(violations).toEqual([]);
 });
+
+test('header and footer controls have a 44 px touch area on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/pl/');
+  const controls = page.locator('header nav a, header nav button, footer a, footer button');
+  await expect(controls).not.toHaveCount(0);
+
+  const touchHeights = await controls.evaluateAll((elements) =>
+    elements
+      .filter((element) => !(element as HTMLElement).hidden)
+      .map((element) => {
+        const area = getComputedStyle(element, '::after');
+        const height = area.position === 'absolute' ? parseFloat(area.height) : 0;
+        return { text: element.textContent.trim(), height: Math.max(height, element.clientHeight) };
+      }),
+  );
+  for (const { text, height } of touchHeights) {
+    expect(height, `"${text}" is too small to tap`).toBeGreaterThanOrEqual(44);
+  }
+});

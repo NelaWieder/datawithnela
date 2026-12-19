@@ -16,19 +16,23 @@ const year = new Date().getFullYear();
     <p>
       © {year} Nela Wieder. {t('footer.rights')}
     </p>
-    <p class="flex shrink-0 gap-5">
-      <a href={routes.privacy[lang]}>{t('footer.privacy')}</a>
+    <p class="flex shrink-0 flex-wrap items-baseline gap-x-5 gap-y-3 whitespace-nowrap">
+      <a href={routes.privacy[lang]} class="tap-target">
+        {t('footer.privacy')}
+      </a>
       {usesConsent && (
         <button
           type="button"
           hidden
           data-consent-open
-          class="cursor-pointer text-accent underline decoration-1 underline-offset-4 hover:decoration-2"
+          class="tap-target cursor-pointer text-accent underline decoration-1 underline-offset-4 hover:decoration-2"
         >
           {t('footer.consent')}
         </button>
       )}
-      <a href="https://github.com/NelaWieder/datawithnela">{t('footer.source')}</a>
+      <a href="https://github.com/NelaWieder/datawithnela" class="tap-target">
+        {t('footer.source')}
+      </a>
     </p>
   </div>
 </footer>
