@@ -1,0 +1,46 @@
+name: CodeQL
+
+# Static security analysis of the code (ADR-0012). It looks for vulnerable
+# patterns such as unvalidated input reaching a database query or a workflow
+# that runs untrusted text as a command. Results appear on the pull request and
+# under Security › Code scanning.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  # Weekly, so new queries also check code that has not changed.
+  schedule:
+    - cron: '23 5 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: CodeQL (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      # Only to upload the results to code scanning.
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        # The Worker, scripts and site code, and the GitHub Actions workflows.
+        language: [javascript-typescript, actions]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Neither language needs a build: CodeQL reads the source files directly.
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          queries: security-extended
+
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          category: /language:${{ matrix.language }}
