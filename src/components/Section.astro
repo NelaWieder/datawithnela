@@ -2,18 +2,33 @@
 interface Props {
   id: string;
   title: string;
+  /** Decorative running number shown before the heading on screen, such as "02". */
+  number?: string;
   class?: string;
 }
 
-const { id, title, class: className } = Astro.props;
+const { id, title, number, class: className } = Astro.props;
 ---
 
-<section aria-labelledby={`${id}-title`} class:list={['mt-16 sm:mt-20 print:mt-5', className]}>
+<section
+  id={id}
+  aria-labelledby={`${id}-title`}
+  data-reveal
+  class:list={['mt-20 sm:mt-28 print:mt-5', className]}
+>
   <h2
     id={`${id}-title`}
-    class="mb-6 text-2xl font-semibold text-ink sm:text-3xl print:mb-2 print:text-lg print:break-after-avoid"
+    class="mb-8 flex items-baseline gap-4 text-3xl font-semibold tracking-tight text-ink sm:text-4xl print:mb-2 print:text-lg print:break-after-avoid"
   >
-    {title}
+    {number && (
+      <span
+        aria-hidden="true"
+        class="font-serif text-lg font-normal text-accent italic print:hidden"
+      >
+        {number}
+      </span>
+    )}
+    <span class="min-w-0 hyphens-auto wrap-anywhere">{title}</span>
   </h2>
   <slot />
 </section>

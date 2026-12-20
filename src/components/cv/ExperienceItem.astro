@@ -6,28 +6,43 @@ import { useTranslations, type Lang } from '../../i18n/ui';
 interface Props {
   lang: Lang;
   job: CollectionEntry<'experience'>;
+  current: boolean;
 }
 
-const { lang, job } = Astro.props;
+const { lang, job, current } = Astro.props;
 const { data } = job;
 const t = useTranslations(lang);
 // "full" entries show every highlight; "short" ones keep them in an expandable block
 // that is left out of the PDF (CLAUDE.md, section 9).
 const expanded = data.print === 'full';
+// On screen a full entry shows its first highlights and keeps the rest one click
+// away; the PDF prints them all.
+const shown = 4;
+const first = data.highlights.slice(0, shown);
+const rest = data.highlights.slice(shown);
+const bullet = 'list-disc space-y-1.5 pl-5 marker:text-accent';
 ---
 
+<!-- One stop on the timeline: a dot on the line, filled for the current job. -->
 <article
   aria-labelledby={`job-${job.id}`}
   class:list={[
-    'border-t border-line pt-6 print:border-0 print:pt-0',
+    'relative pb-10 last:pb-0 print:pb-0',
     { 'print:break-inside-avoid': !expanded },
     { 'print:hidden': data.print === 'hidden' },
   ]}
 >
+  <span
+    aria-hidden="true"
+    class:list={[
+      'absolute top-1.5 -left-[2.05rem] size-4 rounded-full border-[2.5px] border-accent print:hidden',
+      current ? 'bg-accent' : 'bg-paper',
+    ]}
+  ></span>
   <h3 id={`job-${job.id}`} class="text-xl font-semibold text-ink print:text-base">
-    {data.companyUrl ? <a href={data.companyUrl}>{data.company}</a> : data.company}
+    {data.company}
   </h3>
-  <ul class="mt-2 space-y-1">
+  <ul class="mt-1.5 space-y-1">
     {data.roles.map((role) => (
       <li>
         <span class="font-medium text-ink">{role.title[lang]}</span>
@@ -40,21 +55,42 @@ const expanded = data.print === 'full';
       </li>
     ))}
   </ul>
-  <p class="mt-3 print:mt-1">{data.summary[lang]}</p>
+  <p class="mt-3 max-w-3xl print:mt-1 print:max-w-none">{data.summary[lang]}</p>
   {data.highlights.length > 0 &&
     (expanded ? (
-      <ul class="mt-3 list-disc space-y-1.5 pl-5 marker:text-accent print:mt-1 print:space-y-0.5">
-        {data.highlights.map((item) => (
-          <li>{item[lang]}</li>
-        ))}
-      </ul>
+      <>
+        <ul class:list={['mt-3 max-w-3xl print:mt-1 print:max-w-none print:space-y-0.5', bullet]}>
+          {first.map((item) => (
+            <li>{item[lang]}</li>
+          ))}
+          {rest.map((item) => (
+            <li class="hidden print:list-item">{item[lang]}</li>
+          ))}
+        </ul>
+        {rest.length > 0 && (
+          <details
+            class="mt-3 max-w-3xl print:hidden"
+            data-track-content="experience_details"
+            data-track-id={job.id}
+          >
+            <summary class="cursor-pointer font-medium text-accent">
+              {t('experience.all')} ({rest.length})<span class="sr-only">: {data.company}</span>
+            </summary>
+            <ul class:list={['mt-1.5', bullet]}>
+              {rest.map((item) => (
+                <li>{item[lang]}</li>
+              ))}
+            </ul>
+          </details>
+        )}
+      </>
     ) : (
       <details
-        class="group mt-3 print:hidden"
+        class="group mt-3 max-w-3xl print:hidden"
         data-track-content="experience_details"
         data-track-id={job.id}
       >
-        <summary class="cursor-pointer text-accent">
+        <summary class="cursor-pointer font-medium text-accent">
           {t('experience.more')}
           <span class="sr-only">: {data.company}</span>
         </summary>

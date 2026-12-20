@@ -1,0 +1,111 @@
+---
+import { pdfPath } from '../../lib/pdf';
+import { useTranslations, type Lang, type UiKey } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  sections: readonly { id: string; label: UiKey }[];
+}
+
+const { lang, sections } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<!--
+  A sticky list of the CV sections, so a recruiter can jump straight to the
+  experience. Plain anchor links work without JavaScript; the script only marks
+  the section in view.
+-->
+<nav
+  aria-label={t('nav.sections')}
+  class="sticky top-16 z-20 -mx-5 mt-14 border-b border-line bg-paper/90 backdrop-blur-md supports-[not(backdrop-filter:blur(1px))]:bg-paper sm:-mx-8 print:hidden"
+>
+  <div
+    data-section-strip
+    class="flex items-center gap-1 overflow-x-auto px-3 py-2 [scrollbar-width:none] sm:px-6"
+  >
+    <ul class="flex gap-1">
+      {sections.map((section) => (
+        <li>
+          <a
+            href={`#${section.id}`}
+            data-section-link={section.id}
+            class="tap-target block rounded-full px-3 py-1.5 text-sm whitespace-nowrap text-muted no-underline transition-colors hover:text-ink aria-[current=location]:bg-accent/12 aria-[current=location]:font-semibold aria-[current=location]:text-accent"
+          >
+            {t(section.label)}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a
+      href={pdfPath(lang)}
+      download
+      class="tap-target ml-auto hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold whitespace-nowrap text-accent no-underline hover:bg-accent/10 sm:flex"
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        class="size-4"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"></path>
+      </svg>
+      PDF
+    </a>
+  </div>
+</nav>
+
+<script>
+  // Marks the link of the section being read. The heading line of a section
+  // counts once it passes the top third of the screen.
+  const links = new Map<string, HTMLAnchorElement>();
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-section-link]')) {
+    if (link.dataset.sectionLink) links.set(link.dataset.sectionLink, link);
+  }
+  const sections = [...links.keys()]
+    .map((id) => document.getElementById(id))
+    .filter((section): section is HTMLElement => section !== null);
+
+  // On a phone the list scrolls sideways: keep the marked link inside it.
+  function reveal(link: HTMLElement): void {
+    const strip = link.closest<HTMLElement>('[data-section-strip]');
+    if (!strip) return;
+    const left = link.offsetLeft - strip.offsetLeft;
+    if (left < strip.scrollLeft || left + link.offsetWidth > strip.scrollLeft + strip.clientWidth) {
+      strip.scrollLeft = left - 12;
+    }
+  }
+
+  function mark(): void {
+    const line = window.innerHeight / 3;
+    let current: string | undefined;
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= line) current = section.id;
+    }
+    for (const [id, link] of links) {
+      if (id === current) {
+        link.setAttribute('aria-current', 'location');
+        reveal(link);
+      } else link.removeAttribute('aria-current');
+    }
+  }
+
+  let queued = false;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        mark();
+      });
+    },
+    { passive: true },
+  );
+  mark();
+</script>

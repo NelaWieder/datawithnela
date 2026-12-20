@@ -9,6 +9,9 @@ main:
   tagline:
     pl: Dane, którym można ufać.
     en: Data you can trust.
+  lead:
+    pl: Łączę analitykę produktową z prywatnością, żeby zespoły podejmowały decyzje na danych, którym mogą ufać.
+    en: I bring product analytics and privacy together, so teams can make decisions on data they can trust.
   location:
     pl: Gdańsk · praca zdalna
     en: Gdańsk, Poland · Remote
@@ -101,3 +104,23 @@ main:
       items:
         pl: szkolenia (ponad 100 uczestników), praca z narzędziami AI (Copilot), Scrum
         en: training (over 100 participants), working with AI tools (Copilot), Scrum
+
+  facts:
+    - value:
+        pl: od 2019
+        en: since 2019
+      label:
+        pl: projektuję i wdrażam pomiar
+        en: designing and implementing measurement
+    - value:
+        pl: 50+
+        en: 50+
+      label:
+        pl: serwisów z wdrożonym pomiarem
+        en: websites with measurement I implemented
+    - value:
+        pl: '0'
+        en: '0'
+      label:
+        pl: cookies na tej stronie przed Twoją zgodą
+        en: cookies on this site before you consent

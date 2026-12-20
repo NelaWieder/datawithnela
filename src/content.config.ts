@@ -32,6 +32,8 @@ const profile = defineCollection({
       name: z.string(),
       headline: localized,
       tagline: localized,
+      /** One sentence under the name on the CV page: what the work is about. */
+      lead: localized,
       location: localized,
       email: z.email(),
       linkedin: z.url(),
@@ -41,6 +43,11 @@ const profile = defineCollection({
       about: z.array(localized).min(1),
       aboutShort: localized,
       competencies: z.array(z.object({ area: localized, items: localized })).min(1),
+      /** Up to three short facts under the hero, each a figure and what it counts. */
+      facts: z
+        .array(z.object({ value: localized, label: localized }))
+        .min(1)
+        .max(3),
     }),
 });
 
@@ -49,7 +56,6 @@ const experience = defineCollection({
   schema: z.object({
     order: z.number().int(),
     company: z.string(),
-    companyUrl: z.url().optional(),
     roles: z
       .array(
         z.object({

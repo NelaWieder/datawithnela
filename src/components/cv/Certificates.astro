@@ -15,9 +15,9 @@ const featured = newestFirst.filter((entry) => entry.data.featured);
 const others = newestFirst.filter((entry) => !entry.data.featured);
 ---
 
-<ul class="space-y-3">
+<ul class="grid gap-3 sm:grid-cols-2 print:block print:space-y-1">
   {featured.map(({ data }) => (
-    <li>
+    <li class="rounded-xl border border-line bg-surface p-4 print:rounded-none print:border-0 print:bg-transparent print:p-0">
       <span class="font-medium text-ink">{data.name[lang]}</span>
       <span class="text-muted">
         {' · '}
@@ -31,7 +31,7 @@ const others = newestFirst.filter((entry) => !entry.data.featured);
 </ul>
 {others.length > 0 && (
   <details class="mt-4 print:hidden" data-track-content="certificates" data-track-id="all">
-    <summary class="cursor-pointer text-accent">{t('certificates.all')}</summary>
+    <summary class="cursor-pointer font-medium text-accent">{t('certificates.all')}</summary>
     <ul class="mt-3 space-y-2 text-muted">
       {others.map(({ data }) => (
         <li>
