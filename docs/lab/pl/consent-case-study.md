@@ -13,18 +13,18 @@ Gotowe platformy zgód (CMP) rozwiązują to dobrze dla dużych serwisów, ale d
 
 1. Przed decyzją strona nie zapisuje niczego w przeglądarce i nie łączy się z żadną usługą analityczną. Google Tag Manager nie jest nawet pobierany.
 2. Odmowa jest tak samo łatwa jak zgoda: ten sam przycisk, w tym samym miejscu, w tym samym wyglądzie.
-3. Każde narzędzie o innym stopniu ingerencji ma osobną zgodę. Dziś są dwie kategorie do wyboru: Preferencje (zapamiętanie motywu między wizytami) i Statystyki (Google Analytics 4).
+3. Każde narzędzie o innym stopniu ingerencji ma osobną zgodę. Dziś są trzy kategorie do wyboru: Preferencje (zapamiętanie motywu między wizytami), Statystyki (Google Analytics 4 i własne dzienne liczniki zdarzeń) oraz Nagrania sesji i mapy ciepła (Mouseflow).
 4. Dowód zgody nie zawiera niczego, co identyfikuje osobę: bez adresu IP, bez user-agenta, bez fingerprintu.
 5. Awaria zapisu dowodu nigdy nie blokuje strony ani wyboru odwiedzającego.
 
 ## Jak to działa
 
 1. **Pierwsza wizyta.** Na komputerze u dołu strony pojawia się niski pasek, na telefonie karta przy dolnej krawędzi. Zakładka „Zgoda” zawiera krótki opis celu i trzy równorzędne przyciski: „Odrzuć wszystkie”, „Dostosuj”, „Akceptuj wszystkie”. Baner nie blokuje przewijania ani klikania. Dopóki nic nie wybierzesz, nic się nie włącza.
-2. **Ustawienia.** Zakładka „Szczegóły” pokazuje każdą kategorię z jednym zdaniem opisu: kto dostaje dane (Google jako podmiot przetwarzający), jakie pliki cookie powstają i na jak długo. Przełączniki są domyślnie wyłączone. Link prowadzi do polityki prywatności z tabelą wszystkich zapisów w urządzeniu i informacją o ustawieniach przeglądarki.
+2. **Ustawienia.** Zakładka „Szczegóły” pokazuje każdą kategorię z jednym zdaniem opisu: kto dostaje dane (Google albo Mouseflow jako podmiot przetwarzający), jakie pliki cookie powstają i na jak długo. Przełączniki są domyślnie wyłączone. Link prowadzi do polityki prywatności z tabelą wszystkich zapisów w urządzeniu i informacją o ustawieniach przeglądarki.
 3. **Decyzja działa od razu, lokalnie.** Przeglądarka zapisuje wybór i losowy identyfikator decyzji (`consent_id`). Przy zgodzie strona dopiero teraz pobiera GTM, od razu z zapisanym stanem zgody i z wyłączonymi na stałe sygnałami reklamowymi (Consent Mode v2 w trybie Basic).
 4. **Dowód trafia na serwer.** Równolegle przeglądarka wysyła jeden rekord do mojego API na Cloudflare. Serwer sprawdza go ścisłym schematem, dopisuje swój czas odbioru i zapisuje w bazie D1 przechowywanej w UE.
 5. **Gdy zapis się nie uda.** Wybór i tak działa. Rekord dostaje lokalny znacznik „oczekuje” i przeglądarka ponawia wysyłkę raz, przy następnej odsłonie.
-6. **Zmiana albo wycofanie.** Link „Ustawienia prywatności” w stopce każdej strony otwiera ten sam panel. Wycofanie zgody usuwa cookies Google Analytics, a kolejna strona już nie pobiera GTM. Każda zmiana to nowy rekord dowodowy z tym samym `consent_id`.
+6. **Zmiana albo wycofanie.** Link „Ustawienia prywatności” w stopce każdej strony otwiera ten sam panel. Wycofanie zgody usuwa cookies Google Analytics i Mouseflow, kończy nagrywanie, a kolejna strona już nie pobiera GTM. Każda zmiana to nowy rekord dowodowy z tym samym `consent_id`.
 7. **Ponowne pytanie.** Po 6 miesiącach (dobra praktyka francuskiego organu CNIL, dotyczy też odmowy) albo gdy zmieni się to, co przetwarzam (nowa wersja główna polityki), strona pyta od nowa.
 
 ## Dowód zgody
@@ -56,7 +56,7 @@ Art. 7 ust. 1 RODO każe administratorowi wykazać, że zgoda została udzielona
 | Dowód bez IP i user-agenta                   | IP skrócone albo zahaszowane, jak w wielu CMP | Dowód nie wymaga identyfikacji osoby (EDPB 05/2020 pkt 106)                                                         | Nie powiążę decyzji z osobą, jeśli ta nie poda swojego `consent_id`                                      |
 | Fail-open dla odwiedzającego                 | Blokada strony do czasu zapisu dowodu         | Awaria mojego API nie może karać odwiedzającego ani wymuszać zgody                                                  | Przy awarii może zabraknąć rekordu dowodowego; jedna ponowna próba zmniejsza tę lukę                     |
 | Brak podpisu kryptograficznego rekordów      | Podpis HMAC albo łańcuch hashy                | Bazę i kod kontroluje ta sama osoba, a niezmienność kodu zapewnia publiczna historia w GitHubie                     | Rekord w bazie można teoretycznie zmienić; uczciwie to opisuję                                           |
-| Nagrania sesji osobno, nie Microsoft Clarity | Clarity w tej samej zgodzie co statystyki     | Warunki Clarity czynią Microsoft niezależnym administratorem, który może użyć danych do profili reklamowych         | Wybór Mouseflow i trzecia kategoria zgody w kolejnym etapie                                              |
+| Nagrania sesji osobno, nie Microsoft Clarity | Clarity w tej samej zgodzie co statystyki     | Warunki Clarity czynią Microsoft niezależnym administratorem, który może użyć danych do profili reklamowych         | Trzecia kategoria w banerze; wybrałam Mouseflow, który działa jako podmiot przetwarzający z danymi w UE  |
 | Brak kategorii marketingowej                 | Rezerwowa kategoria „na przyszłość”           | Przełącznik dla narzędzia, którego nie ma, nie byłby uczciwy                                                        | Każde nowe narzędzie wymaga nowej wersji polityki i ponownego pytania                                    |
 
 ## Jak to sprawdzam
@@ -68,6 +68,7 @@ Każda zmiana w repozytorium przechodzi automatyczne testy, zanim trafi na stron
 - **Przyciski są równe.** Test porównuje wygląd „Akceptuj” i „Odrzuć”.
 - **Odmowa nie ładuje Google.** Po odmowie nie ma żądania do GTM; po zgodzie pierwsze polecenie w `dataLayer` to stan zgody z wyłączonymi sygnałami reklamowymi.
 - **Awaria API.** Test symuluje błąd serwera i sprawdza, że wybór działa, rekord czeka i jest ponowiony dokładnie raz.
+- **Nagrania tylko za osobną zgodą.** Zgoda wyłącznie na Statystyki nie wysyła ani jednego żądania do Mouseflow. Po zgodzie na nagrania skrypt się ładuje, a po jej wycofaniu przestaje nagrywać.
 - **Wycofanie.** Po wycofaniu cookies `_ga` znikają, a fokus wraca tam, skąd otwarto ustawienia.
 - **Kontrakt danych.** Kolumny w bazie muszą dokładnie odpowiadać polom, które przyjmuje API, a żadna nie może wyglądać na IP czy user-agenta.
 - **Dostępność.** Obie warstwy banera przechodzą automatyczny audyt WCAG.
@@ -76,5 +77,4 @@ Ręcznie sprawdzam w trybie podglądu GTM i w GA4 DebugView, że przed zgodą ni
 
 ## Co dalej
 
-- **Nagrania sesji (Mouseflow).** Trzecia, osobna kategoria zgody. Skrypt nie załaduje się przy zgodzie tylko na statystyki, a test będzie to sprawdzał.
 - **Digital Omnibus.** UE pracuje nad zmianą zasad dotyczących cookies. Rada przyjęła stanowisko 21.10.2026 (m.in. zwolnienie dla zagregowanego pomiaru odbiorców i zakaz ponownego pytania przez 4 miesiące po odmowie), Parlament jeszcze nie. Do czasu wejścia zmian w życie baner działa według obecnych przepisów, a rejestr danych pozwoli szybko dostosować kategorie.
