@@ -1,7 +1,7 @@
 # CLAUDE.md — datawithnela.com
 
 > Instrukcja dla Claude'a pracującego w tym repozytorium. Źródło prawdy o celach, architekturze i zasadach.
-> Wersja: 1.12 (2026-12-19). Zmiany w tym pliku tylko za zgodą Neli, z podniesieniem wersji i wpisem w historii na końcu.
+> Wersja: 1.13 (2026-12-20). Zmiany w tym pliku tylko za zgodą Neli, z podniesieniem wersji i wpisem w historii na końcu.
 
 ## 1. Po co istnieje ten projekt
 
@@ -203,6 +203,7 @@ Editorial minimalism z banera „Dane, którym można ufać.”:
 - Komponenty małe, nazwy opisowe, zero martwego kodu i zakomentowanych bloków.
 - **Commity:** Conventional Commits po angielsku (`feat(cmp): add consent log endpoint`), jeden logiczny krok na commit, treść mówi _dlaczego_.
 - Żadnych sekretów w repo (`.dev.vars`, `wrangler secret`). ID kontenerów GTM i GA4 są publiczne z natury.
+- **Migracje D1 tylko dodają** (tabele, kolumny z wartością domyślną, indeksy), żeby wycofanie wdrożenia było zawsze bezpieczne: poprzednia wersja kodu działa na nowym schemacie. Usunięcie lub zmiana nazwy to osobny, późniejszy krok z komentarzem `-- contract:` (wzorzec _expand and contract_). Pilnuje tego `tests/migrations.test.ts`, procedura wycofania jest w `docs/operations.md`.
 - Każdy release kończy się przeglądem kodu przed upublicznieniem.
 - README po angielsku: co to jest, architektura w 1 diagramie, jak uruchomić, link do `/lab`.
 
@@ -229,6 +230,7 @@ Editorial minimalism z banera „Dane, którym można ufać.”:
 
 ## Historia zmian
 
+- **1.13 (2026-12-20):** migracje D1 tylko dodają (bezpieczne wycofanie wdrożenia), procedura wycofania w `docs/operations.md`.
 - **1.12 (2026-12-19):** nagrania sesji w Mouseflow zamiast Microsoft Clarity (ADR-0006), R3 zaktualizowany.
 - **1.11 (2026-12-19):** kategoria Preferencje: motyw między wizytami tylko po zgodzie, na czas wizyty bez zgody (ADR-0008).
 - **1.10 (2026-12-19):** SEO jako wymaganie docelowe (sekcja 7a).

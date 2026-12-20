@@ -167,3 +167,76 @@ Records written locally stay in `.wrangler/state/`:
 ```sh
 npx wrangler d1 execute datawithnela --local --command "SELECT * FROM consent_log"
 ```
+
+## Database migrations: add first, remove later
+
+A rollback (next section) brings back older code but never an older
+database. Every migration in `migrations/` therefore only adds: a new table, a
+new column with a default, a new index. The code of the previous release keeps
+working on the new schema, so going back one version is always safe.
+
+Removing or renaming something takes two releases (the _expand and contract_
+pattern):
+
+1. **Expand:** add the new table or column and change the code to use it.
+2. **Contract:** once that release has run without problems, a later migration
+   removes what no code reads any more.
+
+`tests/migrations.test.ts` fails on `DROP`, `RENAME` and other destructive
+statements. A contract step passes only with a `-- contract:` comment in the
+migration that names the release which stopped using the removed part.
+
+## Rolling back a release
+
+Use this when a deployment broke the site (the smoke test in the deploy job
+failed, or a visitor reports a broken page) and a fix will take longer than a
+few minutes.
+
+**1. Bring the previous version back (about a minute).** In the dashboard:
+**Workers & Pages › datawithnela › Deployments**, the menu (three dots) next to
+the last working version, **Rollback**. Or in a terminal:
+
+```sh
+npx wrangler deployments list        # find the last working version
+npx wrangler rollback <version-id> --message "Why we roll back"
+```
+
+Cloudflare keeps the 100 most recent versions (versions older than 30 days may
+be deleted). A version contains both the Worker and the static pages, so the
+pages, PDFs and `/api` all go back together. A visitor who loaded a page just
+before the rollback may miss a newer script on that one page; a refresh fixes
+it.
+
+**2. Check it worked.**
+
+```sh
+SITE_URL=https://datawithnela.com node scripts/smoke-test.ts
+```
+
+**3. Undo the change on `main` too.** The next push to `main` deploys again
+and would bring the broken version back. On GitHub, open the merged pull
+request and use **Revert**: it opens a new pull request that removes the
+change, with CI as usual. Merge it, then fix the problem in a separate pull
+request.
+
+**What a rollback does not undo:**
+
+- **D1 data and schema.** Thanks to the additive migrations above, the older
+  code runs on the newer schema. Data written in the meantime stays, which is
+  what we want for consent records.
+- **Repository variables and secrets, Cloudflare settings** (WAF rule, AI
+  Crawl Control). Undo those by hand if they were part of the change.
+
+**Only if data itself was damaged** (for example a faulty migration): D1 Time
+Travel restores the whole database to any minute of the last 7 days on the
+Free plan. It overwrites everything written since then, consent records
+included, so it is the last resort. The command prints a bookmark that undoes
+the restore.
+
+```sh
+npx wrangler d1 time-travel info datawithnela --timestamp "2026-12-20T10:00:00Z"
+npx wrangler d1 time-travel restore datawithnela --timestamp "2026-12-20T10:00:00Z"
+```
+
+Record every rollback in the pull request that reverts the change: what broke,
+when, and how it was noticed.
