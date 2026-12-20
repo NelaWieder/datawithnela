@@ -27,8 +27,31 @@ for (const path of pages) {
   }
 }
 
+test('with motion on, every section ends fully visible once scrolled into view', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/pl/');
+  const sections = page.locator('[data-reveal]');
+  for (const section of await sections.all()) {
+    await section.scrollIntoViewIfNeeded();
+    await expect(section).toHaveCSS('opacity', '1');
+  }
+});
+
+test('without JavaScript the reveal hides nothing', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto('/pl/');
+  for (const section of await page.locator('[data-reveal]').all()) {
+    await expect(section).toHaveCSS('opacity', '1');
+  }
+  await context.close();
+});
+
 test('the gallery preview is accessible when open', async ({ page }) => {
   await page.goto('/en/');
+  await page.locator('details:has([data-gallery-item]) summary').click();
   await page.locator('[data-gallery-item]').first().click();
   await expect(page.locator('dialog[open]')).toBeVisible();
 

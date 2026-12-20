@@ -172,6 +172,8 @@ test('every dataLayer event follows the tracking plan', async ({ page, context }
   await page.locator('[data-theme-toggle]').click();
   await page.locator('details[data-track-content] summary').first().click();
   await page.locator('[data-copy-email]').click();
+  // The gallery sits inside the Power BI case study, which opens first.
+  await page.locator('details:has([data-gallery-item]) summary').click();
   await page.locator('[data-gallery-item]').first().click();
   await page.locator('[data-gallery-close]').click();
 

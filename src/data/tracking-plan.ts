@@ -31,8 +31,8 @@ export const trackingPlan = {
   select_content: {
     kind: 'recommended',
     description: {
-      pl: 'Otwarcie treści schowanej na pierwszy rzut oka: szczegółów doświadczenia, pełnej listy certyfikatów, pozostałych rekomendacji albo zrzutu ekranu w galerii.',
-      en: 'Opening content that is hidden at first glance: experience details, the full list of certificates, more recommendations or a screenshot in the gallery.',
+      pl: 'Otwarcie treści schowanej na pierwszy rzut oka: pełnego opisu projektu, szczegółów doświadczenia, pełnej listy certyfikatów, pozostałych rekomendacji albo zrzutu ekranu w galerii.',
+      en: 'Opening content that is hidden at first glance: a project’s full case study, experience details, the full list of certificates, more recommendations or a screenshot in the gallery.',
     },
     question: {
       pl: 'Które części CV warto rozwinąć, a które mogą zostać krótkie?',
@@ -40,13 +40,19 @@ export const trackingPlan = {
     },
     parameters: {
       content_type: {
-        values: ['experience_details', 'certificates', 'recommendations', 'gallery_image'],
+        values: [
+          'project_details',
+          'experience_details',
+          'certificates',
+          'recommendations',
+          'gallery_image',
+        ],
         description: { pl: 'Rodzaj treści.', en: 'Type of content.' },
       },
       content_id: {
         description: {
-          pl: 'Który element: firma, numer zrzutu albo nazwa listy.',
-          en: 'Which item: the company, the screenshot number or the list name.',
+          pl: 'Który element: projekt, firma, numer zrzutu albo nazwa listy.',
+          en: 'Which item: the project, the company, the screenshot number or the list name.',
         },
       },
     },

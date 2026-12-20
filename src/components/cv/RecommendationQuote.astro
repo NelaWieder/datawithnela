@@ -13,11 +13,14 @@ interface Props {
 const { lang, recommendation, source } = Astro.props;
 ---
 
-<figure class="border-l-2 border-accent pl-5">
-  <blockquote class="font-serif text-lg text-ink">
+<figure class="flex w-full flex-col rounded-2xl border border-line bg-surface p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+  <span aria-hidden="true" class="font-serif text-5xl leading-none text-accent/75">
+    “
+  </span>
+  <blockquote class="mt-1 font-serif text-lg text-ink">
     <p>{recommendation.quote[lang]}</p>
   </blockquote>
-  <figcaption class="mt-2 text-sm text-muted">
+  <figcaption class="mt-auto pt-4 text-sm text-muted">
     <a href={source}>{recommendation.relation[lang]}</a> ·{' '}
     {formatYearMonth(recommendation.date, lang)}
   </figcaption>

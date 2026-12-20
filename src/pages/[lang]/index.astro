@@ -8,8 +8,9 @@ import ProjectCard from '../../components/cv/ProjectCard.astro';
 import ExperienceItem from '../../components/cv/ExperienceItem.astro';
 import Certificates from '../../components/cv/Certificates.astro';
 import Recommendations from '../../components/cv/Recommendations.astro';
+import SectionNav from '../../components/cv/SectionNav.astro';
 import { formatYearMonth } from '../../lib/dates';
-import { languages, useTranslations, type Lang } from '../../i18n/ui';
+import { languages, useTranslations, type Lang, type UiKey } from '../../i18n/ui';
 
 export const getStaticPaths = (() =>
   languages.map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
@@ -27,22 +28,59 @@ const experience = (await getCollection('experience')).toSorted(byOrder);
 const education = (await getCollection('education')).toSorted(byOrder);
 const certificates = await getCollection('certificates');
 const recommendations = await getCollection('recommendations');
+const sections = [
+  { id: 'about', label: 'section.about' },
+  { id: 'projects', label: 'section.projects' },
+  { id: 'experience', label: 'section.experience' },
+  { id: 'education', label: 'section.education' },
+  { id: 'certificates', label: 'section.certificates' },
+  { id: 'recommendations', label: 'section.recommendations' },
+] as const satisfies readonly { id: string; label: UiKey }[];
+const number = (index: number) => String(index + 1).padStart(2, '0');
 ---
 
-<BaseLayout lang={lang} route="home" title={`${profile.name} · ${profile.headline[lang]}`}>
+<BaseLayout lang={lang} route="home" title={`${profile.name} · ${profile.headline[lang]}`} wide>
   <Hero lang={lang} profile={profile} />
+  <SectionNav lang={lang} sections={sections} />
 
-  <Section id="about" title={t('section.about')}>
-    <div class="space-y-4 text-lg print:hidden">
-      {profile.about.map((paragraph) => (
-        <p>{paragraph[lang]}</p>
-      ))}
+  <Section id="about" title={t('section.about')} number="01" class="sm:mt-20">
+    <div class="grid gap-10 md:grid-cols-[1.4fr_1fr] md:gap-12">
+      <div class="space-y-4 text-lg print:hidden">
+        {profile.about.map((paragraph) => (
+          <p>{paragraph[lang]}</p>
+        ))}
+      </div>
+      <p class="hidden print:block">{profile.aboutShort[lang]}</p>
+      <div class="self-start rounded-2xl border border-line bg-surface p-6 print:hidden">
+        <h3 class="font-sans text-xs font-semibold tracking-widest text-muted uppercase">
+          {t('section.competencies')}
+        </h3>
+        <dl class="mt-4 space-y-4">
+          {profile.competencies.map((group) => (
+            <div>
+              <dt class="text-sm font-medium text-ink">{group.area[lang]}</dt>
+              <dd>
+                <ul class="mt-2 flex flex-wrap gap-1.5">
+                  {group.items[lang].split(', ').map((item) => (
+                    <li class="rounded-full bg-accent/10 px-2.5 py-0.5 text-sm text-accent">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </div>
-    <p class="hidden print:block">{profile.aboutShort[lang]}</p>
   </Section>
 
-  <Section id="competencies" title={t('section.competencies')}>
-    <dl class="space-y-4 print:space-y-0.5">
+  <!-- The PDF keeps competencies as its own section with plain keywords for ATS systems. -->
+  <section aria-labelledby="competencies-title" class="hidden print:mt-5 print:block">
+    <h2 id="competencies-title" class="print:mb-2 print:text-lg print:break-after-avoid">
+      {t('section.competencies')}
+    </h2>
+    <dl class="print:space-y-0.5">
       {profile.competencies.map((group) => (
         <div>
           <dt class="font-medium text-ink print:inline print:after:content-[':_']">
@@ -52,26 +90,26 @@ const recommendations = await getCollection('recommendations');
         </div>
       ))}
     </dl>
-  </Section>
+  </section>
 
-  <Section id="projects" title={t('section.projects')}>
-    <div class="space-y-10 print:space-y-3">
-      {projects.map((project) => (
-        <ProjectCard lang={lang} project={project} />
+  <Section id="projects" title={t('section.projects')} number="02">
+    <div class="grid gap-5 md:grid-cols-3 print:block print:space-y-3">
+      {projects.map((project, index) => (
+        <ProjectCard lang={lang} project={project} number={number(index)} />
       ))}
     </div>
   </Section>
 
-  <Section id="experience" title={t('section.experience')}>
-    <div class="space-y-8 print:space-y-3">
-      {experience.map((job) => (
-        <ExperienceItem lang={lang} job={job} />
+  <Section id="experience" title={t('section.experience')} number="03">
+    <div class="relative pl-8 before:absolute before:top-2 before:bottom-2 before:left-[0.45rem] before:w-0.5 before:bg-line print:space-y-3 print:pl-0 print:before:hidden">
+      {experience.map((job, index) => (
+        <ExperienceItem lang={lang} job={job} current={index === 0} />
       ))}
     </div>
   </Section>
 
-  <Section id="education" title={t('section.education')}>
-    <ul class="space-y-4">
+  <Section id="education" title={t('section.education')} number="04">
+    <ul class="grid gap-x-10 gap-y-5 md:grid-cols-2 print:block print:space-y-1">
       {education.map(({ data }) => (
         <li>
           <span class="font-medium text-ink">{data.programme[lang]}</span>
@@ -91,16 +129,21 @@ const recommendations = await getCollection('recommendations');
     </ul>
   </Section>
 
-  <Section id="certificates" title={t('section.certificates')}>
+  <Section id="certificates" title={t('section.certificates')} number="05">
     <Certificates lang={lang} certificates={certificates} />
   </Section>
 
-  <Section id="recommendations" title={t('section.recommendations')} class="print:hidden">
+  <Section
+    id="recommendations"
+    title={t('section.recommendations')}
+    number="06"
+    class="print:hidden"
+  >
     <Recommendations lang={lang} recommendations={recommendations} linkedin={profile.linkedin} />
   </Section>
 
   <Section id="languages" title={t('section.languages')}>
-    <ul class="space-y-1">
+    <ul class="flex flex-wrap gap-x-8 gap-y-1 print:block">
       {profile.languages.map((language) => (
         <li>
           <span class="font-medium text-ink">{language.name[lang]}</span>

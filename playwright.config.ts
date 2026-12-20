@@ -20,6 +20,9 @@ export default defineConfig({
   use: {
     baseURL: siteUrl ?? `http://localhost:${String(port)}`,
     trace: 'off',
+    // Sections fade in on scroll; reduced motion shows them in their final
+    // state, which is what the checks judge. One test turns motion back on.
+    reducedMotion: 'reduce',
     ...(executablePath ? { launchOptions: { executablePath } } : {}),
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],

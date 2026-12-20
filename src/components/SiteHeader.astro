@@ -1,6 +1,13 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
-import { routes, useTranslations, type Lang, type RouteKey, type UiKey } from '../i18n/ui';
+import {
+  languages,
+  routes,
+  useTranslations,
+  type Lang,
+  type RouteKey,
+  type UiKey,
+} from '../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -9,40 +16,77 @@ interface Props {
 
 const { lang, route } = Astro.props;
 const t = useTranslations(lang);
-const other: Lang = lang === 'pl' ? 'en' : 'pl';
-const sections = [
+const pages = [
   { route: 'home', label: 'nav.cv' },
   { route: 'lab', label: 'nav.lab' },
 ] as const satisfies readonly { route: RouteKey; label: UiKey }[];
 ---
 
-<header class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-5 py-6 sm:px-8 print:hidden">
-  <a href={routes.home[lang]} class="font-serif text-lg text-ink no-underline">
-    datawithnela
-  </a>
-  <nav aria-label={t('nav.main')} class="flex items-center gap-5 text-sm">
-    {sections.map((section) => (
-      <a
-        href={routes[section.route][lang]}
-        aria-current={route === section.route ? 'page' : undefined}
-        class="tap-target text-muted no-underline hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline"
-      >
-        {t(section.label)}
-      </a>
-    ))}
-    {route && (
-      <a
-        href={routes[route][other]}
-        hreflang={other}
-        lang={other}
-        data-language-switch={other}
-        class="tap-target text-muted no-underline hover:text-ink"
-      >
-        {t('nav.language')}
-      </a>
-    )}
-    <ThemeToggle lang={lang} />
-  </nav>
+<!--
+  Pages (CV, Lab) and settings (language, theme) look different on purpose:
+  the pages are tabs in the middle, the settings a small group of controls on
+  the right, so nobody mistakes a setting for a place to go.
+-->
+<header class="sticky top-0 z-30 border-b border-line bg-paper/90 backdrop-blur-md supports-[not(backdrop-filter:blur(1px))]:bg-paper print:hidden">
+  <div class="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:gap-6 sm:px-8">
+    <a
+      href={routes.home[lang]}
+      class="flex shrink-0 items-center gap-2 font-serif text-base font-semibold text-ink no-underline sm:text-lg"
+    >
+      <span aria-hidden="true" class="size-2.5 rounded-full bg-accent"></span>
+      <span class="max-[379px]:sr-only">datawithnela</span>
+    </a>
+
+    <nav aria-label={t('nav.main')} class="ml-auto sm:mx-auto">
+      <ul class="flex gap-1 rounded-xl border border-line bg-surface p-1">
+        {pages.map((page) => (
+          <li>
+            <a
+              href={routes[page.route][lang]}
+              aria-current={route === page.route ? 'page' : undefined}
+              class="tap-target block rounded-lg px-3 py-1.5 text-sm font-medium text-muted no-underline transition-colors hover:text-ink aria-[current=page]:bg-accent aria-[current=page]:text-paper sm:px-5"
+            >
+              {t(page.label)}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div
+      role="group"
+      aria-label={t('nav.settings')}
+      class="flex shrink-0 items-center gap-1.5 sm:gap-2"
+    >
+      {route && (
+        <div
+          role="group"
+          aria-label={t('nav.languageGroup')}
+          class="flex overflow-hidden rounded-lg border border-line text-xs font-semibold"
+        >
+          {languages.map((option) =>
+            option === lang ? (
+              <span aria-current="true" class="bg-ink px-2 py-1.5 sm:px-2.5 text-paper">
+                {option.toUpperCase()}
+              </span>
+            ) : (
+              <a
+                href={routes[route][option]}
+                hreflang={option}
+                lang={option}
+                data-language-switch={option}
+                class="tap-target px-2 py-1.5 sm:px-2.5 text-muted no-underline hover:text-ink"
+              >
+                {option.toUpperCase()}
+                <span class="sr-only"> ({t('nav.language')})</span>
+              </a>
+            ),
+          )}
+        </div>
+      )}
+      <ThemeToggle lang={lang} />
+    </div>
+  </div>
 </header>
 
 <script>
