@@ -41,7 +41,7 @@ export const policyHistory: readonly [PolicyVersion, ...PolicyVersion[]] = [
     },
     fingerprint: {
       structure: '539192b8eb654a6e',
-      content: '57041ddbf8c06e48',
+      content: '6134dae9c31f12aa',
     },
   },
   {
