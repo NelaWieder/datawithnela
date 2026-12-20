@@ -2,7 +2,7 @@
 id: '0001'
 title: 'Nagrania sesji oddzielone od statystyk'
 summary: 'Zgoda na statystyki nie oznacza zgody na nagrywanie tego, jak ktoś korzysta ze strony. Dlatego nagrania sesji mają osobną zgodę, a bez niej ich skrypt w ogóle się nie ładuje.'
-status: proposed
+status: accepted
 date: 2026-12-15
 featured: true
 ---
@@ -63,8 +63,14 @@ rozdzielenie zgód:
 
 ## Jak to sprawdzamy
 
-Status „propozycja”: decyzja zostanie przyjęta razem z wdrożeniem Clarity
-(Release 3). Warunkiem przyjęcia jest test Playwright w CI:
+**Aktualizacja (19.12.2026):** decyzja przyjęta. Narzędziem do nagrań jest
+Mouseflow zamiast Clarity (ADR-0006). Mouseflow nie czyta sygnałów Google
+Consent Mode, więc pułapka opisana wyżej go nie dotyczy, ale zasada zostaje ta
+sama: osobna zgoda i twarda blokada skryptu. Testy w `tests/consent.spec.ts`
+sprawdzają ją dla Mouseflow („Clarity” poniżej oznacza dziś narzędzie do
+nagrań).
+
+Pierwotny warunek przyjęcia, test Playwright w CI:
 
 - zgoda tylko na Statystyki: zero żądań do domen Clarity,
 - odmowa wszystkiego: zero żądań do domen Clarity i Google,

@@ -37,6 +37,7 @@ const button =
   data-banner-hash={bannerHash()}
   data-site-version={siteVersion()}
   data-gtm-id={tags.gtmContainerId}
+  data-mouseflow-id={tags.mouseflowProjectId}
   data-max-age-days={CONSENT_MAX_AGE_DAYS}
   aria-labelledby="consent-title"
   class="fixed inset-x-3 bottom-3 z-40 max-h-[85vh] overflow-y-auto rounded-xl border border-line bg-surface p-5 text-sm shadow-xl sm:right-5 sm:bottom-5 sm:left-auto sm:max-w-md lg:inset-x-0 lg:bottom-0 lg:max-w-none lg:rounded-none lg:border-x-0 lg:border-b-0 lg:px-8 print:hidden"
@@ -156,6 +157,7 @@ const button =
     type StoredConsent,
   } from '../../lib/consent';
   import { deleteAnalyticsCookies, isGtmLoaded, loadGtm, updateGtmConsent } from '../../lib/gtm';
+  import { isMouseflowLoaded, loadMouseflow, stopMouseflow } from '../../lib/mouseflow';
   import { applyThemeConsent } from '../../lib/theme';
   import { trackPageView } from '../../lib/track';
 
@@ -163,8 +165,9 @@ const button =
   if (banner) setUp(banner);
 
   function setUp(banner: HTMLElement): void {
-    const { policyVersion, bannerHash, siteVersion, gtmId, maxAgeDays } = banner.dataset;
-    if (!policyVersion || !bannerHash || !siteVersion || !gtmId) return;
+    const { policyVersion, bannerHash, siteVersion, gtmId, mouseflowId, maxAgeDays } =
+      banner.dataset;
+    if (!policyVersion || !bannerHash || !siteVersion || !gtmId || !mouseflowId) return;
     const context = {
       policyVersion,
       bannerHash,
@@ -183,6 +186,7 @@ const button =
     const preferencesSwitch = settings?.querySelector<HTMLInputElement>(
       'input[name="preferences"]',
     );
+    const recordingsSwitch = settings?.querySelector<HTMLInputElement>('input[name="recordings"]');
     let returnFocusTo: HTMLElement | null = null;
 
     // The banner is fixed at the bottom and does not block the page, so a
@@ -198,6 +202,7 @@ const button =
     new ResizeObserver(reserveSpace).observe(banner);
 
     function apply(consent: StoredConsent): void {
+      applyRecordings(consent.recordings);
       if (consent.statistics && !isGtmLoaded()) {
         loadGtm(gtmId ?? '');
         trackPageView();
@@ -206,6 +211,12 @@ const button =
       // GTM already runs on this page: tell its tags about the change.
       updateGtmConsent(consent.statistics);
       if (!consent.statistics) deleteAnalyticsCookies();
+    }
+
+    // A separate switch from Statistics (ADR-0001): only this consent loads Mouseflow.
+    function applyRecordings(recordings: boolean): void {
+      if (recordings) loadMouseflow(mouseflowId ?? '');
+      else if (isMouseflowLoaded() || document.cookie.includes('mf_')) stopMouseflow();
     }
 
     function showReceipt(consent: StoredConsent | null): void {
@@ -238,6 +249,7 @@ const button =
       if (layer === 'settings') {
         if (statisticsSwitch) statisticsSwitch.checked = stored?.statistics ?? false;
         if (preferencesSwitch) preferencesSwitch.checked = stored?.preferences ?? false;
+        if (recordingsSwitch) recordingsSwitch.checked = stored?.recordings ?? false;
         showReceipt(stored);
       }
       banner.hidden = false;
@@ -260,16 +272,17 @@ const button =
     }
 
     choice('accept')?.addEventListener('click', () => {
-      choose({ preferences: true, statistics: true }, 'accept_all');
+      choose({ preferences: true, statistics: true, recordings: true }, 'accept_all');
     });
     choice('reject')?.addEventListener('click', () => {
-      choose({ preferences: false, statistics: false }, 'reject_all');
+      choose({ preferences: false, statistics: false, recordings: false }, 'reject_all');
     });
     choice('save')?.addEventListener('click', () => {
       choose(
         {
           preferences: preferencesSwitch?.checked ?? false,
           statistics: statisticsSwitch?.checked ?? false,
+          recordings: recordingsSwitch?.checked ?? false,
         },
         'save_settings',
       );

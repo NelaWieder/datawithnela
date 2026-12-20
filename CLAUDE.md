@@ -1,7 +1,7 @@
 # CLAUDE.md — datawithnela.com
 
 > Instrukcja dla Claude'a pracującego w tym repozytorium. Źródło prawdy o celach, architekturze i zasadach.
-> Wersja: 1.11 (2026-12-19). Zmiany w tym pliku tylko za zgodą Neli, z podniesieniem wersji i wpisem w historii na końcu.
+> Wersja: 1.12 (2026-12-19). Zmiany w tym pliku tylko za zgodą Neli, z podniesieniem wersji i wpisem w historii na końcu.
 
 ## 1. Po co istnieje ten projekt
 
@@ -48,7 +48,7 @@ Ten projekt **nie** ma udowadniać, że Nela jest programistką. Ma pokazywać o
 | CI            | GitHub Actions + Dependabot               | lint, typecheck, build, testy Playwright, generowanie PDF                                        |
 | Tagi          | GTM Web + GA4 (Consent Mode v2 **Basic**) | GTM ładowany dopiero po zgodzie; Advanced tylko na stagingu, ruch syntetyczny                    |
 | Server-side   | sGTM na Stape Free                        | 10 tys. żądań/mies., po limicie kontener staje. Ruch QA nigdy nie trafia do sGTM produkcyjnego   |
-| Behawioralne  | Microsoft Clarity                         | Osobna zgoda, twarda blokada: skrypt nie ładuje się bez tej zgody                                |
+| Behawioralne  | Mouseflow (plan Free, dane w UE)          | Osobna zgoda, twarda blokada: skrypt nie ładuje się bez tej zgody (ADR-0006)                     |
 | Dane          | BigQuery Sandbox                          | Tabele wygasają po 60 dniach; wyniki zapisujemy jako agregaty w repo                             |
 | Własny pomiar | Worker + D1 (R6)                          | Własna analityka tylko po zgodzie na Statystyki; dziennik agentów AI jako agregaty               |
 | SEO           | Google Search Console                     | Weryfikacja TXT, sitemap, hreflang                                                               |
@@ -65,7 +65,7 @@ Ten projekt **nie** ma udowadniać, że Nela jest programistką. Ma pokazywać o
 - idempotencja: unikalna para `consent_id` + `decided_at`, duplikaty ignorowane,
 - Worker nie zapisuje IP ani surowego user-agenta. Może je odczytać w pamięci w trakcie obsługi żądania (np. żeby rozpoznać bota), ale do D1 trafia wyłącznie wynik klasyfikacji.
 
-**Odrzucone (z ADR):** Cloudflare Pages, Hotjar (jedno narzędzie behawioralne wystarczy), Matomo Cloud trial i Piwik PRO (Core zlikwidowany 02.2026; porównanie z Matomo On-Premise opisujemy z doświadczenia zawodowego), Consent Mode Advanced na produkcji, Python w pipeline'ie (dopuszczalny później do analiz), formularz kontaktowy, iframe Power BI, Supabase, Keycloak, Dynatrace, VPS.
+**Odrzucone (z ADR):** Cloudflare Pages, Microsoft Clarity (ADR-0006), Hotjar (jedno narzędzie behawioralne wystarczy), Matomo Cloud trial i Piwik PRO (Core zlikwidowany 02.2026; porównanie z Matomo On-Premise opisujemy z doświadczenia zawodowego), Consent Mode Advanced na produkcji, Python w pipeline'ie (dopuszczalny później do analiz), formularz kontaktowy, iframe Power BI, Supabase, Keycloak, Dynatrace, VPS.
 
 ## 4. Mapa strony i routing
 
@@ -117,7 +117,7 @@ tests/                  # Playwright: QA, kontrakt danych, skaner przechowywania
 
 **Pierwsze ADR-y na `/lab` (w tej kolejności, wyróżnione):**
 
-1. **ADR-0001: Nagrania sesji oddzielone od statystyk.** Większość wdrożeń wrzuca nagrania sesji do jednego worka ze statystykami. Rozdzielamy je według realnego poziomu ingerencji w prywatność (Privacy by Design, art. 25 RODO). Uwzględnia pułapkę techniczną: Clarity sama czyta `analytics_storage` z Google Consent Mode, więc bez twardej blokady zgoda na GA4 włączyłaby nagrania. Dowód: test Playwright „zgoda tylko na Statystyki = zero żądań do Clarity”.
+1. **ADR-0001: Nagrania sesji oddzielone od statystyk.** Większość wdrożeń wrzuca nagrania sesji do jednego worka ze statystykami. Rozdzielamy je według realnego poziomu ingerencji w prywatność (Privacy by Design, art. 25 RODO). Pierwotnie uwzględniał pułapkę Clarity (czyta `analytics_storage` z Google Consent Mode); narzędziem jest dziś Mouseflow (ADR-0006). Dowód: test Playwright „zgoda tylko na Statystyki = zero żądań do Mouseflow”.
 2. **ADR-0002: Consent Mode Basic na produkcji, Advanced tylko na stagingu.**
 3. **ADR-0003: Dowód zgody bez IP i user-agenta (pseudonimowy `consent_id`, fail-open).**
 4. **ADR-0004: Strona-CV wystartowała bez analityki (R1), pomiar dodawany warstwami.**
@@ -130,11 +130,11 @@ tests/                  # Playwright: QA, kontrakt danych, skaner przechowywania
   1. _Niezbędne_ (zawsze aktywne): zapis decyzji o zgodzie, `consent_id`, ręcznie wybrany motyw na czas wizyty (`sessionStorage`; domyślnie motyw z `prefers-color-scheme` bez żadnego zapisu), cookies bezpieczeństwa Cloudflare, jeśli wystąpią.
      1a. _Preferencje_: zapamiętanie ręcznie wybranego motywu między wizytami (`localStorage`). ADR-0008.
   2. _Statystyki_ (GA4 przez GTM i sGTM oraz własna analityka w D1): steruje `analytics_storage`.
-  3. _Nagrania sesji i mapy ciepła_ (Microsoft Clarity): osobna zgoda, bo nagrywanie zachowania jest bardziej inwazyjne niż statystyki.
+  3. _Nagrania sesji i mapy ciepła_ (Mouseflow): osobna zgoda, bo nagrywanie zachowania jest bardziej inwazyjne niż statystyki.
 
   Brak kategorii marketingowej. `ad_storage`, `ad_user_data`, `ad_personalization` na stałe `denied`.
 
-- **Clarity i Consent Mode:** Clarity sama czyta sygnał `analytics_storage` z Google Consent Mode. Dlatego zgoda na Statystyki **nie może** uruchomić Clarity: skrypt Clarity ładujemy wyłącznie po zgodzie z kategorii 3 (twarda blokada), a po załadowaniu przekazujemy jej sygnał przez Clarity Consent API. Maskowanie treści w trybie Strict.
+- **Nagrania sesji (Mouseflow):** skrypt ładujemy wyłącznie po zgodzie z kategorii 3 (twarda blokada); zgoda na Statystyki **nie może** go uruchomić. Wycofanie zgody kończy nagranie i usuwa cookies `mf_*`. Mouseflow działa jako podmiot przetwarzający (umowa powierzenia), dane w UE, retencja 1 miesiąc. Microsoft Clarity odrzucona (ADR-0006): warunki czynią Microsoft niezależnym administratorem z prawem do profili reklamowych.
 - **Baner:** nieblokujący; na komputerze niski pasek na dole strony (tekst po lewej, przyciski po prawej), na telefonie karta przy dolnej krawędzi. Treść jasna, krótka i profesjonalna; szczegóły (np. ustawienia przeglądarki) w polityce. Dwie zakładki: „Zgoda” (krótki opis, przyciski „Odrzuć wszystkie”, „Dostosuj”, „Akceptuj wszystkie”) i „Szczegóły” (przełączniki per kategoria z jednozdaniowym opisem, link do polityki, „Zapisz wybór”). Wszystkie przyciski tej samej wielkości i wyglądu. Link „Ustawienia prywatności” w stopce; wycofanie zgody tak łatwe jak jej udzielenie. GTM ładuje się **dopiero po zgodzie** na Statystyki (przed zgodą zero zapytań do domen Google), od razu z zapisanym stanem zgody.
 - **Dowód zgody (art. 7 ust. 1 RODO):** wiersz w D1 na każdą decyzję (także odmowę):
   `consent_id` (losowy UUID, przechowywany też w przeglądarce użytkownika), `decided_at` (UTC, zegar przeglądarki), `received_at` (UTC, zegar serwera), `policy_version`, `banner_hash` (dokładny tekst każdej wersji w `docs/consent-banners/`), `site_version` (commit kodu banera), `method` (accept_all/reject_all/save_settings), `statistics` (granted/denied), `recordings` (granted/denied), `lang`, `action` (first_choice/update/withdraw). Zakres zgodny z wytycznymi EDPB 05/2020 (pkt 108) i rekomendacją CNIL.
@@ -213,7 +213,7 @@ Editorial minimalism z banera „Dane, którym można ufać.”:
 | **R0**  | Domena (Cloudflare Registrar), DNS, Email Routing, GSC, repo                               | Domena działa z HTTPS, mail z zewnątrz dochodzi, GSC zweryfikowane                                          |
 | **R1**  | Strona-CV PL/EN ze zdjęciem i galerią, Light/Dark, routing, auto-PDF, **zero analityki**   | CV live, PDF-y z CI (≤ 2 strony), Lighthouse ≥ 95, w urządzeniu tylko motyw po przełączeniu, repo publiczne |
 | **R2**  | CMP + `/api/consent` + D1 + GTM Web + GA4 Basic + kontrakt danych + panel przejrzystości   | Testy CI zielone, zgody w D1, fail-open przetestowany, zdarzenia w DebugView                                |
-| **R3**  | Clarity z osobną zgodą i twardą blokadą                                                    | Skaner potwierdza brak Clarity przy zgodzie tylko na Statystyki                                             |
+| **R3**  | Mouseflow z osobną zgodą i twardą blokadą                                                  | Test potwierdza brak Mouseflow przy zgodzie tylko na Statystyki                                             |
 | **R4**  | sGTM (Stape) + transformacje + staging z eksperymentem Advanced vs Basic                   | Hity idą przez subdomenę, IP zredagowane, ADR z wnioskami                                                   |
 | **R5**  | BigQuery (SQL), „consent gap”, atrybucja, finalna polityka, pełny `/lab`, post na LinkedIn | Min. 4 kwerendy w repo, modele atrybucji z opisem, `/lab` kompletny w PL i EN                               |
 | **R6**  | Własna analityka w D1 (po zgodzie) + dziennik agentów AI                                   | Test: brak zapisu bez zgody i dla ruchu ludzkiego; porównanie z GA4 na `/lab`; ADR                          |
@@ -229,6 +229,7 @@ Editorial minimalism z banera „Dane, którym można ufać.”:
 
 ## Historia zmian
 
+- **1.12 (2026-12-19):** nagrania sesji w Mouseflow zamiast Microsoft Clarity (ADR-0006), R3 zaktualizowany.
 - **1.11 (2026-12-19):** kategoria Preferencje: motyw między wizytami tylko po zgodzie, na czas wizyty bez zgody (ADR-0008).
 - **1.10 (2026-12-19):** SEO jako wymaganie docelowe (sekcja 7a).
 - **1.9 (2026-12-19):** baner na komputerze jako pasek na dole strony zamiast karty w rogu; dwie zakładki (Zgoda, Szczegóły) i krótsza treść.

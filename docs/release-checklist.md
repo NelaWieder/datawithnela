@@ -17,16 +17,18 @@ details. Deployment stays off until the last step of part 1.
 4. **No injected scripts in Cloudflare:** Email Address Obfuscation, Rocket
    Loader and automatic Web Analytics are off for the zone. Each would add
    code or a request that the privacy policy does not list.
-5. **Policy date:** the newest entry in `policyHistory`
+5. **Mouseflow** account in the EU, data processing agreement accepted and the
+   website ID in `src/data/tags.ts` ([Mouseflow setup](mouseflow-setup.md)).
+6. **Policy date:** the newest entry in `policyHistory`
    (`src/data/consent-config.ts`) has the release date as `effective`. Then
    `npm run policy:fingerprint`, and `npm run banner:archive` if the banner
    text changed ([privacy policy](privacy-policy.md#before-each-release)).
-6. **Manual test** in the Codespace preview
+7. **Manual test** in the Codespace preview
    ([operations](operations.md#preview-in-a-github-codespace)): both
    languages, phone and desktop width, banner choices, the privacy settings
    link in the footer, theme switch, keyboard only.
-7. **Pull requests merged** to `main` with CI green.
-8. **Repository variable** `DEPLOY_ENABLED` set to `true`. The next push to
+8. **Pull requests merged** to `main` with CI green.
+9. **Repository variable** `DEPLOY_ENABLED` set to `true`. The next push to
    `main` runs the deploy job: release config check, D1 migrations, deploy.
 
 ## 2. Right after the deployment
@@ -57,6 +59,8 @@ details. Deployment stays off until the last step of part 1.
 
 5. **GTM Preview and GA4 DebugView**, then publish the container
    ([GTM setup](gtm-setup.md#5-check-before-publishing-the-container)).
+   **Mouseflow:** the checks in
+   [Mouseflow setup](mouseflow-setup.md#4-check-after-deployment).
 6. **Search Console:** the domain property is verified by a DNS TXT record
    (done on 2026-12-19). After publication, submit `sitemap-index.xml` under
    _Sitemaps_ and check _Pages_ for indexing errors a few days later.

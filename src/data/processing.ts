@@ -201,6 +201,32 @@ export const processingActivities: readonly ProcessingActivity[] = [
     recipients: ['cloudflare'],
   },
   {
+    id: 'recordings',
+    purpose: {
+      pl: 'Nagrania sesji i mapy ciepła (Mouseflow)',
+      en: 'Session recordings and heatmaps (Mouseflow)',
+    },
+    data: {
+      pl: 'Ruchy myszy, kliknięcia, przewijanie i odwiedzone podstrony w trakcie jednej wizyty, ogólne dane o urządzeniu i przeglądarce oraz przybliżona lokalizacja. Tekst wpisywany w pola nie jest nagrywany. Oglądam pojedyncze nagrania, żeby znaleźć miejsca, w których strona sprawia trudność, i nie łączę ich z Twoją tożsamością.',
+      en: 'Mouse movements, clicks, scrolling and the pages visited during one visit, general device and browser data and approximate location. Text typed into fields is not recorded. I watch individual recordings to find where the site is hard to use, and I do not link them to your identity.',
+    },
+    bases: [
+      {
+        basis: 'consent',
+        explanation: {
+          pl: 'Mouseflow ładuje się dopiero po Twojej osobnej zgodzie na nagrania sesji. Zgoda na Statystyki go nie uruchamia.',
+          en: 'Mouseflow loads only after your separate consent to session recordings. Consent to Statistics does not start it.',
+        },
+      },
+    ],
+    consentCategory: 'recordings',
+    retention: {
+      pl: 'Nagrania i mapy ciepła są usuwane po miesiącu. Cookie mf_user wygasa po 90 dniach albo znika, gdy wycofasz zgodę.',
+      en: 'Recordings and heatmaps are deleted after one month. The mf_user cookie expires after 90 days or is removed when you withdraw consent.',
+    },
+    recipients: ['mouseflow'],
+  },
+  {
     id: 'correspondence',
     purpose: {
       pl: 'Odpowiedź na wiadomość e-mail',

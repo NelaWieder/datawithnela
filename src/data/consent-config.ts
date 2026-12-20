@@ -36,12 +36,12 @@ export const policyHistory: readonly [PolicyVersion, ...PolicyVersion[]] = [
     version: '2.0',
     effective: '2026-12-18',
     changes: {
-      pl: 'Baner zgody, Google Analytics 4 tylko po zgodzie na Statystyki, zapamiętanie motywu między wizytami po zgodzie na Preferencje, zapis dowodu decyzji o zgodzie bez adresu IP, własne dzienne liczniki zdarzeń po zgodzie na Statystyki i opis dziennika agentów AI.',
-      en: 'A consent banner, Google Analytics 4 only after consent to Statistics, remembering the theme between visits after consent to Preferences, a record of each consent decision without the IP address, the site’s own daily event counts after consent to Statistics, and a description of the AI agent log.',
+      pl: 'Baner zgody, Google Analytics 4 tylko po zgodzie na Statystyki, nagrania sesji Mouseflow tylko po osobnej zgodzie, zapamiętanie motywu między wizytami po zgodzie na Preferencje, zapis dowodu decyzji o zgodzie bez adresu IP, własne dzienne liczniki zdarzeń po zgodzie na Statystyki i opis dziennika agentów AI.',
+      en: 'A consent banner, Google Analytics 4 only after consent to Statistics, Mouseflow session recordings only after a separate consent, remembering the theme between visits after consent to Preferences, a record of each consent decision without the IP address, the site’s own daily event counts after consent to Statistics, and a description of the AI agent log.',
     },
     fingerprint: {
-      structure: '734a62028e80d972',
-      content: '84841fb0e4c53f4b',
+      structure: '539192b8eb654a6e',
+      content: '57041ddbf8c06e48',
     },
   },
   {
@@ -76,8 +76,8 @@ export interface CategorySpec {
 
 /**
  * Categories the banner offers, in display order. Necessary is always on.
- * Session recordings (ADR-0001) join the list only once a tool for them is
- * chosen; offering a switch for nothing would not be honest.
+ * Session recordings have their own switch, separate from Statistics, because
+ * recording behaviour is more intrusive than counting it (ADR-0001).
  */
 export const consentCategories = [
   {
@@ -104,6 +104,14 @@ export const consentCategories = [
       en: 'Google Analytics 4 measures which sections are read, with no advertising or profiling. Google processes the data on my behalf, and the _ga and _ga_<ID> cookies are kept for 13 months. I also count the same events on my own server, as daily totals only.',
     },
   },
+  {
+    id: 'recordings',
+    name: { pl: 'Nagrania sesji i mapy ciepła', en: 'Session recordings and heatmaps' },
+    description: {
+      pl: 'Mouseflow nagrywa ruchy myszy, kliknięcia i przewijanie, żebym widziała, gdzie strona sprawia trudność. Pola formularzy i wpisywany tekst nie są zapisywane. Mouseflow przetwarza dane w moim imieniu w UE i przechowuje je przez miesiąc.',
+      en: 'Mouseflow records mouse movements, clicks and scrolling, so I can see where the site is hard to use. Form fields and typed text are not captured. Mouseflow processes the data on my behalf in the EU and keeps it for one month.',
+    },
+  },
 ] as const satisfies readonly CategorySpec[];
 
 /** Categories the visitor decides on (all except necessary). */
@@ -116,8 +124,8 @@ export type OptionalCategory = Exclude<(typeof consentCategories)[number]['id'],
 export const bannerTexts = {
   title: { pl: 'Dbam o Twoją prywatność', en: 'Your privacy comes first' },
   body: {
-    pl: 'Za Twoją zgodą zapamiętam wybrany motyw strony i użyję Google Analytics 4, żeby sprawdzić, które części strony są czytane. Analityka nie służy reklamom ani profilowaniu. Do czasu Twojej decyzji nic nie jest uruchamiane, a odmowa nie ogranicza działania strony.',
-    en: 'With your consent, I will remember the theme you choose and use Google Analytics 4 to see which parts of this site are read. Analytics is not used for advertising or profiling. Nothing runs until you decide, and declining does not limit the site.',
+    pl: 'Za Twoją zgodą zapamiętam wybrany motyw strony, użyję Google Analytics 4, żeby sprawdzić, które części strony są czytane, i Mouseflow, żeby zobaczyć, gdzie strona sprawia trudność. Nic z tego nie służy reklamom ani profilowaniu. Do czasu Twojej decyzji nic nie jest uruchamiane, a odmowa nie ogranicza działania strony.',
+    en: 'With your consent, I will remember the theme you choose, use Google Analytics 4 to see which parts of this site are read, and Mouseflow to see where the site is hard to use. None of this is used for advertising or profiling. Nothing runs until you decide, and declining does not limit the site.',
   },
   acceptAll: { pl: 'Akceptuj wszystkie', en: 'Accept all' },
   rejectAll: { pl: 'Odrzuć wszystkie', en: 'Reject all' },
