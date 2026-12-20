@@ -84,3 +84,7 @@ ADR-0001 zostanie przyjęty razem z testami Release 3: zgoda tylko na Statystyki
 do nagrań; zgoda na nagrania ładuje jego skrypt; po wycofaniu zgody kolejna
 odsłona niczego nie ładuje. Rola prawna dostawcy i transfery są sprawdzane
 w jego aktualnych warunkach przed zmianą polityki.
+
+20.12.2026 wsparcie Mouseflow potwierdziło na piśmie (czat wsparcia), że dane
+tego konta są przechowywane wyłącznie w centrum danych w UE, oddzielonym od
+centrum w USA, i że Mouseflow nie zbiera ani nie zapisuje adresów IP.

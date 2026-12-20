@@ -18,13 +18,19 @@ to Statistics alone never loads it (`tests/consent.spec.ts`).
 
 Add the website `datawithnela.com`, then in its settings:
 
-- **Privacy:** keep keystroke masking on (default) and confirm that the IP
-  address is anonymised. Mask any element that could show personal data with
+- **Privacy:** keep keystroke masking on (default). Nothing to set for IP
+  addresses or the data region (see below). Mask any element that could show personal data with
   the Visual Privacy Tool (the site has no forms, so the defaults cover it).
 - **Recording rate:** 100 % is fine at this traffic; the Free plan stops at 500
   sessions a month.
 - **Do not** paste Mouseflow's tracking code anywhere and do not install it via
   GTM. The site's own consent code loads it (`src/lib/mouseflow.ts`).
+
+Mouseflow support confirmed in a support chat on 2026-12-20 that this
+account, created from the EU, is hosted only in the EU data centre (isolated
+from the US one), and that Mouseflow does not collect or store IP addresses
+and cannot be set to do so. Sign-up offers no region choice; the region
+follows where the account was created.
 
 ## 3. Project ID
 

@@ -82,3 +82,7 @@ ADR-0001 is accepted together with the Release 3 tests: consent to Statistics on
 recording tool's domains; consent to recordings loads its script; after
 withdrawal the next page view loads nothing. The vendor's legal role and
 transfers are checked against its current terms before the policy is updated.
+
+On 2026-12-20 Mouseflow support confirmed in writing (support chat) that this
+account is hosted only in the EU data centre, isolated from the US one, and
+that Mouseflow does not collect or store IP addresses.

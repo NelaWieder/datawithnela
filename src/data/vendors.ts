@@ -139,12 +139,12 @@ export const vendors = [
       en: 'Mouseflow: session recordings and heatmaps, only after your separate consent to recordings. Mouseflow acts as a processor under a data processing agreement.',
     },
     data: {
-      pl: 'Ruchy myszy, kliknięcia, przewijanie i odwiedzone podstrony, ogólne dane o urządzeniu i przeglądarce oraz przybliżona lokalizacja (kraj, region). Tekst wpisywany w pola nie jest zapisywany. Adres IP służy do ustalenia lokalizacji i nie jest zapisywany w całości.',
-      en: 'Mouse movements, clicks, scrolling and the pages visited, general device and browser information and approximate location (country, region). Text typed into fields is not captured. The IP address is used to derive the location and is not stored in full.',
+      pl: 'Ruchy myszy, kliknięcia, przewijanie i odwiedzone podstrony, ogólne dane o urządzeniu i przeglądarce oraz przybliżona lokalizacja (kraj, region). Tekst wpisywany w pola nie jest zapisywany. Adres IP jest potrzebny do samego połączenia, ale Mouseflow go nie zapisuje.',
+      en: 'Mouse movements, clicks, scrolling and the pages visited, general device and browser information and approximate location (country, region). Text typed into fields is not captured. The IP address is needed for the connection itself, but Mouseflow does not store it.',
     },
     transfers: {
-      pl: 'Dane klientów z UE są przechowywane w UE (Google Cloud w Belgii). Wsparcie techniczne zapewnia też spółka zależna w USA. Zabezpieczenia: EU-US Data Privacy Framework i standardowe klauzule umowne.',
-      en: 'Data of EU customers is stored in the EU (Google Cloud in Belgium). Technical support is also provided by an affiliate in the USA. Safeguards: the EU-US Data Privacy Framework and standard contractual clauses.',
+      pl: 'Dane tej strony są przechowywane wyłącznie w centrum danych w UE (Google Cloud, Belgia lub Holandia), oddzielonym od centrum danych w USA. Wsparcie techniczne zapewnia też spółka zależna w USA. Zabezpieczenia: EU-US Data Privacy Framework i standardowe klauzule umowne.',
+      en: 'This site’s data is stored only in an EU data centre (Google Cloud, Belgium or the Netherlands), kept separate from the US data centre. Technical support is also provided by an affiliate in the USA. Safeguards: the EU-US Data Privacy Framework and standard contractual clauses.',
     },
     privacyUrl: 'https://mouseflow.com/legal/visitor/privacy-policy/',
     domains: ['cdn.mouseflow.com', 'o2.mouseflow.com'],
