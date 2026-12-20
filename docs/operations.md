@@ -65,19 +65,67 @@ dashboard. If the Worker request limit of the Free plan (100,000 a day) ever
 comes close, set `run_worker_first` back to `["/", "/api/*"]`: pages are then
 served without the Worker and the log stops.
 
-## Rate limiting for `/api/consent`
+## First-party statistics (D1)
+
+Daily counts of page views and tracking-plan events, sent only with consent to
+Statistics (ADR-0009), in the `site_events` table. Nothing to set up: the
+deploy job applies the migration. The cron job deletes counts older than
+25 months.
+
+Both counters, this one and the AI agent log, take at most 10,000 counted hits
+a day each from a daily write budget (`write_budget` table), so consent records
+always have room in D1's daily writes. Days on which a budget ran out:
+
+```sh
+npx wrangler d1 execute datawithnela --remote --command \
+  "SELECT day, scope, writes FROM write_budget WHERE writes >= 10000"
+```
+
+Page views per page, last 30 days, to compare with the GA4 Pages report:
+
+```sh
+npx wrangler d1 execute datawithnela --remote --command \
+  "SELECT path, sum(hits) AS views FROM site_events
+   WHERE event = 'page_view' AND day >= date('now', '-30 days')
+   GROUP BY 1 ORDER BY 2 DESC"
+```
+
+## AI crawler access (ADR-0010)
+
+`robots.txt` welcomes every AI crawler, training ones included. Cloudflare can
+override that at the edge, so check once after the domain goes live and after
+any change to bot settings:
+
+- **AI Crawl Control › Crawlers:** every AI crawler shows the action _Allow_.
+- **Security › Settings › AI Crawler and Agent access policies:** the Search,
+  Agent and Training categories are set to _Allow_.
+- **Managed robots.txt** stays off, so Cloudflare does not prepend its own
+  `Disallow` rules: `curl https://datawithnela.com/robots.txt` must match
+  `public/robots.txt`.
+
+How often AI crawlers read `/llms.txt` compared with the pages:
+
+```sh
+npx wrangler d1 execute datawithnela --remote --command \
+  "SELECT agent, sum(hits) AS hits FROM agent_visits
+   WHERE path = '/llms.txt' GROUP BY 1 ORDER BY 2 DESC"
+```
+
+## Rate limiting for `/api/*`
 
 The Free plan allows one rate limiting rule, counted per IP address over
 10 seconds. In **Security › WAF › Rate limiting rules**, create:
 
-- **Name:** `Consent API`
-- **If incoming requests match:** URI Path equals `/api/consent`
+- **Name:** `API`
+- **If incoming requests match:** URI Path starts with `/api/` (if the editor
+  offers no such operator on Free, use "is in" with `/api/consent` and
+  `/api/events`)
 - **Characteristics:** IP (the only option on Free)
-- **When rate exceeds:** 5 requests per 10 seconds
+- **When rate exceeds:** 10 requests per 10 seconds
 - **Then:** Block, for 10 seconds
 
-A visitor sends one record per decision, so five in ten seconds is already
-unusual. Cloudflare counts per IP at its edge; the Worker itself never reads or
+A visitor sends one consent record per decision and a few events per page, so
+ten requests in ten seconds is already unusual. Cloudflare counts per IP at its edge; the Worker itself never reads or
 stores the IP address.
 
 Check: send six quick requests from a terminal, the sixth gets HTTP 429.

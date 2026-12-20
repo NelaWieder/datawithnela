@@ -48,6 +48,15 @@ jobs:
       # The CV PDFs are printed by Chromium from the built pages. The script fails
       # when either PDF is longer than two A4 pages.
       - run: npm run pdf
+      # Lighthouse budget on every page: performance 95, the rest 100 (median of
+      # three runs). The HTML reports are kept as an artifact for review.
+      - run: npm run lighthouse
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lighthouse
+          path: lighthouse/
+          retention-days: 14
 
       # The built site, PDFs included: reviewers can download it, and the deploy
       # job publishes exactly these files instead of building them again.

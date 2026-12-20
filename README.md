@@ -28,14 +28,16 @@ flowchart LR
     worker[Worker] -->|static HTML| assets[(Static assets)]
     worker -->|"bots only: day, agent, path"| d1[(D1, EU jurisdiction)]
     worker -->|"/api/consent: proof of consent"| d1
+    worker -->|"/api/events: daily counts, after consent"| d1
   end
   visitor -. "only after consent to Statistics" .-> gtm[GTM] --> ga4[GA4]
 ```
 
 Every page is a static file. The Worker redirects `/` by browser language,
 stores proof of consent without IP address or user agent (ADR-0003), and
-counts AI agent visits without recording people (ADR-0007). Google Tag
-Manager is not requested at all before consent (ADR-0002).
+counts AI agent visits without recording people (ADR-0007). After consent to
+Statistics it also keeps daily event counts to compare with GA4 (ADR-0009).
+Google Tag Manager is not requested at all before consent (ADR-0002).
 
 ## Planned stack
 

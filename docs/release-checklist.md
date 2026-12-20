@@ -12,8 +12,8 @@ details. Deployment stays off until the last step of part 1.
 2. **API token** with _Workers Scripts: Edit_ and _D1: Edit_, saved with the
    account ID as the repository secrets `CLOUDFLARE_API_TOKEN` and
    `CLOUDFLARE_ACCOUNT_ID`.
-3. **Rate limiting rule** for `/api/consent`
-   ([operations](operations.md#rate-limiting-for-apiconsent)).
+3. **Rate limiting rule** for `/api/*`
+   ([operations](operations.md#rate-limiting-for-api)).
 4. **No injected scripts in Cloudflare:** Email Address Obfuscation, Rocket
    Loader and automatic Web Analytics are off for the zone. Each would add
    code or a request that the privacy policy does not list.
@@ -61,8 +61,15 @@ details. Deployment stays off until the last step of part 1.
    ([GTM setup](gtm-setup.md#5-check-before-publishing-the-container)).
    **Mouseflow:** the checks in
    [Mouseflow setup](mouseflow-setup.md#4-check-after-deployment).
-6. **Search Console:** submit `sitemap-index.xml`.
-7. **Lighthouse** on `/pl/` and `/en/`: 95 or more in every category (R1
+6. **Search Console:** the domain property is verified by a DNS TXT record
+   (done on 2026-12-19). After publication, submit `sitemap-index.xml` under
+   _Sitemaps_ and check _Pages_ for indexing errors a few days later.
+7. **Bing Webmaster Tools:** the site is added, imported from Search Console
+   (done on 2026-12-19). After publication, submit `sitemap-index.xml`. Bing also feeds
+   Copilot and DuckDuckGo.
+8. **AI crawlers:** Cloudflare settings match `robots.txt`
+   ([operations](operations.md#ai-crawler-access-adr-0010)).
+9. **Lighthouse** on `/pl/` and `/en/`: 95 or more in every category (R1
    Definition of Done).
 
 ## 3. Outside the site

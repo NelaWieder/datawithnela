@@ -62,7 +62,7 @@ const button =
             aria-selected={layer === 'summary' ? 'true' : 'false'}
             tabindex={layer === 'summary' ? 0 : -1}
             data-consent-tab={layer}
-            class="-mb-px cursor-pointer border-b-2 border-transparent pb-2 font-medium text-muted aria-selected:border-accent aria-selected:text-ink"
+            class="-mb-px cursor-pointer border-b-2 border-transparent pb-2 font-medium text-muted aria-selected:border-accent aria-selected:text-ink forced-colors:border-[Canvas] forced-colors:aria-selected:border-[Highlight]"
           >
             {text(layer === 'summary' ? 'tabConsent' : 'tabDetails')}
           </button>
@@ -95,7 +95,7 @@ const button =
               <input
                 type="checkbox"
                 name={category.id}
-                class="mt-1 size-4 accent-accent"
+                class="mt-1 size-4 shrink-0 accent-accent"
                 checked={category.id === 'necessary'}
                 disabled={category.id === 'necessary'}
               />
@@ -159,6 +159,7 @@ const button =
   import { deleteAnalyticsCookies, isGtmLoaded, loadGtm, updateGtmConsent } from '../../lib/gtm';
   import { isMouseflowLoaded, loadMouseflow, stopMouseflow } from '../../lib/mouseflow';
   import { applyThemeConsent } from '../../lib/theme';
+  import { trackPageView } from '../../lib/track';
 
   const banner = document.querySelector<HTMLElement>('[data-consent-banner]');
   if (banner) setUp(banner);
@@ -188,10 +189,23 @@ const button =
     const recordingsSwitch = settings?.querySelector<HTMLInputElement>('input[name="recordings"]');
     let returnFocusTo: HTMLElement | null = null;
 
+    // The banner is fixed at the bottom and does not block the page, so a
+    // visitor can keep using the keyboard behind it. While it is open, the page
+    // gets room for it below the footer, and scroll padding of its height keeps
+    // every focused element above it (WCAG 2.4.11 Focus Not Obscured). The
+    // stylesheet applies the space on screen only, so print is unaffected.
+    const root = document.documentElement;
+    const reserveSpace = (): void => {
+      if (banner.hidden) root.style.removeProperty('--banner-space');
+      else root.style.setProperty('--banner-space', `${String(banner.offsetHeight + 16)}px`);
+    };
+    new ResizeObserver(reserveSpace).observe(banner);
+
     function apply(consent: StoredConsent): void {
       applyRecordings(consent.recordings);
       if (consent.statistics && !isGtmLoaded()) {
         loadGtm(gtmId ?? '');
+        trackPageView();
         return;
       }
       // GTM already runs on this page: tell its tags about the change.
@@ -239,10 +253,12 @@ const button =
         showReceipt(stored);
       }
       banner.hidden = false;
+      reserveSpace();
     }
 
     function close(): void {
       banner.hidden = true;
+      reserveSpace();
       returnFocusTo?.focus();
       returnFocusTo = null;
     }

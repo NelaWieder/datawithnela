@@ -49,6 +49,28 @@
   html {
     @apply bg-paper font-sans text-ink antialiased;
     text-size-adjust: 100%;
+    /* Long words, addresses and code break instead of widening the page at 320 px (WCAG 1.4.10). */
+    overflow-wrap: break-word;
+  }
+
+  /* Room for the open consent banner, set by its script (WCAG 2.4.11). */
+  @media screen {
+    html {
+      scroll-padding-bottom: var(--banner-space, 0);
+    }
+
+    body {
+      padding-bottom: var(--banner-space, 0);
+    }
+  }
+
+  /* Fewer one-word last lines on screen; print keeps the tighter wrap so the CV fits on two pages. */
+  @media screen {
+    p,
+    li,
+    dd {
+      text-wrap: pretty;
+    }
   }
 
   h1,
@@ -107,11 +129,16 @@
 }
 
 /*
- * Rendered Markdown of ADRs on the Lab page. Headings arrive as h4 (see
- * src/lib/rehype-adr-headings.ts), so they sit under the record's own h3.
+ * Rendered Markdown on the Lab page. src/lib/lab-headings.ts moves headings down
+ * the outline: ADR sections arrive as h4 under the record's own h3, Lab article
+ * sections as h3 under the section's h2.
  */
 @layer components {
-  .adr-body {
+  .md-body {
+    h3 {
+      @apply mt-8 mb-2 font-serif text-xl font-semibold text-ink;
+    }
+
     h4 {
       @apply mt-6 mb-2 font-serif text-lg font-semibold text-ink;
     }
@@ -136,6 +163,20 @@
 
     code {
       @apply rounded-sm bg-paper px-1 py-0.5 text-[0.9em];
+    }
+
+    /* Wide tables scroll inside their own box instead of widening the page. */
+    table {
+      @apply my-4 block w-full border-collapse overflow-x-auto text-base;
+    }
+
+    th,
+    td {
+      @apply max-w-80 min-w-36 border border-line px-3 py-2 text-left align-top;
+    }
+
+    th {
+      @apply bg-paper font-semibold text-ink;
     }
   }
 }

@@ -1,4 +1,5 @@
 ---
+import { getEntry } from 'astro:content';
 import { usesConsent } from '../data/processing';
 import { routes, useTranslations, type Lang } from '../i18n/ui';
 
@@ -9,14 +10,20 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const year = new Date().getFullYear();
+const profile = await getEntry('profile', 'main');
+if (!profile) throw new Error('src/content/profile.yaml must define the "main" entry.');
 ---
 
 <footer class="border-t border-line print:hidden">
-  <div class="mx-auto flex max-w-3xl flex-col gap-2 px-5 py-8 text-sm text-muted sm:flex-row sm:justify-between sm:px-8">
+  <div class="mx-auto flex max-w-3xl flex-col gap-3 px-5 py-8 text-sm text-muted sm:px-8">
     <p>
       © {year} Nela Wieder. {t('footer.rights')}
     </p>
     <p class="flex shrink-0 flex-wrap items-baseline gap-x-5 gap-y-3 whitespace-nowrap">
+      {/* Same contact in the same place on every page (WCAG 3.2.6 Consistent Help). */}
+      <a href={`mailto:${profile.data.email}`} class="tap-target">
+        {profile.data.email}
+      </a>
       <a href={routes.privacy[lang]} class="tap-target">
         {t('footer.privacy')}
       </a>

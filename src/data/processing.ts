@@ -175,6 +175,32 @@ export const processingActivities: readonly ProcessingActivity[] = [
     recipients: ['google-analytics'],
   },
   {
+    id: 'first-party-statistics',
+    purpose: {
+      pl: 'Własne statystyki strony, do porównania z Google Analytics 4',
+      en: 'The site’s own statistics, compared with Google Analytics 4',
+    },
+    data: {
+      pl: 'Przeglądarka wysyła do mojego serwera nazwę zdarzenia z planu pomiaru (np. wyświetlenie strony), adres podstrony i parametry z zamkniętej listy (np. język, motyw). Zapisuję tylko dzienne liczniki, bez identyfikatora, adresu IP, danych urządzenia i godziny, więc nie da się z nich odczytać zachowania pojedynczej osoby. Nic nie jest zapisywane w Twoim urządzeniu.',
+      en: 'The browser sends my server the name of an event from the measurement plan (such as a page view), the page address and parameters from a closed list (such as the language and theme). I store only daily counts, with no identifier, IP address, device data or time of day, so they cannot show what any one person did. Nothing is stored on your device.',
+    },
+    bases: [
+      {
+        basis: 'consent',
+        explanation: {
+          pl: 'Liczniki działają tylko po Twojej zgodzie na Statystyki, tej samej co Google Analytics, i przestają działać od razu po jej wycofaniu.',
+          en: 'The counts run only after you consent to Statistics, the same consent as Google Analytics, and stop as soon as you withdraw it.',
+        },
+      },
+    ],
+    consentCategory: 'statistics',
+    retention: {
+      pl: 'Dzienne liczniki usuwam automatycznie po 25 miesiącach.',
+      en: 'Daily counts are deleted automatically after 25 months.',
+    },
+    recipients: ['cloudflare'],
+  },
+  {
     id: 'recordings',
     purpose: {
       pl: 'Nagrania sesji i mapy ciepła (Mouseflow)',

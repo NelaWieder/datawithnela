@@ -21,6 +21,8 @@ interface Stubs {
   googleRequests: string[];
   mouseflowRequests: string[];
   consentBodies: Record<string, unknown>[];
+  /** Bodies sent to the first-party statistics endpoint (ADR-0009). */
+  eventBodies: { event: string; path: string; parameters: Record<string, string> }[];
 }
 
 async function stub(page: Page, apiStatus = 204): Promise<Stubs> {
@@ -29,6 +31,7 @@ async function stub(page: Page, apiStatus = 204): Promise<Stubs> {
     googleRequests: [],
     mouseflowRequests: [],
     consentBodies: [],
+    eventBodies: [],
   };
   page.on('request', (request: Request) => {
     const { hostname } = new URL(request.url());
@@ -49,6 +52,10 @@ async function stub(page: Page, apiStatus = 204): Promise<Stubs> {
   await page.route('**/api/consent', async (route) => {
     stubs.consentBodies.push(route.request().postDataJSON() as Record<string, unknown>);
     await route.fulfill({ status: apiStatus });
+  });
+  await page.route('**/api/events', async (route) => {
+    stubs.eventBodies.push(route.request().postDataJSON() as Stubs['eventBodies'][number]);
+    await route.fulfill({ status: 204 });
   });
   return stubs;
 }
@@ -110,6 +117,7 @@ test('rejecting stores only the decision and never contacts Google', async ({ pa
   await expect(banner(page)).toBeHidden();
   expect(stubs.gtmRequests).toEqual([]);
   expect(stubs.googleRequests).toEqual([]);
+  expect(stubs.eventBodies).toEqual([]);
 });
 
 test('accepting loads GTM with statistics granted and advertising denied', async ({ page }) => {
@@ -140,15 +148,24 @@ test('accepting loads GTM with statistics granted and advertising denied', async
     method: 'accept_all',
   });
 
+  // The first-party statistics count the page on which consent was given.
+  await expect.poll(() => stubs.eventBodies.length).toBe(1);
+  expect(stubs.eventBodies[0]).toEqual({
+    event: 'page_view',
+    path: '/pl/',
+    parameters: { page_language: 'pl', theme_mode: expect.stringMatching(/^(light|dark)$/) },
+  });
+
   // The next page loads GTM straight away, without asking again.
   await page.goto('/pl/lab/');
   await expect(banner(page)).toBeHidden();
   await expect.poll(() => stubs.gtmRequests.length).toBe(2);
+  await expect.poll(() => stubs.eventBodies.map((body) => body.path)).toEqual(['/pl/', '/pl/lab/']);
 });
 
 test('every dataLayer event follows the tracking plan', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await stub(page);
+  const stubs = await stub(page);
   await page.goto('/en/');
   await banner(page).locator('[data-consent-choice="accept"]').click();
 
@@ -182,6 +199,12 @@ test('every dataLayer event follows the tracking plan', async ({ page, context }
       if (parameter?.values) expect(parameter.values).toContain(value);
     }
   }
+
+  // The first-party statistics receive the same events as the dataLayer.
+  const planned = events.map((item) => String(item.event)).filter((name) => name in trackingPlan);
+  await expect
+    .poll(() => stubs.eventBodies.map((body) => body.event).filter((name) => name !== 'page_view'))
+    .toEqual(planned);
 });
 
 test('if the API fails, the choice still applies and is retried once', async ({ page }) => {
@@ -258,8 +281,12 @@ test('withdrawing in the footer removes GA cookies and stops GTM', async ({ page
   });
   expect(stubs.consentBodies[1]?.consent_id).toBe(stubs.consentBodies[0]?.consent_id);
 
+  // After withdrawal, an interaction on the same page sends nothing.
+  const counted = stubs.eventBodies.length;
+  await page.locator('[data-theme-toggle]').click();
   await page.reload({ waitUntil: 'networkidle' });
   expect(stubs.gtmRequests).toHaveLength(1);
+  expect(stubs.eventBodies).toHaveLength(counted);
 });
 
 test('a new major policy version asks again and loads nothing until then', async ({ page }) => {

@@ -36,12 +36,12 @@ export const policyHistory: readonly [PolicyVersion, ...PolicyVersion[]] = [
     version: '2.0',
     effective: '2026-12-18',
     changes: {
-      pl: 'Baner zgody, Google Analytics 4 tylko po zgodzie na Statystyki, nagrania sesji Mouseflow tylko po osobnej zgodzie, zapamiętanie motywu między wizytami po zgodzie na Preferencje, zapis dowodu decyzji o zgodzie bez adresu IP i opis dziennika agentów AI.',
-      en: 'A consent banner, Google Analytics 4 only after consent to Statistics, Mouseflow session recordings only after a separate consent, remembering the theme between visits after consent to Preferences, a record of each consent decision without the IP address, and a description of the AI agent log.',
+      pl: 'Baner zgody, Google Analytics 4 tylko po zgodzie na Statystyki, nagrania sesji Mouseflow tylko po osobnej zgodzie, zapamiętanie motywu między wizytami po zgodzie na Preferencje, zapis dowodu decyzji o zgodzie bez adresu IP, własne dzienne liczniki zdarzeń po zgodzie na Statystyki i opis dziennika agentów AI.',
+      en: 'A consent banner, Google Analytics 4 only after consent to Statistics, Mouseflow session recordings only after a separate consent, remembering the theme between visits after consent to Preferences, a record of each consent decision without the IP address, the site’s own daily event counts after consent to Statistics, and a description of the AI agent log.',
     },
     fingerprint: {
-      structure: '7b9d55f773cbb586',
-      content: '6973760049884a25',
+      structure: '539192b8eb654a6e',
+      content: '57041ddbf8c06e48',
     },
   },
   {
@@ -100,8 +100,8 @@ export const consentCategories = [
     id: 'statistics',
     name: { pl: 'Statystyki', en: 'Statistics' },
     description: {
-      pl: 'Google Analytics 4 mierzy, które sekcje są czytane, bez reklam i profilowania. Google przetwarza dane w moim imieniu, a pliki cookie _ga i _ga_<ID> są przechowywane 13 miesięcy.',
-      en: 'Google Analytics 4 measures which sections are read, with no advertising or profiling. Google processes the data on my behalf, and the _ga and _ga_<ID> cookies are kept for 13 months.',
+      pl: 'Google Analytics 4 mierzy, które sekcje są czytane, bez reklam i profilowania. Google przetwarza dane w moim imieniu, a pliki cookie _ga i _ga_<ID> są przechowywane 13 miesięcy. Te same zdarzenia zliczam też na własnym serwerze, tylko jako dzienne sumy.',
+      en: 'Google Analytics 4 measures which sections are read, with no advertising or profiling. Google processes the data on my behalf, and the _ga and _ga_<ID> cookies are kept for 13 months. I also count the same events on my own server, as daily totals only.',
     },
   },
   {
