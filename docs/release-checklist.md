@@ -33,11 +33,13 @@ details. Deployment stays off until the last step of part 1.
 
 ## 2. Right after the deployment
 
-1. `https://datawithnela.com/` redirects to `/pl/` or `/en/` by browser
-   language; the PDFs open.
-2. **Headers:** the response for `/pl/` carries the headers from
+1. **Smoke test** in the deploy job is green (`scripts/smoke-test.ts`): the
+   language redirect, all six pages, both PDFs, `/api` and two security
+   headers. If it is red, roll back first and investigate later
+   ([rolling back](operations.md#rolling-back-a-release)).
+2. **Headers:** the response for `/pl/` carries every header from
    `public/_headers` (browser developer tools, _Network_ tab, or
-   securityheaders.com).
+   securityheaders.com). The smoke test checks only two of them.
 3. **Storage and domain scan on production.** It never gives consent, so it
    sends nothing to analytics:
 
