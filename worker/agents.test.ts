@@ -16,7 +16,11 @@ interface Call {
   values: unknown[];
 }
 
-function fakeDb(options: { fail?: boolean } = {}): D1Database & { calls: Call[] } {
+/** A D1 stand-in; `budgetLeft` is how many hits the daily write budget still allows. */
+function fakeDb(
+  options: { fail?: boolean; budgetLeft?: number } = {},
+): D1Database & { calls: Call[] } {
+  let budgetLeft = options.budgetLeft ?? Infinity;
   const calls: Call[] = [];
   return {
     calls,
@@ -29,8 +33,13 @@ function fakeDb(options: { fail?: boolean } = {}): D1Database & { calls: Call[] 
         },
         run() {
           if (options.fail) return Promise.reject(new Error('D1_ERROR: too many writes'));
+          if (query.includes('write_budget') && query.startsWith('INSERT')) {
+            const changes = budgetLeft > 0 ? 1 : 0;
+            budgetLeft -= changes;
+            return Promise.resolve({ meta: { changes } });
+          }
           calls.push(call);
-          return Promise.resolve({});
+          return Promise.resolve({ meta: { changes: 1 } });
         },
       };
       return statement;
@@ -95,6 +104,14 @@ test('a visit increments the counter for its day, bot and path', async () => {
     /ON CONFLICT \(day, agent, path\) DO UPDATE SET hits = hits \+ 1/,
   );
   assert.deepEqual(db.calls[0]?.values, ['2026-12-18', 'GPTBot', '/en/']);
+});
+
+test('a flood of bot requests stops at the daily write budget', async () => {
+  const family = agentFamilies[0];
+  assert.ok(family);
+  const db = fakeDb({ budgetLeft: 2 });
+  for (let request = 0; request < 5; request++) await recordAgentVisit(db, family, '/en/');
+  assert.equal(db.calls.length, 2);
 });
 
 test('retention deletes days older than 25 months', async () => {
