@@ -114,6 +114,13 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
+      # Reads the live site right away: redirect, pages, PDFs, /api and the
+      # security headers. Red means the release is broken; "Rolling back a
+      # release" in docs/operations.md says how to bring the previous one back.
+      - run: node scripts/smoke-test.ts
+        env:
+          SITE_URL: https://datawithnela.com/
+
   preview:
     name: Preview on Cloudflare
     needs: verify
