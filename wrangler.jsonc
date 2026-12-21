@@ -30,8 +30,25 @@
   },
   // Daily at 03:17 UTC: delete consent records and AI agent counts past their retention.
   "triggers": { "crons": ["17 3 * * *"] },
-  // Only the custom domain serves the site; no public *.workers.dev copy.
+  // Only the custom domain serves the production site; no public *.workers.dev copy.
   "workers_dev": false,
+  // Pull request previews live on *.workers.dev (ADR-0011). They answer with
+  // X-Robots-Tag: noindex and never load GTM or Mouseflow (src/lib/environment.ts).
+  "preview_urls": true,
+  "previews": {
+    // A separate EU database, so test clicks never mix with proof of consent.
+    // Replaced with the real ID after `wrangler d1 create datawithnela-preview
+    // --jurisdiction eu` (docs/previews.md); wrangler.preview-db.jsonc holds the same ID.
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "datawithnela-preview",
+        "database_id": "00000000-0000-0000-0000-000000000000",
+      },
+    ],
+    // CI adds the preview's own address with --var (.github/workflows/preview.yml).
+    "vars": { "ALLOWED_ORIGINS": "https://datawithnela.com" },
+  },
   // Privacy-first also for tooling: no usage telemetry from Wrangler.
   "send_metrics": false,
   "routes": [{ "pattern": "datawithnela.com", "custom_domain": true }],
