@@ -43,7 +43,7 @@
       {
         "binding": "DB",
         "database_name": "datawithnela-preview",
-        "database_id": "00000000-0000-0000-0000-000000000000",
+        "database_id": "32a20b1c-a47e-4829-beb5-e1878c663a49",
       },
     ],
     // CI adds the preview's own address with --var (.github/workflows/preview.yml).
