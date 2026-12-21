@@ -17,6 +17,24 @@ AI acts as an implementer, a brainstorming partner and a technology researcher: 
 - I cross-check the answers of several AI tools: one implements, another acts as a reviewer.
 - Automated tests guard the facts: nothing loads before consent, and everything stored on the device is described in the privacy policy. By hand, I assess what a test cannot measure: alignment with the project's values, respect for privacy, consistency, and how much effort the site asks of a visitor.
 
+## The path of a change: from idea to production
+
+DORA research shows that AI increases the volume of changes, but also the risk of failures after deployment. So before speeding up, I built a process that every change goes through, including the ones prepared by AI. It follows standard industry practice, scaled to a one-person project.
+
+1. **Goal and decision.** I start with what should change and why. Larger decisions are written up as ADRs before any code exists.
+2. **Separate branch and pull request.** AI prepares the change on its own branch and describes it in a pull request: what, why, how it was tested and what to check. One branch covers one thing, because a small change is easier to review and to roll back.
+3. **Automated gates.** Every pull request triggers the checks: site build, accessibility (WCAG 2.2 AA), privacy guards (before consent, nothing is stored on the device and no request goes to a third-party domain), PDF length and a performance budget. A red result blocks the merge. A rule that must never be broken is a test, not a request to the AI.
+4. **Preview.** Every pull request gets a temporary copy of the site with a separate test database and no analytics tools. I check it on mobile and desktop, in both themes and both languages.
+5. **Review and merge.** I check that the description matches the goal and that the changed files match the description. I question every change to files that affect privacy, the database or deployments. I merge; AI never does.
+6. **Deployment.** After the merge, the checks run again, and production receives exactly the files that passed them. A post-deployment test confirms the site responds, and rolling back to the previous version is documented step by step.
+
+## What I deliberately left out
+
+- **Approval by a second person.** In a one-person project it would be a formality with nothing behind it. Tests, the preview and my own review fill that role. I will switch it on when a second person joins.
+- **A permanent staging environment.** A separate preview for each change is easier to maintain and never drifts away from production.
+- **Gradual rollouts.** At this level of traffic, 5% of visits means one or two people, which tells you nothing. I rely on testing before deployment and a fast rollback instead.
+- **Formal tracking of DORA metrics.** With a few deployments a week the numbers would mean nothing, for the same reason I do not run A/B tests on this site.
+
 ## Where I changed direction
 
 - **Proof of consent.** The first proposal was too narrow. After reviewing EDPB and CNIL guidance, I extended it with the server time, the code version, how the decision was made and an archive of banner texts.

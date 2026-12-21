@@ -17,6 +17,24 @@ AI pełni rolę wykonawcy, partnera do burzy mózgów i researchera technologii:
 - Konfrontuję odpowiedzi kilku narzędzi AI: jedno wykonuje, drugie pełni rolę recenzenta.
 - Testy automatyczne pilnują faktów: przed zgodą nic się nie ładuje, a każdy zapis w urządzeniu jest opisany w polityce prywatności. Ręcznie oceniam to, czego test nie zmierzy: zgodność z wartościami projektu, poszanowanie prywatności, spójność i wysiłek, jakiego strona wymaga od odwiedzającego.
 
+## Droga zmiany: od pomysłu do produkcji
+
+Badania DORA pokazują, że AI zwiększa liczbę zmian, ale też ryzyko błędów po wdrożeniu. Dlatego zanim przyspieszyłam, zbudowałam proces, przez który przechodzi każda zmiana, także ta przygotowana przez AI. To standard zespołów IT, dobrany do skali jednoosobowego projektu.
+
+1. **Cel i decyzja.** Zaczynam od tego, co ma się zmienić i po co. Większe decyzje spisuję jako ADR, zanim powstanie kod.
+2. **Osobna gałąź i pull request.** AI przygotowuje zmianę na osobnej gałęzi i opisuje ją w pull requeście: co, dlaczego, jak przetestowano, co sprawdzić. Jedna gałąź to jedna sprawa, bo małą zmianę łatwiej sprawdzić i cofnąć.
+3. **Automatyczne bramki.** Przy każdym pull requeście uruchamiają się testy: budowanie strony, dostępność (WCAG 2.2 AA), strażnicy prywatności (przed zgodą zero zapisów w urządzeniu i zero zapytań do obcych domen), długość PDF i budżet wydajności. Czerwony wynik blokuje scalenie. Reguła, która nie może mieć wyjątków, jest testem, a nie prośbą do AI.
+4. **Podgląd.** Każdy pull request dostaje tymczasową kopię strony z osobną bazą testową i bez narzędzi analitycznych. Sprawdzam ją na telefonie i komputerze, w obu motywach i obu językach.
+5. **Przegląd i scalenie.** Sprawdzam, czy opis odpowiada celowi, a zakres zmienionych plików opisowi. O każdą zmianę w plikach dotyczących prywatności, bazy danych i wdrożeń dopytuję. Scalam ja, nigdy AI.
+6. **Wdrożenie.** Po scaleniu testy uruchamiają się ponownie, a na produkcję trafiają dokładnie te pliki, które je przeszły. Test po wdrożeniu sprawdza, czy strona odpowiada, a powrót do poprzedniej wersji jest opisany krok po kroku.
+
+## Czego świadomie nie wdrożyłam
+
+- **Zatwierdzenia przez drugą osobę.** W jednoosobowym projekcie byłoby fikcją. Jego rolę pełnią testy, podgląd i mój przegląd. Włączę je, gdy do projektu dołączy druga osoba.
+- **Stałego środowiska testowego.** Osobny podgląd dla każdej zmiany jest prostszy w utrzymaniu i nie rozjeżdża się z produkcją.
+- **Stopniowego wypuszczania zmian.** Przy tym ruchu 5% odwiedzin to jedna, dwie osoby, więc nie dałoby to żadnego sygnału. Stawiam na testy przed wdrożeniem i szybki powrót do poprzedniej wersji.
+- **Formalnego pomiaru wskaźników DORA.** Przy kilku wdrożeniach w tygodniu liczby nic by nie znaczyły, z tego samego powodu, dla którego nie robię tu testów A/B.
+
 ## Gdzie zmieniłam kierunek
 
 - **Dowód zgody.** Pierwsza propozycja była zbyt wąska. Po analizie wytycznych EDPB i CNIL rozszerzyłam jej zakres o czas serwera, wersję kodu, sposób podjęcia decyzji i archiwum tekstów banera.
