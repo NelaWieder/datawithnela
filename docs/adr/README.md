@@ -24,3 +24,4 @@ exists in only one language.
 | [0009](en/0009-first-party-statistics.md)      | First-party statistics as daily counts, next to GA4                  | Proposed |
 | [0010](en/0010-open-to-ai-search.md)           | Open to AI search and AI training, measured rather than assumed      | Accepted |
 | [0011](en/0011-pull-request-previews.md)       | A preview of every change before merging, kept apart from production | Accepted |
+| [0012](en/0012-codeql.md)                      | Automated security analysis of the code (CodeQL)                     | Accepted |
