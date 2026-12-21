@@ -18,8 +18,8 @@
     {
       "binding": "DB",
       "database_name": "datawithnela",
-      // Replaced with the real ID after `wrangler d1 create datawithnela` (docs/operations.md).
-      // scripts/check-release-config.ts stops a deployment while this placeholder is here.
+      // Created with `wrangler d1 create datawithnela --jurisdiction eu` (docs/operations.md).
+      // scripts/check-release-config.ts stops a deployment if this ever becomes a placeholder.
       "database_id": "ca20cb31-57ae-401e-aafb-9691f7e4358f",
       "migrations_dir": "migrations",
     },
@@ -37,8 +37,8 @@
   "preview_urls": true,
   "previews": {
     // A separate EU database, so test clicks never mix with proof of consent.
-    // Replaced with the real ID after `wrangler d1 create datawithnela-preview
-    // --jurisdiction eu` (docs/previews.md); wrangler.preview-db.jsonc holds the same ID.
+    // Created with `wrangler d1 create datawithnela-preview --jurisdiction eu`
+    // (docs/previews.md); wrangler.preview-db.jsonc holds the same ID.
     "d1_databases": [
       {
         "binding": "DB",
