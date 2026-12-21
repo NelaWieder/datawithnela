@@ -1,0 +1,17 @@
+// Only for migrations of the pull request preview database (ADR-0011):
+// `wrangler d1 migrations apply datawithnela-preview --remote -c wrangler.preview-db.jsonc`.
+// The Worker itself is configured in wrangler.jsonc; the ID here must match its
+// "previews" block, which scripts/check-preview-config.ts verifies.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "datawithnela",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "datawithnela-preview",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "send_metrics": false,
+}
