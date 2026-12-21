@@ -5,6 +5,8 @@
  * Mouseflow's cookies, and the next page loads nothing.
  */
 
+import { isPreviewHost } from './environment';
+
 declare global {
   interface Window {
     _mfq?: unknown[];
@@ -19,7 +21,7 @@ export function isMouseflowLoaded(): boolean {
 }
 
 export function loadMouseflow(projectId: string): void {
-  if (isMouseflowLoaded()) return;
+  if (isMouseflowLoaded() || isPreviewHost(location.hostname)) return;
   window._mfq ??= [];
   const script = document.createElement('script');
   script.defer = true;

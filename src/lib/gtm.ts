@@ -4,6 +4,8 @@
  * carries the visitor's choice. Advertising signals are always denied.
  */
 
+import { isPreviewHost } from './environment';
+
 type DataLayerMessage = Record<string, unknown> | IArguments;
 
 declare global {
@@ -43,7 +45,7 @@ export function isGtmLoaded(): boolean {
 }
 
 export function loadGtm(containerId: string): void {
-  if (isGtmLoaded()) return;
+  if (isGtmLoaded() || isPreviewHost(location.hostname)) return;
   gtag('consent', 'default', { analytics_storage: 'granted', ...ADVERTISING_DENIED });
   dataLayer().push({ 'gtm.start': Date.now(), event: 'gtm.js' });
 
