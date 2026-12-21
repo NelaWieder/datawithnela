@@ -38,6 +38,15 @@ The first preview applies the D1 migrations to the test database.
 - Closing or merging the pull request deletes its preview. Test data older
   than 30 days is removed at the same time (`ops/preview-db-cleanup.sql`).
 
+## Checking a preview in every browser
+
+Open the address in Chrome and in Safari, on a phone and on a computer. If a
+page shows plain text without styles in one browser only, open the stylesheet
+itself (`/_astro/<name>.css`, from the page source in a browser where it
+works) in the failing browser: a blank page, an error page or a download
+instead of CSS shows where the request goes wrong. Content blockers and
+private relays are worth turning off once to rule them out.
+
 ## What previews do not cover
 
 - GA4 and Mouseflow: test those on production with GTM's preview mode
