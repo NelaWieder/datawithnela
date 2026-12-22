@@ -14,6 +14,7 @@ Ten projekt powstał we współpracy z AI, a jej udział jest jawny: każdy comm
 - **Usuwanie korespondencji.** Polityka prywatności obiecywała usuwanie e-maili, zanim istniał mechanizm, który to robi. Wymagałam skryptu z filtrem po adresie odbiorcy i trybem podglądu, a usuwanie włączyłam dopiero po sprawdzeniu, że obejmuje wyłącznie właściwe wiadomości.
 - **Motyw strony.** Pierwsza wersja zapamiętywała motyw na stałe, bez pytania. Przyjęłam zasadę, że funkcji nie upraszczam kosztem prywatności: motyw dopasowuje się do urządzenia bez żadnego zapisu, ręczny wybór działa do końca wizyty, a między wizytami jest pamiętany tylko za zgodą.
 - **Baner zgody.** Ustaliłam standard treści: jasna, krótka i profesjonalna. Szczegóły techniczne przeniosłam do polityki prywatności, a układ z dwiema zakładkami wybrałam po porównaniu wariantów na komputerze i telefonie.
+- **Logo.** Dwie rundy propozycji AI mnie nie przekonały, bo znak miał mocno łączyć się z danymi. Pomysł podałam sama: linia wzrostu na wykresie, która układa się w literę N. AI narysowała warianty, a ja wybrałam ostateczny.
 
 ## Model pracy
 

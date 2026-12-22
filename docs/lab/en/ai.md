@@ -14,6 +14,7 @@ This project was built in collaboration with AI, and its share is disclosed: eve
 - **Email deletion.** The privacy policy promised to delete emails before any mechanism existed to do it. I required a script that filters by recipient address and has a preview mode, and I enabled deletion only after confirming it affects the right messages and nothing else.
 - **Site theme.** The first version remembered the theme permanently, without asking. I set a rule that I do not simplify features at the expense of privacy: the theme follows the device without storing anything, a manual choice lasts until the end of the visit, and it is remembered between visits only with consent.
 - **Consent banner.** I set the standard for the copy: clear, short and professional. I moved technical details to the privacy policy and chose the two-tab layout after comparing variants on desktop and mobile.
+- **Logo.** Two rounds of AI proposals did not convince me, because the mark had to be clearly about data. The idea that worked was mine: a growth line on a chart that forms the letter N. AI drew the variants and I chose the final one.
 
 ## How the work is split
 
