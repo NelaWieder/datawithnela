@@ -9,14 +9,14 @@ main:
     pl: 'Jak projektuję pomiar w modelu privacy-first na tej stronie: decyzje, kompromisy i testy, które je potwierdzają.'
     en: 'How I design privacy-first measurement on this site: decisions, trade-offs and the tests that prove them.'
   intro:
-    - pl: Ta strona jest też moim laboratorium. Pokazuję tu, jak buduję pomiar krok po kroku, zaczynając od strony, która niczego nie mierzy, a kończąc na pełnym przepływie danych od zgody do analizy.
-      en: This site is also my lab. It shows how I build measurement step by step, starting from a page that measures nothing and ending with a complete data flow from consent to analysis.
-    - pl: Każdą ważną decyzję zapisuję jako Architecture Decision Record (ADR). To krótki dokument, który mówi, co wybrałam, jakie miałam alternatywy, co tracę i jak sprawdzam, że rozwiązanie działa. Teksty poniżej to te same pliki, które są w publicznym repozytorium.
-      en: I record every significant decision as an Architecture Decision Record (ADR), a short document stating what I chose, which alternatives I considered, what I give up and how I check that the solution works. The texts below are the same files that live in the public repository.
+    - pl: 'Tu widać, jak projektuję pomiar: od pytania, przez zgodę odwiedzającego, po test, który pilnuje obietnicy. Gotowe są baner zgody, Google Analytics 4, własne liczniki i nagrania sesji za osobną zgodą. Następne w planie są server-side GTM i analiza w BigQuery.'
+      en: 'This is how I design measurement: from the question, through the visitor’s consent, to the test that keeps the promise. The consent banner, Google Analytics 4, the site’s own counters and session recordings behind a separate consent are in place. Server-side GTM and analysis in BigQuery come next.'
+    - pl: Każdą ważną decyzję zapisuję jako Architecture Decision Record (ADR). To krótki dokument, który mówi, co wybrałam, co odrzuciłam, ile mnie to kosztuje i jak sprawdzam, że rozwiązanie działa. Poniżej są te same pliki, które leżą w publicznym repozytorium.
+      en: I record every significant decision as an Architecture Decision Record (ADR), a short document stating what I chose, what I rejected, what it costs me and how I check that the solution works. The files below are the same ones that live in the public repository.
   hero:
     tagline:
-      pl: Zajrzyj pod maskę.
-      en: Take a look under the bonnet.
+      pl: Najpierw „dlaczego?”, potem narzędzie.
+      en: First the “why?”, then the tool.
     # The numbers come from the code: the consent categories and the files in docs/adr/.
     facts:
       beforeConsent:
@@ -68,3 +68,14 @@ main:
       text:
         pl: Jeden rekord w bazie w UE, bez adresu IP.
         en: One record in an EU database, without an IP address.
+  # The invitation to the Lab under the projects on the CV page.
+  teaser:
+    title:
+      pl: Ta strona to też projekt
+      en: This site is a project too
+    text:
+      pl: Zaprojektowałam na niej pomiar, który rusza dopiero po zgodzie. W Labie są decyzje, odrzucone opcje, koszty i testy oraz opis tego, jak pracuję z AI i gdzie zmieniłam kierunek.
+      en: I designed its measurement to start only after consent. The Lab holds the decisions, the rejected options, the costs and the tests, and shows how I work with AI and where I changed direction.
+    link:
+      pl: Zobacz, jak podejmuję decyzje
+      en: See how I make decisions

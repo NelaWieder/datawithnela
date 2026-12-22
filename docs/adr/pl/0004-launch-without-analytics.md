@@ -1,13 +1,20 @@
 ---
 id: '0004'
-title: 'Strona wystartowała bez analityki, pomiar dochodzi warstwami'
-summary: 'Pierwsza wersja strony niczego nie mierzy i niczego nie zapisuje w urządzeniu odwiedzającego. Każde narzędzie pomiarowe dochodzi później, osobno, razem z mechanizmem zgody i testem, który to potwierdza.'
+title: 'Najpierw strona bez analityki, potem pomiar warstwami'
+summary: 'Najpierw powstała strona, która niczego nie mierzy i sama z siebie niczego nie zapisuje w urządzeniu. Każde narzędzie pomiarowe dochodzi osobno, razem z mechanizmem zgody i testem, który to potwierdza.'
 status: accepted
 date: 2026-12-15
 featured: true
 ---
 
-# ADR-0004: Strona wystartowała bez analityki, pomiar dochodzi warstwami
+# ADR-0004: Najpierw strona bez analityki, potem pomiar warstwami
+
+**Aktualizacja (22.12.2026):** Release 1 powstał bez analityki, ale nie został
+opublikowany osobno. Kolejne warstwy dochodziły przed publikacją, więc zdania
+poniżej o pierwszych tygodniach bez danych opisują pierwotny plan. Gotowe są
+zgoda i GA4, nagrania sesji (Mouseflow zamiast Clarity, ADR-0006) oraz własne
+liczniki i dziennik agentów AI. Przed nami server-side GTM i BigQuery. Zapis
+motywu działa dziś według ADR-0008.
 
 ## Kontekst
 

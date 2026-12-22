@@ -1,7 +1,7 @@
 ---
 id: '0002'
 title: 'Consent Mode w trybie Basic na produkcji, Advanced tylko na stagingu'
-summary: 'Dopóki odwiedzający nie zgodzi się na statystyki, strona nie łączy się z Google. Tryb, który wysyła Google sygnały także bez zgody, testujemy wyłącznie na stronie testowej, na sztucznym ruchu.'
+summary: 'Dopóki odwiedzający nie zgodzi się na statystyki, strona nie łączy się z Google. Tryb, który wysyła Google sygnały także bez zgody, sprawdzę wyłącznie na stronie testowej, na sztucznym ruchu.'
 status: accepted
 date: 2026-12-15
 featured: true

@@ -159,6 +159,8 @@ const lab = defineCollection({
       accepted: labStep,
       proof: labStep,
     }),
+    /** Shown on the CV page, under the projects. */
+    teaser: z.object({ title: localized, text: localized, link: localized }),
   }),
 });
 

@@ -1,13 +1,20 @@
 ---
 id: '0004'
-title: 'The site launched without analytics; measurement is added in layers'
-summary: 'The first version of the site measures nothing and stores nothing on the visitor’s device. Each measurement tool is added later, one at a time, together with consent handling and a test that proves it.'
+title: 'A site without analytics first, then measurement in layers'
+summary: 'The first version was built to measure nothing and to store nothing on the visitor’s device on its own. Each measurement tool is added separately, together with consent handling and a test that proves it.'
 status: accepted
 date: 2026-12-15
 featured: true
 ---
 
-# ADR-0004: The site launched without analytics; measurement is added in layers
+# ADR-0004: A site without analytics first, then measurement in layers
+
+**Update (22 December 2026):** Release 1 was built without analytics but was
+not published on its own. The next layers were added before publication, so the
+sentences below about the first weeks without data describe the original plan.
+Consent and GA4, session recordings (Mouseflow instead of Clarity, ADR-0006),
+first-party counters and the AI agent log are in place. Server-side GTM and
+BigQuery are still ahead. The theme is now stored as described in ADR-0008.
 
 ## Context
 

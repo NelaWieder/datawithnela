@@ -9,6 +9,12 @@ featured: true
 
 # ADR-0001: Nagrania sesji oddzielone od statystyk
 
+**Aktualizacja (19.12.2026):** decyzja przyjęta. Narzędziem do nagrań jest
+Mouseflow zamiast Clarity (ADR-0006), a „Clarity” w tekście poniżej oznacza
+dziś narzędzie do nagrań. Mouseflow nie czyta sygnałów Google Consent Mode,
+więc opisana pułapka go nie dotyczy, ale zasada zostaje ta sama: osobna zgoda
+i twarda blokada skryptu. Pilnują jej testy w `tests/consent.spec.ts`.
+
 ## Kontekst
 
 Większość wdrożeń wrzuca nagrania sesji i mapy ciepła do tej samej kategorii
@@ -62,13 +68,6 @@ rozdzielenie zgód:
   dla GA4 i Consent API dla Clarity.
 
 ## Jak to sprawdzamy
-
-**Aktualizacja (19.12.2026):** decyzja przyjęta. Narzędziem do nagrań jest
-Mouseflow zamiast Clarity (ADR-0006). Mouseflow nie czyta sygnałów Google
-Consent Mode, więc pułapka opisana wyżej go nie dotyczy, ale zasada zostaje ta
-sama: osobna zgoda i twarda blokada skryptu. Testy w `tests/consent.spec.ts`
-sprawdzają ją dla Mouseflow („Clarity” poniżej oznacza dziś narzędzie do
-nagrań).
 
 Pierwotny warunek przyjęcia, test Playwright w CI:
 

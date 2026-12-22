@@ -11,8 +11,8 @@ featured: false
 
 ## Kontekst
 
-Kod tej strony powstaje z pomocą AI, a Nela nie czyta każdej linijki.
-Przegląd opiera się na opisie PR, podglądzie i testach w CI. Testy
+Kod tej strony powstaje z pomocą AI, a ja nie czytam każdej linijki.
+Przegląd opieram na opisie PR, podglądzie i testach w CI. Testy
 sprawdzają to, co ktoś przewidział (np. „przed zgodą zero żądań do Google”),
 ale nie szukają luk, o których nikt nie pomyślał.
 
