@@ -11,8 +11,8 @@ featured: false
 
 ## Context
 
-The code of this site is written with AI assistance, and Nela does not read
-every line. Review rests on the pull request description, the preview and the
+The code of this site is written with AI assistance, and I do not read
+every line. My review rests on the pull request description, the preview and the
 tests in CI. Tests check what someone anticipated (for example "no request to
 Google before consent"); they do not look for flaws nobody thought of.
 

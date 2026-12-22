@@ -22,23 +22,24 @@ public-sector-measurement:
       to third-party vendors?
   approach:
     pl: >-
-      Matomo On-Premise i Matomo Tag Manager na własnej infrastrukturze, wspólna taksonomia
-      zdarzeń dla wszystkich zespołów, automatyczne audyty cookies i mechanizmów zgód w
-      Pythonie, prowadzenie aktualizacji polityk prywatności i cookies we współpracy z
-      Inspektorem Ochrony Danych i działem prawnym oraz szkolenie z web analityki dla ponad
-      100 osób.
+      Pomiar działa na Matomo On-Premise i Matomo Tag Manager, więc dane zostają na własnej
+      infrastrukturze. Zaprojektowałam wspólną taksonomię zdarzeń, żeby to samo zdarzenie
+      znaczyło to samo w każdym serwisie. Audyty cookies i zgód zautomatyzowałam w Pythonie.
+      Prowadzę też aktualizację polityk prywatności i cookies, w której Inspektor Ochrony Danych
+      i dział prawny zapewniają wsparcie merytoryczne.
     en: >-
-      Self-hosted Matomo and Matomo Tag Manager, one event taxonomy shared by all teams,
-      automated cookie and consent audits in Python, leading the update of the privacy and
-      cookie policies together with the Data Protection Officer and the legal team, and web
-      analytics training for more than 100 people.
+      Measurement runs on self-hosted Matomo and Matomo Tag Manager, so the data stays on the
+      organisation's own infrastructure. I designed a shared event taxonomy, so that the same
+      event means the same thing in every service. I automated cookie and consent audits in
+      Python. I also lead the update of the privacy and cookie policies, with the Data
+      Protection Officer and the legal team as subject-matter experts.
   outcome:
     pl: >-
-      Wspólny standard pomiaru dla wszystkich serwisów, systematyczne usuwanie anomalii w
-      danych i organizacja, która lepiej rozumie, co jej dane znaczą.
+      Kilkanaście serwisów ma jeden standard pomiaru, cookies i zgody sprawdza skrypt, a ponad
+      100 osób przeszło moje szkolenie z web analityki.
     en: >-
-      One measurement standard across all services, data anomalies systematically removed,
-      and an organisation that better understands what its data means.
+      A dozen or so services share one measurement standard, a script checks cookies and
+      consent, and more than 100 people have completed my web analytics training.
   printSummary:
     pl: >-
       Wspólny standard pomiaru dla kilkunastu serwisów publicznych na Matomo On-Premise:
@@ -68,27 +69,31 @@ startup-product-analytics:
     en: What actually keeps users coming back, and which features are worth building first?
   approach:
     pl: >-
-      Analityka serwisu i aplikacji od zera (Google Analytics, GTM, Firebase), testy
-      użyteczności prototypów, heatmapy, persony z danych ilościowych i jakościowych oraz
-      specyfikacje dla zespołu deweloperskiego.
+      Opracowałam i wdrożyłam analitykę serwisu i aplikacji (Google Analytics, GTM, Firebase).
+      Liczby zestawiałam z testami użyteczności prototypów i heatmapami, a z danych ilościowych
+      i jakościowych budowałam persony. Zmiany w pomiarze i UX opisywałam w specyfikacjach dla
+      zespołu deweloperskiego.
     en: >-
-      Analytics for the website and the app built from scratch (Google Analytics, GTM,
-      Firebase), usability tests of prototypes, heatmaps, personas drawn from quantitative and
-      qualitative data, and specifications for the development team.
+      I designed and implemented analytics for the website and the app (Google Analytics, GTM,
+      Firebase). I set the numbers against usability tests of prototypes and heatmaps, and built
+      personas from quantitative and qualitative data. I wrote specifications of tracking and
+      UX changes for the development team.
   outcome:
     pl: >-
-      Dane i badania przełożone na funkcje odpowiadające na konkretne problemy użytkowników,
-      w tym mechaniki retencyjne serwisu i aplikacji, rozwijane razem z zespołem produktowym.
+      Dane i badania przełożone na propozycje funkcji, które odpowiadały na konkretne problemy
+      użytkowników, oraz mechaniki retencyjne serwisu i aplikacji rozwijane razem z zespołem
+      produktowym.
     en: >-
-      Data and research turned into features that address specific user problems, including
-      retention mechanics for the website and the app, built together with the product team.
+      Data and research turned into feature proposals that addressed specific user problems, and
+      into retention mechanics for the website and the app, developed together with the product
+      team.
   printSummary:
     pl: >-
-      Analityka serwisu i aplikacji od zera, testy użyteczności i persony, przełożone na
+      Analityka serwisu i aplikacji mobilnej, testy użyteczności i persony, przełożone na
       mechaniki retencyjne rozwijane z zespołem produktowym.
     en: >-
-      Website and app analytics built from scratch, usability tests and personas, turned into
-      retention features developed with the product team.
+      Website and mobile app analytics, usability tests and personas, turned into retention
+      features developed with the product team.
   tools: [Google Analytics, Google Tag Manager, Firebase, Google Data Studio]
 
 great-reversal-report:
@@ -110,23 +115,24 @@ great-reversal-report:
     en: Why did two countries swap places in health and economic outcomes within two decades?
   approach:
     pl: >-
-      Raport prowadzi przez historię jak reportaż: tąpnięcia na wykresach są opisane
-      wydarzeniami, które je wyjaśniają. Model danych ma dwie tabele faktów (wskaźniki i
-      wydarzenia historyczne) spięte wspólnym kalendarzem i krajem, a słownik pojęć jest
-      celowo odłączony od relacji, żeby uniknąć kosztownych relacji wiele-do-wielu.
+      Raport prowadzi przez historię jak reportaż: przy każdym załamaniu na wykresie widać
+      wydarzenie, które je tłumaczy. Spadek PKB Madagaskaru w 2009 roku przestaje być zagadką,
+      gdy obok pojawia się zamach stanu. Dlatego model ma dwie tabele faktów, wskaźniki i
+      wydarzenia, połączone wspólnym kalendarzem i krajem. Słownik pojęć celowo zostawiłam poza
+      relacjami, żeby uniknąć kosztownych relacji wiele-do-wielu.
     en: >-
-      The report reads like a piece of long-form journalism: every dip and spike in a chart is
-      explained by the event behind it. The model has two fact tables (indicators and
-      historical events) joined through a shared calendar and country dimension, and the
-      glossary is deliberately kept out of the relationships to avoid costly many-to-many
-      joins.
+      The report reads like long-form journalism: next to every break in a chart is the event
+      that explains it. The fall in Madagascar's GDP in 2009 stops being a puzzle once the coup
+      appears beside it. That is why the model has two fact tables, indicators and events,
+      joined through a shared calendar and country dimension. I deliberately kept the glossary
+      out of the relationships to avoid costly many-to-many joins.
   outcome:
     pl: >-
-      Prowadzący docenił przede wszystkim formę prezentacji i storytelling. Raport pokazuje,
-      jak zamienić dane w wyjaśnienie, a nie tylko w zbiór wykresów.
+      Raport, który tłumaczy przyczyny. Prowadzący docenił przede wszystkim formę prezentacji i
+      storytelling, a w rekomendacji napisał o „dojrzałej analizie porównawczej”.
     en: >-
-      The course leader singled out the presentation and the storytelling. The report shows
-      how to turn data into an explanation rather than a collection of charts.
+      A report that explains causes. The course leader singled out the presentation and the
+      storytelling, and called it "a mature comparative analysis" in a recommendation.
   printSummary:
     pl: >-
       Raport w Power BI o 24 latach danych Banku Światowego i WHO, zbudowany jak reportaż, z

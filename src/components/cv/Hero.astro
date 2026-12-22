@@ -3,7 +3,7 @@ import { Picture } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import EmailCopy from '../EmailCopy.astro';
 import { pdfPath } from '../../lib/pdf';
-import { useTranslations, type Lang } from '../../i18n/ui';
+import { routes, useTranslations, type Lang } from '../../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -30,13 +30,20 @@ const button =
     <p class="mt-5 max-w-xl text-lg text-ink sm:text-xl print:hidden">{profile.lead[lang]}</p>
     <p class="mt-3 text-muted print:mt-1 print:text-ink">
       {profile.headline[lang]}
-      <span class="hidden print:inline">· {profile.location[lang]}</span>
+      <span class="hidden print:inline">
+        {' · '}
+        {profile.location[lang]}
+      </span>
     </p>
     <!-- In the PDF links cannot be clicked on paper, so the contact details are printed as text. -->
     <p class="hidden print:mt-2 print:flex print:flex-wrap print:gap-x-3">
       {[profile.email, siteHost, linkedinHost].map((item) => (
         <span class="whitespace-nowrap">{item}</span>
       ))}
+    </p>
+    <p class="hidden print:block">
+      {t('pdf.lab')} {siteHost}
+      {routes.lab[lang].replace(/\/$/, '')}
     </p>
 
     <div class="mt-8 flex flex-wrap gap-3 print:hidden">

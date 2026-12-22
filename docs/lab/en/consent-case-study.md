@@ -1,6 +1,6 @@
 ---
 title: 'Case study: cookie consent on this site'
-summary: 'How I built a consent banner that offers a real choice, loads nothing before a decision and can prove every consent without storing anything that identifies a person.'
+summary: 'How I built a consent banner that offers a real choice, loads nothing before a decision and can prove every consent without storing an IP address or browser details.'
 ---
 
 # Case study: cookie consent on this site
@@ -14,7 +14,7 @@ Off-the-shelf consent management platforms (CMPs) handle this well for large sit
 1. Before a decision, the site stores nothing in the browser and connects to no analytics service. Google Tag Manager is not even downloaded.
 2. Rejecting is as easy as accepting: the same button, in the same place, with the same look.
 3. Every tool with a different level of intrusion gets its own consent. Today there are three categories to choose from: Preferences (remembering the theme between visits), Statistics (Google Analytics 4 and the site's own daily event counts), and Session recordings and heatmaps (Mouseflow).
-4. The proof of consent contains nothing that identifies a person: no IP address, no user agent, no fingerprint.
+4. The proof of consent does not say who the visitor is: no IP address, no user agent, no fingerprint. It holds only a random identifier, which is pseudonymous data.
 5. A failure to store the proof never blocks the page or the visitor's choice.
 
 ## How it works

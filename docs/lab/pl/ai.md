@@ -5,11 +5,21 @@ summary: 'AI przyspiesza wykonanie. Za kierunek, jakość i zgodność z prawem 
 
 # Jak używałam AI
 
-Ten projekt powstał we współpracy z AI, a jej udział jest jawny: każdy commit przygotowany z pomocą Claude’a jest oznaczony w historii repozytorium. AI przyspiesza wykonanie. Za kierunek, jakość i zgodność z prawem odpowiadam ja.
+Ten projekt powstał we współpracy z AI, a jej udział jest jawny: każdy commit przygotowany z pomocą Claude’a jest oznaczony w historii repozytorium. Najwięcej o tej współpracy mówią miejsca, w których pierwsza propozycja nie wystarczyła, dlatego od nich zaczynam.
+
+## Gdzie zmieniłam kierunek
+
+- **Nagrania sesji.** Plan zakładał Microsoft Clarity. Po lekturze warunków, które czynią Microsoft niezależnym administratorem z prawem do wykorzystania danych w celach reklamowych, odrzuciłam to narzędzie. Wybrałam Mouseflow, który działa jako podmiot przetwarzający.
+- **Dowód zgody.** Pierwsza propozycja była zbyt wąska: nie pozwalała pokazać, co dokładnie widział odwiedzający. Po analizie wytycznych EDPB i CNIL dodałam czas serwera, wersję kodu, sposób podjęcia decyzji i archiwum tekstów banera.
+- **Usuwanie korespondencji.** Polityka prywatności obiecywała usuwanie e-maili, zanim istniał mechanizm, który to robi. Wymagałam skryptu z filtrem po adresie odbiorcy i trybem podglądu, a usuwanie włączyłam dopiero po sprawdzeniu, że obejmuje wyłącznie właściwe wiadomości.
+- **Motyw strony.** Pierwsza wersja zapamiętywała motyw na stałe, bez pytania. Przyjęłam zasadę, że funkcji nie upraszczam kosztem prywatności: motyw dopasowuje się do urządzenia bez żadnego zapisu, ręczny wybór działa do końca wizyty, a między wizytami jest pamiętany tylko za zgodą.
+- **Baner zgody.** Ustaliłam standard treści: jasna, krótka i profesjonalna. Szczegóły techniczne przeniosłam do polityki prywatności, a układ z dwiema zakładkami wybrałam po porównaniu wariantów na komputerze i telefonie.
 
 ## Model pracy
 
-AI pełni rolę wykonawcy, partnera do burzy mózgów i researchera technologii: pisze kod i testy automatyczne oraz przygotowuje warianty rozwiązań. Ja definiuję cele i zasady, podejmuję decyzje, weryfikuję wyniki i odpowiadam za zgodność z przepisami. Każdą zmianę przeglądam przed scaleniem i testuję ręcznie.
+AI pełni rolę wykonawcy, partnera do burzy mózgów i researchera technologii: pisze kod i testy automatyczne oraz przygotowuje warianty rozwiązań. Ja definiuję cele i zasady, podejmuję decyzje, weryfikuję wyniki i odpowiadam za zgodność z przepisami.
+
+Nie czytam każdej linijki kodu. Sprawdzam to, za co odpowiadam: cel, zakres, zachowanie strony i skutki dla odwiedzającego. To, czego nie ocenię, patrząc na stronę, muszą potwierdzić testy i automatyczna analiza bezpieczeństwa kodu.
 
 ## Weryfikacja zamiast zaufania
 
@@ -19,7 +29,7 @@ AI pełni rolę wykonawcy, partnera do burzy mózgów i researchera technologii:
 
 ## Droga zmiany: od pomysłu do produkcji
 
-Badania DORA pokazują, że AI zwiększa liczbę zmian, ale też ryzyko błędów po wdrożeniu. Dlatego zanim przyspieszyłam, zbudowałam proces, przez który przechodzi każda zmiana, także ta przygotowana przez AI. To standard zespołów IT, dobrany do skali jednoosobowego projektu.
+[Raport DORA z 2025 roku](https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report) pokazuje, że zespoły korzystające z AI wdrażają więcej, ale mniej stabilnie, jeśli brakuje im testów i szybkiej informacji zwrotnej. Dlatego każda zmiana, także ta przygotowana przez AI, przechodzi przez ten sam proces. To standard zespołów IT, dobrany do skali jednoosobowego projektu.
 
 1. **Cel i decyzja.** Zaczynam od tego, co ma się zmienić i po co. Większe decyzje spisuję jako ADR, zanim powstanie kod.
 2. **Osobna gałąź i pull request.** AI przygotowuje zmianę na osobnej gałęzi i opisuje ją w pull requeście: co, dlaczego, jak przetestowano, co sprawdzić. Jedna gałąź to jedna sprawa, bo małą zmianę łatwiej sprawdzić i cofnąć.
@@ -35,22 +45,16 @@ Badania DORA pokazują, że AI zwiększa liczbę zmian, ale też ryzyko błędó
 - **Stopniowego wypuszczania zmian.** Przy tym ruchu 5% odwiedzin to jedna, dwie osoby, więc nie dałoby to żadnego sygnału. Stawiam na testy przed wdrożeniem i szybki powrót do poprzedniej wersji.
 - **Formalnego pomiaru wskaźników DORA.** Przy kilku wdrożeniach w tygodniu liczby nic by nie znaczyły, z tego samego powodu, dla którego nie robię tu testów A/B.
 
-## Gdzie zmieniłam kierunek
-
-- **Dowód zgody.** Pierwsza propozycja była zbyt wąska. Po analizie wytycznych EDPB i CNIL rozszerzyłam jej zakres o czas serwera, wersję kodu, sposób podjęcia decyzji i archiwum tekstów banera.
-- **Nagrania sesji.** Odrzuciłam Microsoft Clarity po lekturze warunków, które czynią Microsoft niezależnym administratorem z prawem do wykorzystania danych w celach reklamowych. Wybrałam Mouseflow, który działa jako podmiot przetwarzający.
-- **Retencja korespondencji.** Zapis w polityce wyprzedzał mechanizm, który miał go realizować. Wymagałam skryptu z filtrem po adresie odbiorcy i trybem podglądu, a usuwanie włączyłam dopiero po sprawdzeniu, że obejmuje wyłącznie właściwe wiadomości.
-- **Baner zgody.** Ustaliłam standard treści: jasna, krótka i profesjonalna. Szczegóły techniczne przeniosłam do polityki prywatności, a układ z dwiema zakładkami wybrałam po porównaniu wariantów na komputerze i telefonie.
-- **Motyw strony.** Zamiast najprostszego rozwiązania przyjęłam zasadę, że funkcji nie upraszczamy kosztem użytkownika ani jego prywatności. Motyw dopasowuje się do ustawień urządzenia bez żadnego zapisu, ręczny wybór działa do końca wizyty, a między wizytami jest pamiętany tylko za zgodą.
-
 ## Zasady
 
 - AI nie podejmuje decyzji, zwłaszcza w sprawach prywatności i prawa.
-- Nie wdrażam niczego, czego nie rozumiem. Każdy krok konfiguracji, od zakupu domeny po bazę danych i wdrożenia, przechodzę ze zrozumieniem, co i dlaczego robię.
+- Nie wdrażam rozwiązania, którego działania i skutków nie potrafię wyjaśnić. Dotyczy to każdego kroku konfiguracji, od zakupu domeny po bazę danych i wdrożenia.
 - AI nie akceptuje w moim imieniu warunków usług i ma dostęp wyłącznie do zasobów potrzebnych w danym zadaniu.
 
 ## Wnioski
 
-AI bardzo skraca drogę od pomysłu do prototypu. Wersja dopracowana, stabilna i pewna nadal wymaga osądu, weryfikacji i konsekwencji, i właśnie tam koncentruję swoją pracę. Przyspieszenie zmienia też charakter pracy: jedna osoba prowadzi równolegle wiele wątków, a decyzje, których AI nie powinno podejmować, pojawiają się znacznie częściej. Dlatego świadomie ustalam priorytety i nie deleguję odpowiedzialności.
+AI bardzo skraca drogę od pomysłu do prototypu. Wersja dopracowana, stabilna i pewna nadal wymaga osądu, weryfikacji i konsekwencji, i właśnie tam koncentruję swoją pracę. AI chętnie idzie na skróty, więc pytam o ograniczenia i alternatywy, zanim przyjmę odpowiedź.
+
+Przyspieszenie zmienia też charakter pracy: jedna osoba prowadzi równolegle wiele wątków, a decyzje, których AI nie powinno podejmować, pojawiają się znacznie częściej. Dlatego świadomie ustalam priorytety i nie deleguję odpowiedzialności.
 
 **Wiem, co AI jest w stanie zrobić i jak wykorzystać je odpowiedzialnie, żeby osiągać lepsze efekty.**

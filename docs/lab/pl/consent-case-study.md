@@ -1,6 +1,6 @@
 ---
 title: 'Case study: zgoda na cookies na tej stronie'
-summary: 'Jak zbudowałam baner zgody, który daje realny wybór, niczego nie ładuje przed decyzją i pozwala wykazać każdą zgodę bez zapisywania danych identyfikujących osobę.'
+summary: 'Jak zbudowałam baner zgody, który daje realny wybór, niczego nie ładuje przed decyzją i pozwala wykazać każdą zgodę bez zapisywania adresu IP i danych o przeglądarce.'
 ---
 
 # Case study: zgoda na cookies na tej stronie
@@ -14,7 +14,7 @@ Gotowe platformy zgód (CMP) rozwiązują to dobrze dla dużych serwisów, ale d
 1. Przed decyzją strona nie zapisuje niczego w przeglądarce i nie łączy się z żadną usługą analityczną. Google Tag Manager nie jest nawet pobierany.
 2. Odmowa jest tak samo łatwa jak zgoda: ten sam przycisk, w tym samym miejscu, w tym samym wyglądzie.
 3. Każde narzędzie o innym stopniu ingerencji ma osobną zgodę. Dziś są trzy kategorie do wyboru: Preferencje (zapamiętanie motywu między wizytami), Statystyki (Google Analytics 4 i własne dzienne liczniki zdarzeń) oraz Nagrania sesji i mapy ciepła (Mouseflow).
-4. Dowód zgody nie zawiera niczego, co identyfikuje osobę: bez adresu IP, bez user-agenta, bez fingerprintu.
+4. Dowód zgody nie mówi, kim jest odwiedzający: bez adresu IP, bez user-agenta, bez fingerprintu. Jest w nim tylko losowy identyfikator, czyli dane pseudonimowe.
 5. Awaria zapisu dowodu nigdy nie blokuje strony ani wyboru odwiedzającego.
 
 ## Jak to działa
