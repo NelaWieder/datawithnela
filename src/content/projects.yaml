@@ -57,11 +57,11 @@ startup-product-analytics:
     en: Product analytics at a start-up
   context:
     pl: >-
-      Startup rekrutacyjny dryg.pl rozwijał serwis i aplikację mobilną i potrzebował pomiaru,
-      na którym można oprzeć decyzje produktowe.
+      Startup dryg.pl rozwijał serwis i aplikację z ofertami pracy dla pracowników fizycznych i
+      usług. Potrzebował pomiaru, na którym można oprzeć decyzje produktowe.
     en: >-
-      The recruitment start-up dryg.pl was growing a website and a mobile app and needed
-      measurement it could base product decisions on.
+      The start-up dryg.pl was growing a job website and app for blue- and pink-collar workers
+      and needed measurement it could base product decisions on.
   question:
     pl: >-
       Co naprawdę zatrzymuje użytkowników i które funkcje warto budować w pierwszej
@@ -69,31 +69,35 @@ startup-product-analytics:
     en: What actually keeps users coming back, and which features are worth building first?
   approach:
     pl: >-
-      Opracowałam i wdrożyłam analitykę serwisu i aplikacji (Google Analytics, GTM, Firebase).
-      Liczby zestawiałam z testami użyteczności prototypów i heatmapami, a z danych ilościowych
-      i jakościowych budowałam persony. Zmiany w pomiarze i UX opisywałam w specyfikacjach dla
-      zespołu deweloperskiego.
+      Zbudowałam od zera analitykę serwisu i aplikacji (Google Analytics, GTM, Firebase). Potem
+      sprawdzałam prototypy z około dwudziestoma osobami z różnych branż, m.in. z kierowcami,
+      spawaczem i osobami sprzątającymi. Zobaczyłam to, czego nie widać w liczbach: starsze
+      osoby korzystały z obsługi głosem, ktoś pytał żonę albo dziecko, co kliknąć, a ogromną
+      rolę w szukaniu pracy odgrywały grupy na Facebooku. Z danych i rozmów budowałam persony i
+      specyfikacje dla zespołu deweloperskiego.
     en: >-
-      I designed and implemented analytics for the website and the app (Google Analytics, GTM,
-      Firebase). I set the numbers against usability tests of prototypes and heatmaps, and built
-      personas from quantitative and qualitative data. I wrote specifications of tracking and
-      UX changes for the development team.
+      I built analytics for the website and the app from scratch (Google Analytics, GTM,
+      Firebase). Then I tested prototypes with around twenty people from different trades,
+      including drivers, a welder and cleaners. I saw what the numbers do not show: older people
+      relied on the voice feature, some users asked their wife or child what to tap, and
+      Facebook groups played a huge part in how people looked for work. From the data and the
+      conversations I built personas and wrote specifications for the development team.
   outcome:
     pl: >-
-      Dane i badania przełożone na propozycje funkcji, które odpowiadały na konkretne problemy
-      użytkowników, oraz mechaniki retencyjne serwisu i aplikacji rozwijane razem z zespołem
-      produktowym.
+      Propozycje funkcji wychodziły od problemów prawdziwych użytkowników, ludzi zupełnie spoza
+      mojej bańki. Razem z zespołem produktowym rozwijałam też mechaniki retencyjne serwisu i
+      aplikacji.
     en: >-
-      Data and research turned into feature proposals that addressed specific user problems, and
-      into retention mechanics for the website and the app, developed together with the product
-      team.
+      Feature proposals started from the problems of real users, people from well outside my own
+      bubble. Together with the product team I also developed retention mechanics for the
+      website and the app.
   printSummary:
     pl: >-
-      Analityka serwisu i aplikacji mobilnej, testy użyteczności i persony, przełożone na
-      mechaniki retencyjne rozwijane z zespołem produktowym.
+      Analityka serwisu i aplikacji od zera, testy prototypów z około 20 osobami z różnych branż
+      i persony, przełożone na mechaniki retencyjne rozwijane z zespołem produktowym.
     en: >-
-      Website and mobile app analytics, usability tests and personas, turned into retention
-      features developed with the product team.
+      Website and app analytics built from scratch, prototype tests with around 20 people from
+      different trades, and personas, turned into retention features with the product team.
   tools: [Google Analytics, Google Tag Manager, Firebase, Google Data Studio]
 
 great-reversal-report:
