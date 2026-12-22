@@ -25,7 +25,9 @@ The Worker stores one proof-of-consent record per decision in Cloudflare D1
 2. Copy the printed `database_id` into `wrangler.jsonc` (`d1_databases[0]`) in a
    pull request. The ID is not a secret: it is useless without an API token.
 3. Give the GitHub Actions API token (`CLOUDFLARE_API_TOKEN`) the permission
-   **Account › D1 › Edit** next to **Workers Scripts › Edit**. The deploy job
+   **Account › D1 › Edit** next to **Workers Scripts › Edit**, and for the domain
+   **Zone › Workers Routes › Edit** on `datawithnela.com`: the first deployment
+   connects the domain to the Worker. The deploy job
    applies new migrations with `wrangler d1 migrations apply --remote` before it
    deploys the Worker.
 
@@ -88,6 +90,35 @@ npx wrangler d1 execute datawithnela --remote --command \
   "SELECT path, sum(hits) AS views FROM site_events
    WHERE event = 'page_view' AND day >= date('now', '-30 days')
    GROUP BY 1 ORDER BY 2 DESC"
+```
+
+## Search engine indexing
+
+The site starts hidden from search results. `public/_headers` sends
+`X-Robots-Tag: noindex` with every page, PDF and image, so anyone with the
+address can open the site, but search engines are asked not to list it. A
+header rather than a `<meta>` tag, because a PDF has no place for a tag.
+
+- `robots.txt` must keep allowing crawlers: a crawler that is blocked never
+  sees the header, and the bare address could still be listed.
+- The sitemap stays published. Do not submit it to Search Console or Bing
+  before indexing is on; it would only be reported as "marked noindex".
+- `noindex` is about search results. AI training crawlers may still read the
+  site (ADR-0010).
+- Lighthouse in CI runs on `astro preview`, which does not apply `_headers`, so
+  the SEO budget stays at 100 and keeps checking the pages themselves. The same
+  test on the live domain scores lower until indexing is on, because of this one
+  header.
+
+**To turn indexing on**, in one pull request: delete the `X-Robots-Tag` line and
+the two comment lines above it in `public/_headers`. After the deployment, the
+smoke test confirms the header is gone from every page and PDF. Then do part 3
+of the [release checklist](release-checklist.md#3-opening-the-site-to-search-engines).
+
+Check at any time (`noindex` in the output means hidden):
+
+```sh
+curl -sI https://datawithnela.com/pl/ | grep -i x-robots-tag
 ```
 
 ## AI crawler access (ADR-0010)
@@ -218,6 +249,12 @@ and would bring the broken version back. On GitHub, open the merged pull
 request and use **Revert**: it opens a new pull request that removes the
 change, with CI as usual. Merge it, then fix the problem in a separate pull
 request.
+
+**The very first deployment has nothing to go back to.** Take the site offline
+instead: **Workers & Pages › datawithnela › Settings › Domains & Routes**, remove
+`datawithnela.com`. The database and e-mail stay untouched, and the next
+deployment connects the domain again. Setting `DEPLOY_ENABLED` to `false` only
+stops new deployments; it does not take the site down.
 
 **What a rollback does not undo:**
 

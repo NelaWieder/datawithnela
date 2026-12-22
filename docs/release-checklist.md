@@ -9,8 +9,9 @@ details. Deployment stays off until the last step of part 1.
 1. **D1 database** created in the EU jurisdiction and its ID in
    `wrangler.jsonc` ([operations](operations.md#consent-log-d1)).
    `node scripts/check-release-config.ts` passes.
-2. **API token** with _Workers Scripts: Edit_ and _D1: Edit_, saved with the
-   account ID as the repository secrets `CLOUDFLARE_API_TOKEN` and
+2. **API token** with _Workers Scripts: Edit_, _D1: Edit_ and, for the zone
+   `datawithnela.com`, _Workers Routes: Edit_ (the first deployment connects the
+   domain), saved with the account ID as the repository secrets `CLOUDFLARE_API_TOKEN` and
    `CLOUDFLARE_ACCOUNT_ID`.
 3. **Rate limiting rule** for `/api/*`
    ([operations](operations.md#rate-limiting-for-api)).
@@ -29,14 +30,20 @@ details. Deployment stays off until the last step of part 1.
    languages, phone and desktop width, banner choices, the privacy settings
    link in the footer, theme switch, keyboard only.
 8. **Pull requests merged** to `main` with CI green.
-9. **Repository variable** `DEPLOY_ENABLED` set to `true`. The next push to
-   `main` runs the deploy job: release config check, D1 migrations, deploy.
+9. **Repository variable** `DEPLOY_ENABLED` set to `true`. From then on
+   every push to `main` runs the deploy job: release config check, D1
+   migrations, deploy, smoke test. To deploy the current `main` without a new
+   change, open its latest CI run and choose **Re-run all jobs**.
+
+The first deployment is hidden from search results
+([indexing](operations.md#search-engine-indexing)). Part 3 opens it.
 
 ## 2. Right after the deployment
 
 1. **Smoke test** in the deploy job is green (`scripts/smoke-test.ts`): the
    language redirect, all six pages, both PDFs, `/api` and two security
-   headers. If it is red, roll back first and investigate later
+   headers, and `noindex` on every page and PDF while indexing is off. If it is red,
+   roll back first and investigate later
    ([rolling back](operations.md#rolling-back-a-release)).
 2. **Headers:** the response for `/pl/` carries every header from
    `public/_headers` (browser developer tools, _Network_ tab, or
@@ -64,18 +71,28 @@ details. Deployment stays off until the last step of part 1.
    ([GTM setup](gtm-setup.md#5-check-before-publishing-the-container)).
    **Mouseflow:** the checks in
    [Mouseflow setup](mouseflow-setup.md#4-check-after-deployment).
-6. **Search Console:** the domain property is verified by a DNS TXT record
-   (done on 2026-12-19). After publication, submit `sitemap-index.xml` under
-   _Sitemaps_ and check _Pages_ for indexing errors a few days later.
-7. **Bing Webmaster Tools:** the site is added, imported from Search Console
-   (done on 2026-12-19). After publication, submit `sitemap-index.xml`. Bing also feeds
-   Copilot and DuckDuckGo.
-8. **AI crawlers:** Cloudflare settings match `robots.txt`
+6. **AI crawlers:** Cloudflare settings match `robots.txt`
    ([operations](operations.md#ai-crawler-access-adr-0010)).
-9. **Lighthouse** on `/pl/` and `/en/`: 95 or more in every category (R1
-   Definition of Done).
+7. **Lighthouse** on `/pl/` and `/en/`: 95 or more in every category (R1
+   Definition of Done). While indexing is off, SEO scores lower because of
+   `noindex`; that must be its only failed audit.
 
-## 3. Outside the site
+## 3. Opening the site to search engines
+
+When Nela decides the site is ready:
+
+1. **Turn indexing on** and deploy
+   ([one change](operations.md#search-engine-indexing)). The smoke test is green.
+2. **Search Console:** the domain property is verified by a DNS TXT record
+   (done on 2026-12-19). Submit `sitemap-index.xml` under _Sitemaps_, use
+   _URL inspection › Request indexing_ for `/pl/` and `/en/`, and check _Pages_
+   for indexing errors a few days later.
+3. **Bing Webmaster Tools:** the site is added, imported from Search Console
+   (done on 2026-12-19). Submit `sitemap-index.xml`. Bing also feeds Copilot
+   and DuckDuckGo.
+4. **Lighthouse** on `/pl/` and `/en/`: SEO is back at 100.
+
+## 4. Outside the site
 
 - Gmail retention script: switch `DELETION_ENABLED` on after the preview
   run shows only messages to `contact@`

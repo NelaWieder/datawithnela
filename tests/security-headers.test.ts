@@ -68,3 +68,15 @@ test('only content-hashed build output is cached as immutable', () => {
     }
   }
 });
+
+test('the indexing switch covers the whole site and never relies on robots.txt', () => {
+  // Present while the site is hidden from search results, absent once it is open.
+  for (const [pattern, headers] of rules) {
+    const value = headers.get('x-robots-tag');
+    if (value === undefined) continue;
+    assert.equal(pattern, '/*', 'X-Robots-Tag must apply to every file, PDFs included');
+    assert.equal(value, 'noindex');
+  }
+  // A crawler blocked by robots.txt would never see the header (Google Search Central).
+  assert.doesNotMatch(readFileSync('public/robots.txt', 'utf8'), /^Disallow:\s*\/\S*/im);
+});
