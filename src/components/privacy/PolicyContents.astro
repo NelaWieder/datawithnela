@@ -1,0 +1,27 @@
+---
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  sections: readonly { id: string; heading: Record<Lang, string> }[];
+  class?: string;
+}
+
+const { lang, sections, class: className } = Astro.props;
+---
+
+<ol class={className}>
+  {sections.map((section, index) => (
+    <li>
+      <a
+        href={`#${section.id}`}
+        class="flex items-baseline gap-3 rounded-lg px-3 py-2.5 leading-snug text-ink no-underline transition-colors hover:bg-accent/10 hover:text-accent lg:py-1.5"
+      >
+        <span aria-hidden="true" class="w-5 shrink-0 font-serif text-accent italic">
+          {index + 1}
+        </span>
+        <span class="min-w-0 wrap-anywhere">{section.heading[lang]}</span>
+      </a>
+    </li>
+  ))}
+</ol>
