@@ -1,0 +1,99 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  lab: CollectionEntry<'lab'>['data'];
+  consentCount: number;
+  adrCount: number;
+}
+
+const { lang, lab, consentCount, adrCount } = Astro.props;
+const { hero, flow } = lab;
+const facts = [
+  // Zero is checked in CI: tests/privacy.spec.ts fails on any request to another domain.
+  { value: 0, label: hero.facts.beforeConsent },
+  { value: consentCount, label: hero.facts.consents },
+  { value: adrCount, label: hero.facts.decisions },
+];
+const dot =
+  'relative z-10 grid size-8 shrink-0 place-items-center rounded-full bg-accent font-serif text-sm font-semibold text-paper';
+---
+
+<header class="grid items-center gap-12 pt-10 sm:pt-16 md:grid-cols-[1.2fr_1fr] md:gap-14">
+  <div>
+    <p class="font-serif text-xl text-accent italic">
+      <span class="hero-tagline">{hero.tagline[lang]}</span>
+    </p>
+    <h1 class="mt-3 text-4xl leading-[1.05] font-semibold tracking-tight text-ink sm:text-6xl">
+      {lab.title[lang]}
+    </h1>
+    <p class="mt-5 max-w-xl text-lg text-ink sm:text-xl sm:leading-relaxed">{lab.intro[0][lang]}</p>
+    <dl class="mt-10 grid grid-cols-3 gap-4 border-t border-line pt-6">
+      {facts.map(({ value, label }) => (
+        <div class="flex flex-col-reverse justify-end">
+          <dt class="mt-1 text-sm leading-snug text-muted">{label[lang]}</dt>
+          <dd class="font-serif text-3xl leading-none font-semibold text-accent">{value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+
+  <div class="relative mr-3 sm:mr-4">
+    <div
+      aria-hidden="true"
+      class="hero-ring absolute inset-0 translate-x-3 -translate-y-3 rounded-3xl border-[1.5px] border-accent sm:translate-x-4 sm:-translate-y-4"
+    ></div>
+    <section
+      aria-labelledby="flow-title"
+      class="relative rounded-3xl bg-surface p-6 shadow-lg sm:p-7"
+    >
+      <h2
+        id="flow-title"
+        class="font-sans text-xs font-semibold tracking-widest text-muted uppercase"
+      >
+        {flow.title[lang]}
+      </h2>
+      <ol class="relative mt-5 space-y-6 before:absolute before:top-4 before:bottom-8 before:left-[0.9375rem] before:w-0.5 before:bg-line">
+        <li class="flex gap-4">
+          <span aria-hidden="true" class={dot}>
+            1
+          </span>
+          <div>
+            <p class="font-semibold text-ink">{flow.enter.title[lang]}</p>
+            <p class="mt-0.5 text-muted">{flow.enter.text[lang]}</p>
+          </div>
+        </li>
+        <li class="flex gap-4">
+          <span aria-hidden="true" class={dot}>
+            2
+          </span>
+          <div class="min-w-0 flex-1">
+            <p class="font-semibold text-ink">{flow.choice.title[lang]}</p>
+            <p class="mt-0.5 text-muted">{flow.choice.text[lang]}</p>
+            <ul class="mt-3 grid grid-cols-2 gap-2.5">
+              <li class="rounded-xl border border-line p-3 text-sm">
+                <strong class="block font-semibold text-ink">{flow.refused.title[lang]}</strong>
+                <span class="mt-1 block text-muted">{flow.refused.text[lang]}</span>
+              </li>
+              <li class="rounded-xl bg-accent/12 p-3 text-sm">
+                <strong class="block font-semibold text-accent">{flow.accepted.title[lang]}</strong>
+                <span class="mt-1 block text-ink">{flow.accepted.text[lang]}</span>
+              </li>
+            </ul>
+          </div>
+        </li>
+        <li class="flex gap-4">
+          <span aria-hidden="true" class={dot}>
+            3
+          </span>
+          <div>
+            <p class="font-semibold text-ink">{flow.proof.title[lang]}</p>
+            <p class="mt-0.5 text-muted">{flow.proof.text[lang]}</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+  </div>
+</header>

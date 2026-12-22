@@ -13,3 +13,58 @@ main:
       en: This site is also my lab. It shows how I build measurement step by step, starting from a page that measures nothing and ending with a complete data flow from consent to analysis.
     - pl: Każdą ważną decyzję zapisuję jako Architecture Decision Record (ADR). To krótki dokument, który mówi, co wybrałam, jakie miałam alternatywy, co tracę i jak sprawdzam, że rozwiązanie działa. Teksty poniżej to te same pliki, które są w publicznym repozytorium.
       en: I record every significant decision as an Architecture Decision Record (ADR), a short document stating what I chose, which alternatives I considered, what I give up and how I check that the solution works. The texts below are the same files that live in the public repository.
+  hero:
+    tagline:
+      pl: Zajrzyj pod maskę.
+      en: Take a look under the bonnet.
+    # The numbers come from the code: the consent categories and the files in docs/adr/.
+    facts:
+      beforeConsent:
+        pl: połączeń z Google przed zgodą
+        en: connections to Google before consent
+      consents:
+        pl: osobne zgody do wyboru
+        en: separate consents to choose from
+      decisions:
+        pl: spisanych decyzji (ADR)
+        en: decisions on record (ADRs)
+  # The diagram next to the page title.
+  flow:
+    title:
+      pl: Droga danych na tej stronie
+      en: How data flows on this site
+    enter:
+      title:
+        pl: Wejście na stronę
+        en: You open the page
+      text:
+        pl: Nic się nie zapisuje i nic nie łączy się z Google.
+        en: Nothing is stored and nothing connects to Google.
+    choice:
+      title:
+        pl: Twój wybór w banerze
+        en: You choose in the banner
+      text:
+        pl: Odmowa jest tak samo łatwa jak zgoda.
+        en: Refusing is as easy as accepting.
+    refused:
+      title:
+        pl: Odmowa
+        en: Refuse
+      text:
+        pl: Żadne narzędzie się nie ładuje.
+        en: No tool is loaded.
+    accepted:
+      title:
+        pl: Zgoda
+        en: Accept
+      text:
+        pl: Ładują się tylko wybrane narzędzia.
+        en: Only the tools you chose are loaded.
+    proof:
+      title:
+        pl: Dowód decyzji
+        en: Proof of the decision
+      text:
+        pl: Jeden rekord w bazie w UE, bez adresu IP.
+        en: One record in an EU database, without an IP address.

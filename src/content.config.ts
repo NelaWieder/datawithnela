@@ -138,12 +138,27 @@ const recommendations = defineCollection({
   }),
 });
 
+const labStep = z.object({ title: localized, text: localized });
+
 const lab = defineCollection({
   loader: file('src/content/lab.yaml'),
   schema: z.object({
     title: localized,
     description: localized,
-    intro: z.array(localized).min(1),
+    // The first paragraph opens the page, the second introduces the decisions.
+    intro: z.tuple([localized, localized]),
+    hero: z.object({
+      tagline: localized,
+      facts: z.object({ beforeConsent: localized, consents: localized, decisions: localized }),
+    }),
+    flow: z.object({
+      title: localized,
+      enter: labStep,
+      choice: labStep,
+      refused: labStep,
+      accepted: labStep,
+      proof: labStep,
+    }),
   }),
 });
 
