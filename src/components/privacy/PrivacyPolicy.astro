@@ -181,8 +181,14 @@ const historyRows = policyHistory.map((entry) => [
                       {activity.retention[lang]}
                     </PolicyRow>
                     <PolicyRow label={t('privacy.activity.recipients')}>
-                      {activity.recipients.map((id) => vendorName.get(id)).join('; ')}{' '}
-                      <a href="#recipients">({t('privacy.activity.more')})</a>
+                      {activity.recipients.length === 0 ? (
+                        t('privacy.activity.nobody')
+                      ) : (
+                        <>
+                          {activity.recipients.map((id) => vendorName.get(id)).join('; ')}{' '}
+                          <a href="#recipients">({t('privacy.activity.more')})</a>
+                        </>
+                      )}
                     </PolicyRow>
                   </dl>
                 </article>

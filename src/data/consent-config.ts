@@ -33,6 +33,18 @@ export interface PolicyVersion {
 /** Newest first. Never edit a published entry: add a new one on top. */
 export const policyHistory: readonly [PolicyVersion, ...PolicyVersion[]] = [
   {
+    version: '2.1',
+    effective: '2026-12-22',
+    changes: {
+      pl: 'Doprecyzowany opis zapamiętywania motywu: do zapisu w przeglądarce nikt inny nie ma dostępu, a informacja o motywie trafia do statystyk tylko po osobnej zgodzie na Statystyki. Sposób przetwarzania się nie zmienił.',
+      en: 'A clearer description of remembering the theme: nobody else has access to the record in the browser, and the theme is included in statistics only after separate consent to Statistics. What is processed has not changed.',
+    },
+    fingerprint: {
+      structure: '539192b8eb654a6e',
+      content: 'b4f026e09102c399',
+    },
+  },
+  {
     version: '2.0',
     effective: '2026-12-18',
     changes: {

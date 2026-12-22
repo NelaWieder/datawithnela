@@ -129,8 +129,8 @@ export const processingActivities: readonly ProcessingActivity[] = [
       en: 'Remembering the theme you chose between visits',
     },
     data: {
-      pl: 'Tylko wybrany motyw (jasny albo ciemny), zapisany w Twojej przeglądarce. Nie trafia na serwer ani do nikogo innego.',
-      en: 'Only the theme you chose (light or dark), stored in your browser. It is not sent to the server or anyone else.',
+      pl: 'Tylko wybrany motyw (jasny albo ciemny), zapisany w Twojej przeglądarce. Ten zapis nie trafia na serwer ani do nikogo innego. Jeśli osobno zgodzisz się na Statystyki, obejmują one także informację, czy używasz jasnego, czy ciemnego motywu.',
+      en: 'Only the theme you chose (light or dark), stored in your browser. This record is not sent to the server or anyone else. If you separately consent to Statistics, they also include whether you use the light or the dark theme.',
     },
     bases: [
       {
