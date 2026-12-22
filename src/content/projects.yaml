@@ -23,35 +23,35 @@ public-sector-measurement:
   approach:
     pl: >-
       Pomiar działa na Matomo On-Premise i Matomo Tag Manager, więc dane zostają na własnej
-      infrastrukturze. Zaprojektowałam wspólną taksonomię zdarzeń, żeby to samo zdarzenie
-      znaczyło to samo w każdym serwisie. Audyty cookies i zgód zautomatyzowałam w Pythonie.
+      infrastrukturze. Razem z kolegą z zespołu zaprojektowałam wspólną taksonomię zdarzeń, żeby
+      to samo zdarzenie znaczyło to samo w każdym serwisie. Audyty cookies i zgód zautomatyzowałam w Pythonie.
       Zaproponowałam też dyrekcji ujednolicenie polityk prywatności i cookies i prowadzę
-      ten projekt, koordynując pracę Inspektora Ochrony Danych, prawników, biznesu i
+      ten projekt, koordynując współpracę Inspektora Ochrony Danych, prawników, biznesu i
       deweloperów.
     en: >-
       Measurement runs on self-hosted Matomo and Matomo Tag Manager, so the data stays on the
-      organisation's own infrastructure. I designed a shared event taxonomy, so that the same
-      event means the same thing in every service. I automated cookie and consent audits in
+      organisation's own infrastructure. A colleague and I designed a shared event taxonomy, so
+      that the same event means the same thing in every service. I automated cookie and consent audits in
       Python. I also proposed to senior management that the privacy and cookie policies
-      be unified, and I lead that project, coordinating the Data Protection Officer,
-      legal, business and developers.
+      be unified, and I lead that project, coordinating work between the Data Protection
+      Officer, legal, business and developers.
   outcome:
     pl: >-
-      Kilkanaście serwisów ma jeden standard pomiaru, cookies i zgody sprawdza skrypt, a ponad
-      100 osób przeszło moje szkolenie z web analityki. Dane pomagają decydować o
-      przyszłości serwisów: co utrzymać, a co poprawić.
+      Kilkanaście serwisów ma jeden standard pomiaru, cookies i zgody sprawdza skrypt, a dane
+      pomagają decydować o przyszłości serwisów: co utrzymać, a co poprawić.
     en: >-
       A dozen or so services share one measurement standard, a script checks cookies and
-      consent, and more than 100 people have completed my web analytics training. The
-      data helps decide the future of the services: what to keep and what to improve.
+      consent, and the data helps decide the future of the services: what to keep and what to
+      improve.
   printSummary:
     pl: >-
       Wspólny standard pomiaru dla kilkunastu serwisów publicznych na Matomo On-Premise:
-      taksonomia zdarzeń, automatyczne audyty zgód w Pythonie i szkolenie dla ponad 100 osób.
+      wspólna taksonomia zdarzeń, automatyczne audyty zgód w Pythonie i projekt ujednolicenia
+      polityk prywatności i cookies.
     en: >-
       A shared measurement standard for a dozen or so public-sector services on self-hosted
-      Matomo: event taxonomy, automated consent audits in Python and training for more than
-      100 people.
+      Matomo: a common event taxonomy, automated consent audits in Python and a project to
+      unify the privacy and cookie policies.
   tools: [Matomo On-Premise, Matomo Tag Manager, Python, Power BI]
 
 startup-product-analytics:
@@ -78,14 +78,16 @@ startup-product-analytics:
       spawaczem i osobami sprzątającymi. Zobaczyłam to, czego nie widać w liczbach: starsze
       osoby korzystały z obsługi głosem, ktoś pytał żonę albo dziecko, co kliknąć, a ogromną
       rolę w szukaniu pracy odgrywały grupy na Facebooku. Z danych i rozmów budowałam persony i
-      specyfikacje dla zespołu deweloperskiego.
+      specyfikacje dla zespołu deweloperskiego. Mierzyłam też skuteczność kampanii
+      marketingowych: internetowych i offline, na przykład muralu.
     en: >-
       I built analytics for the website and the app from scratch (Google Analytics, GTM,
       Firebase). Then I tested prototypes with around twenty people from different trades,
       including drivers, a welder and cleaners. I saw what the numbers do not show: older people
       relied on the voice feature, some users asked their wife or child what to tap, and
       Facebook groups played a huge part in how people looked for work. From the data and the
-      conversations I built personas and wrote specifications for the development team.
+      conversations I built personas and wrote specifications for the development team. I also
+      measured how well marketing campaigns worked, both online and offline, a mural included.
   outcome:
     pl: >-
       Propozycje funkcji wychodziły od problemów prawdziwych użytkowników, ludzi zupełnie spoza
@@ -97,11 +99,13 @@ startup-product-analytics:
       website and the app.
   printSummary:
     pl: >-
-      Analityka serwisu i aplikacji od zera, testy prototypów z około 20 osobami z różnych branż
-      i persony, przełożone na mechaniki retencyjne rozwijane z zespołem produktowym.
+      Analityka serwisu i aplikacji od zera, pomiar kampanii online i offline oraz testy
+      prototypów z około 20 osobami z różnych branż. Mechaniki retencyjne rozwijałam razem z
+      zespołem produktowym.
     en: >-
-      Website and app analytics built from scratch, prototype tests with around 20 people from
-      different trades, and personas, turned into retention features with the product team.
+      Website and app analytics built from scratch, measurement of online and offline campaigns,
+      and prototype tests with around 20 people from different trades. Retention features
+      developed together with the product team.
   tools: [Google Analytics, Google Tag Manager, Firebase, Google Data Studio]
 
 great-reversal-report:

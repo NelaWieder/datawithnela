@@ -55,12 +55,12 @@ main:
     - pl: >-
         Najwięcej wnoszę tam, gdzie spotykają się produkt, prawo i IT. Prowadzę projekty między
         działami, tłumaczę wymagania jednych na język drugich i pilnuję jakości wdrożeń. Lubię
-        też uczyć: szkolenie z web analityki poprowadziłam dla ponad 100 osób.
+        też uczyć: w obecnej pracy przygotowałam i poprowadziłam wprowadzenie do web analityki.
       en: >-
         I add the most where product, legal and engineering meet. I lead projects across teams,
         translate what one side needs into terms the other can act on, and check the quality of
-        what gets implemented. I also enjoy teaching: I have trained more than 100 people in web
-        analytics.
+        what gets implemented. I also enjoy teaching: in my current role I prepared and ran an
+        introduction to web analytics.
     - pl: >-
         AI przyspiesza moją pracę: pisze kod, podsuwa warianty, pomaga w researchu. Wybór
         właściwego pytania, sprawdzenie odpowiedzi i odpowiedzialność za decyzję należą do mnie.
@@ -108,8 +108,8 @@ main:
         pl: Ludzie i procesy
         en: People and delivery
       items:
-        pl: prowadzenie projektów między działami, szkolenia (ponad 100 uczestników), praca z AI i weryfikacja jej wyników, Scrum
-        en: leading cross-team projects, training (over 100 participants), working with AI and verifying its output, Scrum
+        pl: prowadzenie projektów między działami, szkolenia z web analityki, praca z AI i weryfikacja jej wyników, Scrum
+        en: leading cross-team projects, web analytics training, working with AI and verifying its output, Scrum
 
   facts:
     - value:
@@ -119,11 +119,11 @@ main:
         pl: serwisów z wdrożonym pomiarem
         en: websites with measurement I implemented
     - value:
-        pl: 100+
-        en: 100+
+        pl: 10+
+        en: 10+
       label:
-        pl: osób przeszkolonych z web analityki
-        en: people trained in web analytics
+        pl: serwisów, w których ujednolicam polityki prywatności i cookies
+        en: services whose privacy and cookie policies I am unifying
     - value:
         pl: '0'
         en: '0'

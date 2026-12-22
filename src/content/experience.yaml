@@ -23,14 +23,14 @@ coi:
   highlights:
     - pl: >-
         Zaproponowałam dyrekcji ujednolicenie polityk prywatności i cookies w
-        kilkunastu serwisach i prowadzę ten projekt. Koordynuję pracę Inspektora
-        Ochrony Danych, prawników, biznesu, dyrektorów i deweloperów, nadzoruję postępy
-        i współtworzę treść polityk i zgód.
+        kilkunastu serwisach i prowadzę ten projekt. Koordynuję współpracę Inspektora
+        Ochrony Danych, prawników, biznesu i deweloperów, pilnuję postępów i współtworzę
+        treść polityk i zgód.
       en: >-
         Proposed to senior management that the privacy and cookie policies of a dozen
-        or so services be unified, and now lead the project: coordinate the Data
-        Protection Officer, legal, business, directors and developers, oversee progress
-        and co-write the policies and consent texts.
+        or so services be unified, and now lead the project: coordinate work between the
+        Data Protection Officer, legal, business and developers, keep it on track and
+        co-write the policies and consent texts.
     - pl: >-
         Projektuję, wdrażam i utrzymuję architekturę pomiaru, w której dane nie opuszczają
         infrastruktury organizacji.
@@ -38,31 +38,33 @@ coi:
         Design, implement and maintain a measurement architecture in which data never leaves the
         organisation's own infrastructure.
     - pl: >-
-        Zaprojektowałam wspólną taksonomię zdarzeń dla zespołów deweloperskich i produktowych,
-        wykrywam anomalie w danych i nadzoruję poprawność wdrożeń.
+        Razem z kolegą z zespołu zaprojektowałam wspólną taksonomię zdarzeń dla zespołów
+        deweloperskich i produktowych. Wykrywam anomalie w danych i nadzoruję poprawność
+        wdrożeń.
       en: >-
-        Designed a shared event taxonomy for development and product teams; detect data
-        anomalies and review tracking implementations.
-    - pl: >-
-        Przygotowałam i samodzielnie poprowadziłam szkolenie z web analityki dla ponad 100
-        pracowników.
-      en: >-
-        Prepared and delivered web analytics training for more than 100 employees.
-    - pl: >-
-        Wdrażam i audytuję mechanizmy zgód oraz dbam o zgodność procesów analitycznych z RODO.
-      en: >-
-        Deploy and audit consent mechanisms, and keep analytics processes compliant with GDPR.
+        Designed, together with a colleague, a shared event taxonomy for development and
+        product teams; detect data anomalies and review tracking implementations.
     - pl: >-
         Zautomatyzowałam audyty cookies i mechanizmów zgód skryptami w Pythonie, napisanymi z
         pomocą AI.
       en: >-
         Automated cookie and consent audits with Python scripts written with AI assistance.
     - pl: >-
+        Wdrażam i audytuję mechanizmy zgód oraz dbam o zgodność procesów analitycznych z RODO.
+      en: >-
+        Deploy and audit consent mechanisms, and keep analytics processes compliant with GDPR.
+    - pl: >-
         Buduję dashboardy w Power BI, które tłumaczą zachowania użytkowników na kontekst
         biznesowy zrozumiały dla decydentów.
       en: >-
         Build Power BI dashboards that translate user behaviour into business context for
         decision-makers.
+    - pl: >-
+        Przygotowałam i poprowadziłam godzinne szkolenie wprowadzające do web analityki dla
+        ponad 100 pracowników.
+      en: >-
+        Prepared and delivered a one-hour introduction to web analytics for more than 100
+        employees.
     - pl: >-
         Należę do wewnętrznej sieci Nawigatorów AI, która pomaga zespołom korzystać z
         Copilota.
@@ -85,10 +87,12 @@ iprospect:
   summary:
     pl: >-
       Analityka i tagowanie dla klientów agencji mediowej, w tym koncepcja pomiaru aplikacji
-      mobilnej jednego z największych banków w Polsce.
+      mobilnej jednego z największych banków w Polsce. W dużym przetargu omawiałam możliwości
+      wdrożenia analityki przed grupą decydentów.
     en: >-
       Analytics and tagging for media agency clients, including the tracking concept for the
-      mobile app of one of Poland's largest banks.
+      mobile app of one of Poland's largest banks. In a major tender, I presented the options
+      for implementing analytics to a group of decision-makers.
   highlights:
     - pl: Doradzałam klientom przy wdrożeniach GA4 i Universal Analytics.
       en: Advised clients on GA4 and Universal Analytics implementations.
@@ -99,11 +103,9 @@ iprospect:
         Implemented Campaign Manager, Meta Pixel, Google Ads, HasOffers and publisher tags, and
         custom configurations in Tealium.
     - pl: >-
-        Prezentowałam rozwiązania analityczne w przetargu i brałam udział w międzynarodowym
-        projekcie wymiany kompetencji.
+        Uczestniczyłam w międzynarodowym projekcie wymiany kompetencji.
       en: >-
-        Presented analytics solutions in a client pitch and took part in an international
-        knowledge-exchange programme.
+        Took part in an international knowledge-exchange programme.
   print: short
 
 dryg:
@@ -140,10 +142,10 @@ dryg:
         gathered requirements from individual departments to build their reports.
     - pl: >-
         Prowadziłam kampanie Google Ads, Meta Ads, Microsoft Ads i TikTok Ads oraz działania na
-        rzecz konwersji i retencji.
+        rzecz konwersji i retencji. Mierzyłam skuteczność kampanii internetowych i offline.
       en: >-
         Ran Google Ads, Meta Ads, Microsoft Ads and TikTok Ads campaigns and worked on
-        conversion and retention.
+        conversion and retention. Measured the effectiveness of online and offline campaigns.
   print: short
 
 yetiz:
