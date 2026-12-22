@@ -9,6 +9,13 @@ featured: true
 
 # ADR-0001: Session recordings separated from statistics
 
+**Update (19 December 2026):** accepted. The recording tool is Mouseflow
+instead of Clarity (ADR-0006), and "Clarity" in the text below now means the
+recording tool. Mouseflow does not read Google Consent Mode signals, so the
+trap described here does not apply to it, but the rule stays the same: a
+separate consent and a hard block on the script. The tests in
+`tests/consent.spec.ts` guard it.
+
 ## Context
 
 Most implementations put session recordings and heatmaps in the same category
@@ -61,13 +68,6 @@ separate consent harder:
   for GA4 and the Consent API for Clarity.
 
 ## How we verify it
-
-**Update (19 December 2026):** accepted. The recording tool is Mouseflow
-instead of Clarity (ADR-0006). Mouseflow does not read Google Consent Mode
-signals, so the trap described above does not apply to it, but the rule stays
-the same: a separate consent and a hard block on the script. The tests in
-`tests/consent.spec.ts` check it for Mouseflow ("Clarity" below now means the
-recording tool).
 
 The original acceptance condition, a Playwright test in CI:
 

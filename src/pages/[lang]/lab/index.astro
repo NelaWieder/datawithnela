@@ -153,6 +153,10 @@ const common = Object.entries(commonParameters as Record<string, ParameterSpec>)
     <p class="max-w-4xl border-l-4 border-accent pl-5 font-serif text-2xl leading-snug text-ink sm:pl-7 sm:text-3xl">
       {ai.data.summary}
     </p>
+    <div class="mt-8 max-w-3xl text-lg" set:html={aiText.intro} />
+    <div class="mt-8">
+      <Chapters chapters={aiChapters} openFirst />
+    </div>
     {process && (
       <div class="mt-14">
         <h3 id={process.id} class="text-2xl font-semibold text-ink">
@@ -161,8 +165,5 @@ const common = Object.entries(commonParameters as Record<string, ParameterSpec>)
         <div class="lab-steps mt-3" set:html={process.html} />
       </div>
     )}
-    <div class="mt-14">
-      <Chapters chapters={aiChapters} />
-    </div>
   </Section>
 </BaseLayout>

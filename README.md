@@ -39,15 +39,16 @@ counts AI agent visits without recording people (ADR-0007). After consent to
 Statistics it also keeps daily event counts to compare with GA4 (ADR-0009).
 Google Tag Manager is not requested at all before consent (ADR-0002).
 
-## Planned stack
+## Stack
 
-| Layer                 | Choice                                                                                     |
-| :-------------------- | :----------------------------------------------------------------------------------------- |
-| Site                  | Astro (fully static), Tailwind CSS                                                         |
-| Hosting and API       | Cloudflare Workers with Static Assets, Cloudflare D1                                       |
-| Tests and PDF         | Playwright (TypeScript), GitHub Actions                                                    |
-| Measurement           | Custom consent banner, Google Consent Mode v2 (Basic), GTM, server-side GTM, GA4, BigQuery |
-| Behavioural analytics | Session recordings behind their own consent; tool under review (ADR-0001)                  |
+| Layer                 | Choice                                                                                    |
+| :-------------------- | :---------------------------------------------------------------------------------------- |
+| Site                  | Astro (fully static), Tailwind CSS                                                        |
+| Hosting and API       | Cloudflare Workers with Static Assets, Cloudflare D1                                      |
+| Tests and PDF         | Playwright (TypeScript), GitHub Actions                                                   |
+| Measurement           | Custom consent banner, Google Consent Mode v2 (Basic), GTM, GA4, first-party daily counts |
+| Behavioural analytics | Mouseflow session recordings behind their own consent (ADR-0001, ADR-0006)                |
+| Planned               | Server-side GTM, analysis in BigQuery                                                     |
 
 The full rationale is in [`docs/adr`](docs/adr).
 

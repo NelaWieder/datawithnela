@@ -18,49 +18,53 @@ coi:
       Odpowiadam za ekosystem analityczny kilkunastu serwisów administracji publicznej z
       wielomilionowym ruchem, oparty na Matomo On-Premise i Matomo Tag Manager.
     en: >-
-      I own the analytics ecosystem of a dozen or so public-sector services with millions of
-      users, built on self-hosted Matomo and Matomo Tag Manager.
+      I am responsible for the analytics ecosystem of a dozen or so public-sector services
+      with millions of users, built on self-hosted Matomo and Matomo Tag Manager.
   highlights:
     - pl: >-
-        Projektuję, wdrażam i utrzymuję architekturę pomiaru na dużą skalę, w której dane nie
-        opuszczają infrastruktury organizacji.
+        Zaproponowałam dyrekcji ujednolicenie polityk prywatności i cookies w
+        kilkunastu serwisach i prowadzę ten projekt. Koordynuję współpracę Inspektora
+        Ochrony Danych, prawników, biznesu i deweloperów, pilnuję postępów i współtworzę
+        treść polityk i zgód.
       en: >-
-        Design, implement and maintain a large-scale measurement architecture in which data
-        never leaves the organisation's own infrastructure.
+        Proposed to senior management that the privacy and cookie policies of a dozen
+        or so services be unified, and now lead the project: coordinate work between the
+        Data Protection Officer, legal, business and developers, keep it on track and
+        co-write the policies and consent texts.
     - pl: >-
-        Prowadzę projekt aktualizacji polityk prywatności i cookies, w którym Inspektor
-        Ochrony Danych i dział prawny zapewniają wsparcie merytoryczne.
+        Projektuję, wdrażam i utrzymuję architekturę pomiaru, w której dane nie opuszczają
+        infrastruktury organizacji.
       en: >-
-        Lead the project to update the privacy and cookie policies, with the Data Protection
-        Officer and the legal team providing subject-matter support.
+        Design, implement and maintain a measurement architecture in which data never leaves the
+        organisation's own infrastructure.
     - pl: >-
-        Wdrażam i audytuję mechanizmy zgód oraz pilnuję zgodności procesów analitycznych z
-        RODO i zasadą privacy-first.
+        Razem z kolegą z zespołu zaprojektowałam wspólną taksonomię zdarzeń dla zespołów
+        deweloperskich i produktowych. Wykrywam anomalie w danych i nadzoruję poprawność
+        wdrożeń.
       en: >-
-        Deploy and audit consent mechanisms, and keep analytics processes compliant with GDPR
-        and privacy-first principles.
-    - pl: >-
-        Zaprojektowałam wspólną taksonomię zdarzeń dla zespołów deweloperskich i produktowych,
-        wykrywam anomalie w danych i nadzoruję poprawność wdrożeń.
-      en: >-
-        Designed a shared event taxonomy for development and product teams; detect data
-        anomalies and review tracking implementations.
+        Designed, together with a colleague, a shared event taxonomy for development and
+        product teams; detect data anomalies and review tracking implementations.
     - pl: >-
         Zautomatyzowałam audyty cookies i mechanizmów zgód skryptami w Pythonie, napisanymi z
         pomocą AI.
       en: >-
         Automated cookie and consent audits with Python scripts written with AI assistance.
     - pl: >-
-        Buduję dashboardy w Power BI, które łączą surowe zdarzenia z czystym modelem danych i
-        tłumaczą zachowania użytkowników na kontekst biznesowy dla decydentów.
+        Wdrażam i audytuję mechanizmy zgód oraz dbam o zgodność procesów analitycznych z RODO.
       en: >-
-        Build Power BI dashboards that connect raw events to a clean data model and translate
-        user behaviour into business context for decision-makers.
+        Deploy and audit consent mechanisms, and keep analytics processes compliant with GDPR.
     - pl: >-
-        Przygotowałam i samodzielnie poprowadziłam szkolenie z web analityki dla ponad 100
-        pracowników.
+        Buduję dashboardy w Power BI, które tłumaczą zachowania użytkowników na kontekst
+        biznesowy zrozumiały dla decydentów.
       en: >-
-        Prepared and delivered web analytics training for more than 100 employees.
+        Build Power BI dashboards that translate user behaviour into business context for
+        decision-makers.
+    - pl: >-
+        Przygotowałam i poprowadziłam godzinne szkolenie wprowadzające do web analityki dla
+        ponad 100 pracowników.
+      en: >-
+        Prepared and delivered a one-hour introduction to web analytics for more than 100
+        employees.
     - pl: >-
         Należę do wewnętrznej sieci Nawigatorów AI, która pomaga zespołom korzystać z
         Copilota.
@@ -83,25 +87,25 @@ iprospect:
   summary:
     pl: >-
       Analityka i tagowanie dla klientów agencji mediowej, w tym koncepcja pomiaru aplikacji
-      mobilnej jednego z największych banków w Polsce.
+      mobilnej jednego z największych banków w Polsce. W dużym przetargu omawiałam możliwości
+      wdrożenia analityki przed grupą decydentów.
     en: >-
       Analytics and tagging for media agency clients, including the tracking concept for the
-      mobile app of one of Poland's largest banks.
+      mobile app of one of Poland's largest banks. In a major tender, I presented the options
+      for implementing analytics to a group of decision-makers.
   highlights:
-    - pl: Konsultacje wdrożeń GA4 i Universal Analytics.
+    - pl: Doradzałam klientom przy wdrożeniach GA4 i Universal Analytics.
       en: Advised clients on GA4 and Universal Analytics implementations.
     - pl: >-
-        Wdrożenia tagów Campaign Manager, Meta Pixel, Google Ads, HasOffers i wydawców oraz
+        Wdrażałam tagi Campaign Manager, Meta Pixel, Google Ads, HasOffers i wydawców oraz
         niestandardowe konfiguracje w Tealium.
       en: >-
         Implemented Campaign Manager, Meta Pixel, Google Ads, HasOffers and publisher tags, and
         custom configurations in Tealium.
     - pl: >-
-        Udział w międzynarodowym projekcie wymiany kompetencji oraz prezentacja rozwiązań
-        analitycznych w przetargu.
+        Uczestniczyłam w międzynarodowym projekcie wymiany kompetencji.
       en: >-
-        Took part in an international knowledge-exchange programme and presented analytics
-        solutions in a client pitch.
+        Took part in an international knowledge-exchange programme.
   print: short
 
 dryg:
@@ -118,32 +122,30 @@ dryg:
       end: 2023-01
   summary:
     pl: >-
-      W startupie rekrutacyjnym zbudowałam analitykę serwisu i aplikacji mobilnej od zera i
-      pracowałam blisko produktu: od badań z użytkownikami po mechaniki retencyjne.
+      W startupie z ofertami pracy zbudowałam od zera analitykę serwisu i aplikacji mobilnej
+      oraz pracowałam blisko produktu: od badań z użytkownikami po mechaniki retencyjne.
     en: >-
-      At a recruitment start-up I built analytics for the website and the mobile app from
+      At a job-listings start-up I built analytics for the website and the mobile app from
       scratch and worked closely with product, from user research to retention features.
   highlights:
-    - pl: Wdrożenie analityki serwisu i aplikacji mobilnej (Google Analytics, GTM, Firebase).
-      en: Implemented analytics for the website and the mobile app (Google Analytics, GTM, Firebase).
     - pl: >-
-        Badania użyteczności prototypów nowych funkcji i persony oparte na danych ilościowych
-        i jakościowych.
+        Prowadziłam testy użyteczności prototypów z około 20 osobami z różnych branż i
+        tworzyłam persony z danych ilościowych i jakościowych.
       en: >-
-        Ran usability tests on prototypes of new features and built personas from quantitative
-        and qualitative data.
+        Ran usability tests of prototypes with around 20 people from different trades and
+        built personas from quantitative and qualitative data.
     - pl: >-
-        Specyfikacje wdrożeń analitycznych i usprawnień UX dla zespołu deweloperskiego oraz
-        raporty dla poszczególnych działów.
+        Pisałam dla deweloperów specyfikacje wdrożeń analitycznych i usprawnień UX, a dla
+        poszczególnych działów budowałam raporty na podstawie zebranych od nich wymagań.
       en: >-
         Wrote specifications for tracking and UX improvements for the development team, and
-        built reports for individual departments.
+        gathered requirements from individual departments to build their reports.
     - pl: >-
-        Kampanie Google Ads, Meta Ads, Microsoft Ads i TikTok Ads oraz działania na rzecz
-        konwersji i retencji.
+        Prowadziłam kampanie Google Ads, Meta Ads, Microsoft Ads i TikTok Ads oraz działania na
+        rzecz konwersji i retencji. Mierzyłam skuteczność kampanii internetowych i offline.
       en: >-
         Ran Google Ads, Meta Ads, Microsoft Ads and TikTok Ads campaigns and worked on
-        conversion and retention.
+        conversion and retention. Measured the effectiveness of online and offline campaigns.
   print: short
 
 yetiz:
@@ -168,25 +170,27 @@ yetiz:
       end: 2021-11
   summary:
     pl: >-
-      Wdrożenia analityki w ponad 50 serwisach klientów agencji, audyty i raportowanie, a
-      później konsultacje Google Analytics i mechanizmów zgód.
+      Wdrażałam analitykę w ponad 50 serwisach klientów agencji, prowadziłam audyty i
+      raportowanie, a później doradzałam przy Google Analytics i mechanizmach zgód.
     en: >-
       Implemented analytics on more than 50 client websites, ran audits and reporting, and
       later advised on Google Analytics and consent management.
   highlights:
     - pl: >-
-        Zaawansowane konfiguracje oparte na zdarzeniach dataLayer, funkcjach JavaScript i
+        Tworzyłam niestandardowe konfiguracje na zdarzeniach dataLayer, funkcjach JavaScript i
         selektorach CSS.
-      en: Advanced configurations based on dataLayer events, JavaScript functions and CSS selectors.
-    - pl: Szablon raportów zarządczych i analitycznych w Google Data Studio, personalizowany dla klientów.
+      en: Built custom configurations with dataLayer events, JavaScript functions and CSS selectors.
+    - pl: Opracowałam szablon raportów zarządczych i analitycznych w Google Data Studio, dopasowywany do klientów.
       en: Created a template for management and analytical reports in Google Data Studio, tailored per client.
     - pl: >-
-        Audyty Google Analytics i Google Ads oraz propozycje zmian w kampaniach, UX i
-        analityce.
-      en: Audited Google Analytics and Google Ads accounts and proposed changes to campaigns, UX and analytics.
+        Audytowałam konta Google Analytics i Google Ads, porównywałam działania konkurencji i
+        proponowałam zmiany w kampaniach, UX i analityce.
+      en: >-
+        Audited Google Analytics and Google Ads accounts, analysed competitors and proposed
+        changes to campaigns, UX and analytics.
     - pl: >-
-        Rola Campaign Managera u jednego z klientów: odpowiedzialność za wynik, podział budżetu
-        i nadzór nad pracą specjalistów.
+        Jako Campaign Manager jednego z klientów odpowiadałam za wynik i podział budżetu oraz
+        nadzorowałam pracę specjalistów.
       en: >-
         As Campaign Manager for one client, owned the results and the budget split and
         supervised the specialists' work.
