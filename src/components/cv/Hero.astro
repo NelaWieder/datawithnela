@@ -88,7 +88,7 @@ const button =
 
     <dl class="mt-10 grid grid-cols-3 gap-4 border-t border-line pt-6 print:hidden">
       {profile.facts.map((fact) => (
-        <div class="flex flex-col-reverse">
+        <div class="flex flex-col-reverse justify-end">
           <dt class="mt-1 text-sm leading-snug text-muted">{fact.label[lang]}</dt>
           <dd class="font-serif text-2xl leading-none font-semibold text-accent sm:text-3xl">
             {fact.value[lang]}
