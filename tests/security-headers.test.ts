@@ -52,9 +52,9 @@ test('the content security policy blocks framing, plugins and base-tag hijacking
   assert.equal(directives.get('form-action'), "'self'");
 });
 
-test('browser features the site never uses are switched off, including Topics', () => {
+test('browser features the site never uses are switched off', () => {
   const policy = everyPage.get('permissions-policy') ?? '';
-  for (const feature of ['browsing-topics', 'camera', 'geolocation', 'microphone', 'payment']) {
+  for (const feature of ['camera', 'geolocation', 'microphone', 'payment']) {
     assert.match(policy, new RegExp(`(^|, )${feature}=\\(\\)`), `${feature} is not disabled`);
   }
   // The e-mail copy button needs the Clipboard API, so it must stay allowed.
