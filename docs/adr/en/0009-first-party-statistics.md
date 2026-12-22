@@ -23,13 +23,14 @@ Conditions set before the design:
 1. First-party statistics run only after consent to Statistics, the same
    consent as GA4 (decision of 2026-12-15).
 2. The same data contract as GA4: the events of `src/data/tracking-plan.ts`,
-   plus page views.
+   plus page views. The exception is speed measurements, which go to GA4 only
+   (ADR-0013).
 3. Nothing that could single out a visitor: no identifier, no IP address,
    no user agent, no query string.
 
 ## Decision
 
-- The browser sends each event that goes to the dataLayer, and the page
+- The browser sends the events that go to the dataLayer, and the page
   view, to `POST /api/events` on the site's own Worker, only while GTM runs
   with consent and the stored decision still grants Statistics.
 - The Worker stores **daily counts only** in D1 table `site_events`: day,
@@ -52,9 +53,10 @@ Conditions set before the design:
 - **Event-level rows with a session or visitor ID.** Would allow funnels and
   sessions, but creates a pseudonymous profile of each visitor, more than the
   comparison needs. Rejected.
-- **Cloudflare Web Analytics.** No consent needed, but it is a third-party
-  script, measures page views only and cannot use the data contract.
-  Rejected.
+- **Cloudflare Web Analytics.** It sets no cookies, but it is a third-party
+  script that reads data from the browser. Under EDPB Guidelines 2/2023 such
+  reading may need consent too, so having no cookies does not settle the
+  question. It also cannot use the data contract. Rejected.
 - **Counting on the server from page requests, without consent.** Would not
   be blocked by extensions, but it measures requests, not reading, and it
   would contradict the decision that own analytics runs only with consent.

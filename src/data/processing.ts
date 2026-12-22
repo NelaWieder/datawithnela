@@ -151,12 +151,12 @@ export const processingActivities: readonly ProcessingActivity[] = [
   {
     id: 'statistics',
     purpose: {
-      pl: 'Statystyki korzystania ze strony (Google Analytics 4)',
-      en: 'Statistics on how the site is used (Google Analytics 4)',
+      pl: 'Statystyki korzystania ze strony i jej szybkości (Google Analytics 4)',
+      en: 'Statistics on how the site is used and how fast it is (Google Analytics 4)',
     },
     data: {
-      pl: 'Pseudonimowy identyfikator z cookie, odwiedzone podstrony, zdarzenia z planu pomiaru (np. rozwinięcie szczegółów doświadczenia, zmiana motywu), ogólne dane o urządzeniu i przeglądarce, przybliżona lokalizacja i źródło wejścia. Nie łączę tych danych z Twoją tożsamością i nie używam ich do reklam. W raportach widzę zestawienia, nie pojedyncze osoby.',
-      en: 'A pseudonymous identifier from a cookie, the pages visited, the events of the measurement plan (such as opening experience details or switching the theme), general device and browser data, approximate location and how you arrived. I do not link this data to your identity and do not use it for advertising. In the reports I see totals, not individual people.',
+      pl: 'Pseudonimowy identyfikator z cookie, odwiedzone podstrony, zdarzenia z planu pomiaru (np. rozwinięcie szczegółów doświadczenia, zmiana motywu), szybkość strony na Twoim urządzeniu (czas wczytania, czas reakcji na kliknięcie, stabilność układu), ogólne dane o urządzeniu i przeglądarce, przybliżona lokalizacja i źródło wejścia. Nie łączę tych danych z Twoją tożsamością i nie używam ich do reklam. W raportach widzę zestawienia, nie pojedyncze osoby.',
+      en: 'A pseudonymous identifier from a cookie, the pages visited, the events of the measurement plan (such as opening experience details or switching the theme), the speed of the site on your device (loading time, reaction time to a click, layout stability), general device and browser data, approximate location and how you arrived. I do not link this data to your identity and do not use it for advertising. In the reports I see totals, not individual people.',
     },
     bases: [
       {
@@ -181,8 +181,8 @@ export const processingActivities: readonly ProcessingActivity[] = [
       en: 'The site’s own statistics, compared with Google Analytics 4',
     },
     data: {
-      pl: 'Przeglądarka wysyła do mojego serwera nazwę zdarzenia z planu pomiaru (np. wyświetlenie strony), adres podstrony i parametry z zamkniętej listy (np. język, motyw). Zapisuję tylko dzienne liczniki, bez identyfikatora, adresu IP, danych urządzenia i godziny, więc nie da się z nich odczytać zachowania pojedynczej osoby. Nic nie jest zapisywane w Twoim urządzeniu.',
-      en: 'The browser sends my server the name of an event from the measurement plan (such as a page view), the page address and parameters from a closed list (such as the language and theme). I store only daily counts, with no identifier, IP address, device data or time of day, so they cannot show what any one person did. Nothing is stored on your device.',
+      pl: 'Przeglądarka wysyła do mojego serwera nazwę zdarzenia z planu pomiaru (np. wyświetlenie strony), adres podstrony i parametry z zamkniętej listy (np. język, motyw), bez pomiarów szybkości. Zapisuję tylko dzienne liczniki, bez identyfikatora, adresu IP, danych urządzenia i godziny, więc nie da się z nich odczytać zachowania pojedynczej osoby. Nic nie jest zapisywane w Twoim urządzeniu.',
+      en: 'The browser sends my server the name of an event from the measurement plan (such as a page view), the page address and parameters from a closed list (such as the language and theme), without the speed measurements. I store only daily counts, with no identifier, IP address, device data or time of day, so they cannot show what any one person did. Nothing is stored on your device.',
     },
     bases: [
       {

@@ -4,6 +4,7 @@
  * carries the visitor's choice. Advertising signals are always denied.
  */
 
+import { tags } from '../data/tags';
 import { isPreviewHost } from './environment';
 
 type DataLayerMessage = Record<string, unknown> | IArguments;
@@ -11,6 +12,8 @@ type DataLayerMessage = Record<string, unknown> | IArguments;
 declare global {
   interface Window {
     dataLayer?: DataLayerMessage[];
+    /** Google's switch: while true, the Google tag sends nothing and sets no cookies. */
+    [gaDisable: `ga-disable-${string}`]: boolean | undefined;
   }
 }
 
@@ -55,9 +58,19 @@ export function loadGtm(containerId: string): void {
   document.head.append(script);
 }
 
-/** Tells tags already running on this page that consent changed. */
+const GA_DISABLE = `ga-disable-${tags.ga4MeasurementId}` as const;
+
+/**
+ * Tells tags already running on this page that consent changed.
+ *
+ * A consent update alone is not enough: with analytics_storage denied, a GA4
+ * tag that is already running keeps sending pings without cookies. Google's
+ * ga-disable switch stops it completely, and it is set first so the update
+ * itself sends nothing either.
+ */
 export function updateGtmConsent(statistics: boolean): void {
   if (!isGtmLoaded()) return;
+  window[GA_DISABLE] = !statistics;
   gtag('consent', 'update', {
     analytics_storage: statistics ? 'granted' : 'denied',
     ...ADVERTISING_DENIED,
@@ -65,9 +78,9 @@ export function updateGtmConsent(statistics: boolean): void {
   dataLayer().push({ event: 'consent_update', consent_statistics: statistics });
 }
 
-/** Pushes a message only when GTM runs, so nothing queues up without consent. */
+/** Pushes a message only while GTM runs with consent, so nothing queues up without it. */
 export function pushToDataLayer(message: Record<string, unknown>): void {
-  if (isGtmLoaded()) dataLayer().push(message);
+  if (isGtmLoaded() && window[GA_DISABLE] !== true) dataLayer().push(message);
 }
 
 /**

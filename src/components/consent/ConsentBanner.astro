@@ -160,6 +160,7 @@ const button =
   import { isMouseflowLoaded, loadMouseflow, stopMouseflow } from '../../lib/mouseflow';
   import { applyThemeConsent } from '../../lib/theme';
   import { trackPageView } from '../../lib/track';
+  import { measureWebVitals } from '../../lib/web-vitals';
 
   const banner = document.querySelector<HTMLElement>('[data-consent-banner]');
   if (banner) setUp(banner);
@@ -206,6 +207,7 @@ const button =
       if (consent.statistics && !isGtmLoaded()) {
         loadGtm(gtmId ?? '');
         trackPageView();
+        measureWebVitals();
         return;
       }
       // GTM already runs on this page: tell its tags about the change.

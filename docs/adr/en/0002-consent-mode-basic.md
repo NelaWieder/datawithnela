@@ -29,6 +29,11 @@ those thresholds, so Advanced mode would bring risk without benefit.
   Statistics and immediately receives the stored consent state.
 - `ad_storage`, `ad_user_data` and `ad_personalization` are permanently set
   to `denied`, because the site has no marketing category.
+- When consent is withdrawn, the site turns on Google's `ga-disable-<ID>`
+  switch before it passes the change to GTM. Setting `analytics_storage` to
+  `denied` alone would not be enough: a GA4 tag already running would keep
+  sending pings without cookies until the page is closed, which is how
+  Advanced mode behaves.
 - **Advanced** mode runs only on staging, with synthetic traffic from tests,
   to show on `/lab` how the data differs between the two modes.
 
@@ -60,5 +65,6 @@ arrives with server-side GTM (Release 4). Playwright tests in CI
 - after consent to Statistics: GTM loads, and the first `consent` command in
   `dataLayer` has `analytics_storage: granted` and every advertising signal
   `denied`,
-- after consent is withdrawn: the GA4 cookies are removed, and GTM does not
-  load on the next page.
+- after consent is withdrawn: `ga-disable` is on, no new events reach the
+  `dataLayer`, the GA4 cookies are removed, and GTM does not load on the next
+  page.

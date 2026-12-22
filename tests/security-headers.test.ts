@@ -35,7 +35,11 @@ test('every response carries the baseline security headers', () => {
   assert.match(everyPage.get('strict-transport-security') ?? '', /max-age=31536000/);
   assert.equal(everyPage.get('x-content-type-options'), 'nosniff');
   assert.equal(everyPage.get('referrer-policy'), 'strict-origin-when-cross-origin');
-  assert.equal(everyPage.get('cross-origin-opener-policy'), 'same-origin');
+});
+
+test('GTM Preview can connect: nothing cuts the page off from the window that opened it', () => {
+  // "same-origin" and "same-origin-allow-popups" both break Tag Assistant (docs/gtm-setup.md).
+  assert.equal(everyPage.has('cross-origin-opener-policy'), false);
 });
 
 test('the content security policy blocks framing, plugins and base-tag hijacking', () => {

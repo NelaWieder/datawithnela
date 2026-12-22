@@ -33,6 +33,18 @@ export interface PolicyVersion {
 /** Newest first. Never edit a published entry: add a new one on top. */
 export const policyHistory: readonly [PolicyVersion, ...PolicyVersion[]] = [
   {
+    version: '3.0',
+    effective: '2026-12-23',
+    changes: {
+      pl: 'Statystyki obejmują też szybkość strony: po zgodzie na Statystyki Google Analytics 4 dostaje czas wczytania, czas reakcji na kliknięcie i stabilność układu. To nowy cel, więc strona ponownie pyta o zgodę.',
+      en: 'Statistics now also cover the speed of the site: after consent to Statistics, Google Analytics 4 receives the loading time, the reaction time to a click and the layout stability. This is a new purpose, so the site asks for consent again.',
+    },
+    fingerprint: {
+      structure: '539192b8eb654a6e',
+      content: '9231121ae562bbe2',
+    },
+  },
+  {
     version: '2.1',
     effective: '2026-12-22',
     changes: {
@@ -112,8 +124,8 @@ export const consentCategories = [
     id: 'statistics',
     name: { pl: 'Statystyki', en: 'Statistics' },
     description: {
-      pl: 'Google Analytics 4 mierzy, które sekcje są czytane, bez reklam i profilowania. Google przetwarza dane w moim imieniu, a pliki cookie _ga i _ga_<ID> są przechowywane 13 miesięcy. Te same zdarzenia zliczam też na własnym serwerze, tylko jako dzienne sumy.',
-      en: 'Google Analytics 4 measures which sections are read, with no advertising or profiling. Google processes the data on my behalf, and the _ga and _ga_<ID> cookies are kept for 13 months. I also count the same events on my own server, as daily totals only.',
+      pl: 'Google Analytics 4 mierzy, które sekcje są czytane i jak szybko działa strona, bez reklam i profilowania. Google przetwarza dane w moim imieniu, a pliki cookie _ga i _ga_<ID> są przechowywane 13 miesięcy. Zdarzenia zliczam też na własnym serwerze, tylko jako dzienne sumy.',
+      en: 'Google Analytics 4 measures which sections are read and how fast the site is, with no advertising or profiling. Google processes the data on my behalf, and the _ga and _ga_<ID> cookies are kept for 13 months. I also count the events on my own server, as daily totals only.',
     },
   },
   {
@@ -136,8 +148,8 @@ export type OptionalCategory = Exclude<(typeof consentCategories)[number]['id'],
 export const bannerTexts = {
   title: { pl: 'Dbam o Twoją prywatność', en: 'Your privacy comes first' },
   body: {
-    pl: 'Za Twoją zgodą zapamiętam wybrany motyw strony, użyję Google Analytics 4, żeby sprawdzić, które części strony są czytane, i Mouseflow, żeby zobaczyć, gdzie strona sprawia trudność. Nic z tego nie służy reklamom ani profilowaniu. Do czasu Twojej decyzji nic nie jest uruchamiane, a odmowa nie ogranicza działania strony.',
-    en: 'With your consent, I will remember the theme you choose, use Google Analytics 4 to see which parts of this site are read, and Mouseflow to see where the site is hard to use. None of this is used for advertising or profiling. Nothing runs until you decide, and declining does not limit the site.',
+    pl: 'Za Twoją zgodą zapamiętam wybrany motyw strony, użyję Google Analytics 4, żeby sprawdzić, które części strony są czytane i jak szybko działa, i Mouseflow, żeby zobaczyć, gdzie strona sprawia trudność. Nic z tego nie służy reklamom ani profilowaniu. Do czasu Twojej decyzji nic nie jest uruchamiane, a odmowa nie ogranicza działania strony.',
+    en: 'With your consent, I will remember the theme you choose, use Google Analytics 4 to see which parts of this site are read and how fast it is, and Mouseflow to see where the site is hard to use. None of this is used for advertising or profiling. Nothing runs until you decide, and declining does not limit the site.',
   },
   acceptAll: { pl: 'Akceptuj wszystkie', en: 'Accept all' },
   rejectAll: { pl: 'Odrzuć wszystkie', en: 'Reject all' },

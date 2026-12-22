@@ -21,6 +21,7 @@
     "pdf": "node scripts/generate-pdf.ts",
     "lighthouse": "node scripts/lighthouse.ts",
     "policy:fingerprint": "node scripts/policy-fingerprint.ts",
+    "gtm:container": "node scripts/generate-gtm-container.ts",
     "banner:archive": "node scripts/archive-banner.ts",
     "test": "node --test \"worker/**/*.test.ts\" \"tests/**/*.test.ts\"",
     "deploy:check": "wrangler deploy --dry-run",
@@ -34,6 +35,7 @@
     "@tailwindcss/vite": "4.3.5",
     "astro": "7.5.2",
     "tailwindcss": "4.3.5",
+    "web-vitals": "6.2.3",
     "zod": "4.6.7"
   },
   "devDependencies": {

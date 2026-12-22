@@ -1,9 +1,12 @@
 import { expect, test, type Page, type Request } from '@playwright/test';
 import { recordFields } from '../worker/consent';
+import { tags } from '../src/data/tags';
 import {
   commonParameters,
+  isCountedFirstParty,
   systemMessages,
   trackingPlan,
+  type EventName,
   type ParameterSpec,
 } from '../src/data/tracking-plan';
 
@@ -20,6 +23,8 @@ interface Stubs {
   gtmRequests: string[];
   googleRequests: string[];
   mouseflowRequests: string[];
+  /** Downloads of the web-vitals library from the site itself (ADR-0013). */
+  webVitalsRequests: string[];
   consentBodies: Record<string, unknown>[];
   /** Bodies sent to the first-party statistics endpoint (ADR-0009). */
   eventBodies: { event: string; path: string; parameters: Record<string, string> }[];
@@ -30,11 +35,13 @@ async function stub(page: Page, apiStatus = 204): Promise<Stubs> {
     gtmRequests: [],
     googleRequests: [],
     mouseflowRequests: [],
+    webVitalsRequests: [],
     consentBodies: [],
     eventBodies: [],
   };
   page.on('request', (request: Request) => {
-    const { hostname } = new URL(request.url());
+    const { hostname, pathname } = new URL(request.url());
+    if (pathname.includes('/web-vitals')) stubs.webVitalsRequests.push(request.url());
     if (/google|doubleclick/.test(hostname)) stubs.googleRequests.push(request.url());
     if (hostname.endsWith('mouseflow.com')) stubs.mouseflowRequests.push(request.url());
   });
@@ -80,6 +87,21 @@ async function dataLayer(page: Page): Promise<unknown[]> {
   );
 }
 
+async function dataLayerEvents(page: Page): Promise<Record<string, unknown>[]> {
+  return (await dataLayer(page)).filter(
+    (item): item is Record<string, unknown> =>
+      typeof item === 'object' && item !== null && !Array.isArray(item) && 'event' in item,
+  );
+}
+
+/** Switches to another tab, which is when the browser reports INP and CLS. */
+async function hidePage(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true });
+    document.dispatchEvent(new Event('visibilitychange', { bubbles: true }));
+  });
+}
+
 test('the banner asks first and offers accept and reject with equal weight', async ({ page }) => {
   const stubs = await stub(page);
   await page.goto('/pl/', { waitUntil: 'networkidle' });
@@ -117,6 +139,7 @@ test('rejecting stores only the decision and never contacts Google', async ({ pa
   await expect(banner(page)).toBeHidden();
   expect(stubs.gtmRequests).toEqual([]);
   expect(stubs.googleRequests).toEqual([]);
+  expect(stubs.webVitalsRequests).toEqual([]);
   expect(stubs.eventBodies).toEqual([]);
 });
 
@@ -176,11 +199,17 @@ test('every dataLayer event follows the tracking plan', async ({ page, context }
   await page.locator('details:has([data-gallery-item]) summary').click();
   await page.locator('[data-gallery-item]').first().click();
   await page.locator('[data-gallery-close]').click();
+  await expect.poll(() => stubs.webVitalsRequests.length).toBe(1);
+  // The library reports once it has loaded, so hide the page until it has.
+  await expect
+    .poll(async () => {
+      await hidePage(page);
+      const sent = await dataLayerEvents(page);
+      return new Set(sent.map((item) => item.metric_name).filter(Boolean)).size;
+    })
+    .toBe(3);
 
-  const events = (await dataLayer(page)).filter(
-    (item): item is Record<string, unknown> =>
-      typeof item === 'object' && item !== null && !Array.isArray(item) && 'event' in item,
-  );
+  const events = await dataLayerEvents(page);
   const sent = new Set(events.map((item) => item.event));
   for (const name of Object.keys(trackingPlan)) {
     expect(sent, `${name} was not sent`).toContain(name);
@@ -199,11 +228,14 @@ test('every dataLayer event follows the tracking plan', async ({ page, context }
       const parameter = allowed[key];
       expect(parameter, `"${name}" sends "${key}", which is not in the plan`).toBeDefined();
       if (parameter?.values) expect(parameter.values).toContain(value);
+      expect(typeof value).toBe(parameter?.type ?? 'string');
     }
   }
 
-  // The first-party statistics receive the same events as the dataLayer.
-  const planned = events.map((item) => String(item.event)).filter((name) => name in trackingPlan);
+  // The first-party statistics receive the same events, except those for GA4 only.
+  const planned = events
+    .map((item) => String(item.event))
+    .filter((name) => name in trackingPlan && isCountedFirstParty(name as EventName));
   await expect
     .poll(() => stubs.eventBodies.map((body) => body.event).filter((name) => name !== 'page_view'))
     .toEqual(planned);
@@ -285,7 +317,13 @@ test('withdrawing in the footer removes GA cookies and stops GTM', async ({ page
 
   // After withdrawal, an interaction on the same page sends nothing.
   const counted = stubs.eventBodies.length;
+  const pushed = (await dataLayerEvents(page)).length;
   await page.locator('[data-theme-toggle]').click();
+  await hidePage(page);
+  expect(await dataLayerEvents(page)).toHaveLength(pushed);
+  // Google's own switch stops the GA4 tag that is already running on this page.
+  const gaDisable = `ga-disable-${tags.ga4MeasurementId}` as const;
+  expect(await page.evaluate((key) => window[key], gaDisable)).toBe(true);
   await page.reload({ waitUntil: 'networkidle' });
   expect(stubs.gtmRequests).toHaveLength(1);
   expect(stubs.eventBodies).toHaveLength(counted);

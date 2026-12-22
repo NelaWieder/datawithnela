@@ -73,7 +73,7 @@ The first deployment is hidden from search results
    ```
 
 5. **GTM Preview and GA4 DebugView**, then publish the container
-   ([GTM setup](gtm-setup.md#5-check-before-publishing-the-container)).
+   ([GTM setup](gtm-setup.md#4-check-before-publishing-the-container)).
    **Mouseflow:** the checks in
    [Mouseflow setup](mouseflow-setup.md#4-check-after-deployment).
 6. **AI crawlers:** Cloudflare settings match `robots.txt`
