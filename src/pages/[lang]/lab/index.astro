@@ -11,6 +11,7 @@ import LabHero from '../../../components/lab/LabHero.astro';
 import { getAdrs } from '../../../lib/adr';
 import { splitChapters } from '../../../lib/lab-chapters';
 import { getLabArticle } from '../../../lib/lab-articles';
+import { consentCategories } from '../../../data/consent-config';
 import { commonParameters, trackingPlan, type ParameterSpec } from '../../../data/tracking-plan';
 import { languages, useTranslations, type Lang, type UiKey } from '../../../i18n/ui';
 
@@ -34,6 +35,7 @@ const aiChapters = aiText.chapters.filter((chapter) => chapter !== process);
 
 const adrs = await getAdrs(lang);
 const featured = adrs.filter((adr) => adr.data.featured);
+const consentCount = consentCategories.filter(({ id }) => id !== 'necessary').length;
 const sections = [
   { id: 'case-study', label: 'lab.nav.caseStudy' },
   { id: 'decisions', label: 'lab.nav.decisions' },
@@ -57,12 +59,7 @@ const common = Object.entries(commonParameters as Record<string, ParameterSpec>)
   description={lab.description[lang]}
   wide
 >
-  <LabHero
-    lang={lang}
-    title={lab.title[lang]}
-    lead={lab.intro[0]?.[lang] ?? ''}
-    adrCount={adrs.length}
-  />
+  <LabHero lang={lang} lab={lab} consentCount={consentCount} adrCount={adrs.length} />
   <SectionNav lang={lang} sections={sections} pdf={false} />
 
   <Section id="case-study" title={caseStudy.data.title} number="01" class="sm:mt-20">
@@ -71,7 +68,7 @@ const common = Object.entries(commonParameters as Record<string, ParameterSpec>)
   </Section>
 
   <Section id="decisions" title={t('lab.decisions')} number="02">
-    <p class="mb-8 max-w-3xl text-lg">{lab.intro[1]?.[lang]}</p>
+    <p class="mb-8 max-w-3xl text-lg">{lab.intro[1][lang]}</p>
     <div class="group/decisions grid gap-5 md:grid-cols-6">
       {featured.map((adr, index) => (
         <DecisionCard

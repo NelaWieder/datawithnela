@@ -1,6 +1,9 @@
 @reference './global.css';
 
-/* Long texts on the Lab page: a comfortable line length and clear steps between parts. */
+/*
+ * Rendered Markdown on the Lab page: a comfortable line length and clear steps
+ * between parts. src/lib/lab-headings.ts moves headings down the outline first.
+ */
 .lab-prose {
   @apply text-[1.0625rem] leading-relaxed;
 

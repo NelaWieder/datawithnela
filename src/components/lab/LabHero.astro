@@ -1,44 +1,22 @@
 ---
+import type { CollectionEntry } from 'astro:content';
 import type { Lang } from '../../i18n/ui';
 
 interface Props {
   lang: Lang;
-  title: string;
-  lead: string;
+  lab: CollectionEntry<'lab'>['data'];
+  consentCount: number;
   adrCount: number;
 }
 
-const { lang, title, lead, adrCount } = Astro.props;
-const copy = {
-  pl: {
-    tagline: 'Zajrzyj pod maskę.',
-    facts: [
-      ['0', 'połączeń z Google przed zgodą'],
-      ['3', 'osobne zgody do wyboru'],
-      [String(adrCount), 'spisanych decyzji (ADR)'],
-    ],
-    flow: 'Droga danych na tej stronie',
-    enter: ['Wejście na stronę', 'Nic się nie zapisuje i nic nie łączy się z Google.'],
-    choice: ['Twój wybór w banerze', 'Odmowa jest tak samo łatwa jak zgoda.'],
-    no: ['Odmowa', 'Żadne narzędzie się nie ładuje.'],
-    yes: ['Zgoda', 'Ładują się tylko wybrane narzędzia.'],
-    proof: ['Dowód decyzji', 'Jeden rekord w bazie w UE, bez adresu IP.'],
-  },
-  en: {
-    tagline: 'Take a look under the bonnet.',
-    facts: [
-      ['0', 'connections to Google before consent'],
-      ['3', 'separate consents to choose from'],
-      [String(adrCount), 'decisions on record (ADRs)'],
-    ],
-    flow: 'How data flows on this site',
-    enter: ['You open the page', 'Nothing is stored and nothing connects to Google.'],
-    choice: ['You choose in the banner', 'Refusing is as easy as accepting.'],
-    no: ['Refuse', 'No tool is loaded.'],
-    yes: ['Accept', 'Only the tools you chose are loaded.'],
-    proof: ['Proof of the decision', 'One record in an EU database, without an IP address.'],
-  },
-}[lang];
+const { lang, lab, consentCount, adrCount } = Astro.props;
+const { hero, flow } = lab;
+const facts = [
+  // Zero is checked in CI: tests/privacy.spec.ts fails on any request to another domain.
+  { value: 0, label: hero.facts.beforeConsent },
+  { value: consentCount, label: hero.facts.consents },
+  { value: adrCount, label: hero.facts.decisions },
+];
 const dot =
   'relative z-10 grid size-8 shrink-0 place-items-center rounded-full bg-accent font-serif text-sm font-semibold text-paper';
 ---
@@ -46,16 +24,16 @@ const dot =
 <header class="grid items-center gap-12 pt-10 sm:pt-16 md:grid-cols-[1.2fr_1fr] md:gap-14">
   <div>
     <p class="font-serif text-xl text-accent italic">
-      <span class="hero-tagline">{copy.tagline}</span>
+      <span class="hero-tagline">{hero.tagline[lang]}</span>
     </p>
     <h1 class="mt-3 text-4xl leading-[1.05] font-semibold tracking-tight text-ink sm:text-6xl">
-      {title}
+      {lab.title[lang]}
     </h1>
-    <p class="mt-5 max-w-xl text-lg text-ink sm:text-xl sm:leading-relaxed">{lead}</p>
+    <p class="mt-5 max-w-xl text-lg text-ink sm:text-xl sm:leading-relaxed">{lab.intro[0][lang]}</p>
     <dl class="mt-10 grid grid-cols-3 gap-4 border-t border-line pt-6">
-      {copy.facts.map(([value, label]) => (
+      {facts.map(({ value, label }) => (
         <div class="flex flex-col-reverse justify-end">
-          <dt class="mt-1 text-sm leading-snug text-muted">{label}</dt>
+          <dt class="mt-1 text-sm leading-snug text-muted">{label[lang]}</dt>
           <dd class="font-serif text-3xl leading-none font-semibold text-accent">{value}</dd>
         </div>
       ))}
@@ -75,7 +53,7 @@ const dot =
         id="flow-title"
         class="font-sans text-xs font-semibold tracking-widest text-muted uppercase"
       >
-        {copy.flow}
+        {flow.title[lang]}
       </h2>
       <ol class="relative mt-5 space-y-6 before:absolute before:top-4 before:bottom-8 before:left-[0.9375rem] before:w-0.5 before:bg-line">
         <li class="flex gap-4">
@@ -83,8 +61,8 @@ const dot =
             1
           </span>
           <div>
-            <p class="font-semibold text-ink">{copy.enter[0]}</p>
-            <p class="mt-0.5 text-muted">{copy.enter[1]}</p>
+            <p class="font-semibold text-ink">{flow.enter.title[lang]}</p>
+            <p class="mt-0.5 text-muted">{flow.enter.text[lang]}</p>
           </div>
         </li>
         <li class="flex gap-4">
@@ -92,16 +70,16 @@ const dot =
             2
           </span>
           <div class="min-w-0 flex-1">
-            <p class="font-semibold text-ink">{copy.choice[0]}</p>
-            <p class="mt-0.5 text-muted">{copy.choice[1]}</p>
+            <p class="font-semibold text-ink">{flow.choice.title[lang]}</p>
+            <p class="mt-0.5 text-muted">{flow.choice.text[lang]}</p>
             <ul class="mt-3 grid grid-cols-2 gap-2.5">
               <li class="rounded-xl border border-line p-3 text-sm">
-                <strong class="block font-semibold text-ink">{copy.no[0]}</strong>
-                <span class="mt-1 block text-muted">{copy.no[1]}</span>
+                <strong class="block font-semibold text-ink">{flow.refused.title[lang]}</strong>
+                <span class="mt-1 block text-muted">{flow.refused.text[lang]}</span>
               </li>
               <li class="rounded-xl bg-accent/12 p-3 text-sm">
-                <strong class="block font-semibold text-accent">{copy.yes[0]}</strong>
-                <span class="mt-1 block text-ink">{copy.yes[1]}</span>
+                <strong class="block font-semibold text-accent">{flow.accepted.title[lang]}</strong>
+                <span class="mt-1 block text-ink">{flow.accepted.text[lang]}</span>
               </li>
             </ul>
           </div>
@@ -111,8 +89,8 @@ const dot =
             3
           </span>
           <div>
-            <p class="font-semibold text-ink">{copy.proof[0]}</p>
-            <p class="mt-0.5 text-muted">{copy.proof[1]}</p>
+            <p class="font-semibold text-ink">{flow.proof.title[lang]}</p>
+            <p class="mt-0.5 text-muted">{flow.proof.text[lang]}</p>
           </div>
         </li>
       </ol>
