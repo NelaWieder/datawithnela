@@ -41,7 +41,11 @@ jobs:
       # Validates wrangler.jsonc and bundles the Worker without deploying anything.
       - run: npm run deploy:check
 
-      - run: npx playwright install --with-deps chromium
+      # Without --with-deps: GitHub's Ubuntu image already has every library
+      # Chromium needs. The flag only added fonts this site does not use, from a
+      # mirror that sometimes takes minutes. If a library ever goes missing,
+      # Chromium does not start and the next step fails.
+      - run: npx playwright install chromium
       # Accessibility (axe, WCAG 2.2 AA) and privacy guards: nothing stored on the
       # device and no request to another domain before the visitor interacts.
       - run: npm run test:e2e
