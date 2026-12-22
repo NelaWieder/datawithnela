@@ -33,10 +33,13 @@ const LATIN_EXT =
   'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2C60-2C7F,U+A720-A7FF';
 
 // The same mark as in the site header, so the logo is drawn in one place only.
-const logo = /<svg[\s\S]*<\/svg>/
-  .exec(readFileSync('src/components/LogoMark.astro', 'utf8'))?.[0]
-  .replace('class={className}', 'class="logo"');
-if (!logo) throw new Error('No <svg> found in src/components/LogoMark.astro');
+function readLogo(): string {
+  const file = 'src/components/LogoMark.astro';
+  const svg = /<svg[\s\S]*<\/svg>/.exec(readFileSync(file, 'utf8'))?.[0];
+  if (!svg) throw new Error(`No <svg> found in ${file}`);
+  return svg.replace('class={className}', 'class="logo"');
+}
+const logo = readLogo();
 
 const escape = (text: string): string =>
   text.replace(/[&<>"]/g, (char) => `&#${String(char.charCodeAt(0))};`);
