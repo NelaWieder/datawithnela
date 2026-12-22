@@ -1,0 +1,29 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<!--
+  The logo mark: a line chart whose four measurements draw an N and end on the
+  highest one. The line takes the text colour, the points the accent colour.
+  public/favicon.svg is the same mark with one point, readable at 16 px.
+-->
+<svg aria-hidden="true" viewBox="0 0 32 32" class={className}>
+  <path
+    d="M4 27.5 10 9.5 20.5 23.5 27.5 4.5"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  ></path>
+  <g class="fill-accent">
+    <circle cx="4" cy="27.5" r="3.2"></circle>
+    <circle cx="10" cy="9.5" r="3.2"></circle>
+    <circle cx="20.5" cy="23.5" r="3.2"></circle>
+    <circle cx="27.5" cy="4.5" r="4.2"></circle>
+  </g>
+</svg>
