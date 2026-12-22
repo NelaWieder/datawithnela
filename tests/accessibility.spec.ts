@@ -91,6 +91,21 @@ for (const viewport of [
   });
 }
 
+// Below 768 px the policy tables turn into cards and the contents fold away.
+test('the privacy policy is accessible on a phone, with the contents open', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/pl/polityka-prywatnosci/');
+  const contents = page.locator('nav details:has(a[href="#summary"])');
+  await contents.locator('summary').click();
+  await expect(contents).toHaveAttribute('open');
+  await expect(page.getByRole('table')).toHaveCount(2);
+  await expect(page.getByRole('columnheader')).toHaveCount(9);
+
+  const { violations } = await new AxeBuilder({ page }).include('main').withTags(tags).analyze();
+
+  expect(violations).toEqual([]);
+});
+
 test('the consent settings are accessible when open', async ({ page }) => {
   await page.goto('/pl/');
   await page.locator('[data-consent-choice="settings"]').click();

@@ -3,6 +3,9 @@ import { getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Section from '../Section.astro';
 import LinkedText from './LinkedText.astro';
+import PolicyContents from './PolicyContents.astro';
+import PolicyRow from './PolicyRow.astro';
+import PolicyTable from './PolicyTable.astro';
 import { consentCategories, policy, policyHistory } from '../../data/consent-config';
 import { legalBasisArticle, processingActivities, usesConsent } from '../../data/processing';
 import { deviceStorage, vendors } from '../../data/vendors';
@@ -39,13 +42,43 @@ const categoryName = new Map<string, string>(
 );
 const vendorName = new Map<string, string>(vendors.map((vendor) => [vendor.id, vendor.name]));
 
-const cell = 'border-b border-line px-3 py-2 align-top';
-const head = `${cell} text-left font-medium text-ink`;
-const tableWrapper = 'mt-6 overflow-x-auto';
-// minmax(0, 1fr) and wrap-anywhere let a long address in a cell wrap at 320 px
-// instead of widening the whole grid (WCAG 1.4.10 Reflow).
-const definitionList =
-  'mt-3 grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-3 wrap-anywhere sm:grid-cols-[12rem_minmax(0,1fr)]';
+// The rights read "Access: you can ask…"; the term before the colon becomes the row label.
+const splitTerm = (text: string) => {
+  const colon = text.indexOf(': ');
+  return { term: text.slice(0, colon), rest: text.slice(colon + 2) };
+};
+
+const card = 'rounded-2xl border border-line bg-surface px-5 pt-5 pb-1 sm:px-7 sm:pt-6 sm:pb-2';
+const cardTitle = 'text-xl leading-snug font-semibold text-ink sm:text-2xl';
+const cardRows = 'mt-3 divide-y divide-line';
+
+const storageColumns = [
+  t('privacy.storage.key'),
+  t('privacy.storage.type'),
+  t('privacy.storage.category'),
+  t('privacy.storage.purpose'),
+  t('privacy.storage.trigger'),
+  t('privacy.storage.retention'),
+];
+const storageRows = deviceStorage.map((item) => [
+  { text: item.key, code: true },
+  { text: item.type, code: true, half: true },
+  { text: categoryName.get(item.category) ?? item.category, half: true },
+  { text: item.purpose[lang] },
+  { text: item.trigger[lang] },
+  { text: item.retention[lang] },
+]);
+
+const historyColumns = [
+  t('privacy.history.version'),
+  t('privacy.history.effective'),
+  t('privacy.history.changes'),
+];
+const historyRows = policyHistory.map((entry) => [
+  { text: entry.version, half: true },
+  { text: formatDate(entry.effective), datetime: entry.effective, half: true },
+  { text: entry.changes[lang] },
+]);
 ---
 
 <BaseLayout
@@ -53,207 +86,156 @@ const definitionList =
   route="privacy"
   title={`${title[lang]} · Nela Wieder`}
   description={description[lang]}
+  wide
 >
-  <h1 class="pt-6 text-4xl font-semibold text-ink sm:text-5xl">{title[lang]}</h1>
-  <p class="mt-3 text-sm text-muted">{version}</p>
+  <header class="pt-10 sm:pt-16">
+    <h1 class="text-5xl leading-[1.05] font-semibold tracking-tight wrap-anywhere text-ink sm:text-6xl">
+      {title[lang]}
+    </h1>
+    <p class="mt-5 text-muted">{version}</p>
+  </header>
 
-  <nav aria-labelledby="toc-title" class="mt-8">
-    <h2 id="toc-title" class="text-sm font-medium text-ink">
-      {t('privacy.toc')}
-    </h2>
-    <ol class="mt-2 list-decimal space-y-1 pl-5 text-sm">
-      {sections.map((section) => (
-        <li>
-          <a href={`#${section.id}`}>{section.heading[lang]}</a>
-        </li>
+  <div class="mt-10 grid grid-cols-[minmax(0,1fr)] gap-12 sm:mt-14 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16">
+    <!-- The contents stay in view beside the text; on smaller screens they fold into one line. -->
+    <nav aria-label={t('privacy.toc')} class="print:hidden">
+      <details class="group rounded-2xl border border-line bg-surface lg:hidden">
+        <summary class="flex cursor-pointer list-none items-center justify-between px-5 py-4 font-semibold text-accent [&::-webkit-details-marker]:hidden">
+          {t('privacy.toc')}
+          <span aria-hidden="true" class="transition-transform group-open:rotate-90">
+            →
+          </span>
+        </summary>
+        <PolicyContents lang={lang} sections={sections} class="border-t border-line px-2 py-2" />
+      </details>
+      <div class="sticky top-24 hidden max-h-[calc(100vh-7rem)] overflow-y-auto text-sm lg:block">
+        <p class="px-3 pb-2 font-semibold text-muted">{t('privacy.toc')}</p>
+        <PolicyContents lang={lang} sections={sections} />
+      </div>
+    </nav>
+
+    <div class="leading-relaxed sm:text-[1.0625rem] sm:leading-[1.7]">
+      {sections.map((section, index) => (
+        <Section
+          id={section.id}
+          title={section.heading[lang]}
+          number={String(index + 1).padStart(2, '0')}
+          class="mt-16! first:mt-0! sm:mt-24!"
+        >
+          {section.items && section.id !== 'rights' && (
+            <ul class="space-y-4 rounded-2xl border border-line bg-surface p-5 sm:p-7">
+              {visible(section.items).map((item) => (
+                <li class="relative pl-6 before:absolute before:top-[0.65em] before:left-0 before:size-2 before:rounded-full before:bg-accent">
+                  <LinkedText text={item[lang]} />
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {section.id === 'rights' && (
+            <dl class="divide-y divide-line rounded-2xl border border-line bg-surface px-5 py-1 sm:px-7 sm:py-2">
+              {visible(section.items).map((item) => {
+                const { term, rest } = splitTerm(item[lang]);
+                return (
+                  <PolicyRow label={term}>
+                    <LinkedText text={rest} />
+                  </PolicyRow>
+                );
+              })}
+            </dl>
+          )}
+
+          {section.paragraphs && (
+            <div class:list={['max-w-[68ch] space-y-5', { 'mt-6': section.items }]}>
+              {visible(section.paragraphs).map((paragraph) => (
+                <p>
+                  <LinkedText text={paragraph[lang]} />
+                </p>
+              ))}
+            </div>
+          )}
+
+          {section.table === 'activities' && (
+            <div class="mt-8 space-y-6">
+              {processingActivities.map((activity) => (
+                <article aria-labelledby={`activity-${activity.id}`} class={card}>
+                  <h3 id={`activity-${activity.id}`} class={cardTitle}>
+                    {activity.purpose[lang]}
+                  </h3>
+                  <dl class={cardRows}>
+                    <PolicyRow label={t('privacy.activity.data')}>{activity.data[lang]}</PolicyRow>
+                    {activity.source && (
+                      <PolicyRow label={t('privacy.activity.source')}>
+                        {activity.source[lang]}
+                      </PolicyRow>
+                    )}
+                    <PolicyRow label={t('privacy.activity.basis')}>
+                      {activity.bases.map(({ basis, explanation }) => (
+                        <p>
+                          <strong class="font-semibold">{t(`privacy.basis.${basis}`)}</strong>
+                          {` (${t('privacy.basis.article').replace('{letter}', legalBasisArticle[basis])}). `}
+                          {explanation[lang]}
+                        </p>
+                      ))}
+                    </PolicyRow>
+                    <PolicyRow label={t('privacy.activity.retention')}>
+                      {activity.retention[lang]}
+                    </PolicyRow>
+                    <PolicyRow label={t('privacy.activity.recipients')}>
+                      {activity.recipients.map((id) => vendorName.get(id)).join('; ')}{' '}
+                      <a href="#recipients">({t('privacy.activity.more')})</a>
+                    </PolicyRow>
+                  </dl>
+                </article>
+              ))}
+            </div>
+          )}
+
+          {section.table === 'storage' && (
+            <PolicyTable
+              id={section.id}
+              caption={t('privacy.storage.caption')}
+              columns={storageColumns}
+              rows={storageRows}
+            />
+          )}
+
+          {section.table === 'recipients' && (
+            <div class="mt-8 space-y-6">
+              {vendors.map((vendor) => (
+                <article aria-labelledby={`vendor-${vendor.id}`} class={card}>
+                  <h3 id={`vendor-${vendor.id}`} class={cardTitle}>
+                    {vendor.name} ({vendor.seat[lang]})
+                  </h3>
+                  <dl class={cardRows}>
+                    <PolicyRow label={t('privacy.recipients.role')}>
+                      {t(`privacy.role.${vendor.role}`)}
+                    </PolicyRow>
+                    <PolicyRow label={t('privacy.recipients.service')}>
+                      {vendor.service[lang]}
+                    </PolicyRow>
+                    <PolicyRow label={t('privacy.recipients.data')}>{vendor.data[lang]}</PolicyRow>
+                    <PolicyRow label={t('privacy.recipients.transfers')}>
+                      {vendor.transfers[lang]}
+                    </PolicyRow>
+                    <PolicyRow label={t('privacy.recipients.policy')}>
+                      <a href={vendor.privacyUrl}>{vendor.privacyUrl.replace(/^https:\/\//, '')}</a>
+                    </PolicyRow>
+                  </dl>
+                </article>
+              ))}
+            </div>
+          )}
+
+          {section.table === 'history' && (
+            <PolicyTable
+              id={section.id}
+              caption={t('privacy.history.caption')}
+              columns={historyColumns}
+              rows={historyRows}
+            />
+          )}
+        </Section>
       ))}
-    </ol>
-  </nav>
-
-  {sections.map((section) => (
-    <Section id={section.id} title={section.heading[lang]}>
-      {section.items && (
-        <ul class="list-disc space-y-2 pl-5">
-          {visible(section.items).map((item) => (
-            <li>
-              <LinkedText text={item[lang]} />
-            </li>
-          ))}
-        </ul>
-      )}
-
-      {section.paragraphs && (
-        <div class:list={['space-y-4', { 'mt-4': section.items }]}>
-          {visible(section.paragraphs).map((paragraph) => (
-            <p>
-              <LinkedText text={paragraph[lang]} />
-            </p>
-          ))}
-        </div>
-      )}
-
-      {section.table === 'activities' && (
-        <div class="mt-8 space-y-10">
-          {processingActivities.map((activity) => (
-            <article aria-labelledby={`activity-${activity.id}`}>
-              <h3 id={`activity-${activity.id}`} class="text-xl font-semibold text-ink">
-                {activity.purpose[lang]}
-              </h3>
-              <dl class={definitionList}>
-                <dt class="font-medium text-ink">{t('privacy.activity.data')}</dt>
-                <dd>{activity.data[lang]}</dd>
-
-                {activity.source && (
-                  <>
-                    <dt class="font-medium text-ink">{t('privacy.activity.source')}</dt>
-                    <dd>{activity.source[lang]}</dd>
-                  </>
-                )}
-
-                <dt class="font-medium text-ink">{t('privacy.activity.basis')}</dt>
-                <dd class="space-y-2">
-                  {activity.bases.map(({ basis, explanation }) => (
-                    <p>
-                      <strong class="font-medium">{t(`privacy.basis.${basis}`)}</strong>
-                      {` (${t('privacy.basis.article').replace('{letter}', legalBasisArticle[basis])}). `}
-                      {explanation[lang]}
-                    </p>
-                  ))}
-                </dd>
-
-                <dt class="font-medium text-ink">{t('privacy.activity.retention')}</dt>
-                <dd>{activity.retention[lang]}</dd>
-
-                <dt class="font-medium text-ink">{t('privacy.activity.recipients')}</dt>
-                <dd>
-                  {activity.recipients.map((id) => vendorName.get(id)).join('; ')}{' '}
-                  <a href="#recipients">({t('privacy.activity.more')})</a>
-                </dd>
-              </dl>
-            </article>
-          ))}
-        </div>
-      )}
-
-      {section.table === 'storage' && (
-        <div
-          class={tableWrapper}
-          tabindex="0"
-          role="region"
-          aria-labelledby={`${section.id}-caption`}
-        >
-          <table class="w-full min-w-2xl border-collapse text-sm">
-            <caption id={`${section.id}-caption`} class="sr-only">
-              {t('privacy.storage.caption')}
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col" class={head}>
-                  {t('privacy.storage.key')}
-                </th>
-                <th scope="col" class={head}>
-                  {t('privacy.storage.type')}
-                </th>
-                <th scope="col" class={head}>
-                  {t('privacy.storage.category')}
-                </th>
-                <th scope="col" class={head}>
-                  {t('privacy.storage.purpose')}
-                </th>
-                <th scope="col" class={head}>
-                  {t('privacy.storage.trigger')}
-                </th>
-                <th scope="col" class={head}>
-                  {t('privacy.storage.retention')}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {deviceStorage.map((item) => (
-                <tr>
-                  <th scope="row" class={`${cell} text-left font-normal`}>
-                    <code>{item.key}</code>
-                  </th>
-                  <td class={cell}>
-                    <code>{item.type}</code>
-                  </td>
-                  <td class={cell}>{categoryName.get(item.category) ?? item.category}</td>
-                  <td class={cell}>{item.purpose[lang]}</td>
-                  <td class={cell}>{item.trigger[lang]}</td>
-                  <td class={cell}>{item.retention[lang]}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-
-      {section.table === 'recipients' && (
-        <div class="mt-8 space-y-10">
-          {vendors.map((vendor) => (
-            <article aria-labelledby={`vendor-${vendor.id}`}>
-              <h3 id={`vendor-${vendor.id}`} class="text-xl font-semibold text-ink">
-                {vendor.name} ({vendor.seat[lang]})
-              </h3>
-              <dl class={definitionList}>
-                <dt class="font-medium text-ink">{t('privacy.recipients.role')}</dt>
-                <dd>{t(`privacy.role.${vendor.role}`)}</dd>
-                <dt class="font-medium text-ink">{t('privacy.recipients.service')}</dt>
-                <dd>{vendor.service[lang]}</dd>
-                <dt class="font-medium text-ink">{t('privacy.recipients.data')}</dt>
-                <dd>{vendor.data[lang]}</dd>
-                <dt class="font-medium text-ink">{t('privacy.recipients.transfers')}</dt>
-                <dd>{vendor.transfers[lang]}</dd>
-                <dt class="font-medium text-ink">{t('privacy.recipients.policy')}</dt>
-                <dd>
-                  <a href={vendor.privacyUrl}>{vendor.privacyUrl.replace(/^https:\/\//, '')}</a>
-                </dd>
-              </dl>
-            </article>
-          ))}
-        </div>
-      )}
-
-      {section.table === 'history' && (
-        <div
-          class={tableWrapper}
-          tabindex="0"
-          role="region"
-          aria-labelledby={`${section.id}-caption`}
-        >
-          <table class="w-full border-collapse text-sm">
-            <caption id={`${section.id}-caption`} class="sr-only">
-              {t('privacy.history.caption')}
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col" class={head}>
-                  {t('privacy.history.version')}
-                </th>
-                <th scope="col" class={head}>
-                  {t('privacy.history.effective')}
-                </th>
-                <th scope="col" class={head}>
-                  {t('privacy.history.changes')}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {policyHistory.map((entry) => (
-                <tr>
-                  <th scope="row" class={`${cell} text-left font-normal`}>
-                    {entry.version}
-                  </th>
-                  <td class={cell}>
-                    <time datetime={entry.effective}>{formatDate(entry.effective)}</time>
-                  </td>
-                  <td class={cell}>{entry.changes[lang]}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-    </Section>
-  ))}
+    </div>
+  </div>
 </BaseLayout>
