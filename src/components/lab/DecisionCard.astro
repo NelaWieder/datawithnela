@@ -1,6 +1,5 @@
 ---
 import type { Adr } from '../../lib/adr';
-import { labelCells } from '../../lib/lab-chapters';
 import { useTranslations, type Lang } from '../../i18n/ui';
 
 interface Props {
@@ -48,7 +47,7 @@ const day = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
         {' · '}
         {t(`adr.status.${status}`)}
       </p>
-      <Fragment set:html={labelCells(adr.rendered?.html ?? '')} />
+      <Fragment set:html={adr.rendered?.html ?? ''} />
     </div>
   </details>
 </article>

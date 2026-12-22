@@ -1,4 +1,10 @@
-import { defineHastPlugin, type HastPluginEntry, type PluginFactoryContext } from 'satteri';
+import {
+  defineHastPlugin,
+  type HastNode,
+  type HastPluginEntry,
+  type HastVisitorContext,
+  type PluginFactoryContext,
+} from 'satteri';
 
 const headings = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'];
 
@@ -15,7 +21,8 @@ const headings = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'];
  *   matter as an h2, so its headings move down one level.
  * Heading anchors get a prefix (the ADR number or the article name), because ids
  * must stay unique on a page that shows several documents with the same headings.
- * Tables become keyboard-focusable, because on a narrow screen they scroll.
+ * Table cells repeat their column heading, because on a phone a table turns into
+ * a list of cards (src/styles/lab.css).
  *
  * Other Markdown files are left untouched.
  */
@@ -30,9 +37,7 @@ export function labHeadings(): HastPluginEntry {
         filter: [...headings, 'table'],
         visit(node, ctx) {
           if (node.tagName === 'table') {
-            // Wide tables scroll sideways on a phone (global.css); a scrollable
-            // region must be reachable with the keyboard (WCAG 2.1.1).
-            ctx.setProperty(node, 'tabIndex', 0);
+            labelTable(node, ctx);
             return;
           }
           const level = headings.indexOf(node.tagName) + 1;
@@ -46,6 +51,33 @@ export function labHeadings(): HastPluginEntry {
       },
     });
   };
+}
+
+type Element = Extract<HastNode, { type: 'element' }>;
+
+function childElements(node: Readonly<Element>): Element[] {
+  return node.children.filter((child): child is Element => child.type === 'element');
+}
+
+/**
+ * Copies each column heading to its cells as data-label. The explicit roles keep
+ * the table a table for screen readers when the phone layout changes its display.
+ */
+function labelTable(table: Readonly<Element>, ctx: HastVisitorContext): void {
+  ctx.setProperty(table, 'role', 'table');
+  let labels: string[] = [];
+  for (const group of childElements(table)) {
+    ctx.setProperty(group, 'role', 'rowgroup');
+    for (const row of childElements(group)) {
+      ctx.setProperty(row, 'role', 'row');
+      const cells = childElements(row);
+      if (group.tagName === 'thead') labels = cells.map((cell) => ctx.textContent(cell));
+      cells.forEach((cell, column) => {
+        ctx.setProperty(cell, 'role', cell.tagName === 'th' ? 'columnheader' : 'cell');
+        if (cell.tagName === 'td') ctx.setProperty(cell, 'data-label', labels[column] ?? '');
+      });
+    }
+  }
 }
 
 function placementOf(path: string): { prefix: string; shift: number } | null {
