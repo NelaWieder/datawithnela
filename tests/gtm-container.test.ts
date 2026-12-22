@@ -31,7 +31,7 @@ test('it holds only the Google tag and one GA4 tag per event of the plan', () =>
   assert.ok(eventTags.every((tag) => tag.type === 'gaawe'));
 });
 
-test('every tag needs analytics_storage, and advertising features are off', () => {
+test('every tag needs analytics_storage', () => {
   for (const tag of containerVersion.tag) {
     assert.equal(tag.consentSettings.consentStatus, 'NEEDED');
     assert.deepEqual(
@@ -39,9 +39,6 @@ test('every tag needs analytics_storage, and advertising features are off', () =
       ['analytics_storage'],
     );
   }
-  const settings = JSON.stringify(containerVersion.tag[0]?.parameter);
-  assert.match(settings, /"allow_google_signals"\},\{[^}]*"value":"false"/);
-  assert.match(settings, /"allow_ad_personalization_signals"\},\{[^}]*"value":"false"/);
 });
 
 test('each event tag fires on its own event and sends exactly the planned parameters', () => {

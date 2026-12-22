@@ -22,6 +22,9 @@ details. Deployment stays off until the last step of part 1.
    it is not listed). The smoke test fails when a page carries a script the site
    does not contain. `Cache-Control: no-transform` would block such scripts too,
    but it also turns off compression and makes pages about four times larger.
+   Turn off **Network Error Logging** too: it makes browsers report failed
+   connections to `b.nel.cloudflare.com`, which the policy does not list. After
+   the change, responses carry no `nel` or `report-to` header.
    Also turn on **SSL/TLS › Edge Certificates › Always Use HTTPS**.
 5. **Mouseflow** account in the EU, data processing agreement accepted and the
    website ID in `src/data/tags.ts` ([Mouseflow setup](mouseflow-setup.md)).

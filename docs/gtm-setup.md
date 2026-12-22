@@ -13,20 +13,20 @@ vendor or cookie first goes into `src/data/` (see
 In [Google Analytics](https://analytics.google.com/), **Admin**, for the
 property with the web data stream `https://datawithnela.com`:
 
-| Setting                                                                | Value                       | Why                                                                        |
-| :--------------------------------------------------------------------- | :-------------------------- | :------------------------------------------------------------------------- |
-| Account details › Data Processing Terms                                | accepted (automatic in EEA) | Google acts as a processor (vendors.ts)                                    |
-| Account details › Data sharing settings                                | all switched off            | Data is used only for this site's reports                                  |
-| Data collection and modification › Data collection › Google signals    | off                         | No link to signed-in Google accounts                                       |
-| … › Granular location and device data collection                       | off for all regions         | No city, user agent, device model or screen resolution                     |
-| … › User-provided data collection                                      | off                         | The site never sends contact details to Google                             |
-| Data collection and modification › Data retention › Event data         | 2 months                    | The policy promises 2 months; standard reports are unchanged               |
-| … › Reset user data on new activity                                    | off                         | Otherwise each visit extends the 2 months                                  |
-| Data collection and modification › Data filters                        | Developer Traffic, Exclude  | Keeps GTM Preview visits out of reports; DebugView still shows them        |
-| Product links                                                          | none                        | No Google Ads or other links                                               |
-| Data stream › Enhanced measurement: page views, scrolls, clicks, files | on                          | Collected without extra tags                                               |
-| … › Page views › _Page changes based on browser history events_        | off                         | The site has no client-side navigation, so this could only add false views |
-| … › Site search, video engagement, form interactions                   | off                         | The site has none of them                                                  |
+| Setting                                                                | Value                       | Why                                                                                                        |
+| :--------------------------------------------------------------------- | :-------------------------- | :--------------------------------------------------------------------------------------------------------- |
+| Account details › Data Processing Terms                                | accepted (automatic in EEA) | Google acts as a processor (vendors.ts)                                                                    |
+| Account details › Data sharing settings                                | all switched off            | Data is used only for this site's reports                                                                  |
+| Data collection and modification › Data collection › Google signals    | off                         | No link to signed-in Google accounts                                                                       |
+| … › Granular location and device data collection                       | off for all regions         | No city, user agent, device model or screen resolution                                                     |
+| … › User-provided data collection                                      | off                         | The site never sends contact details to Google                                                             |
+| Data collection and modification › Data retention › Event data         | 2 months                    | The policy promises 2 months; standard reports are unchanged                                               |
+| … › Reset user data on new activity                                    | off                         | Otherwise each visit extends the 2 months                                                                  |
+| Data collection and modification › Data filters                        | Developer Traffic, Exclude  | Keeps GTM Preview visits out of reports; DebugView still shows them                                        |
+| Product links                                                          | none                        | No Google Ads or other links                                                                               |
+| Data stream › Enhanced measurement: page views, scrolls, clicks, files | on                          | Collected without extra tags                                                                               |
+| … › Page views › _Page changes based on browser history events_        | off                         | The site has no client-side navigation, so this could only add false views                                 |
+| … › Site search, video engagement, form interactions                   | off                         | No search or video. The only form is the consent banner, and GA4 would report its switches as `form_start` |
 
 **Custom definitions** (Admin › Data display). Dimensions, scope _Event_:
 `content_type`, `content_id`, `preference_type`, `preference_value`,
@@ -42,14 +42,19 @@ granted` and every advertising signal `denied`.
 
 `docs/gtm-container.json` holds the whole container:
 
-- **Google tag - GA4** on _Initialization - All Pages_, with
-  `cookie_expires` = `34128000` (395 days, the 13 months stated in the policy
-  instead of Google's default of two years) and `allow_google_signals` and
-  `allow_ad_personalization_signals` = `false`,
+- **Google tag - GA4** on _Initialization - All Pages_,
 - **one GA4 event tag, trigger and set of variables per event** of
   `src/data/tracking-plan.ts`,
 - on every tag, **additional consent** `analytics_storage`: a second lock
   besides the site's own.
+
+The Google tag has no settings of its own. The site sets `cookie_expires`
+(395 days, the 13 months stated in the policy instead of Google's default of two
+years), `allow_google_signals` and `allow_ad_personalization_signals` (both
+`false`) before GTM loads (`src/lib/gtm.ts`). They are not in GTM
+because the container already carries the GA4 destination: in a test with the
+live container on 2026-12-22, Google ignored a later configuration of it and
+kept the cookies for the browser's maximum of 400 days.
 
 There is no tag for `consent_update`: it only tells GTM that consent changed,
 and acceptance rates come from the consent log in D1.
@@ -81,9 +86,9 @@ not send one.
 
 ## 4. Check before publishing the container
 
-A container that was never published answers `gtm.js` with a 404, and Preview may
-not connect. In that case publish the first version and check right after: only
-visitors who consented load it.
+The container is live since version 1, which holds only the GA4 destination: page
+views and enhanced measurement already reach GA4 after consent, the events of
+the plan do not.
 
 1. **Preview** with `https://datawithnela.com/pl/`: before the banner decision
    Tag Assistant shows nothing, because GTM is not loaded at all.

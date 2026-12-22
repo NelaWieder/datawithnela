@@ -18,9 +18,6 @@ export const CONTAINER_FILE = new URL('../docs/gtm-container.json', import.meta.
 /** Tag Manager's built-in trigger "Initialization - All Pages". */
 const INITIALIZATION_TRIGGER = '2147479573';
 
-/** 395 days in seconds: the 13 months stated in src/data/vendors.ts. */
-const COOKIE_LIFETIME_SECONDS = 395 * 24 * 60 * 60;
-
 // Import assigns the real account and container, so the file needs no IDs from Nela's account.
 const ids = { accountId: '0', containerId: '0' };
 
@@ -79,14 +76,8 @@ export function buildContainer() {
           tagId: '1',
           name: 'Google tag - GA4',
           type: 'googtag',
-          parameter: [
-            text('tagId', tags.ga4MeasurementId),
-            table('configSettingsTable', [
-              ['cookie_expires', String(COOKIE_LIFETIME_SECONDS)],
-              ['allow_google_signals', 'false'],
-              ['allow_ad_personalization_signals', 'false'],
-            ]),
-          ],
+          // Cookie lifetime and advertising settings come from the site (src/lib/gtm.ts).
+          parameter: [text('tagId', tags.ga4MeasurementId)],
           firingTriggerId: [INITIALIZATION_TRIGGER],
           tagFiringOption: 'ONCE_PER_EVENT',
           consentSettings,

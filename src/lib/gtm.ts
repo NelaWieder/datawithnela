@@ -24,6 +24,18 @@ const ADVERTISING_DENIED = {
   ad_personalization: 'denied',
 } as const;
 
+/**
+ * Settings for every Google tag on the page. They are given here, before GTM
+ * loads, because the container already carries the GA4 destination. In a test
+ * with the live container, Google ignored a later configuration of it.
+ */
+const GOOGLE_TAG_SETTINGS = {
+  /** 395 days in seconds: the 13 months stated in vendors.ts, not Google's default of two years. */
+  cookie_expires: 395 * 24 * 60 * 60,
+  allow_google_signals: false,
+  allow_ad_personalization_signals: false,
+};
+
 function dataLayer(): DataLayerMessage[] {
   window.dataLayer ??= [];
   return window.dataLayer;
@@ -33,6 +45,7 @@ function dataLayer(): DataLayerMessage[] {
  * The gtag() command format. GTM recognises consent commands only when they
  * are pushed as an `arguments` object, not as an array.
  */
+function gtag(command: 'set', settings: Record<string, string | number | boolean>): void;
 function gtag(
   command: 'consent',
   action: 'default' | 'update',
@@ -50,6 +63,7 @@ export function isGtmLoaded(): boolean {
 export function loadGtm(containerId: string): void {
   if (isGtmLoaded() || isPreviewHost(location.hostname)) return;
   gtag('consent', 'default', { analytics_storage: 'granted', ...ADVERTISING_DENIED });
+  gtag('set', GOOGLE_TAG_SETTINGS);
   dataLayer().push({ 'gtm.start': Date.now(), event: 'gtm.js' });
 
   const script = document.createElement('script');

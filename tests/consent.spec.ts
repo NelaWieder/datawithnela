@@ -163,6 +163,20 @@ test('accepting loads GTM with statistics granted and advertising denied', async
       ad_personalization: 'denied',
     },
   ]);
+  // Google tag settings are in place before GTM starts, so every tag uses them.
+  const settings = layer.findIndex((item) => Array.isArray(item) && item[0] === 'set');
+  const start = layer.findIndex((item) => (item as { event?: string }).event === 'gtm.js');
+  expect(settings).toBeGreaterThan(-1);
+  expect(settings).toBeLessThan(start);
+  expect(layer[settings]).toEqual([
+    'set',
+    // 395 days: the 13 months stated for the _ga cookies in vendors.ts.
+    {
+      cookie_expires: 34_128_000,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+    },
+  ]);
   expect(stubs.consentBodies[0]).toMatchObject({
     preferences: 'granted',
     statistics: 'granted',
