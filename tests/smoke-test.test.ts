@@ -13,7 +13,13 @@ const securityHeaders = {
 };
 
 function healthySite(url: string, init?: RequestInit): Response {
-  const { pathname } = new URL(url);
+  const { pathname, protocol } = new URL(url);
+  if (protocol === 'http:') {
+    return new Response(null, {
+      status: 301,
+      headers: { Location: `https://site.test${pathname}` },
+    });
+  }
   const language = new Headers(init?.headers).get('Accept-Language') ?? '';
   if (pathname === '/') {
     return new Response(null, {
@@ -95,4 +101,26 @@ test('the noindex switch is read from the headers file, not from its comments', 
   assert.equal(asksForNoindex('/*\n  X-Robots-Tag: noindex\n'), true);
   assert.equal(asksForNoindex('/*\n  # X-Robots-Tag: noindex\n'), false);
   assert.equal(asksForNoindex('/*\n  X-Content-Type-Options: nosniff\n'), false);
+});
+
+test('a page readable without encryption is reported', async () => {
+  const failures = await runChecks('https://site.test', openChecks, (url, init) =>
+    Promise.resolve(healthySite(url.replace('http:', 'https:'), init)),
+  );
+  assert.deepEqual(failures, [
+    '/pl/: http:// answers 200, expected a permanent redirect to https://',
+  ]);
+});
+
+test('a script added by Cloudflare is reported', async () => {
+  const failures = await runChecks('https://site.test', openChecks, async (url, init) => {
+    const response = healthySite(url, init);
+    if (url !== 'https://site.test/pl/') return response;
+    const beacon =
+      '<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"></script>';
+    return new Response((await response.text()) + beacon, { headers: securityHeaders });
+  });
+  assert.deepEqual(failures, [
+    '/pl/: a script the site does not contain was added: https://static.cloudflareinsights.com/beacon.min.js',
+  ]);
 });

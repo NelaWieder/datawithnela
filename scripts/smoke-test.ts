@@ -16,6 +16,8 @@ type Fetch = (input: string, init?: RequestInit) => Promise<Response>;
 
 interface Check {
   path: string;
+  /** Requested over plain http:// instead of https://. */
+  insecure?: boolean;
   headers?: Record<string, string>;
   expect: (response: Response, body: string) => string | undefined;
 }
@@ -33,9 +35,25 @@ function indexingProblem(response: Response, noindex: boolean): string | undefin
   return undefined;
 }
 
+/**
+ * Cloudflare adds its scripts only to responses for real browsers, so pages are
+ * requested the way Chrome does.
+ */
+const BROWSER_HEADERS = {
+  'User-Agent':
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36',
+  Accept: 'text/html',
+};
+
+/** The pages load only their own files; any other script was added on the way. */
+function foreignScript(body: string): string | undefined {
+  return /<script[^>]*\ssrc="((?:https?:)?\/\/[^"]+|\/cdn-cgi\/[^"]+)"/i.exec(body)?.[1];
+}
+
 function page(path: string, lang: 'pl' | 'en', noindex: boolean): Check {
   return {
     path,
+    headers: BROWSER_HEADERS,
     expect: (response, body) => {
       if (response.status !== 200) return `status ${String(response.status)}, expected 200`;
       if (!body.includes(`<html lang="${lang}"`)) return `no <html lang="${lang}">`;
@@ -44,6 +62,8 @@ function page(path: string, lang: 'pl' | 'en', noindex: boolean): Check {
         return 'no Strict-Transport-Security header';
       if (!response.headers.get('content-security-policy'))
         return 'no Content-Security-Policy header';
+      const script = foreignScript(body);
+      if (script) return `a script the site does not contain was added: ${script}`;
       return indexingProblem(response, noindex);
     },
   };
@@ -85,6 +105,20 @@ function status(path: string, expected: number): Check {
   };
 }
 
+/** Cloudflare's "Always Use HTTPS" setting: nobody reads the site unencrypted. */
+function httpsRedirect(path: string): Check {
+  return {
+    path,
+    insecure: true,
+    expect: (response) => {
+      const location = response.headers.get('location') ?? '';
+      return [301, 308].includes(response.status) && location.startsWith('https://')
+        ? undefined
+        : `http:// answers ${String(response.status)}, expected a permanent redirect to https://`;
+    },
+  };
+}
+
 export function createChecks(noindex: boolean): readonly Check[] {
   return [
     redirect('pl-PL,pl;q=0.9', '/pl/'),
@@ -99,6 +133,7 @@ export function createChecks(noindex: boolean): readonly Check[] {
     pdf('/cv/Nela_Wieder_CV_EN.pdf', noindex),
     // The Worker answers /api/*: the consent endpoint accepts only POST.
     status('/api/consent', 405),
+    httpsRedirect('/pl/'),
     status('/smoke-test-missing-page/', 404),
   ];
 }
@@ -111,7 +146,9 @@ export async function runChecks(
 ): Promise<string[]> {
   const failures: string[] = [];
   for (const check of checks) {
-    const url = new URL(check.path, baseUrl).toString();
+    const target = new URL(check.path, baseUrl);
+    if (check.insecure) target.protocol = 'http:';
+    const url = target.toString();
     try {
       const response = await fetchImpl(url, {
         redirect: 'manual',

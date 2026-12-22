@@ -17,7 +17,12 @@ details. Deployment stays off until the last step of part 1.
    ([operations](operations.md#rate-limiting-for-api)).
 4. **No injected scripts in Cloudflare:** Email Address Obfuscation, Rocket
    Loader and automatic Web Analytics are off for the zone. Each would add
-   code or a request that the privacy policy does not list.
+   code or a request that the privacy policy does not list. Web Analytics is on
+   by default: **Web Analytics › Manage site › Disable** (add the site first if
+   it is not listed). The smoke test fails when a page carries a script the site
+   does not contain. `Cache-Control: no-transform` would block such scripts too,
+   but it also turns off compression and makes pages about four times larger.
+   Also turn on **SSL/TLS › Edge Certificates › Always Use HTTPS**.
 5. **Mouseflow** account in the EU, data processing agreement accepted and the
    website ID in `src/data/tags.ts` ([Mouseflow setup](mouseflow-setup.md)).
 6. **Policy date:** the newest entry in `policyHistory`
