@@ -68,7 +68,9 @@ npm run pdf       # after a build: print the CV PDFs to dist/cv/ (max. two pages
 Every push to `main` runs CI. When the `DEPLOY_ENABLED` repository variable is `true`,
 a second job publishes the exact files CI built, PDFs included, to Cloudflare Workers
 with `wrangler deploy`, after applying new D1 migrations. It needs two repository secrets:
-`CLOUDFLARE_API_TOKEN` (a token limited to editing Workers and D1) and `CLOUDFLARE_ACCOUNT_ID`.
+`CLOUDFLARE_API_TOKEN` (a token limited to editing Workers, D1 and the domain's Worker routes)
+and `CLOUDFLARE_ACCOUNT_ID`. The first release is hidden from search results
+([how to turn indexing on](docs/operations.md#search-engine-indexing)).
 Settings that live in Cloudflare rather than in code, such as the D1 database and the rate
 limiting rule, are described in [`docs/operations.md`](docs/operations.md), and the GTM and
 GA4 configuration in [`docs/gtm-setup.md`](docs/gtm-setup.md), Mouseflow in

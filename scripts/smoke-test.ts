@@ -10,6 +10,8 @@
  * Run: `SITE_URL=https://datawithnela.com node scripts/smoke-test.ts`
  */
 
+import { readFileSync } from 'node:fs';
+
 type Fetch = (input: string, init?: RequestInit) => Promise<Response>;
 
 interface Check {
@@ -18,7 +20,20 @@ interface Check {
   expect: (response: Response, body: string) => string | undefined;
 }
 
-function page(path: string, lang: 'pl' | 'en'): Check {
+/** Whether public/_headers asks search engines to keep the site out of their results. */
+export function asksForNoindex(headersFile: string): boolean {
+  return /^\s+X-Robots-Tag:\s*noindex\s*$/im.test(headersFile);
+}
+
+/** The live site must match the repository: hidden while the header is there, open once it is gone. */
+function indexingProblem(response: Response, noindex: boolean): string | undefined {
+  const isHidden = /\bnoindex\b/i.test(response.headers.get('x-robots-tag') ?? '');
+  if (noindex && !isHidden) return 'no X-Robots-Tag: noindex header, search engines may index it';
+  if (!noindex && isHidden) return 'X-Robots-Tag: noindex is still sent, search engines skip it';
+  return undefined;
+}
+
+function page(path: string, lang: 'pl' | 'en', noindex: boolean): Check {
   return {
     path,
     expect: (response, body) => {
@@ -29,12 +44,12 @@ function page(path: string, lang: 'pl' | 'en'): Check {
         return 'no Strict-Transport-Security header';
       if (!response.headers.get('content-security-policy'))
         return 'no Content-Security-Policy header';
-      return undefined;
+      return indexingProblem(response, noindex);
     },
   };
 }
 
-function pdf(path: string): Check {
+function pdf(path: string, noindex: boolean): Check {
   return {
     path,
     expect: (response) => {
@@ -42,7 +57,7 @@ function pdf(path: string): Check {
       if (!response.headers.get('content-type')?.startsWith('application/pdf')) {
         return `content type ${response.headers.get('content-type') ?? 'missing'}, expected application/pdf`;
       }
-      return undefined;
+      return indexingProblem(response, noindex);
     },
   };
 }
@@ -70,24 +85,30 @@ function status(path: string, expected: number): Check {
   };
 }
 
-export const checks: readonly Check[] = [
-  redirect('pl-PL,pl;q=0.9', '/pl/'),
-  redirect('en-GB,en;q=0.9', '/en/'),
-  page('/pl/', 'pl'),
-  page('/en/', 'en'),
-  page('/pl/lab/', 'pl'),
-  page('/en/lab/', 'en'),
-  page('/pl/polityka-prywatnosci/', 'pl'),
-  page('/en/privacy-policy/', 'en'),
-  pdf('/cv/Nela_Wieder_CV_PL.pdf'),
-  pdf('/cv/Nela_Wieder_CV_EN.pdf'),
-  // The Worker answers /api/*: the consent endpoint accepts only POST.
-  status('/api/consent', 405),
-  status('/smoke-test-missing-page/', 404),
-];
+export function createChecks(noindex: boolean): readonly Check[] {
+  return [
+    redirect('pl-PL,pl;q=0.9', '/pl/'),
+    redirect('en-GB,en;q=0.9', '/en/'),
+    page('/pl/', 'pl', noindex),
+    page('/en/', 'en', noindex),
+    page('/pl/lab/', 'pl', noindex),
+    page('/en/lab/', 'en', noindex),
+    page('/pl/polityka-prywatnosci/', 'pl', noindex),
+    page('/en/privacy-policy/', 'en', noindex),
+    pdf('/cv/Nela_Wieder_CV_PL.pdf', noindex),
+    pdf('/cv/Nela_Wieder_CV_EN.pdf', noindex),
+    // The Worker answers /api/*: the consent endpoint accepts only POST.
+    status('/api/consent', 405),
+    status('/smoke-test-missing-page/', 404),
+  ];
+}
 
 /** Runs every check once and returns one line per failure. */
-export async function runChecks(baseUrl: string, fetchImpl: Fetch = fetch): Promise<string[]> {
+export async function runChecks(
+  baseUrl: string,
+  checks: readonly Check[],
+  fetchImpl: Fetch = fetch,
+): Promise<string[]> {
   const failures: string[] = [];
   for (const check of checks) {
     const url = new URL(check.path, baseUrl).toString();
@@ -107,6 +128,11 @@ export async function runChecks(baseUrl: string, fetchImpl: Fetch = fetch): Prom
 
 if (import.meta.main) {
   const baseUrl = process.env.SITE_URL ?? 'https://datawithnela.com';
+  const noindex = asksForNoindex(
+    readFileSync(new URL('../public/_headers', import.meta.url), 'utf8'),
+  );
+  const checks = createChecks(noindex);
+  console.log(`Search engines: ${noindex ? 'asked not to index the site' : 'welcome'}.`);
   // A new version reaches every Cloudflare location within seconds; a few
   // attempts keep a slow edge from failing a good deployment.
   const attempts = 5;
@@ -114,7 +140,7 @@ if (import.meta.main) {
 
   let failures: string[] = [];
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
-    failures = await runChecks(baseUrl);
+    failures = await runChecks(baseUrl, checks);
     if (failures.length === 0) {
       console.log(`Smoke test passed: ${String(checks.length)} checks on ${baseUrl}.`);
       process.exit(0);

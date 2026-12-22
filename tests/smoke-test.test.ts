@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { checks, runChecks } from '../scripts/smoke-test.ts';
+import { asksForNoindex, createChecks, runChecks } from '../scripts/smoke-test.ts';
 
 /**
  * The smoke test runs against the live site only after a deployment, so its
@@ -34,15 +34,25 @@ function healthySite(url: string, init?: RequestInit): Response {
   return new Response('Not found', { status: 404 });
 }
 
+/** The same site while public/_headers keeps it out of search results. */
+function hiddenSite(url: string, init?: RequestInit): Response {
+  const response = healthySite(url, init);
+  if (response.status === 200) response.headers.set('X-Robots-Tag', 'noindex');
+  return response;
+}
+
+const openChecks = createChecks(false);
+const hiddenChecks = createChecks(true);
+
 test('a healthy site passes every check', async () => {
-  const failures = await runChecks('https://site.test', (url, init) =>
+  const failures = await runChecks('https://site.test', openChecks, (url, init) =>
     Promise.resolve(healthySite(url, init)),
   );
   assert.deepEqual(failures, []);
 });
 
 test('a missing security header is reported', async () => {
-  const failures = await runChecks('https://site.test', async (url, init) => {
+  const failures = await runChecks('https://site.test', openChecks, async (url, init) => {
     const response = healthySite(url, init);
     if (new URL(url).pathname !== '/en/lab/') return response;
     return new Response(await response.text(), {
@@ -53,9 +63,36 @@ test('a missing security header is reported', async () => {
 });
 
 test('a failed request is reported instead of stopping the run', async () => {
-  const failures = await runChecks('https://site.test', () =>
+  const failures = await runChecks('https://site.test', openChecks, () =>
     Promise.reject(new Error('connection refused')),
   );
-  assert.equal(failures.length, checks.length);
+  assert.equal(failures.length, openChecks.length);
   assert.match(failures[0] ?? '', /connection refused/);
+});
+
+test('while indexing is off, every page and PDF must say noindex', async () => {
+  const hidden = await runChecks('https://site.test', hiddenChecks, (url, init) =>
+    Promise.resolve(hiddenSite(url, init)),
+  );
+  assert.deepEqual(hidden, []);
+
+  const exposed = await runChecks('https://site.test', hiddenChecks, (url, init) =>
+    Promise.resolve(healthySite(url, init)),
+  );
+  // Six pages and two PDFs.
+  assert.equal(exposed.length, 8);
+  assert.match(exposed.join('\n'), /Nela_Wieder_CV_PL\.pdf: no X-Robots-Tag: noindex/);
+});
+
+test('once indexing is on, a leftover noindex is reported', async () => {
+  const failures = await runChecks('https://site.test', openChecks, (url, init) =>
+    Promise.resolve(hiddenSite(url, init)),
+  );
+  assert.equal(failures.length, 8);
+});
+
+test('the noindex switch is read from the headers file, not from its comments', () => {
+  assert.equal(asksForNoindex('/*\n  X-Robots-Tag: noindex\n'), true);
+  assert.equal(asksForNoindex('/*\n  # X-Robots-Tag: noindex\n'), false);
+  assert.equal(asksForNoindex('/*\n  X-Content-Type-Options: nosniff\n'), false);
 });
