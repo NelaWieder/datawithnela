@@ -1,0 +1,119 @@
+@reference './global.css';
+
+/* Long texts on the Lab page: a comfortable line length and clear steps between parts. */
+.lab-prose {
+  @apply text-[1.0625rem] leading-relaxed;
+
+  :is(p, ul, ol, h4) {
+    @apply max-w-[68ch];
+  }
+
+  p,
+  ul,
+  ol {
+    @apply my-4;
+  }
+
+  > :first-child {
+    @apply mt-0;
+  }
+
+  h4 {
+    @apply mt-8 mb-2 font-serif text-xl font-semibold text-ink;
+  }
+
+  ul {
+    @apply list-disc pl-5 marker:text-accent;
+  }
+
+  ol {
+    @apply list-decimal pl-6 marker:font-semibold marker:text-accent;
+  }
+
+  li {
+    @apply my-2.5 pl-1;
+  }
+
+  strong {
+    @apply font-semibold text-ink;
+  }
+
+  code {
+    @apply rounded-sm bg-accent/10 px-1 py-0.5 text-[0.88em] wrap-anywhere;
+  }
+
+  table {
+    @apply my-6 w-full border-collapse text-base leading-normal;
+  }
+
+  th {
+    @apply border-b-2 border-line py-3 pr-5 text-left align-bottom text-sm font-semibold text-muted;
+  }
+
+  td {
+    @apply border-b border-line py-4 pr-5 align-top;
+  }
+
+  td:first-child {
+    @apply font-semibold text-ink;
+  }
+}
+
+/* On a phone every table row becomes a card, so nothing has to be scrolled sideways. */
+@media (width < 48rem) {
+  .lab-prose {
+    thead {
+      @apply sr-only;
+    }
+
+    table,
+    tbody,
+    tr,
+    td {
+      display: block;
+    }
+
+    tr {
+      @apply mb-4 rounded-xl border border-line bg-paper p-4;
+    }
+
+    td {
+      @apply border-0 p-0 pt-3;
+    }
+
+    td:first-child {
+      @apply pt-0 font-serif text-lg;
+    }
+
+    td:not(:first-child)::before {
+      content: attr(data-label);
+      @apply block text-sm font-semibold text-muted;
+    }
+  }
+}
+
+/* The path of a change: numbered steps, three in a row on a computer. */
+.lab-steps {
+  > p {
+    @apply max-w-3xl text-lg;
+  }
+
+  ol {
+    counter-reset: step;
+    @apply mt-8 grid gap-x-8 gap-y-8 md:grid-cols-3;
+  }
+
+  li {
+    counter-increment: step;
+    @apply relative border-t-2 border-line pt-6 text-muted;
+
+    &::before {
+      content: counter(step);
+      @apply absolute -top-4 left-0 grid size-8 place-items-center rounded-full bg-accent font-serif text-sm font-semibold text-paper;
+    }
+  }
+
+  strong {
+    @apply mb-1 block font-serif text-lg font-semibold text-ink;
+  }
+}

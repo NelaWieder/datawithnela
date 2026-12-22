@@ -81,9 +81,11 @@ for (const viewport of [
   test(`the expanded case study is accessible at ${String(viewport.width)}px`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await page.goto('/pl/lab/');
-    const study = page.locator('#case-study-title + p + details');
-    await study.locator('summary').click();
-    await expect(study).toHaveAttribute('open');
+    const chapters = page.locator('#case-study details');
+    for (const chapter of await chapters.all()) {
+      await chapter.locator('summary').click();
+      await expect(chapter).toHaveAttribute('open');
+    }
 
     const { violations } = await new AxeBuilder({ page }).include('main').withTags(tags).analyze();
 

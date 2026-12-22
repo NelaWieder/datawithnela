@@ -5,9 +5,11 @@ import { useTranslations, type Lang, type UiKey } from '../../i18n/ui';
 interface Props {
   lang: Lang;
   sections: readonly { id: string; label: UiKey }[];
+  /** The PDF link belongs to the CV; other pages leave it out. */
+  pdf?: boolean;
 }
 
-const { lang, sections } = Astro.props;
+const { lang, sections, pdf = true } = Astro.props;
 const t = useTranslations(lang);
 ---
 
@@ -37,25 +39,27 @@ const t = useTranslations(lang);
         </li>
       ))}
     </ul>
-    <a
-      href={pdfPath(lang)}
-      download
-      class="tap-target ml-auto hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold whitespace-nowrap text-accent no-underline hover:bg-accent/10 sm:flex"
-    >
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 24 24"
-        class="size-4"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
+    {pdf && (
+      <a
+        href={pdfPath(lang)}
+        download
+        class="tap-target ml-auto hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold whitespace-nowrap text-accent no-underline hover:bg-accent/10 sm:flex"
       >
-        <path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"></path>
-      </svg>
-      PDF
-    </a>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          class="size-4"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"></path>
+        </svg>
+        PDF
+      </a>
+    )}
   </div>
 </nav>
 

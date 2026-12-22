@@ -1,0 +1,54 @@
+---
+import type { Adr } from '../../lib/adr';
+import { labelCells } from '../../lib/lab-chapters';
+import { useTranslations, type Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  adr: Adr;
+  class?: string;
+}
+
+const { lang, adr, class: className } = Astro.props;
+const { id, title, summary, date, status } = adr.data;
+const t = useTranslations(lang);
+const day = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
+  dateStyle: 'long',
+  timeZone: 'UTC',
+}).format(date);
+---
+
+<!-- Same behaviour as the project cards on the CV: the opened card takes the whole row. -->
+<article
+  id={`adr-${id}`}
+  aria-labelledby={`adr-${id}-title`}
+  class:list={[
+    'flex flex-col rounded-2xl border border-line bg-surface p-6 transition duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-xl has-[details[open]]:md:col-span-full has-[details[open]]:hover:translate-y-0',
+    className,
+  ]}
+>
+  <p class="text-sm font-semibold text-accent">
+    {t('lab.adr')}-{id}
+  </p>
+  <h3 id={`adr-${id}-title`} class="mt-2 text-xl leading-snug font-semibold text-ink">
+    {title}
+  </h3>
+  <p class="mt-3 max-w-prose text-muted">{summary}</p>
+  <details class="group mt-auto pt-5">
+    <summary class="inline-flex cursor-pointer list-none items-center gap-1.5 font-semibold text-accent [&::-webkit-details-marker]:hidden">
+      {lang === 'pl' ? 'Zobacz uzasadnienie' : 'See the reasoning'}
+      <span class="sr-only">: {title}</span>
+      <span aria-hidden="true" class="transition-transform group-open:rotate-90">
+        →
+      </span>
+    </summary>
+    <div class="lab-prose mt-5 border-t border-line pt-5">
+      <p class="text-sm! text-muted">
+        {t('lab.decided')} <time datetime={date.toISOString().slice(0, 10)}>{day}</time>
+        {' · '}
+        {t(`adr.status.${status}`)}
+      </p>
+      <Fragment set:html={labelCells(adr.rendered?.html ?? '')} />
+    </div>
+  </details>
+</article>
