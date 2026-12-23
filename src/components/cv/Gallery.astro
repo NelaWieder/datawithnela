@@ -13,6 +13,8 @@ interface Props {
 
 const { lang, id, shots } = Astro.props;
 const t = useTranslations(lang);
+// The screenshots are in Polish, so only the English page needs a note.
+const note = t('project.galleryNote');
 
 // Full-size previews: original width (never upscaled), WebP at high quality so that
 // chart labels stay sharp. They are also the link targets when JavaScript is off.
@@ -22,6 +24,7 @@ const previews = await Promise.all(
 ---
 
 <div data-gallery class="mt-6 print:hidden">
+  {note && <p class="mb-3 text-sm text-muted">{note}</p>}
   <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3" aria-label={t('project.gallery')}>
     {shots.map((shot, index) => (
       <li>
