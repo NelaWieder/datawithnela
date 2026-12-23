@@ -1,7 +1,7 @@
 # CLAUDE.md — datawithnela.com
 
 > Instrukcja dla Claude'a pracującego w tym repozytorium. Źródło prawdy o celach, architekturze i zasadach.
-> Wersja: 1.13 (2026-12-20). Zmiany w tym pliku tylko za zgodą Neli, z podniesieniem wersji i wpisem w historii na końcu.
+> Wersja: 1.14 (2026-12-23). Zmiany w tym pliku tylko za zgodą Neli, z podniesieniem wersji i wpisem w historii na końcu.
 
 ## 1. Po co istnieje ten projekt
 
@@ -219,6 +219,8 @@ Editorial minimalism z banera „Dane, którym można ufać.”:
 | **R5**  | BigQuery (SQL), „consent gap”, atrybucja, finalna polityka, pełny `/lab`, post na LinkedIn | Min. 4 kwerendy w repo, modele atrybucji z opisem, `/lab` kompletny w PL i EN                               |
 | **R6**  | Własna analityka w D1 (po zgodzie) + dziennik agentów AI                                   | Test: brak zapisu bez zgody i dla ruchu ludzkiego; porównanie z GA4 na `/lab`; ADR                          |
 
+**Kolejność:** eksport GA4 do BigQuery (część R5) wchodzi przed R4, zaraz po sprawdzeniu GA4, bo nie obejmuje danych sprzed włączenia (ADR-0014). R4 zaczyna się najwcześniej 28 dni później, żeby było z czym porównać wyniki.
+
 ## 13. Czego nie robić
 
 - Nie dodawać narzędzi, podstron, kategorii zgód ani tagów reklamowych bez ADR i zgody Neli.
@@ -230,6 +232,7 @@ Editorial minimalism z banera „Dane, którym można ufać.”:
 
 ## Historia zmian
 
+- **1.14 (2026-12-23):** eksport GA4 do BigQuery przed sGTM (ADR-0014).
 - **1.13 (2026-12-20):** migracje D1 tylko dodają (bezpieczne wycofanie wdrożenia), procedura wycofania w `docs/operations.md`.
 - **1.12 (2026-12-19):** nagrania sesji w Mouseflow zamiast Microsoft Clarity (ADR-0006), R3 zaktualizowany.
 - **1.11 (2026-12-19):** kategoria Preferencje: motyw między wizytami tylko po zgodzie, na czas wizyty bez zgody (ADR-0008).

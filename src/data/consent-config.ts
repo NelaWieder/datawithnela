@@ -36,12 +36,12 @@ export const policyHistory: readonly [PolicyVersion, ...PolicyVersion[]] = [
     version: '3.0',
     effective: '2026-12-23',
     changes: {
-      pl: 'Statystyki obejmują też szybkość strony: po zgodzie na Statystyki Google Analytics 4 dostaje czas wczytania, czas reakcji na kliknięcie i stabilność układu. To nowy cel, więc strona ponownie pyta o zgodę.',
-      en: 'Statistics now also cover the speed of the site: after consent to Statistics, Google Analytics 4 receives the loading time, the reaction time to a click and the layout stability. This is a new purpose, so the site asks for consent again.',
+      pl: 'Statystyki obejmują też szybkość strony: po zgodzie na Statystyki Google Analytics 4 dostaje czas wczytania, czas reakcji na kliknięcie i stabilność układu. Kopia zdarzeń trafia raz dziennie do bazy BigQuery w UE i usuwa się po 60 dniach. To nowy cel i nowy odbiorca danych, więc strona ponownie pyta o zgodę.',
+      en: 'Statistics now also cover the speed of the site: after consent to Statistics, Google Analytics 4 receives the loading time, the reaction time to a click and the layout stability. Once a day a copy of the events goes to a BigQuery database in the EU and is deleted after 60 days. This is a new purpose and a new recipient, so the site asks for consent again.',
     },
     fingerprint: {
-      structure: '539192b8eb654a6e',
-      content: '9231121ae562bbe2',
+      structure: '48abafe8435ac986',
+      content: '1d2a4d2788b416db',
     },
   },
   {

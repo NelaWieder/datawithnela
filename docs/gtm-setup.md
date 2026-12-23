@@ -23,7 +23,7 @@ property with the web data stream `https://datawithnela.com`:
 | Data collection and modification › Data retention › Event data         | 2 months                    | The policy promises 2 months; standard reports are unchanged                                               |
 | … › Reset user data on new activity                                    | off                         | Otherwise each visit extends the 2 months                                                                  |
 | Data collection and modification › Data filters                        | Developer Traffic, Exclude  | Keeps GTM Preview visits out of reports; DebugView still shows them                                        |
-| Product links                                                          | none                        | No Google Ads or other links                                                                               |
+| Product links                                                          | BigQuery only               | See [BigQuery setup](bigquery-setup.md); no Google Ads                                                     |
 | Data stream › Enhanced measurement: page views, scrolls, clicks, files | on                          | Collected without extra tags                                                                               |
 | … › Page views › _Page changes based on browser history events_        | off                         | The site has no client-side navigation, so this could only add false views                                 |
 | … › Site search, video engagement, form interactions                   | off                         | No search or video. The only form is the consent banner, and GA4 would report its switches as `form_start` |

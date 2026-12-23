@@ -26,3 +26,4 @@ exists in only one language.
 | [0011](en/0011-pull-request-previews.md)       | A preview of every change before merging, kept apart from production | Accepted |
 | [0012](en/0012-codeql.md)                      | Automated security analysis of the code (CodeQL)                     | Accepted |
 | [0013](en/0013-speed-in-real-visits.md)        | Speed measured in real visits, only after consent                    | Accepted |
+| [0014](en/0014-bigquery-export.md)             | GA4 events in BigQuery, kept for 60 days                             | Accepted |
