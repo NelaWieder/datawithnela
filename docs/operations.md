@@ -94,28 +94,29 @@ npx wrangler d1 execute datawithnela --remote --command \
 
 ## Search engine indexing
 
-The site starts hidden from search results. `public/_headers` sends
-`X-Robots-Tag: noindex` with every page, PDF and image, so anyone with the
-address can open the site, but search engines are asked not to list it. A
-header rather than a `<meta>` tag, because a PDF has no place for a tag.
+Search engines may list the site. It started hidden: until it was ready,
+`public/_headers` sent `X-Robots-Tag: noindex` with every page, PDF and image.
 
+**To hide the site again**, add this line under `/*` in `public/_headers`, in one
+pull request:
+
+```
+  X-Robots-Tag: noindex
+```
+
+After the deployment, the smoke test confirms that every page and PDF sends it.
+Results already listed disappear once the search engine visits the pages again. To
+hide them sooner, also use _Removals_ in Search Console.
+
+- A header rather than a `<meta>` tag, because a PDF has no place for a tag.
 - `robots.txt` must keep allowing crawlers: a crawler that is blocked never
   sees the header, and the bare address could still be listed.
-- The sitemap stays published. Do not submit it to Search Console or Bing
-  before indexing is on; it would only be reported as "marked noindex".
 - `noindex` is about search results. AI training crawlers may still read the
   site (ADR-0010).
 - Lighthouse in CI runs on `astro preview`, which does not apply `_headers`, so
-  the SEO budget stays at 100 and keeps checking the pages themselves. The same
-  test on the live domain scores lower until indexing is on, because of this one
-  header.
+  the SEO budget keeps checking the pages themselves either way.
 
-**To turn indexing on**, in one pull request: delete the `X-Robots-Tag` line and
-the two comment lines above it in `public/_headers`. After the deployment, the
-smoke test confirms the header is gone from every page and PDF. Then do part 3
-of the [release checklist](release-checklist.md#3-opening-the-site-to-search-engines).
-
-Check at any time (`noindex` in the output means hidden):
+Check at any time (`noindex` in the output means hidden, no output means open):
 
 ```sh
 curl -sI https://datawithnela.com/pl/ | grep -i x-robots-tag
