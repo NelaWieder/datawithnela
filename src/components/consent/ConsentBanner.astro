@@ -21,7 +21,7 @@ const storageTable = `${routes.privacy[lang]}#storage`;
 
 // Accept and reject look the same on purpose: neither choice is nudged (EDPB 03/2022).
 const button =
-  'grow basis-31.5 min-[22.5rem]:basis-35.5 lg:grow-0 lg:basis-auto cursor-pointer rounded-full border border-accent px-1.5 min-[22.5rem]:px-2.5 py-2 whitespace-nowrap text-[0.8125rem] min-[22.5rem]:text-sm lg:px-3 font-medium text-accent hover:bg-accent hover:text-paper';
+  'cursor-pointer rounded-full border border-accent px-1.5 min-[22.5rem]:px-2.5 py-2 text-[0.8125rem] min-[22.5rem]:text-sm lg:px-3 font-medium text-accent hover:bg-accent hover:text-paper';
 ---
 
 <!--
@@ -130,7 +130,7 @@ const button =
         </dl>
       </form>
     </div>
-    <div class="mt-4 flex flex-wrap gap-2 lg:mt-0 lg:flex-col">
+    <div class="mt-4 grid grid-cols-2 gap-2 *:last:col-span-2 lg:mt-0 lg:flex lg:flex-col">
       <button type="button" class={button} data-consent-choice="reject">
         {text('rejectAll')}
       </button>
