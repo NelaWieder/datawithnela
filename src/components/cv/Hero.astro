@@ -2,15 +2,18 @@
 import { Picture } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import EmailCopy from '../EmailCopy.astro';
+import type { CurrentJob } from '../../lib/current-job';
 import { pdfPath } from '../../lib/pdf';
 import { routes, useTranslations, type Lang } from '../../i18n/ui';
 
 interface Props {
   lang: Lang;
   profile: CollectionEntry<'profile'>['data'];
+  /** Current job, left out when no role is open. */
+  job: CurrentJob | undefined;
 }
 
-const { lang, profile } = Astro.props;
+const { lang, profile, job } = Astro.props;
 const t = useTranslations(lang);
 const siteHost = (Astro.site ?? new URL('https://datawithnela.com')).host;
 const linkedin = new URL(profile.linkedin);
@@ -19,15 +22,31 @@ const button =
   'inline-flex items-center gap-2 rounded-xl border-[1.5px] border-accent px-4 py-2.5 font-medium no-underline transition hover:-translate-y-0.5 hover:shadow-md';
 ---
 
-<header class="grid items-center gap-10 pt-10 sm:pt-16 md:grid-cols-[1.3fr_1fr] md:gap-14 print:flex print:items-start print:gap-6 print:pt-0">
+<!--
+  On a phone the photo sits small beside the name, so that the name and the
+  current role stay above the consent banner on the first visit.
+-->
+<header class="relative grid items-center gap-10 pt-4 sm:pt-16 md:grid-cols-[1.3fr_1fr] md:gap-14 print:flex print:items-start print:gap-6 print:pt-0">
   <div class="print:flex-1">
-    <p class="font-serif text-xl text-accent italic print:hidden">
-      <span class="hero-tagline">{profile.tagline[lang]}</span>
+    <div class="min-h-32 pr-28 sm:min-h-0 sm:pr-0 print:min-h-0 print:pr-0">
+      <p class="font-serif leading-snug text-accent italic sm:text-xl print:hidden">
+        <span class="hero-tagline">{profile.tagline[lang]}</span>
+      </p>
+      <h1 class="mt-1 text-4xl leading-[1.02] font-semibold tracking-tight text-ink sm:mt-3 sm:text-7xl print:mt-0 print:text-3xl">
+        {profile.name}
+      </h1>
+      <p class="mt-2 leading-snug text-muted sm:hidden print:hidden" data-hero-role>
+        {job && (
+          <span class="block text-ink">
+            {job.title} {t('hero.at')} {job.company}
+          </span>
+        )}
+        <span class="block">{profile.location[lang]}</span>
+      </p>
+    </div>
+    <p class="mt-4 sm:mt-5 max-w-xl text-lg text-ink sm:text-xl print:hidden">
+      {profile.lead[lang]}
     </p>
-    <h1 class="mt-3 text-5xl leading-[1.02] font-semibold tracking-tight text-ink sm:text-7xl print:mt-0 print:text-3xl">
-      {profile.name}
-    </h1>
-    <p class="mt-5 max-w-xl text-lg text-ink sm:text-xl print:hidden">{profile.lead[lang]}</p>
     <p class="mt-3 text-muted print:mt-1 print:text-ink">
       {profile.headline[lang]}
       <span class="hidden print:inline">
@@ -101,28 +120,29 @@ const button =
   <!-- Photo in the Polish PDF only: a CV photo is expected in Poland, not in UK/IE/NL recruiting. -->
   <div
     class:list={[
-      'relative -order-1 justify-self-start md:order-none md:justify-self-center',
-      'print:order-none print:w-24',
+      'absolute top-4 right-1 sm:relative sm:top-auto sm:right-auto sm:-order-1 sm:justify-self-start',
+      'md:order-none md:justify-self-center',
+      'print:relative print:top-auto print:right-auto print:order-none print:w-24',
       { 'print:hidden': lang === 'en' },
     ]}
   >
     <div
       aria-hidden="true"
-      class="hero-ring absolute inset-0 translate-x-3 -translate-y-3 rounded-t-[4.5rem] rounded-b-3xl sm:rounded-t-[8rem] md:rounded-t-[10rem] border-[1.5px] border-accent sm:translate-x-4 sm:-translate-y-4 print:hidden"
+      class="hero-ring absolute inset-0 translate-x-1.5 -translate-y-1.5 rounded-t-[3rem] rounded-b-2xl sm:rounded-b-3xl sm:rounded-t-[8rem] md:rounded-t-[10rem] border-[1.5px] border-accent sm:translate-x-4 sm:-translate-y-4 print:hidden"
     ></div>
-    <div class="relative w-36 overflow-hidden rounded-t-[4.5rem] rounded-b-3xl sm:rounded-t-[8rem] md:rounded-t-[10rem] bg-accent/15 pt-4 sm:w-64 md:w-80 print:w-24 print:rounded-t-full print:rounded-b-none print:bg-transparent print:pt-0">
+    <div class="relative w-23 overflow-hidden rounded-t-[3rem] rounded-b-2xl sm:rounded-b-3xl sm:rounded-t-[8rem] md:rounded-t-[10rem] bg-accent/15 pt-2 sm:w-64 sm:pt-4 md:w-80 print:w-24 print:rounded-t-full print:rounded-b-none print:bg-transparent print:pt-0">
       <Picture
         src={profile.portrait}
         alt={profile.portraitAlt[lang]}
         formats={['avif', 'webp']}
-        widths={[160, 320, 480]}
-        sizes="(min-width: 768px) 320px, (min-width: 640px) 256px, 144px"
+        widths={[184, 320, 480]}
+        sizes="(min-width: 768px) 320px, (min-width: 640px) 256px, 92px"
         loading="eager"
         fetchpriority="high"
         class="w-full"
       />
     </div>
-    <p class="absolute -bottom-4 left-6 flex items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2 text-sm whitespace-nowrap text-ink shadow-lg sm:-left-8 sm:bottom-10 print:hidden">
+    <p class="absolute bottom-10 -left-8 hidden items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2 text-sm whitespace-nowrap text-ink shadow-lg sm:flex print:hidden">
       <span
         aria-hidden="true"
         class="size-2 shrink-0 rounded-full bg-accent ring-4 ring-accent/20"

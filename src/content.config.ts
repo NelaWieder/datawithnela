@@ -56,6 +56,8 @@ const experience = defineCollection({
   schema: z.object({
     order: z.number().int(),
     company: z.string(),
+    /** Short company name for the line under the name on a phone. */
+    companyShort: z.string().optional(),
     roles: z
       .array(
         z.object({

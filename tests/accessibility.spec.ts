@@ -175,6 +175,29 @@ for (const viewport of [
   });
 }
 
+for (const path of ['/pl/', '/en/']) {
+  for (const viewport of [
+    { width: 390, height: 844 },
+    { width: 375, height: 667 },
+  ]) {
+    test(`${path} shows the name and role above the banner at ${String(viewport.width)}x${String(viewport.height)}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport);
+      await page.goto(path);
+      const banner = page.locator('[data-consent-banner]');
+      await expect(banner).toBeVisible();
+      const bannerTop = (await banner.boundingBox())?.y ?? 0;
+
+      for (const element of [page.locator('h1'), page.locator('[data-hero-role]')]) {
+        await expect(element).toBeVisible();
+        const box = await element.boundingBox();
+        expect((box?.y ?? Infinity) + (box?.height ?? 0)).toBeLessThanOrEqual(bannerTop);
+      }
+    });
+  }
+}
+
 test('header and footer controls have a 44 px touch area on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/pl/');
