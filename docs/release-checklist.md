@@ -79,6 +79,8 @@ The first deployment is hidden from search results
    ([GTM setup](gtm-setup.md#4-check-before-publishing-the-container)).
    **Mouseflow:** the checks in
    [Mouseflow setup](mouseflow-setup.md#4-check-after-deployment).
+   **BigQuery export:** only once the policy that describes it is live
+   ([BigQuery setup](bigquery-setup.md)).
 6. **AI crawlers:** Cloudflare settings match `robots.txt`
    ([operations](operations.md#ai-crawler-access-adr-0010)).
 7. **Lighthouse** on `/pl/` and `/en/`: 95 or more in every category (R1

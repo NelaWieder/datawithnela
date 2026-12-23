@@ -36,12 +36,12 @@ export const policyHistory: readonly [PolicyVersion, ...PolicyVersion[]] = [
     version: '3.0',
     effective: '2026-12-23',
     changes: {
-      pl: 'Statystyki obejmują też szybkość strony: po zgodzie na Statystyki Google Analytics 4 dostaje czas wczytania, czas reakcji na kliknięcie i stabilność układu. To nowy cel, więc strona ponownie pyta o zgodę.',
-      en: 'Statistics now also cover the speed of the site: after consent to Statistics, Google Analytics 4 receives the loading time, the reaction time to a click and the layout stability. This is a new purpose, so the site asks for consent again.',
+      pl: 'Statystyki obejmują też szybkość strony: po zgodzie na Statystyki Google Analytics 4 dostaje czas wczytania, czas reakcji na kliknięcie i stabilność układu. Kopia zdarzeń z Google Analytics trafia raz dziennie do mojej bazy BigQuery w UE, gdzie wygasa po 60 dniach. To nowy cel i nowy odbiorca danych, więc strona ponownie pyta o zgodę.',
+      en: 'Statistics now also cover the speed of the site: after consent to Statistics, Google Analytics 4 receives the loading time, the reaction time to a click and the layout stability. A copy of the Google Analytics events goes once a day to my BigQuery database in the EU, where it expires after 60 days. This is a new purpose and a new recipient, so the site asks for consent again.',
     },
     fingerprint: {
-      structure: '539192b8eb654a6e',
-      content: '9231121ae562bbe2',
+      structure: '48abafe8435ac986',
+      content: '5f1149a270c58d25',
     },
   },
   {
@@ -124,8 +124,8 @@ export const consentCategories = [
     id: 'statistics',
     name: { pl: 'Statystyki', en: 'Statistics' },
     description: {
-      pl: 'Google Analytics 4 mierzy, które sekcje są czytane i jak szybko działa strona, bez reklam i profilowania. Google przetwarza dane w moim imieniu, a pliki cookie _ga i _ga_<ID> są przechowywane 13 miesięcy. Zdarzenia zliczam też na własnym serwerze, tylko jako dzienne sumy.',
-      en: 'Google Analytics 4 measures which sections are read and how fast the site is, with no advertising or profiling. Google processes the data on my behalf, and the _ga and _ga_<ID> cookies are kept for 13 months. I also count the events on my own server, as daily totals only.',
+      pl: 'Google Analytics 4 mierzy, które sekcje są czytane i jak szybko działa strona, bez reklam i profilowania. Google przetwarza dane w moim imieniu, a pliki cookie _ga i _ga_<ID> są przechowywane 13 miesięcy. Kopię zdarzeń analizuję w bazie BigQuery w UE i przechowuję przez 60 dni. Zdarzenia zliczam też na własnym serwerze, tylko jako dzienne sumy.',
+      en: 'Google Analytics 4 measures which sections are read and how fast the site is, with no advertising or profiling. Google processes the data on my behalf, and the _ga and _ga_<ID> cookies are kept for 13 months. I analyse a copy of the events in a BigQuery database in the EU and keep it for 60 days. I also count the events on my own server, as daily totals only.',
     },
   },
   {

@@ -9,8 +9,8 @@ main:
     pl: 'Jak projektuję pomiar w modelu privacy-first na tej stronie: decyzje, kompromisy i testy, które je potwierdzają.'
     en: 'How I design privacy-first measurement on this site: decisions, trade-offs and the tests that prove them.'
   intro:
-    - pl: 'Tu widać, jak projektuję pomiar: od pytania, przez zgodę odwiedzającego, po test, który pilnuje obietnicy. Gotowe są baner zgody, Google Analytics 4, własne liczniki i nagrania sesji za osobną zgodą. Następne w planie są server-side GTM i analiza w BigQuery.'
-      en: 'This is how I design measurement: from the question, through the visitor’s consent, to the test that keeps the promise. The consent banner, Google Analytics 4, the site’s own counters and session recordings behind a separate consent are in place. Server-side GTM and analysis in BigQuery come next.'
+    - pl: 'Tu widać, jak projektuję pomiar: od pytania, przez zgodę odwiedzającego, po test, który pilnuje obietnicy. Gotowe są baner zgody, Google Analytics 4, własne liczniki i nagrania sesji za osobną zgodą. Następne w planie są analiza w BigQuery i server-side GTM.'
+      en: 'This is how I design measurement: from the question, through the visitor’s consent, to the test that keeps the promise. The consent banner, Google Analytics 4, the site’s own counters and session recordings behind a separate consent are in place. Analysis in BigQuery and server-side GTM come next.'
     - pl: Każdą ważną decyzję zapisuję jako Architecture Decision Record (ADR). To krótki dokument, który mówi, co wybrałam, co odrzuciłam, ile mnie to kosztuje i jak sprawdzam, że rozwiązanie działa. Poniżej są te same pliki, które leżą w publicznym repozytorium.
       en: I record every significant decision as an Architecture Decision Record (ADR), a short document stating what I chose, what I rejected, what it costs me and how I check that the solution works. The files below are the same ones that live in the public repository.
   hero:
