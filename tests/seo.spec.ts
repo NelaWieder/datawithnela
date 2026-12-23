@@ -51,6 +51,10 @@ for (const path of indexed) {
     expect(response.headers()['content-type']).toBe('image/png');
     expect(await meta(page, 'meta[name="twitter:card"]')).toBe('summary_large_image');
 
+    expect(await meta(page, 'meta[property="og:type"]')).toBe(
+      path === '/pl/' || path === '/en/' ? 'profile' : 'website',
+    );
+
     const scripts = await page.locator('script[type="application/ld+json"]').allTextContents();
     expect(scripts).toHaveLength(1);
     const data = JSON.parse(scripts[0] ?? '') as { '@graph': Record<string, unknown>[] };
@@ -64,6 +68,7 @@ for (const path of indexed) {
     const person = data['@graph'][1];
     expect(person?.description).toEqual(expect.any(String));
     expect(person?.knowsAbout).toEqual(expect.arrayContaining([expect.any(String)]));
+    expect(JSON.stringify(person?.knowsAbout)).not.toMatch(/rozwijam|learning/);
     expect(person?.sameAs).toContain('https://github.com/NelaWieder');
     const pageNode = data['@graph'][2];
     expect(pageNode?.url).toBe(canonical);
@@ -75,6 +80,28 @@ for (const path of indexed) {
     }
   });
 }
+
+test('the icon is published in a format Google Search can show', async ({ page }) => {
+  await page.goto('/pl/');
+  for (const [selector, type] of [
+    ['link[rel="icon"][href$=".ico"]', /icon/],
+    ['link[rel="apple-touch-icon"]', /png/],
+  ] as const) {
+    const href = await page.locator(selector).getAttribute('href');
+    const response = await page.request.get(href ?? '');
+    expect(response.status(), selector).toBe(200);
+    expect(response.headers()['content-type'], selector).toMatch(type);
+  }
+});
+
+test('the sitemap links the two languages of every page', async ({ request }) => {
+  const sitemap = await (await request.get('/sitemap-0.xml')).text();
+  const entries = sitemap.match(/<url>.*?<\/url>/gs) ?? [];
+  expect(entries).toHaveLength(indexed.length);
+  for (const entry of entries) {
+    expect(entry.match(/hreflang="(pl|en)"/g), entry).toHaveLength(2);
+  }
+});
 
 test('the 404 page is not indexed and has no structured data', async ({ page }) => {
   await page.goto('/404.html');

@@ -36,7 +36,7 @@ coi:
         infrastruktury organizacji.
       en: >-
         Design, implement and maintain a measurement architecture in which data never leaves the
-        organisation's own infrastructure.
+        organisation’s own infrastructure.
     - pl: >-
         Razem z kolegą z zespołu zaprojektowałam wspólną taksonomię zdarzeń dla zespołów
         deweloperskich i produktowych. Wykrywam anomalie w danych i nadzoruję poprawność
@@ -91,7 +91,7 @@ iprospect:
       wdrożenia analityki przed grupą decydentów.
     en: >-
       Analytics and tagging for media agency clients, including the tracking concept for the
-      mobile app of one of Poland's largest banks. In a major tender, I presented the options
+      mobile app of one of Poland’s largest banks. In a major tender, I presented the options
       for implementing analytics to a group of decision-makers.
   highlights:
     - pl: Doradzałam klientom przy wdrożeniach GA4 i Universal Analytics.
@@ -193,5 +193,5 @@ yetiz:
         nadzorowałam pracę specjalistów.
       en: >-
         As Campaign Manager for one client, owned the results and the budget split and
-        supervised the specialists' work.
+        supervised the specialists’ work.
   print: short
