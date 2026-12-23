@@ -21,7 +21,8 @@ exists in only one language.
 | [0006](en/0006-session-recording-tool.md)      | Choosing a session recording tool: not Microsoft Clarity             | Accepted |
 | [0007](en/0007-ai-agent-log.md)                | An AI agent log that never records people                            | Accepted |
 | [0008](en/0008-theme-preferences-consent.md)   | A theme from the system setting, remembered only with consent        | Accepted |
-| [0009](en/0009-first-party-statistics.md)      | First-party statistics as daily counts, next to GA4                  | Proposed |
+| [0009](en/0009-first-party-statistics.md)      | First-party statistics as daily counts, next to GA4                  | Accepted |
 | [0010](en/0010-open-to-ai-search.md)           | Open to AI search and AI training, measured rather than assumed      | Accepted |
 | [0011](en/0011-pull-request-previews.md)       | A preview of every change before merging, kept apart from production | Accepted |
 | [0012](en/0012-codeql.md)                      | Automated security analysis of the code (CodeQL)                     | Accepted |
+| [0013](en/0013-speed-in-real-visits.md)        | Speed measured in real visits, only after consent                    | Accepted |

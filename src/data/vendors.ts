@@ -114,8 +114,8 @@ export const vendors = [
       en: 'Google Analytics 4 and Google Tag Manager: statistics on how the site is used, only after you consent to Statistics. Google acts as a processor under the Google Ads Data Processing Terms. Advertising signals are permanently switched off.',
     },
     data: {
-      pl: 'Pseudonimowy identyfikator z cookie, odwiedzone podstrony, zdarzenia z planu pomiaru opisanego na stronie Lab, ogólne informacje o urządzeniu i przeglądarce oraz przybliżona lokalizacja (kraj, region). Adres IP służy tylko do ustalenia lokalizacji i jest odrzucany: Google nie zapisuje adresów IP osób z UE.',
-      en: 'A pseudonymous identifier from a cookie, the pages visited, the events of the measurement plan shown on the Lab page, general device and browser information and approximate location (country, region). The IP address is used only to derive the location and is then discarded: Google does not store IP addresses of people in the EU.',
+      pl: 'Pseudonimowy identyfikator z cookie, odwiedzone podstrony, zdarzenia z planu pomiaru opisanego na stronie Lab, w tym szybkość strony, ogólne informacje o urządzeniu i przeglądarce oraz przybliżona lokalizacja (kraj, region). Adres IP służy tylko do ustalenia lokalizacji i jest odrzucany: Google nie zapisuje adresów IP osób z UE.',
+      en: 'A pseudonymous identifier from a cookie, the pages visited, the events of the measurement plan shown on the Lab page, including the speed of the site, general device and browser information and approximate location (country, region). The IP address is used only to derive the location and is then discarded: Google does not store IP addresses of people in the EU.',
     },
     transfers: {
       pl: 'Dane z UE trafiają najpierw na serwery Google w UE, a potem do Google LLC w USA. Zabezpieczenia: EU-US Data Privacy Framework i standardowe klauzule umowne.',
