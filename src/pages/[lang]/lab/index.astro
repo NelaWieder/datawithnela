@@ -27,6 +27,8 @@ const lab = labEntry.data;
 
 const caseStudy = await getLabArticle('consent-case-study', lang);
 const study = splitChapters(caseStudy.rendered?.html ?? '');
+const abTest = await getLabArticle('ab-test-plan', lang);
+const abTestPlan = splitChapters(abTest.rendered?.html ?? '');
 const ai = await getLabArticle('ai', lang);
 const aiText = splitChapters(ai.rendered?.html ?? '');
 // The path of a change is a numbered process, so it is shown as steps, not as a panel.
@@ -40,6 +42,7 @@ const sections = [
   { id: 'case-study', label: 'lab.nav.caseStudy' },
   { id: 'decisions', label: 'lab.nav.decisions' },
   { id: 'tracking-plan', label: 'lab.plan' },
+  { id: 'ab-test', label: 'lab.nav.abTest' },
   { id: 'ai', label: 'lab.nav.ai' },
 ] as const satisfies readonly { id: string; label: UiKey }[];
 const repository = 'https://github.com/NelaWieder/datawithnela/tree/main/docs/adr';
@@ -149,7 +152,13 @@ const common = Object.entries(commonParameters as Record<string, ParameterSpec>)
     </p>
   </Section>
 
-  <Section id="ai" title={ai.data.title} number="04">
+  <Section id="ab-test" title={abTest.data.title} number="04">
+    <p class="mb-6 max-w-3xl text-lg sm:text-xl sm:leading-relaxed">{abTest.data.summary}</p>
+    <div class="mb-8 max-w-3xl" set:html={abTestPlan.intro} />
+    <Chapters chapters={abTestPlan.chapters} openFirst />
+  </Section>
+
+  <Section id="ai" title={ai.data.title} number="05">
     <p class="max-w-4xl border-l-4 border-accent pl-5 font-serif text-2xl leading-snug text-ink sm:pl-7 sm:text-3xl">
       {ai.data.summary}
     </p>
