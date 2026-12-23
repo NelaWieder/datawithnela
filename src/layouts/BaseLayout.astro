@@ -8,6 +8,7 @@ import ConsentBanner from '../components/consent/ConsentBanner.astro';
 import { getCollection, getEntry } from 'astro:content';
 import { getImage } from 'astro:assets';
 import { usesConsent } from '../data/processing';
+import { currentJob } from '../lib/current-job';
 import { structuredData } from '../lib/structured-data';
 import { languages, routes, useTranslations, type Lang, type RouteKey } from '../i18n/ui';
 
@@ -43,8 +44,7 @@ const jsonLd = structuredData({
   isProfilePage: route === 'home',
   person: {
     name: profile.name,
-    // "Product & Digital Analytics · pomiar privacy-first" → the role before the dot.
-    jobTitle: profile.headline[lang].split(' · ')[0] ?? profile.headline[lang],
+    jobTitle: (await currentJob(lang))?.title,
     email: profile.email,
     description: profile.aboutShort[lang],
     knowsAbout: profile.competencies.flatMap((competency) => competency.items[lang].split(', ')),

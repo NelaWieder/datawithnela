@@ -175,6 +175,39 @@ for (const viewport of [
   });
 }
 
+for (const path of ['/pl/', '/en/']) {
+  for (const { width, height, visible } of [
+    { width: 390, height: 844, visible: ['h1', '[data-hero-role]'] },
+    { width: 375, height: 667, visible: ['h1', '[data-hero-role]'] },
+    { width: 360, height: 740, visible: ['h1', '[data-hero-role]'] },
+    // The narrowest phones have room for the name only.
+    { width: 320, height: 640, visible: ['h1'] },
+  ]) {
+    test(`${path} shows who the CV is about above the banner at ${String(width)}x${String(height)}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto(path);
+      const banner = page.locator('[data-consent-banner]');
+      await expect(banner).toBeVisible();
+      const bannerTop = (await banner.boundingBox())?.y ?? 0;
+
+      for (const selector of visible) {
+        const box = await page.locator(selector).boundingBox();
+        expect((box?.y ?? Infinity) + (box?.height ?? 0)).toBeLessThanOrEqual(bannerTop);
+      }
+
+      // Neither choice is nudged: "Reject all" and "Customise" stay the same size.
+      const [reject, settings] = await Promise.all(
+        ['reject', 'settings'].map((choice) =>
+          page.locator(`[data-consent-choice="${choice}"]`).boundingBox(),
+        ),
+      );
+      expect(Math.abs((reject?.width ?? 0) - (settings?.width ?? Infinity))).toBeLessThan(1);
+    });
+  }
+}
+
 test('header and footer controls have a 44 px touch area on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/pl/');
