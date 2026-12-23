@@ -151,12 +151,12 @@ export const processingActivities: readonly ProcessingActivity[] = [
   {
     id: 'statistics',
     purpose: {
-      pl: 'Statystyki korzystania ze strony i jej szybkości (Google Analytics 4)',
-      en: 'Statistics on how the site is used and how fast it is (Google Analytics 4)',
+      pl: 'Statystyki korzystania ze strony i jej szybkości (Google Analytics 4 i BigQuery)',
+      en: 'Statistics on how the site is used and how fast it is (Google Analytics 4 and BigQuery)',
     },
     data: {
-      pl: 'Pseudonimowy identyfikator z cookie, odwiedzone podstrony, zdarzenia z planu pomiaru (np. rozwinięcie szczegółów doświadczenia, zmiana motywu), szybkość strony na Twoim urządzeniu (czas wczytania, czas reakcji na kliknięcie, stabilność układu), ogólne dane o urządzeniu i przeglądarce, przybliżona lokalizacja i źródło wejścia. Nie łączę tych danych z Twoją tożsamością i nie używam ich do reklam. W raportach widzę zestawienia, nie pojedyncze osoby.',
-      en: 'A pseudonymous identifier from a cookie, the pages visited, the events of the measurement plan (such as opening experience details or switching the theme), the speed of the site on your device (loading time, reaction time to a click, layout stability), general device and browser data, approximate location and how you arrived. I do not link this data to your identity and do not use it for advertising. In the reports I see totals, not individual people.',
+      pl: 'Pseudonimowy identyfikator z cookie, odwiedzone podstrony, zdarzenia z planu pomiaru (np. rozwinięcie szczegółów doświadczenia, zmiana motywu), szybkość strony na Twoim urządzeniu (czas wczytania, czas reakcji na kliknięcie, stabilność układu), ogólne dane o urządzeniu i przeglądarce, przybliżona lokalizacja i źródło wejścia. Raz dziennie Google kopiuje te zdarzenia do mojej bazy BigQuery w Unii Europejskiej. Widzę tam pojedyncze zdarzenia z pseudonimowym identyfikatorem, bez imienia, adresu e-mail i adresu IP. Potrzebuję ich, żeby policzyć to, czego nie pokazują gotowe raporty, np. co dzieje się w trakcie jednej wizyty. Publikuję tylko zestawienia. Nie łączę tych danych z Twoją tożsamością i nie używam ich do reklam.',
+      en: 'A pseudonymous identifier from a cookie, the pages visited, the events of the measurement plan (such as opening experience details or switching the theme), the speed of the site on your device (loading time, reaction time to a click, layout stability), general device and browser data, approximate location and how you arrived. Once a day Google copies these events to my BigQuery database in the European Union. There I see individual events with a pseudonymous identifier, without a name, email address or IP address. I need them to work out what the ready-made reports do not show, such as what happens during one visit. I publish totals only. I do not link this data to your identity and do not use it for advertising.',
     },
     bases: [
       {
@@ -169,10 +169,10 @@ export const processingActivities: readonly ProcessingActivity[] = [
     ],
     consentCategory: 'statistics',
     retention: {
-      pl: 'Dane o zdarzeniach Google Analytics usuwa po 2 miesiącach. Zostają tylko zbiorcze raporty, bez identyfikatorów. Cookies wygasają po 13 miesiącach albo znikają, gdy wycofasz zgodę.',
-      en: 'Google Analytics deletes event-level data after 2 months. Only aggregate reports without identifiers remain. The cookies expire after 13 months or are removed when you withdraw consent.',
+      pl: 'Dane o zdarzeniach Google Analytics usuwa po 2 miesiącach, a kopia w BigQuery wygasa automatycznie po 60 dniach. Zostają tylko zbiorcze wyniki, bez identyfikatorów. Cookies wygasają po 13 miesiącach albo znikają, gdy wycofasz zgodę.',
+      en: 'Google Analytics deletes event-level data after 2 months, and the copy in BigQuery expires automatically after 60 days. Only aggregate results without identifiers remain. The cookies expire after 13 months or are removed when you withdraw consent.',
     },
-    recipients: ['google-analytics'],
+    recipients: ['google-analytics', 'google-cloud'],
   },
   {
     id: 'first-party-statistics',
