@@ -32,7 +32,9 @@ tych progów, więc Advanced dawałby ryzyko bez korzyści.
 - Po wycofaniu zgody strona ustawia przełącznik Google `ga-disable-<ID>`,
   zanim przekaże zmianę do GTM. Sama zmiana `analytics_storage` na `denied`
   by nie wystarczyła: uruchomiony już tag GA4 wysyłałby do końca odsłony pingi
-  bez cookies, czyli działałby jak w trybie Advanced.
+  bez cookies, czyli działałby jak w trybie Advanced. Zostaje jeden wyjątek:
+  GA4 wysyła zdarzenia partiami, więc zdarzenie zebrane tuż przed wycofaniem
+  może wyjść jeszcze kilka sekund po nim. Nic późniejszego nie jest zbierane.
 - Tryb **Advanced** działa wyłącznie na stagingu, na ruchu syntetycznym z
   testów, żeby pokazać na `/lab`, czym różnią się dane w obu trybach.
 

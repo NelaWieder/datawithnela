@@ -33,7 +33,9 @@ those thresholds, so Advanced mode would bring risk without benefit.
   switch before it passes the change to GTM. Setting `analytics_storage` to
   `denied` alone would not be enough: a GA4 tag already running would keep
   sending pings without cookies until the page is closed, which is how
-  Advanced mode behaves.
+  Advanced mode behaves. One exception remains: GA4 sends events in batches,
+  so an event collected just before the withdrawal can still leave a few
+  seconds after it. Nothing that happens later is collected.
 - **Advanced** mode runs only on staging, with synthetic traffic from tests,
   to show on `/lab` how the data differs between the two modes.
 

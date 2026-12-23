@@ -2,7 +2,7 @@
 id: '0009'
 title: 'First-party statistics as daily counts, next to GA4'
 summary: 'After consent to Statistics, the site also counts page views and events on its own server, as daily totals with no identifier. Comparing these counts with Google Analytics shows how reliable each source is.'
-status: proposed
+status: accepted
 date: 2026-12-19
 featured: false
 ---
