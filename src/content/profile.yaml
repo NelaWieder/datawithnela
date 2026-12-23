@@ -43,7 +43,7 @@ main:
       en: >-
         Since 2019 I have been designing and implementing measurement: first at an agency, for
         more than 50 websites, then at a start-up, for its website and mobile app, and today
-        for a dozen or so public-sector services with millions of users.
+        for a dozen or so public-sector services with traffic in the millions.
     - pl: >-
         Zaczynam od pytania „dlaczego?”. Wykres pokazuje, że coś się zmieniło, ale rzadko mówi,
         z jakiego powodu. Dlatego zestawiam liczby z badaniami użytkowników i kontekstem,
@@ -76,7 +76,7 @@ main:
     en: >-
       Product and digital analyst. Since 2019 I have designed measurement, combined it with user
       research and GDPR requirements, and turned the results into decisions. Today I run
-      analytics for a dozen or so public-sector services with millions of users and lead
+      analytics for a dozen or so public-sector services with traffic in the millions and lead
       projects where product, legal and engineering meet.
 
   competencies:
@@ -117,7 +117,7 @@ main:
         en: 50+
       label:
         pl: serwisów z wdrożonym pomiarem
-        en: websites with measurement I implemented
+        en: websites where I implemented measurement
     - value:
         pl: 10+
         en: 10+
