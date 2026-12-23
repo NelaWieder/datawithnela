@@ -79,8 +79,9 @@ const GA_DISABLE = `ga-disable-${tags.ga4MeasurementId}` as const;
  *
  * A consent update alone is not enough: with analytics_storage denied, a GA4
  * tag that is already running keeps sending pings without cookies. Google's
- * ga-disable switch stops it completely, and it is set first so the update
- * itself sends nothing either.
+ * ga-disable switch stops it from collecting anything more, and it is set first
+ * so the update itself sends nothing either. An event already waiting in GA4's
+ * batch still goes out a few seconds later (ADR-0002).
  */
 export function updateGtmConsent(statistics: boolean): void {
   if (!isGtmLoaded()) return;

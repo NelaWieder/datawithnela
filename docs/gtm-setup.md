@@ -104,8 +104,10 @@ the plan do not.
 6. **Network**, filter `google`: every host is listed under `google-analytics`
    in `src/data/vendors.ts`. A host that is missing goes there first.
 7. **Privacy settings** in the footer, switch Statistics off, save: both
-   cookies disappear, clicking around sends no `collect` request, and the next
-   page does not request `gtm.js`.
+   cookies disappear and the next page does not request `gtm.js`. One last
+   `collect` request about 5 seconds later is expected: GA4 sends events in
+   batches, and this one holds an event from before the withdrawal (`scroll` or
+   `form_start`). An event from anything done after saving is an error.
 
 Publish the version with a short description, for example
 `GA4 and the measurement plan (policy 3.0)`.
