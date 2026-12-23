@@ -63,6 +63,7 @@ for (const lang of ['pl', 'en'] as const) {
       count(perArm),
       percent(detectableLift(baseline, perArm), 0),
       percent(falseWinRisk(4), 0),
+      percent(falseWinRisk(10), 0),
       percent(largestFairShare(2 * perGroup), 2),
       // Rounded to hundreds in the text: people who open the article in each group.
       count(Math.round((perGroup * baseline) / 100) * 100),

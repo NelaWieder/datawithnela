@@ -19,7 +19,7 @@ This is an exercise on public data. **The test has not been run**, and the propo
 
 ## What to measure
 
-- **Primary metric: the share of people who open the recommended article.** One metric, chosen before the start. With ten metrics, one of them almost always looks like a win.
+- **Primary metric: the share of people who open the recommended article.** One metric, chosen before the start. With ten independent metrics, the risk of at least one false win grows from 5% to 40%.
 - **Guardrail metric: the share of openers who finish reading.** A click is not yet value for the reader. If clicks rise while completed reads clearly fall, the change is only better at catching attention. This is a warning sign, not proof: showing the reading time may attract different readers than before.
 - **What is missing.** The archive has no data on completed reads. They would have to be measured on the current version for a week or two before the test, to establish a baseline.
 

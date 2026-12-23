@@ -19,7 +19,7 @@ To ćwiczenie na publicznych danych. **Testu nie przeprowadzono**, a pomysł na 
 
 ## Co mierzyć
 
-- **Główna miara: odsetek osób, które otworzyły polecany artykuł.** Jedna miara, wybrana przed startem. Gdy miar jest dziesięć, któraś prawie zawsze wygląda na wygraną.
+- **Główna miara: odsetek osób, które otworzyły polecany artykuł.** Jedna miara, wybrana przed startem. Przy dziesięciu niezależnych miarach ryzyko choć jednej fałszywej wygranej rośnie z 5% do 40%.
 - **Miara ochronna: odsetek otwierających, którzy doczytali do końca.** Kliknięcie to jeszcze nie wartość dla czytelnika. Jeśli kliknięć przybędzie, a doczytań wyraźnie ubędzie, zmiana tylko lepiej łowi uwagę. To sygnał ostrzegawczy, nie dowód: czas czytania może przyciągnąć innych czytelników niż dotąd.
 - **Czego brakuje.** Archiwum nie zawiera danych o doczytaniach. Przed testem trzeba więc przez tydzień lub dwa mierzyć je na obecnej wersji, żeby znać punkt wyjścia.
 
