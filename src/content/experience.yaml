@@ -54,12 +54,13 @@ coi:
         pl: Taksonomia i jakość danych
         en: Taxonomy and data quality
       pl: >-
-        Razem z kolegą z zespołu zaprojektowałam wspólną taksonomię zdarzeń dla zespołów
-        deweloperskich i produktowych. Wykrywam anomalie w danych i nadzoruję poprawność
-        wdrożeń.
+        Razem z kolegą z zespołu zaprojektowałam wspólną taksonomię zdarzeń. Dzięki niej wnioski z
+        różnych serwisów można porównywać, a wdrożenia idą szybciej. Wykrywam anomalie w danych i
+        nadzoruję poprawność wdrożeń.
       en: >-
-        Designed, together with a colleague, a shared event taxonomy for development and
-        product teams; detect data anomalies and review tracking implementations.
+        Designed a shared event taxonomy with a colleague, so findings can be compared across
+        services and implementations go faster. Detect data anomalies and review tracking
+        implementations.
     - id: audits
       label:
         pl: Audyty
