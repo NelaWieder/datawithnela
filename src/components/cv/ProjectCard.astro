@@ -62,7 +62,7 @@ const parts = [
       {parts.map(([label, text]) => (
         <div class="md:grid md:grid-cols-[9rem_1fr] md:gap-6">
           <dt class="text-sm font-semibold tracking-wide text-muted uppercase">{t(label)}</dt>
-          <dd>{text[lang]}</dd>
+          <dd class="max-w-reading">{text[lang]}</dd>
         </div>
       ))}
     </dl>

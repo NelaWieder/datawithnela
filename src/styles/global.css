@@ -44,12 +44,20 @@
   --color-line: var(--line);
 
   --font-serif: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
+  /*
+   * Line length for running text: 50 to 75 characters. In Inter a letter is on
+   * average narrower than the "0" behind the ch unit, so 65ch would give up to
+   * 88 characters (measured in tests/reading-comfort.spec.ts).
+   */
+  --container-reading: 52ch;
+  --text-lg--line-height: 1.6;
   --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 @layer base {
   html {
     @apply bg-paper font-sans text-ink antialiased;
+    line-height: 1.6;
     text-size-adjust: 100%;
     /* Long words, addresses and code break instead of widening the page at 320 px (WCAG 1.4.10). */
     overflow-wrap: break-word;
@@ -93,7 +101,21 @@
   h1,
   h2,
   h3 {
-    @apply font-serif text-balance;
+    @apply font-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-balance;
+  }
+
+  /* Digits of equal width, so numbers and dates line up in columns. */
+  table,
+  dl,
+  time {
+    @apply tabular-nums;
   }
 
   a {
@@ -214,6 +236,7 @@
 @media print {
   html {
     font-size: 12.5px;
+    line-height: 1.5;
   }
 
   main {

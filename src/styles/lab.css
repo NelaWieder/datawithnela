@@ -8,7 +8,7 @@
   @apply text-[1.0625rem] leading-relaxed;
 
   :is(p, ul, ol, h4) {
-    @apply max-w-[68ch];
+    @apply max-w-reading;
   }
 
   p,
@@ -98,7 +98,7 @@
 /* The path of a change: numbered steps, three in a row on a computer. */
 .lab-steps {
   > p {
-    @apply max-w-3xl text-lg;
+    @apply max-w-reading text-lg;
   }
 
   ol {
