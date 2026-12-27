@@ -130,6 +130,26 @@ export const vendors = [
     ],
   },
   {
+    id: 'google-cloud',
+    name: 'Google Cloud Poland Sp. z o.o.',
+    seat: { pl: 'Polska', en: 'Poland' },
+    role: 'processor',
+    service: {
+      pl: 'BigQuery: baza, do której Google Analytics raz dziennie kopiuje zdarzenia zebrane po Twojej zgodzie na Statystyki. Google Cloud działa na podstawie Cloud Data Processing Addendum jako podmiot przetwarzający.',
+      en: 'BigQuery: the database to which Google Analytics copies, once a day, the events collected after you consent to Statistics. Google Cloud acts as a processor under the Cloud Data Processing Addendum.',
+    },
+    data: {
+      pl: 'Kopia zdarzeń z Google Analytics: pseudonimowy identyfikator z cookie, odwiedzone podstrony, zdarzenia z planu pomiaru, ogólne informacje o urządzeniu i przeglądarce oraz przybliżona lokalizacja (kraj, region). Bez adresu IP. Kopia wygasa po 60 dniach.',
+      en: 'A copy of the Google Analytics events: a pseudonymous identifier from a cookie, the pages visited, the events of the measurement plan, general device and browser information and approximate location (country, region). No IP address. The copy expires after 60 days.',
+    },
+    transfers: {
+      pl: 'Baza jest przechowywana w centrach danych w Unii Europejskiej. Jeśli podwykonawca Google przetwarza dane poza EOG, np. przy wsparciu technicznym, zabezpieczeniem są EU-US Data Privacy Framework albo standardowe klauzule umowne.',
+      en: 'The database is stored in data centres in the European Union. Where a Google sub-processor handles data outside the EEA, for example for technical support, the safeguards are the EU-US Data Privacy Framework or standard contractual clauses.',
+    },
+    privacyUrl: 'https://cloud.google.com/terms/data-processing-addendum',
+    domains: [],
+  },
+  {
     id: 'mouseflow',
     name: 'Mouseflow ApS',
     seat: { pl: 'Dania', en: 'Denmark' },

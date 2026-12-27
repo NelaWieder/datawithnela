@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { policyHistory, type PolicyVersion } from '../src/data/consent-config.ts';
+import {
+  consentCategories,
+  policyHistory,
+  type PolicyVersion,
+} from '../src/data/consent-config.ts';
 import { processingActivities } from '../src/data/processing.ts';
 import { deviceStorage, vendors } from '../src/data/vendors.ts';
 import { contentFingerprint, structureFingerprint } from '../src/lib/policy-fingerprint.ts';
@@ -56,6 +60,19 @@ test('storage outside the necessary category is covered by a consent-based purpo
       consented.has(item.category),
       `${item.type}:${item.key} is in "${item.category}", but no purpose in processing.ts asks for that consent.`,
     );
+  }
+});
+
+test('the BigQuery copy is described wherever a visitor decides or reads about it', () => {
+  const statistics = processingActivities.find(({ id }) => id === 'statistics');
+  const banner = consentCategories.find(({ id }) => id === 'statistics');
+  assert.ok(statistics && banner);
+  assert.ok(statistics.recipients.includes('google-cloud'));
+  assert.equal(statistics.consentCategory, 'statistics');
+  for (const lang of ['pl', 'en'] as const) {
+    assert.match(statistics.data[lang], /BigQuery/);
+    assert.match(statistics.retention[lang], /BigQuery.*60 (dniach|days)/);
+    assert.match(banner.description[lang], /BigQuery.*(UE|EU).*60 (dni|days)/);
   }
 });
 
