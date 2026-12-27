@@ -41,6 +41,24 @@ for (const { path, width, label, copied } of [
   });
 }
 
+test('the copy button moves nothing when the script makes it available', async ({ browser }) => {
+  const tops: (number | undefined)[] = [];
+  for (const javaScriptEnabled of [false, true]) {
+    const context = await browser.newContext({
+      javaScriptEnabled,
+      viewport: { width: 412, height: 823 },
+    });
+    const page = await context.newPage();
+    await page.goto('/pl/');
+    const button = page.locator('[data-copy-email]').first();
+    await expect(button).toBeVisible({ visible: javaScriptEnabled });
+    tops.push((await page.locator('main > header dl').boundingBox())?.y);
+    await context.close();
+  }
+  expect(tops[0]).toBeDefined();
+  expect(tops[1]).toBe(tops[0]);
+});
+
 /** The scale of an element while the mouse button is held down on it. */
 async function pressedScale(page: Page, target: Locator): Promise<string> {
   await target.hover();
