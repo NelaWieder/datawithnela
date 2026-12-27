@@ -18,7 +18,8 @@ export interface StructuredDataInput {
   isProfilePage: boolean;
   person: {
     name: string;
-    jobTitle: string;
+    /** Left out when no role is open. */
+    jobTitle: string | undefined;
     email: string;
     image: URL;
     locality: string;

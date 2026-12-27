@@ -21,7 +21,7 @@ const storageTable = `${routes.privacy[lang]}#storage`;
 
 // Accept and reject look the same on purpose: neither choice is nudged (EDPB 03/2022).
 const button =
-  'grow basis-36 lg:grow-0 lg:basis-auto cursor-pointer rounded-full border border-accent px-3 py-2 whitespace-nowrap text-sm font-medium text-accent hover:bg-accent hover:text-paper';
+  'cursor-pointer rounded-full border border-accent px-1.5 min-[22.5rem]:px-2.5 py-2 text-[0.8125rem] min-[22.5rem]:text-sm lg:px-3 font-medium text-accent hover:bg-accent hover:text-paper';
 ---
 
 <!--
@@ -40,7 +40,7 @@ const button =
   data-mouseflow-id={tags.mouseflowProjectId}
   data-max-age-days={CONSENT_MAX_AGE_DAYS}
   aria-labelledby="consent-title"
-  class="fixed inset-x-3 bottom-3 z-40 max-h-[85vh] overflow-y-auto rounded-xl border border-line bg-surface p-5 text-sm shadow-xl sm:right-5 sm:bottom-5 sm:left-auto sm:max-w-md lg:inset-x-0 lg:bottom-0 lg:max-w-none lg:rounded-none lg:border-x-0 lg:border-b-0 lg:px-8 print:hidden"
+  class="fixed inset-x-3 bottom-3 z-40 max-h-[85vh] overflow-y-auto rounded-xl border border-line bg-surface p-4 text-sm shadow-xl min-[22.5rem]:p-5 sm:right-5 sm:bottom-5 sm:left-auto sm:max-w-md lg:inset-x-0 lg:bottom-0 lg:max-w-none lg:rounded-none lg:border-x-0 lg:border-b-0 lg:px-8 print:hidden"
 >
   <div class="lg:mx-auto lg:grid lg:max-w-5xl lg:grid-cols-[1fr_15rem] lg:items-end lg:gap-10">
     <div>
@@ -130,7 +130,7 @@ const button =
         </dl>
       </form>
     </div>
-    <div class="mt-4 flex flex-wrap gap-2 lg:mt-0 lg:flex-col">
+    <div class="mt-4 grid grid-cols-2 gap-2 *:last:col-span-2 lg:mt-0 lg:flex lg:flex-col">
       <button type="button" class={button} data-consent-choice="reject">
         {text('rejectAll')}
       </button>

@@ -4,6 +4,7 @@
 coi:
   order: 1
   company: Centralny Ośrodek Informatyki (COI)
+  companyShort: COI
   roles:
     - title:
         pl: Starszy Web Analityk
