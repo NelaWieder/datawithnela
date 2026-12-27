@@ -43,6 +43,11 @@ test('without JavaScript the card shows the same state and no dead button', asyn
 
 test('the card follows a refusal, a change and the next visit', async ({ page }) => {
   const sent = await open(page, '/en/lab/');
+  const proofs: { consent_id: string; decided_at: string }[] = [];
+  page.on('request', (request) => {
+    if (request.url().endsWith('/api/consent'))
+      proofs.push(request.postDataJSON() as (typeof proofs)[number]);
+  });
   await page.locator('[data-consent-choice="reject"]').click();
   expect(await statuses(page)).toEqual(['granted', 'denied', 'denied', 'denied']);
   await expect(card(page).locator('[data-status-sync]')).toHaveText('saved');
@@ -55,6 +60,10 @@ test('the card follows a refusal, a change and the next visit', async ({ page })
   expect(await statuses(page)).toEqual(['granted', 'denied', 'denied', 'granted']);
   // One proof per decision; the card itself sends nothing.
   expect(sent).toEqual(['/api/consent', '/api/consent']);
+  // As the card says: the same ID, and a new record for the change.
+  await expect(card(page).getByText('every change is saved as a separate record')).toBeVisible();
+  expect(new Set(proofs.map((proof) => proof.consent_id)).size).toBe(1);
+  expect(new Set(proofs.map((proof) => proof.decided_at)).size).toBe(2);
 
   await page.reload();
   expect(await statuses(page)).toEqual(['granted', 'denied', 'denied', 'granted']);
