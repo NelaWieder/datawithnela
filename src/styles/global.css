@@ -34,6 +34,8 @@
 }
 
 @theme inline {
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+
   --color-paper: var(--paper);
   --color-surface: var(--surface);
   --color-ink: var(--ink);
@@ -122,6 +124,38 @@
   /* The page behind an open modal (gallery preview) does not scroll. */
   body:has(dialog[open]) {
     overflow: hidden;
+  }
+
+  ::selection {
+    color: var(--ink);
+    background: color-mix(in srgb, var(--accent) 25%, var(--paper));
+  }
+
+  button,
+  summary {
+    @apply transition;
+  }
+
+  summary {
+    @apply underline-offset-4 hover:underline;
+  }
+
+  .external-arrow {
+    @apply inline-block transition print:hidden;
+  }
+
+  /*
+   * Movement answers only where something happens: main actions give way when
+   * pressed, and the arrow of an external link points out of the page.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    :is([data-button], [data-consent-choice], [data-copy-email]):active {
+      scale: 0.98;
+    }
+
+    a:hover .external-arrow {
+      translate: 2px -2px;
+    }
   }
 
   :focus-visible {

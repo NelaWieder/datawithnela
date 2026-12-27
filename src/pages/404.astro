@@ -1,4 +1,5 @@
 ---
+import ButtonLink from '../components/ButtonLink.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { routes } from '../i18n/ui';
 ---
@@ -13,18 +14,22 @@ import { routes } from '../i18n/ui';
       <h1 id="not-found-pl" class="text-3xl font-semibold text-ink">
         Nie znaleziono strony
       </h1>
-      <p class="mt-4">Ten adres nie istnieje albo został zmieniony.</p>
-      <p class="mt-4">
-        <a href={routes.home.pl}>Przejdź do CV po polsku</a>
+      <p class="mt-4">404: brak takiego zdarzenia. Tej strony nie ma albo zmieniła adres.</p>
+      <p class="mt-6">
+        <ButtonLink href={routes.home.pl} primary>
+          Przejdź do CV po polsku
+        </ButtonLink>
       </p>
     </section>
     <section aria-labelledby="not-found-en">
       <h2 id="not-found-en" class="text-3xl font-semibold text-ink">
         Page not found
       </h2>
-      <p class="mt-4">This address does not exist or has changed.</p>
-      <p class="mt-4">
-        <a href={routes.home.en}>Go to the CV in English</a>
+      <p class="mt-4">404: no such event. This page does not exist or has moved.</p>
+      <p class="mt-6">
+        <ButtonLink href={routes.home.en} primary>
+          Go to the CV in English
+        </ButtonLink>
       </p>
     </section>
   </div>

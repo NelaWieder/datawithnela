@@ -55,6 +55,8 @@ export const ui = {
     'contact.email': 'E-mail',
     'contact.copy': 'Kopiuj adres',
     'contact.copied': 'Skopiowano',
+    'console.greeting':
+      'Cześć! Też lubisz zaglądać pod maskę? Decyzje i testy tej strony są w Labie, a kod na GitHubie: https://github.com/NelaWieder/datawithnela',
     'contact.pdf': 'Pobierz CV (PDF)',
     'hero.at': 'w',
     'contact.write': 'Napisz do mnie',
@@ -174,6 +176,8 @@ export const ui = {
     'contact.email': 'Email',
     'contact.copy': 'Copy address',
     'contact.copied': 'Copied',
+    'console.greeting':
+      'Hi! Do you like looking under the hood too? The decisions and tests behind this site are in the Lab, and the code is on GitHub: https://github.com/NelaWieder/datawithnela',
     'contact.pdf': 'Download CV (PDF)',
     'hero.at': 'at',
     'contact.write': 'Email me',

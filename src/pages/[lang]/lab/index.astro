@@ -5,6 +5,7 @@ import '../../../styles/lab.css';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Section from '../../../components/Section.astro';
 import SectionNav from '../../../components/cv/SectionNav.astro';
+import ExternalArrow from '../../../components/ExternalArrow.astro';
 import Chapters from '../../../components/lab/Chapters.astro';
 import DecisionCard from '../../../components/lab/DecisionCard.astro';
 import LabHero from '../../../components/lab/LabHero.astro';
@@ -83,7 +84,9 @@ const common = Object.entries(commonParameters as Record<string, ParameterSpec>)
       ))}
     </div>
     <p class="mt-8">
-      <a href={repository}>{t('lab.repository')}</a>
+      <a href={repository}>
+        {t('lab.repository')} <ExternalArrow />
+      </a>
     </p>
   </Section>
 
@@ -145,7 +148,9 @@ const common = Object.entries(commonParameters as Record<string, ParameterSpec>)
       .
     </p>
     <p class="mt-4">
-      <a href={planSource}>{t('lab.plan.source')}</a>
+      <a href={planSource}>
+        {t('lab.plan.source')} <ExternalArrow />
+      </a>
     </p>
   </Section>
 

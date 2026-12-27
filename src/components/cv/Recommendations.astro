@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import ExternalArrow from '../ExternalArrow.astro';
 import RecommendationQuote from './RecommendationQuote.astro';
 import { useTranslations, type Lang } from '../../i18n/ui';
 
@@ -40,6 +41,8 @@ const source = `${linkedin.replace(/\/$/, '')}/details/recommendations/`;
     </details>
   )}
   <p class="mt-6 text-sm text-muted">
-    <a href={source}>{t('recommendations.source')}</a>
+    <a href={source}>
+      {t('recommendations.source')} <ExternalArrow />
+    </a>
   </p>
 </div>
