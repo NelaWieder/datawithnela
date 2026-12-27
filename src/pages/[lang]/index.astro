@@ -81,7 +81,7 @@ const number = (index: number) => String(index + 1).padStart(2, '0');
     </div>
   </Section>
 
-  <!-- The PDF keeps competencies as its own section with plain keywords for ATS systems. -->
+  <!-- A printed page lists competencies as plain text. The PDF is a separate document (src/cv/). -->
   <section aria-labelledby="competencies-title" class="hidden print:mt-4 print:block">
     <h2 id="competencies-title" class="print:mb-1.5 print:text-lg print:break-after-avoid">
       {t('section.competencies')}

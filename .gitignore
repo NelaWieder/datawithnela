@@ -6,6 +6,10 @@ dist/
 lighthouse/
 .astro/
 
+# CV versions for single job offers: they show where Nela applies (docs/cv-documents.md)
+cv-private/
+.cv-build/
+
 # Cloudflare local state and secrets
 .wrangler/
 .dev.vars

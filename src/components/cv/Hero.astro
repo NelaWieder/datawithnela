@@ -54,7 +54,7 @@ const button =
         {profile.location[lang]}
       </span>
     </p>
-    <!-- In the PDF links cannot be clicked on paper, so the contact details are printed as text. -->
+    <!-- Links cannot be clicked on paper, so the contact details are printed as text. -->
     <p class="hidden print:mt-2 print:flex print:flex-wrap print:gap-x-3">
       {[profile.email, siteHost, linkedinHost].map((item) => (
         <span class="whitespace-nowrap">{item}</span>
@@ -117,7 +117,7 @@ const button =
     </dl>
   </div>
 
-  <!-- Photo in the Polish PDF only: a CV photo is expected in Poland, not in UK/IE/NL recruiting. -->
+  <!-- Printed on the Polish page only: a CV photo is expected in Poland, not in UK/IE/NL recruiting. -->
   <div
     class:list={[
       'absolute top-4 right-1 sm:relative sm:top-auto sm:right-auto sm:-order-1 sm:justify-self-start',

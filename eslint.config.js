@@ -7,7 +7,17 @@ import prettier from 'eslint-config-prettier';
 import globals from 'globals';
 
 export default defineConfig(
-  { ignores: ['dist/', 'lighthouse/', '.astro/', 'node_modules/', '.wrangler/'] },
+  {
+    ignores: [
+      'dist/',
+      'lighthouse/',
+      '.cv-build/',
+      'cv-private/',
+      '.astro/',
+      'node_modules/',
+      '.wrangler/',
+    ],
+  },
 
   js.configs.recommended,
   // Type-aware rules: they read TypeScript's type information, so they also catch

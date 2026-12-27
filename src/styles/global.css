@@ -70,7 +70,7 @@
     }
   }
 
-  /* Fewer one-word last lines on screen; print keeps the tighter wrap so the CV fits on two pages. */
+  /* Fewer one-word last lines on screen; print keeps the tighter wrap. */
   @media screen {
     p,
     li,
@@ -159,7 +159,8 @@
 }
 
 /*
- * Print and PDF (CLAUDE.md, section 9): A4, one column, always light.
+ * A page printed from the browser: A4, one column, always light. The CV PDF has
+ * its own styles in src/cv/document.css.
  * A smaller root size scales all rem-based type and spacing together.
  */
 @page {

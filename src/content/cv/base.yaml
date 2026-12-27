@@ -1,0 +1,75 @@
+# The base CV: the two PDFs people download from the site (npm run pdf).
+#
+# A version for one job offer is a copy of this file in cv-private/, which Git
+# ignores (docs/cv-documents.md). A version chooses and orders facts by id; the
+# facts themselves live only in the other files of src/content/, so no version can
+# claim something the site does not. Only the texts below are written per version.
+
+headline:
+  pl: Analityczka produktowa i webowa · pomiar privacy-first
+  en: Product & Digital Analyst · Privacy-first measurement
+summary:
+  pl: >-
+    Ustalam, co warto zmierzyć i po co, uzgadniam to z zespołami produktu, prawa i IT, a wyniki
+    przekładam na decyzje. Od 2019 roku robiłam to w agencji i startupie, a dziś w kilkunastu
+    serwisach publicznych z wielomilionowym ruchem. Najwięcej wnoszę tam, gdzie spotykają się
+    dane, badania użytkowników i RODO.
+  en: >-
+    I work out what is worth measuring and why, align product, legal and engineering teams
+    around it, and turn the results into decisions. I have done this since 2019: at an agency, a
+    start-up and now for a dozen or so public-sector services with traffic in the millions. I add
+    the most where data, user research and GDPR meet.
+facts:
+  - value: { pl: 50+, en: 50+ }
+    label: { pl: serwisów z wdrożonym pomiarem, en: websites with measurement I implemented }
+  - value: { pl: 10+, en: 10+ }
+    label:
+      pl: serwisów publicznych z jednym standardem pomiaru
+      en: public-sector services on one measurement standard
+  - value: { pl: ok. 20, en: '~20' }
+    label:
+      pl: osób w moich testach użyteczności
+      en: people in usability tests I ran
+
+# The order of the sections after the summary.
+sections: [experience, projects, competencies, principles, education, certificates, languages]
+
+# Highlights per job, most relevant first. A job left out here is not printed.
+experience:
+  coi: [policies, architecture, taxonomy, audits, dashboards, training, ai-navigators]
+  iprospect: [ga4-advice, tagging]
+  dryg: [usability, specifications, campaigns]
+  yetiz: [custom-tracking, report-template, audits, campaign-manager]
+
+projects: [lab, great-reversal-report]
+competencies: [analytics, privacy, research, bi, delivery]
+certificates: [analytics, bi, product]
+
+# How I work: what a list of tools cannot show.
+principles:
+  - title:
+      pl: Najpierw „dlaczego?”, potem narzędzie.
+      en: First the “why?”, then the tool.
+    text:
+      pl: Wykres rzadko mówi, skąd wzięła się zmiana, więc szukam przyczyny.
+      en: A chart rarely says what caused a change, so I look for the cause.
+  - title:
+      pl: AI przyspiesza, ja odpowiadam.
+      en: AI speeds up the work, I own the result.
+    text:
+      pl: Pytanie, sprawdzenie odpowiedzi i decyzja należą do mnie.
+      en: The question, the check and the decision are mine.
+  - title:
+      pl: Przychodzę z pomysłami.
+      en: I bring ideas.
+    # A verbatim excerpt from recommendations.yaml (team-colleague-communications).
+    text:
+      pl: „Na tzw. brainstorming, ogłoszony z dnia na dzień, przychodzi z listą 33 pomysłów rozpisanych w tabelce. I każdy fajny!” (z rekomendacji na LinkedIn)
+      en: “To a brainstorming session announced the day before, she comes with a list of 33 ideas laid out in a table. And every one of them is good!” (LinkedIn recommendation, translated)
+
+interests:
+  pl: reportaże, książki psychologiczne, podcasty o świecie, spacery nad morzem
+  en: long-form journalism, psychology books, podcasts, walks by the sea
+
+# A photo is common on a Polish CV and unusual in the UK, Ireland and the Netherlands.
+photo: [pl]

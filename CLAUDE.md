@@ -1,7 +1,7 @@
 # CLAUDE.md — datawithnela.com
 
 > Instrukcja dla Claude'a pracującego w tym repozytorium. Źródło prawdy o celach, architekturze i zasadach.
-> Wersja: 1.13 (2026-12-20). Zmiany w tym pliku tylko za zgodą Neli, z podniesieniem wersji i wpisem w historii na końcu.
+> Wersja: 1.14 (2026-12-27). Zmiany w tym pliku tylko za zgodą Neli, z podniesieniem wersji i wpisem w historii na końcu.
 
 ## 1. Po co istnieje ten projekt
 
@@ -179,14 +179,14 @@ SEO jest pełnoprawnym celem projektu i obszarem nauki Neli, nie dodatkiem. Każ
 - **Pomijamy:** studia „Gen AI w praktyce” (nieukończone), telefon, adres, datę urodzenia.
 - **Zero AI slopu:** bez pustych superlatyw, bez „passionate”, „leverage”, „cutting-edge”, bez emoji w treściach.
 
-## 9. PDF (`@media print`)
+## 9. CV do pobrania (PDF)
 
-- Generowany przez Playwright w CI z tych samych stron `/pl/` i `/en/`, opcje `tagged` i `outline` (dostępny, przeszukiwalny PDF), A4, zawsze motyw jasny, jedna kolumna (czytelność dla ATS).
-- **Cel: maksymalnie 2 strony A4.** Test w CI liczy strony i jest czerwony przy 3+.
-- **Trafia do PDF:** nagłówek (imię, pozycjonowanie, lokalizacja, e-mail, `datawithnela.com`, URL LinkedIn jako widoczny tekst), O mnie w skrócie, Kompetencje (słowa kluczowe dla ATS), Doświadczenie (COI pełne; pozostałe role w wersji skróconej, rozwinięcia **nie** drukują się), 3 projekty w 2–3 zdaniach, Wykształcenie, 4 główne certyfikaty, języki.
-- **Nie trafia do PDF:** nawigacja, przełączniki, baner, przyciski „Rozwiń”, galeria zrzutów, rekomendacje, odnośniki do `/lab` poza jednym zdaniem w nagłówku.
-- **Zdjęcie:** w PDF PL tak (standard polskiego rynku), w PDF EN nie (norma rynków UK/IE/NL i rekrutacji międzynarodowej).
-- Zasada w kodzie: treść „do druku” oznaczamy w danych (`print: 'full' | 'short' | 'hidden'`), nie w osobnym szablonie.
+- **Osobny dokument A4, nie wydruk strony** (ADR-0015): `src/cv/document.astro` składa go z tych samych plików `src/content/`, a Playwright drukuje w CI z opcjami `tagged` i `outline`. Zawsze jasny, prawdziwy tekst, typowe nagłówki, statyczne fonty.
+- **Maksymalnie 2 strony A4.** Test w CI liczy strony i jest czerwony przy 3+.
+- **Wersja bazowa jest kompletna:** nagłówek z kontaktem, podsumowanie, trzy liczby, doświadczenie ze szczegółami wszystkich ról, projekty, kompetencje, „Jak pracuję”, wykształcenie, **wszystkie certyfikaty i szkolenia**, języki, zainteresowania. Wybór i kolejność: `src/content/cv/base.yaml`.
+- **Wersje pod oferty** powstają w `cv-private/` (poza Gitem) przez wybór i kolejność istniejących faktów, `npm run pdf -- <nazwa>`. Instrukcja: `docs/cv-documents.md`. Telefon i klauzula zgody tylko tam i tylko na potrzeby konkretnej oferty.
+- **Nie trafia do PDF:** galeria zrzutów i rekomendacje, poza jednym dosłownym cytatem w „Jak pracuję”.
+- **Zdjęcie:** w PDF PL tak (częste na polskim rynku), w PDF EN nie (norma rynków UK/IE/NL i rekrutacji międzynarodowej).
 
 ## 10. Design
 
@@ -230,6 +230,7 @@ Editorial minimalism z banera „Dane, którym można ufać.”:
 
 ## Historia zmian
 
+- **1.14 (2026-12-27):** CV do pobrania jako osobny, kompletny dokument ze wszystkimi certyfikatami i wersjami pod oferty (ADR-0015).
 - **1.13 (2026-12-20):** migracje D1 tylko dodają (bezpieczne wycofanie wdrożenia), procedura wycofania w `docs/operations.md`.
 - **1.12 (2026-12-19):** nagrania sesji w Mouseflow zamiast Microsoft Clarity (ADR-0006), R3 zaktualizowany.
 - **1.11 (2026-12-19):** kategoria Preferencje: motyw między wizytami tylko po zgodzie, na czas wizyty bez zgody (ADR-0008).

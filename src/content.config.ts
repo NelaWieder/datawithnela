@@ -14,14 +14,18 @@ const localized = z.strictObject({
   en: z.string().trim().min(1),
 });
 
+/** A short name by which a CV document picks an entry, such as "usability". */
+const reference = z.string().regex(/^[a-z][a-z0-9-]*$/);
+
 /** Year and month, e.g. "2023-09". Day precision would be false accuracy on a CV. */
 const yearMonth = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Expected YYYY-MM');
 
 /**
- * How an entry appears in the generated PDF (see CLAUDE.md, section 9):
- * - full: printed with all details,
- * - short: printed without the expandable details,
- * - hidden: shown on the website only.
+ * How a job appears on the CV page, on screen and when a visitor prints it:
+ * - full: the first highlights are open, the rest one click away,
+ * - short: every highlight sits in the expandable block,
+ * - hidden: shown on screen only.
+ * The downloadable PDF is a separate document (src/cv/, ADR-0015).
  */
 const print = z.enum(['full', 'short', 'hidden']);
 
@@ -42,7 +46,7 @@ const profile = defineCollection({
       languages: z.array(z.object({ name: localized, level: localized })).min(1),
       about: z.array(localized).min(1),
       aboutShort: localized,
-      competencies: z.array(z.object({ area: localized, items: localized })).min(1),
+      competencies: z.array(z.object({ id: reference, area: localized, items: localized })).min(1),
       /** Up to three short facts under the hero, each a figure and what it counts. */
       facts: z
         .array(z.object({ value: localized, label: localized }))
@@ -70,7 +74,10 @@ const experience = defineCollection({
       )
       .min(1),
     summary: localized,
-    highlights: z.array(localized),
+    highlights: z.array(
+      // The label opens the bullet in bold in the CV document.
+      localized.extend({ id: reference, label: localized.optional() }),
+    ),
     print,
   }),
 });
@@ -85,7 +92,7 @@ const projects = defineCollection({
       question: localized,
       approach: localized,
       outcome: localized,
-      // Two or three sentences for the PDF, where space is limited.
+      // Two or three sentences for the PDF and llms.txt, where space is limited.
       printSummary: localized,
       tools: z.array(z.string()).min(1),
       gallery: z
@@ -113,6 +120,8 @@ const education = defineCollection({
   }),
 });
 
+const certificateArea = z.enum(['analytics', 'bi', 'product']);
+
 const certificates = defineCollection({
   loader: file('src/content/certificates.yaml'),
   schema: z.object({
@@ -121,7 +130,9 @@ const certificates = defineCollection({
     issued: yearMonth,
     expires: yearMonth.optional(),
     credentialId: z.string().optional(),
-    // Featured certificates are always visible and printed; the rest sit in the expandable list.
+    /** The group in the CV document, which lists every certificate. */
+    area: certificateArea,
+    // Featured certificates are always visible on the page; the rest sit in the expandable list.
     featured: z.boolean(),
   }),
 });
@@ -163,6 +174,8 @@ const lab = defineCollection({
     }),
     /** Shown on the CV page, under the projects. */
     teaser: z.object({ title: localized, text: localized, link: localized }),
+    /** The Lab as a project in the CV document. */
+    printProject: z.object({ title: localized, summary: localized }),
   }),
 });
 
@@ -232,7 +245,50 @@ const labArticles = defineCollection({
   }),
 });
 
+/**
+ * CV documents: the base version that people download from the site, and private
+ * versions for single job offers in cv-private/, which Git ignores (ADR-0015).
+ * Each one only chooses and orders facts by id; src/cv/select.ts fails the build
+ * on an id that does not exist.
+ */
+const cv = defineCollection({
+  loader: glob({
+    pattern: ['src/content/cv/*.yaml', 'cv-private/*.yaml'],
+    base: '.',
+    generateId: ({ entry }) => entry.replace(/^.*\//, '').replace(/\.yaml$/, ''),
+  }),
+  schema: z.strictObject({
+    headline: localized,
+    summary: localized,
+    facts: z.array(z.strictObject({ value: localized, label: localized })).max(4),
+    sections: z.array(
+      z.enum([
+        'experience',
+        'projects',
+        'competencies',
+        'principles',
+        'education',
+        'certificates',
+        'languages',
+      ]),
+    ),
+    experience: z.record(reference, z.array(reference)),
+    projects: z.array(reference),
+    competencies: z.array(reference),
+    certificates: z.array(certificateArea),
+    principles: z.array(z.strictObject({ title: localized, text: localized })),
+    interests: localized.optional(),
+    /** Languages whose document shows the photo. */
+    photo: z.array(z.enum(['pl', 'en'])),
+    /** For private versions only: the base CV is public, so it has no phone number. */
+    phone: z.string().optional(),
+    /** For offers that ask for a consent clause; Polish law does not require one. */
+    consentClause: localized.optional(),
+  }),
+});
+
 export const collections = {
+  cv,
   profile,
   experience,
   projects,
