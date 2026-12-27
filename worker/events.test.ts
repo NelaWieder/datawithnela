@@ -84,6 +84,8 @@ test('requests from other origins, other methods or with other bodies write noth
     [new Request(`${origin}/api/events`, { headers: { Origin: origin } }), 405],
     [post(pageView, { 'Content-Type': 'text/plain' }), 415],
     [post({ ...pageView, event: 'purchase' }), 400],
+    // Speed measurements go to GA4 only (ADR-0013).
+    [post({ ...pageView, event: 'web_vitals' }), 400],
     [post({ ...pageView, consent_id: 'x' }), 400],
     [post({ ...pageView, path: `/${'a'.repeat(600)}` }), 413],
   ];

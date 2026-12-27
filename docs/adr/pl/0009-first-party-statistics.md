@@ -2,7 +2,7 @@
 id: '0009'
 title: 'Własne statystyki jako dzienne liczniki, obok GA4'
 summary: 'Po zgodzie na Statystyki strona liczy też wyświetlenia i zdarzenia na własnym serwerze, jako dzienne sumy bez żadnego identyfikatora. Porównanie tych liczb z Google Analytics pokazuje, na ile wiarygodne jest każde źródło.'
-status: proposed
+status: accepted
 date: 2026-12-19
 featured: false
 ---
@@ -23,13 +23,14 @@ Warunki ustalone przed projektem:
 1. Własne statystyki działają tylko po zgodzie na Statystyki, tej samej co
    GA4 (decyzja z 15.12.2026).
 2. Ten sam kontrakt danych co GA4: zdarzenia z `src/data/tracking-plan.ts`
-   plus wyświetlenia stron.
+   plus wyświetlenia stron. Wyjątkiem są pomiary szybkości, które trafiają
+   tylko do GA4 (ADR-0013).
 3. Nic, co pozwoliłoby wyróżnić osobę: bez identyfikatora, adresu IP,
    user-agenta i query stringa.
 
 ## Decyzja
 
-- Przeglądarka wysyła każde zdarzenie trafiające do dataLayer oraz
+- Przeglądarka wysyła zdarzenia trafiające do dataLayer oraz
   wyświetlenie strony do `POST /api/events` we własnym Workerze, tylko gdy
   GTM działa po zgodzie, a zapisana decyzja nadal obejmuje Statystyki.
 - Worker zapisuje w tabeli D1 `site_events` **wyłącznie dzienne liczniki**:
@@ -52,9 +53,10 @@ Warunki ustalone przed projektem:
 - **Pojedyncze zdarzenia z identyfikatorem sesji lub osoby.** Pozwoliłyby na
   lejki i sesje, ale tworzą pseudonimowy profil każdej osoby, czyli więcej,
   niż potrzeba do porównania. Odrzucone.
-- **Cloudflare Web Analytics.** Nie wymaga zgody, ale to skrypt strony
-  trzeciej, mierzy tylko wyświetlenia i nie korzysta z kontraktu danych.
-  Odrzucone.
+- **Cloudflare Web Analytics.** Nie używa cookies, ale to skrypt strony
+  trzeciej, który odczytuje dane z przeglądarki. Według wytycznych EDPB
+  2/2023 taki odczyt też może wymagać zgody, więc brak cookies nie zwalnia
+  z pytania o nią. Nie korzysta też z kontraktu danych. Odrzucone.
 - **Liczenie po stronie serwera z żądań stron, bez zgody.** Rozszerzenia by go
   nie blokowały, ale mierzy żądania, a nie czytanie, i byłoby sprzeczne
   z decyzją, że własna analityka działa tylko po zgodzie. Widok serwerowy już

@@ -89,7 +89,7 @@ const common = Object.entries(commonParameters as Record<string, ParameterSpec>)
 
   <Section id="tracking-plan" title={t('lab.plan')} number="03">
     <p class="mb-8 max-w-3xl text-lg">{t('lab.plan.intro')}</p>
-    <div class="grid items-start gap-5 md:grid-cols-3">
+    <div class="grid items-start gap-5 md:grid-cols-2">
       {events.map((event) => (
         <article
           aria-labelledby={`event-${event.name}`}

@@ -114,8 +114,8 @@ export const vendors = [
       en: 'Google Analytics 4 and Google Tag Manager: statistics on how the site is used, only after you consent to Statistics. Google acts as a processor under the Google Ads Data Processing Terms. Advertising signals are permanently switched off.',
     },
     data: {
-      pl: 'Pseudonimowy identyfikator z cookie, odwiedzone podstrony, zdarzenia z planu pomiaru opisanego na stronie Lab, ogólne informacje o urządzeniu i przeglądarce oraz przybliżona lokalizacja (kraj, region). Adres IP służy tylko do ustalenia lokalizacji i jest odrzucany: Google nie zapisuje adresów IP osób z UE.',
-      en: 'A pseudonymous identifier from a cookie, the pages visited, the events of the measurement plan shown on the Lab page, general device and browser information and approximate location (country, region). The IP address is used only to derive the location and is then discarded: Google does not store IP addresses of people in the EU.',
+      pl: 'Pseudonimowy identyfikator z cookie, odwiedzone podstrony, zdarzenia z planu pomiaru opisanego na stronie Lab, w tym szybkość strony, ogólne informacje o urządzeniu i przeglądarce oraz przybliżona lokalizacja (kraj, region). Adres IP służy tylko do ustalenia lokalizacji i jest odrzucany: Google nie zapisuje adresów IP osób z UE.',
+      en: 'A pseudonymous identifier from a cookie, the pages visited, the events of the measurement plan shown on the Lab page, including the speed of the site, general device and browser information and approximate location (country, region). The IP address is used only to derive the location and is then discarded: Google does not store IP addresses of people in the EU.',
     },
     transfers: {
       pl: 'Dane z UE trafiają najpierw na serwery Google w UE, a potem do Google LLC w USA. Zabezpieczenia: EU-US Data Privacy Framework i standardowe klauzule umowne.',
@@ -128,6 +128,26 @@ export const vendors = [
       'region1.google-analytics.com',
       'region1.analytics.google.com',
     ],
+  },
+  {
+    id: 'google-cloud',
+    name: 'Google Cloud Poland Sp. z o.o.',
+    seat: { pl: 'Polska', en: 'Poland' },
+    role: 'processor',
+    service: {
+      pl: 'BigQuery: baza, do której Google Analytics raz dziennie kopiuje zdarzenia zebrane po Twojej zgodzie na Statystyki. Google Cloud działa na podstawie Cloud Data Processing Addendum jako podmiot przetwarzający.',
+      en: 'BigQuery: the database to which Google Analytics copies, once a day, the events collected after you consent to Statistics. Google Cloud acts as a processor under the Cloud Data Processing Addendum.',
+    },
+    data: {
+      pl: 'Kopia zdarzeń z Google Analytics: pseudonimowy identyfikator z cookie, odwiedzone podstrony, zdarzenia z planu pomiaru, ogólne informacje o urządzeniu i przeglądarce oraz przybliżona lokalizacja (kraj, region). Bez adresu IP. Kopia wygasa po 60 dniach.',
+      en: 'A copy of the Google Analytics events: a pseudonymous identifier from a cookie, the pages visited, the events of the measurement plan, general device and browser information and approximate location (country, region). No IP address. The copy expires after 60 days.',
+    },
+    transfers: {
+      pl: 'Baza jest przechowywana w centrach danych w Unii Europejskiej. Jeśli podwykonawca Google przetwarza dane poza EOG, np. przy wsparciu technicznym, zabezpieczeniem są EU-US Data Privacy Framework albo standardowe klauzule umowne.',
+      en: 'The database is stored in data centres in the European Union. Where a Google sub-processor handles data outside the EEA, for example for technical support, the safeguards are the EU-US Data Privacy Framework or standard contractual clauses.',
+    },
+    privacyUrl: 'https://cloud.google.com/terms/data-processing-addendum',
+    domains: [],
   },
   {
     id: 'mouseflow',

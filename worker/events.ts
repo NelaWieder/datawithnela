@@ -12,7 +12,13 @@
  * (worker/budget.ts), so the consent records always have room in D1.
  */
 import { z } from 'zod';
-import { commonParameters, trackingPlan, type ParameterSpec } from '../src/data/tracking-plan.ts';
+import {
+  commonParameters,
+  isCountedFirstParty,
+  trackingPlan,
+  type EventName,
+  type ParameterSpec,
+} from '../src/data/tracking-plan.ts';
 import { takeFromBudget } from './budget.ts';
 import { monthsAgo } from './consent.ts';
 import type { D1Database } from './d1.ts';
@@ -35,7 +41,10 @@ const PAGES = new Set([
   '/en/privacy-policy/',
 ]);
 
-const eventNames = ['page_view', ...Object.keys(trackingPlan)] as [string, ...string[]];
+const eventNames: [string, ...string[]] = [
+  'page_view',
+  ...(Object.keys(trackingPlan) as EventName[]).filter(isCountedFirstParty),
+];
 
 export const siteEventSchema = z.strictObject({
   event: z.enum(eventNames),

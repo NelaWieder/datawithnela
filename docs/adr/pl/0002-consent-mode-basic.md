@@ -29,6 +29,12 @@ tych progów, więc Advanced dawałby ryzyko bez korzyści.
   Statystyki i od razu dostaje zapisany stan zgody.
 - `ad_storage`, `ad_user_data` i `ad_personalization` są na stałe ustawione
   na `denied`, bo strona nie ma kategorii marketingowej.
+- Po wycofaniu zgody strona ustawia przełącznik Google `ga-disable-<ID>`,
+  zanim przekaże zmianę do GTM. Sama zmiana `analytics_storage` na `denied`
+  by nie wystarczyła: uruchomiony już tag GA4 wysyłałby do końca odsłony pingi
+  bez cookies, czyli działałby jak w trybie Advanced. Zostaje jeden wyjątek:
+  GA4 wysyła zdarzenia partiami, więc zdarzenie zebrane tuż przed wycofaniem
+  może wyjść jeszcze kilka sekund po nim. Nic późniejszego nie jest zbierane.
 - Tryb **Advanced** działa wyłącznie na stagingu, na ruchu syntetycznym z
   testów, żeby pokazać na `/lab`, czym różnią się dane w obu trybach.
 
@@ -60,5 +66,6 @@ Advanced wejdzie razem z sGTM (Release 4). Testy Playwright w CI
 - po zgodzie na Statystyki: GTM się ładuje, a pierwsze polecenie `consent`
   w `dataLayer` ma `analytics_storage: granted` i wszystkie sygnały
   reklamowe `denied`,
-- po wycofaniu zgody: cookies GA4 znikają, a na kolejnej stronie GTM się
-  nie ładuje.
+- po wycofaniu zgody: `ga-disable` jest włączone, do `dataLayer` nie trafiają
+  nowe zdarzenia, cookies GA4 znikają, a na kolejnej stronie GTM się nie
+  ładuje.

@@ -48,7 +48,7 @@ Google Tag Manager is not requested at all before consent (ADR-0002).
 | Tests and PDF         | Playwright (TypeScript), GitHub Actions                                                   |
 | Measurement           | Custom consent banner, Google Consent Mode v2 (Basic), GTM, GA4, first-party daily counts |
 | Behavioural analytics | Mouseflow session recordings behind their own consent (ADR-0001, ADR-0006)                |
-| Planned               | Server-side GTM, analysis in BigQuery                                                     |
+| Planned               | Analysis in BigQuery (ADR-0014), then server-side GTM                                     |
 
 The full rationale is in [`docs/adr`](docs/adr).
 
