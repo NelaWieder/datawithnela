@@ -11,7 +11,7 @@ public-sector-measurement:
       Kilkanaście serwisów administracji publicznej, wielomilionowy ruch oraz zespoły
       deweloperskie i produktowe, które potrzebowały wspólnego języka pomiaru.
     en: >-
-      A dozen or so public-sector services, millions of users, and development and product
+      A dozen or so public-sector services, traffic in the millions, and development and product
       teams that needed a common language for measurement.
   question:
     pl: >-
@@ -64,7 +64,7 @@ startup-product-analytics:
       Startup dryg.pl rozwijał serwis i aplikację z ofertami pracy dla pracowników fizycznych i
       usług. Potrzebował pomiaru, na którym można oprzeć decyzje produktowe.
     en: >-
-      The start-up dryg.pl was growing a job website and app for blue- and pink-collar workers
+      The start-up dryg.pl was growing a job website and app for manual and service workers
       and needed measurement it could base product decisions on.
   question:
     pl: >-
