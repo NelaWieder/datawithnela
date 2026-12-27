@@ -86,12 +86,8 @@ main:
       en: 'datawithnela.com: an analytics product of my own'
     summary:
       pl: >-
-        Strona i publiczny Lab, od pytania po wdrożenie: baner zgody, Google Analytics 4 ładowane
-        dopiero po zgodzie, dowód zgody bez adresu IP i testy, które pilnują tych obietnic. Każdą
-        ważną decyzję spisałam razem z odrzuconymi opcjami i kosztem. Kod powstał z pomocą AI i
-        jest publiczny.
+        Strona i publiczny Lab: baner zgody, Google Analytics 4 ładowane dopiero po zgodzie i testy,
+        które tego pilnują. Decyzje opisałam z odrzuconymi opcjami, kod powstał z pomocą AI.
       en: >-
-        A site and a public Lab, from the question to production: a consent banner, Google
-        Analytics 4 that loads only after consent, proof of consent without an IP address, and
-        tests that keep those promises. Every significant decision is written down with the
-        rejected options and the cost. The code, written with AI, is public.
+        A site and a public Lab: a consent banner, Google Analytics 4 that loads only after consent,
+        and tests that check it. Decisions are written up with the rejected options; code written with AI.

@@ -23,20 +23,20 @@ summary:
 qualifications:
   - label: { pl: Doświadczenie, en: Experience }
     text:
-      pl: ponad 7 lat w analityce i marketingu internetowym, w agencji, startupie i sektorze publicznym
-      en: 7+ years in digital analytics and marketing, at an agency, a start-up and in the public sector
+      pl: ponad 7 lat w analityce i marketingu, w agencji, startupie i sektorze publicznym
+      en: 7+ years in analytics and marketing, at an agency, a start-up and in the public sector
   - label: { pl: Skala, en: Scale }
     text:
-      pl: pomiar w ponad 50 serwisach, dziś w kilkunastu publicznych z wielomilionowym ruchem
-      en: measurement on 50+ websites, now a dozen or so public-sector services with traffic in the millions
+      pl: ponad 50 serwisów klientów, dziś kilkanaście publicznych z wielomilionowym ruchem
+      en: 50+ client websites, now a dozen or so public services with traffic in the millions
   - label: { pl: Narzędzia, en: Tools }
     text:
-      pl: Google Analytics 4 (GA4), Google Tag Manager, Matomo, Power BI, Looker Studio, Consent Mode
-      en: Google Analytics 4 (GA4), Google Tag Manager, Matomo, Power BI, Looker Studio, Consent Mode
+      pl: Google Analytics 4 (GA4), Google Tag Manager, Matomo, Power BI, Looker Studio
+      en: Google Analytics 4 (GA4), Google Tag Manager, Matomo, Power BI, Looker Studio
   - label: { pl: Produkt, en: Product }
     text:
-      pl: metryki aplikacji (konwersja, retencja), testy użyteczności z około 20 osobami, persony
-      en: app metrics (conversion, retention), usability tests with around 20 people, personas
+      pl: metryki aplikacji (konwersja, retencja), testy użyteczności, persony
+      en: app metrics (conversion, retention), usability testing, personas
 
 # The order of the sections after the summary.
 sections:
@@ -44,15 +44,21 @@ sections:
 
 # Highlights per job, most relevant first. A job left out here is not printed.
 experience:
-  coi: [policies, architecture, taxonomy, audits, dashboards, training, ai-navigators]
+  coi: [policies, taxonomy, audits, dashboards, ai-navigators]
   iprospect: [ga4-advice, tagging]
-  dryg: [usability, metrics, improvements, specifications, campaigns]
-  yetiz: [custom-tracking, ab-tests, report-template, audits, campaign-manager]
+  dryg: [usability, metrics, improvements, specifications]
+  yetiz: [custom-tracking, ab-tests, campaign-manager]
 
 projects: [lab, great-reversal-report]
-competencies: [analytics, privacy, research, bi, delivery]
-# Listed one per line, newest first; the other areas follow as one paragraph each.
-certificates: { listed: [analytics, bi], inline: [product] }
+competencies: [analytics, privacy, research, bi]
+# The most relevant ones, printed newest first. The site shows the full list.
+certificates:
+  - google-analytics-2026
+  - cognity-data-storytelling
+  - simmer-devtools
+  - simmer-tracking-protections
+  - scrum-master
+  - cxl-digital-analyst
 
 # How I work: what a list of tools cannot show.
 principles:
@@ -60,7 +66,7 @@ principles:
       pl: Najpierw „dlaczego?”, potem narzędzie.
       en: First the “why?”, then the tool.
     text:
-      pl: Wykres rzadko mówi, skąd wzięła się zmiana, więc szukam przyczyny.
+      pl: Wykres rzadko pokazuje przyczynę zmiany, więc jej szukam.
       en: A chart rarely says what caused a change, so I look for the cause.
   - title:
       pl: AI przyspiesza, ja odpowiadam.
@@ -78,13 +84,11 @@ principles:
 
 interests:
   pl: >-
-    Reportaże i pytanie o przyczyny: skąd bierze się migracja z Senegalu i Mali, w jakich warunkach
-    wydobywa się kobalt w DR Konga; także „Emirat to my” Jagody Grondeckiej o Afganistanie. Podróże na
-    własną rękę (pięć wysp Indonezji i Singapur w 4 tygodnie). Psychologia.
+    Reportaże i pytanie o przyczyny: skąd bierze się migracja z Senegalu i Mali, w jakich warunkach wydobywa się kobalt w DR Konga. Samodzielne podróże (Indonezja i Singapur w 4 tygodnie). Psychologia.
   en: >-
     Long-form reporting and the question of causes: why people leave Senegal and Mali, in what
-    conditions cobalt is mined in DR Congo; also Polish reporting from Afghanistan. Independent travel
-    (five Indonesian islands and Singapore in four weeks). Psychology.
+    conditions cobalt is mined in DR Congo. Independent travel (Indonesia and Singapore in four weeks).
+    Psychology.
 
 # No photo: some recruitment systems cannot read a CV that contains an image (ADR-0015).
 photo: []

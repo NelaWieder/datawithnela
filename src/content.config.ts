@@ -74,9 +74,16 @@ const experience = defineCollection({
       )
       .min(1),
     summary: localized,
+    // A shorter summary for the CV document, where the page has little room.
+    printSummary: localized.optional(),
     highlights: z.array(
-      // The label opens the bullet in bold in the CV document.
-      localized.extend({ id: reference, label: localized.optional() }),
+      localized.extend({
+        id: reference,
+        // The label opens the bullet in bold in the CV document.
+        label: localized.optional(),
+        // The same fact in fewer words, for the CV document.
+        short: localized.optional(),
+      }),
     ),
     print,
   }),
@@ -120,8 +127,6 @@ const education = defineCollection({
   }),
 });
 
-const certificateArea = z.enum(['analytics', 'bi', 'product']);
-
 const certificates = defineCollection({
   loader: file('src/content/certificates.yaml'),
   schema: z.object({
@@ -130,8 +135,6 @@ const certificates = defineCollection({
     issued: yearMonth,
     expires: yearMonth.optional(),
     credentialId: z.string().optional(),
-    /** The group in the CV document, which lists every certificate. */
-    area: certificateArea,
     // Featured certificates are always visible on the page; the rest sit in the expandable list.
     featured: z.boolean(),
   }),
@@ -276,10 +279,7 @@ const cv = defineCollection({
     experience: z.record(reference, z.array(reference)),
     projects: z.array(reference),
     competencies: z.array(reference),
-    certificates: z.strictObject({
-      listed: z.array(certificateArea),
-      inline: z.array(certificateArea),
-    }),
+    certificates: z.array(reference),
     principles: z.array(z.strictObject({ title: localized, text: localized })),
     interests: localized.optional(),
     /** Languages whose document shows the photo. */

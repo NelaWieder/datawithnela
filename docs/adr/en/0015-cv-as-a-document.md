@@ -43,6 +43,10 @@ written for single job offers.
 - **No images, so no photo and no logo.** eRecruiter, a widely used Polish system,
   documents that its AI assistant cannot analyse a CV file with a photo or a graphic. A
   version for an offer that asks for a photo can still turn it on.
+- **A selection, not everything.** Two to five bullets per job, six certificates and text
+  of at least 10 pt. The first version held everything at 9.5 pt and was too dense to
+  skim. Full descriptions and the whole training list stay on the site; shorter wordings
+  of the same facts sit next to the full ones.
 - **No consent clause in the public file.** The Polish data protection authority (UODO)
   calls the habit of adding one incorrect. Some Polish recruiters still expect it, so a
   version for an offer can carry it.

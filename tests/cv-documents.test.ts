@@ -49,3 +49,14 @@ test('the public base CV has no phone number or photo, and versions for offers s
   // Exits with an error, and so fails the test, when the path is not ignored.
   execFileSync('git', ['check-ignore', '--quiet', 'cv-private/example.yaml']);
 });
+
+test('the base CV stays light enough to skim', async () => {
+  const base = parse(await readFile('src/content/cv/base.yaml', 'utf8')) as {
+    experience: Record<string, string[]>;
+    certificates: string[];
+  };
+  for (const [job, highlights] of Object.entries(base.experience)) {
+    assert.ok(highlights.length <= 5, `${job} has more than five bullets`);
+  }
+  assert.ok(base.certificates.length <= 6);
+});
