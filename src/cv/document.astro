@@ -7,7 +7,6 @@ import './document.css';
 import type { GetStaticPaths } from 'astro';
 import { Image } from 'astro:assets';
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
-import LogoMark from '../components/LogoMark.astro';
 import { languages, routes, useTranslations, type Lang } from '../i18n/ui';
 import { formatDocumentMonth } from '../lib/dates';
 import { select } from './select';
@@ -77,9 +76,15 @@ const education = (await getCollection('education')).toSorted(byOrder);
 const allCertificates = (await getCollection('certificates')).toSorted((a, b) =>
   b.data.issued.localeCompare(a.data.issued),
 );
-const certificates = cv.certificates.map((area) => ({
+const listedCertificates = allCertificates.filter(({ data }) =>
+  cv.certificates.listed.includes(data.area),
+);
+const inlineCertificates = cv.certificates.inline.map((area) => ({
   area,
-  entries: allCertificates.filter((entry) => entry.data.area === area),
+  text: allCertificates
+    .filter(({ data }) => data.area === area)
+    .map(({ data }) => `${data.name[lang]} (${data.issuer[lang]}, ${month(data.issued)})`)
+    .join('; '),
 }));
 ---
 
@@ -107,7 +112,7 @@ const certificates = cv.certificates.map((area) => ({
             ))}
           </p>
         </div>
-        {cv.photo.includes(lang) ? (
+        {cv.photo.includes(lang) && (
           <div class="photo">
             <Image
               src={profile.portrait}
@@ -116,22 +121,20 @@ const certificates = cv.certificates.map((area) => ({
               format="png"
             />
           </div>
-        ) : (
-          <LogoMark class="mark" />
         )}
       </header>
 
-      <p class="summary">{cv.summary[lang]}</p>
-
-      {cv.facts.length > 0 && (
-        <ul class="facts">
-          {cv.facts.map((fact) => (
+      <section class="profile">
+        <h2>{t('section.profile')}</h2>
+        <p>{cv.summary[lang]}</p>
+        <ul>
+          {cv.qualifications.map((item) => (
             <li>
-              <strong>{fact.value[lang]}</strong> <span>{fact.label[lang]}</span>
+              <strong>{item.label[lang]}:</strong> {item.text[lang]}
             </li>
           ))}
         </ul>
-      )}
+      </section>
 
       {cv.sections.map((section) => (
         <section class={section}>
@@ -219,37 +222,37 @@ const certificates = cv.certificates.map((area) => ({
           {section === 'certificates' && (
             <>
               <h2>{t('section.training')}</h2>
-              <div class="training-list">
-                {certificates.map((group) => (
-                  <article>
-                    <h3>{t(`training.${group.area}`)}</h3>
-                    <ul>
-                      {group.entries.map(({ data }) => (
-                        <li>
-                          <strong>{data.name[lang]}</strong> · {data.issuer[lang]} ·{' '}
-                          <span class="nowrap">{month(data.issued)}</span>
-                          {data.expires && ` (${t('certificates.expires')} ${month(data.expires)})`}
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
+              <ul>
+                {listedCertificates.map(({ data }) => (
+                  <li>
+                    <strong>{data.name[lang]}</strong> · {data.issuer[lang]} · {month(data.issued)}
+                    {data.expires && ` (${t('certificates.expires')} ${month(data.expires)})`}
+                  </li>
                 ))}
-              </div>
+              </ul>
+              {inlineCertificates.map((group) => (
+                <p>
+                  <strong>{t(`training.${group.area}`)}:</strong> {group.text}
+                </p>
+              ))}
             </>
           )}
 
           {section === 'languages' && (
             <>
-              <h2>
-                {t('section.languages')}
-                {cv.interests && ` · ${t('section.interests')}`}
-              </h2>
+              <h2>{t('section.languages')}</h2>
               <p>
                 {profile.languages
                   .map((language) => `${language.name[lang]}: ${language.level[lang]}`)
                   .join(' · ')}
               </p>
-              {cv.interests && <p>{cv.interests[lang]}</p>}
+            </>
+          )}
+
+          {section === 'interests' && cv.interests && (
+            <>
+              <h2>{t('section.interests')}</h2>
+              <p>{cv.interests[lang]}</p>
             </>
           )}
         </section>

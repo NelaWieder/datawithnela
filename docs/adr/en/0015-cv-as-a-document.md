@@ -34,10 +34,18 @@ written for single job offers.
   such a version may carry a phone number.
 - **The document is never a web page.** It is built with its own configuration into a
   temporary folder, printed and deleted.
-- **Two pages, real text, usual headings, static fonts.** Only the list of
-  certificates uses two columns, in an order that also reads correctly as plain text.
-- **A photo in Polish, none in English**, and no consent clause: the Polish data
-  protection authority (UODO) calls the habit of adding one incorrect.
+- **Two pages, one column, real text, usual headings, static fonts.** Workday,
+  Greenhouse and Bullhorn all name columns, tables, headers and images as causes of
+  parsing errors.
+- **The key qualifications come first**, as short bullets under the summary. AI
+  features in recruitment systems compare a CV with the offer one requirement at a time,
+  and people skim the top of page one.
+- **No images, so no photo and no logo.** eRecruiter, a widely used Polish system,
+  documents that its AI assistant cannot analyse a CV file with a photo or a graphic. A
+  version for an offer that asks for a photo can still turn it on.
+- **No consent clause in the public file.** The Polish data protection authority (UODO)
+  calls the habit of adding one incorrect. Some Polish recruiters still expect it, so a
+  version for an offer can carry it.
 
 ## Alternatives considered
 
@@ -64,5 +72,5 @@ written for single job offers.
 
 - `npm run pdf` fails in CI when a PDF has more than two pages or a Type 3 font.
 - `tests/cv-documents.test.ts` checks that unknown ids are refused, that the quote is
-  verbatim, that the public version has no phone number and that Git ignores
+  verbatim, that the public version has no phone number or photo and that Git ignores
   `cv-private/`.

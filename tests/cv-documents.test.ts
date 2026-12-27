@@ -42,9 +42,10 @@ test('the quote in the base CV is a verbatim part of the recommendation', async 
   }
 });
 
-test('the public base CV has no phone number, and versions for offers stay out of Git', async () => {
-  const base = parse(await readFile('src/content/cv/base.yaml', 'utf8')) as object;
+test('the public base CV has no phone number or photo, and versions for offers stay out of Git', async () => {
+  const base = parse(await readFile('src/content/cv/base.yaml', 'utf8')) as { photo: string[] };
   assert.ok(!('phone' in base));
+  assert.deepEqual(base.photo, []);
   // Exits with an error, and so fails the test, when the path is not ignored.
   execFileSync('git', ['check-ignore', '--quiet', 'cv-private/example.yaml']);
 });

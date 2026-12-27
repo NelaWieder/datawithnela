@@ -260,7 +260,7 @@ const cv = defineCollection({
   schema: z.strictObject({
     headline: localized,
     summary: localized,
-    facts: z.array(z.strictObject({ value: localized, label: localized })).max(4),
+    qualifications: z.array(z.strictObject({ label: localized, text: localized })).max(6),
     sections: z.array(
       z.enum([
         'experience',
@@ -270,12 +270,16 @@ const cv = defineCollection({
         'education',
         'certificates',
         'languages',
+        'interests',
       ]),
     ),
     experience: z.record(reference, z.array(reference)),
     projects: z.array(reference),
     competencies: z.array(reference),
-    certificates: z.array(certificateArea),
+    certificates: z.strictObject({
+      listed: z.array(certificateArea),
+      inline: z.array(certificateArea),
+    }),
     principles: z.array(z.strictObject({ title: localized, text: localized })),
     interests: localized.optional(),
     /** Languages whose document shows the photo. */

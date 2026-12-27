@@ -34,11 +34,18 @@ konkretne oferty.
   wersja może zawierać numer telefonu.
 - **Dokument nigdy nie jest stroną internetową.** Powstaje z osobną konfiguracją w
   folderze tymczasowym, jest drukowany i usuwany.
-- **Dwie strony, prawdziwy tekst, typowe nagłówki, statyczne fonty.** Tylko lista
-  certyfikatów ma dwie kolumny, w kolejności, która czyta się poprawnie także jako
-  zwykły tekst.
-- **Zdjęcie w wersji polskiej, bez zdjęcia w angielskiej** i bez klauzuli zgody: UODO
-  nazywa zwyczaj jej dopisywania niewłaściwym.
+- **Dwie strony, jedna kolumna, prawdziwy tekst, typowe nagłówki, statyczne fonty.**
+  Workday, Greenhouse i Bullhorn wymieniają kolumny, tabele, nagłówki strony i obrazy
+  jako przyczyny błędnego odczytu CV.
+- **Najpierw kluczowe kwalifikacje**, w krótkich punktach pod podsumowaniem. Funkcje AI
+  w systemach rekrutacyjnych porównują CV z ofertą wymaganie po wymaganiu, a ludzie
+  przeglądają górę pierwszej strony.
+- **Żadnych obrazów, więc bez zdjęcia i logo.** eRecruiter, popularny polski system,
+  podaje w dokumentacji, że jego asystent AI nie przeanalizuje pliku CV ze zdjęciem ani
+  grafiką. Wersja pod ofertę, która prosi o zdjęcie, nadal może je włączyć.
+- **Bez klauzuli zgody w pliku publicznym.** UODO nazywa zwyczaj jej dopisywania
+  niewłaściwym. Część polskich rekruterów wciąż jej oczekuje, więc wersja pod ofertę
+  może ją zawierać.
 
 ## Rozważane alternatywy
 
@@ -65,4 +72,4 @@ konkretne oferty.
 
 - `npm run pdf` jest w CI czerwone, gdy PDF ma więcej niż dwie strony albo font Type 3.
 - `tests/cv-documents.test.ts` sprawdza, że nieznane identyfikatory są odrzucane, cytat
-  jest dosłowny, wersja publiczna nie ma numeru telefonu, a Git ignoruje `cv-private/`.
+  jest dosłowny, wersja publiczna nie ma numeru telefonu ani zdjęcia, a Git ignoruje `cv-private/`.

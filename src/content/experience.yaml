@@ -122,8 +122,8 @@ iprospect:
   summary:
     pl: >-
       Analityka i tagowanie dla klientów agencji mediowej, w tym koncepcja pomiaru aplikacji
-      mobilnej jednego z największych banków w Polsce. W dużym przetargu omawiałam możliwości
-      wdrożenia analityki przed grupą decydentów.
+      mobilnej jednego z największych banków w Polsce. W dużym przetargu omawiałam z
+      decydentami możliwości wdrożenia analityki.
     en: >-
       Analytics and tagging for media agency clients, including the tracking concept for the
       mobile app of one of Poland’s largest banks. In a major tender, I presented the options
@@ -148,7 +148,7 @@ iprospect:
 
 dryg:
   order: 3
-  company: dryg.pl
+  company: dryg.pl (Grupa Pracuj)
   roles:
     - title:
         pl: Starszy Specjalista ds. Marketingu Internetowego
@@ -234,9 +234,9 @@ yetiz:
         changes to campaigns, UX and analytics.
     - id: campaign-manager
       pl: >-
-        Jako Campaign Manager jednego z klientów odpowiadałam za wynik i podział budżetu oraz
-        nadzorowałam pracę specjalistów.
+        Jako Campaign Manager jednego z klientów odpowiadałam za wynik, podział budżetu
+        i pracę specjalistów.
       en: >-
         As Campaign Manager for one client, owned the results and the budget split and
-        supervised the specialists’ work.
+        supervised the specialists.
   print: short

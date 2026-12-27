@@ -11,28 +11,36 @@ headline:
 summary:
   pl: >-
     Ustalam, co warto zmierzyć i po co, uzgadniam to z zespołami produktu, prawa i IT, a wyniki
-    przekładam na decyzje. Od 2019 roku robiłam to w agencji i startupie, a dziś w kilkunastu
-    serwisach publicznych z wielomilionowym ruchem. Najwięcej wnoszę tam, gdzie spotykają się
-    dane, badania użytkowników i RODO.
+    przekładam na decyzje. Najwięcej wnoszę tam, gdzie spotykają się dane, badania użytkowników
+    i RODO.
   en: >-
     I work out what is worth measuring and why, align product, legal and engineering teams
-    around it, and turn the results into decisions. I have done this since 2019: at an agency, a
-    start-up and now for a dozen or so public-sector services with traffic in the millions. I add
-    the most where data, user research and GDPR meet.
-facts:
-  - value: { pl: 50+, en: 50+ }
-    label: { pl: serwisów z wdrożonym pomiarem, en: websites with measurement I implemented }
-  - value: { pl: 10+, en: 10+ }
-    label:
-      pl: serwisów publicznych z jednym standardem pomiaru
-      en: public-sector services on one measurement standard
-  - value: { pl: ok. 20, en: '~20' }
-    label:
-      pl: osób w moich testach użyteczności
-      en: people in usability tests I ran
+    around it, and turn the results into decisions. I add the most where data, user research and
+    GDPR meet.
+
+# The qualifications an offer asks for first, so that nobody has to look for them.
+# Recruitment systems compare them with the offer one by one.
+qualifications:
+  - label: { pl: Doświadczenie, en: Experience }
+    text:
+      pl: ponad 7 lat w analityce i marketingu internetowym, w agencji, startupie i sektorze publicznym
+      en: 7+ years in digital analytics and marketing, at an agency, a start-up and in the public sector
+  - label: { pl: Skala, en: Scale }
+    text:
+      pl: pomiar w ponad 50 serwisach, dziś w kilkunastu publicznych z wielomilionowym ruchem
+      en: measurement on 50+ websites, now a dozen or so public-sector services with traffic in the millions
+  - label: { pl: Narzędzia, en: Tools }
+    text:
+      pl: Google Analytics 4 (GA4), Google Tag Manager (GTM), Matomo, Power BI, Consent Mode
+      en: Google Analytics 4 (GA4), Google Tag Manager (GTM), Matomo, Power BI, Consent Mode
+  - label: { pl: Produkt, en: Product }
+    text:
+      pl: testy użyteczności z około 20 osobami, persony, specyfikacje dla deweloperów
+      en: usability tests with around 20 people, personas, specifications for developers
 
 # The order of the sections after the summary.
-sections: [experience, projects, competencies, principles, education, certificates, languages]
+sections:
+  [experience, projects, competencies, principles, education, certificates, languages, interests]
 
 # Highlights per job, most relevant first. A job left out here is not printed.
 experience:
@@ -43,7 +51,8 @@ experience:
 
 projects: [lab, great-reversal-report]
 competencies: [analytics, privacy, research, bi, delivery]
-certificates: [analytics, bi, product]
+# Listed one per line, newest first; the other areas follow as one paragraph each.
+certificates: { listed: [analytics, bi], inline: [product] }
 
 # How I work: what a list of tools cannot show.
 principles:
@@ -68,8 +77,12 @@ principles:
       en: “To a brainstorming session announced the day before, she comes with a list of 33 ideas laid out in a table. And every one of them is good!” (LinkedIn recommendation, translated)
 
 interests:
-  pl: reportaże, książki psychologiczne, podcasty o świecie, spacery nad morzem
-  en: long-form journalism, psychology books, podcasts, walks by the sea
+  pl: >-
+    podróże na własną rękę (4 tygodnie: pięć wysp Indonezji i Singapur); reportaże: migracja z Afryki
+    Zachodniej, warunki wydobycia kobaltu w DR Konga, „Emirat to my” Jagody Grondeckiej; psychologia
+  en: >-
+    independent travel (four weeks: five Indonesian islands and Singapore); long-form reporting:
+    migration from West Africa, the conditions of cobalt mining in DR Congo, Afghanistan; psychology
 
-# A photo is common on a Polish CV and unusual in the UK, Ireland and the Netherlands.
-photo: [pl]
+# No photo: some recruitment systems cannot read a CV that contains an image (ADR-0015).
+photo: []

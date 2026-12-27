@@ -16,16 +16,20 @@ uses ([ADR-0015](adr/en/0015-cv-as-a-document.md)).
    `cv-private/product-lead.yaml`. Git ignores the folder, because the repository is
    public and the list of offers is not.
 2. Edit the copy:
-   - **`headline`, `summary`:** answer the offer's first requirements in its own words,
+   - **`headline`, `summary`, `qualifications`:** answer the offer's first requirements in its own words,
      as long as they are true.
-   - **`experience`, `projects`, `competencies`, `certificates`:** put the most relevant
+   - **`experience`, `projects`, `competencies`:** put the most relevant
      ids first and leave out the rest. The ids are in the other files of `src/content/`.
      An id that does not exist stops the build.
+   - **`certificates`:** areas under `listed` get a line per entry, areas under `inline`
+     one paragraph each.
    - **`sections`:** change the order, for example competencies before experience.
    - **`phone`** (optional): a number for this employer only.
    - **`consentClause`** (optional): only when the offer asks for it. Under Article 22¹ of
-     the Polish Labour Code an employer needs no consent to process a standard CV.
-   - **`photo`:** `[]` for no photo in either language.
+     the Polish Labour Code an employer needs no consent to process a standard CV, but
+     some Polish recruiters still look for the clause.
+   - **`photo`:** `[pl]` prints the photo on the Polish CV. Only when the offer asks for one:
+     some recruitment systems cannot read a CV that contains an image.
 3. Run `npm run pdf -- <name>`. The PDFs land in `cv-private/<name>/`. The command fails
    when a version is longer than two pages.
 
