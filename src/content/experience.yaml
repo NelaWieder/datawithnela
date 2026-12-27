@@ -24,6 +24,11 @@ coi:
       COI is the Centre for Information Technology, which develops IT systems for the Polish
       public sector. I am responsible for the analytics ecosystem of a dozen or so services
       with traffic in the millions, built on self-hosted Matomo and Matomo Tag Manager.
+  printSummary:
+    pl: >-
+      Odpowiadam za analitykę kilkunastu serwisów administracji publicznej z wielomilionowym ruchem. Pomiar działa na Matomo On-Premise, więc dane nie opuszczają infrastruktury organizacji.
+    en: >-
+      COI develops IT systems for the Polish public sector. I run analytics for a dozen or so services with traffic in the millions, on self-hosted Matomo, so the data never leaves the organisation’s own infrastructure.
   highlights:
     - id: policies
       label:
@@ -39,6 +44,9 @@ coi:
         or so services be unified, and now lead the project: coordinate work between the
         Data Protection Officer, legal, business and developers, keep it on track and
         co-write the policies and consent texts.
+      short:
+        pl: Zaproponowałam dyrekcji ujednolicenie polityk prywatności i cookies w kilkunastu serwisach i prowadzę ten projekt z Inspektorem Ochrony Danych, prawnikami, biznesem i deweloperami.
+        en: Proposed to senior management unifying the privacy and cookie policies of a dozen or so services, and lead the project across data protection, legal, business and development.
     - id: architecture
       label:
         pl: Architektura pomiaru
@@ -61,6 +69,11 @@ coi:
         Designed a shared event taxonomy with a colleague, so findings can be compared across
         services and implementations go faster. Detect data anomalies and review tracking
         implementations.
+      short:
+        pl: >-
+          Razem z kolegą z zespołu zaprojektowałam wspólną taksonomię zdarzeń. Dzięki niej wnioski z różnych serwisów można porównywać, a wdrożenia idą szybciej.
+        en: >-
+          Designed a shared event taxonomy with a colleague, so findings can be compared across services and implementations go faster.
     - id: audits
       label:
         pl: Audyty
@@ -69,6 +82,9 @@ coi:
         Zautomatyzowałam audyty cookies i mechanizmów zgód skryptami w Pythonie, pisanymi z pomocą AI.
       en: >-
         Automated cookie and consent audits with Python scripts written with AI assistance.
+      short:
+        pl: Zautomatyzowałam audyty cookies i zgód skryptami w Pythonie, pisanymi z pomocą AI.
+        en: Automated cookie and consent audits with Python scripts written with AI assistance.
     - id: consent
       label:
         pl: Zgody i RODO
@@ -87,6 +103,9 @@ coi:
       en: >-
         Build Power BI dashboards that translate user behaviour into business context for
         decision-makers.
+      short:
+        pl: Buduję dashboardy w Power BI, które tłumaczą zachowania użytkowników.
+        en: Build Power BI dashboards that explain user behaviour.
     - id: training
       label:
         pl: Edukacja
@@ -106,6 +125,9 @@ coi:
         Copilota.
       en: >-
         Member of the internal AI Navigator network that helps teams use Copilot.
+      short:
+        pl: Należę do sieci Nawigatorów AI, która pomaga zespołom korzystać z Copilota.
+        en: Member of the internal AI Navigator network that helps teams use Copilot.
   print: full
 
 iprospect:
@@ -129,6 +151,11 @@ iprospect:
       Analytics and tagging for media agency clients, including the tracking concept for the
       mobile app of one of Poland’s largest banks. In a major tender, I presented the options
       for implementing analytics to decision-makers.
+  printSummary:
+    pl: >-
+      Analityka i tagowanie dla klientów agencji mediowej, m.in. koncepcja pomiaru aplikacji jednego z największych banków w Polsce. W dużym przetargu omawiałam z decydentami wdrożenie analityki.
+    en: >-
+      Analytics and tagging for media agency clients, including the tracking concept for the app of one of Poland’s largest banks. In a major tender, presented the analytics options to decision-makers.
   highlights:
     - id: ga4-advice
       pl: Doradzałam klientom przy wdrożeniach GA4 i Universal Analytics.
@@ -136,6 +163,9 @@ iprospect:
     - id: tagging
       pl: Wdrażałam tagi (Campaign Manager, Meta, Google Ads, HasOffers) i niestandardowe konfiguracje w Tealium.
       en: Implemented tags (Campaign Manager, Meta, Google Ads, HasOffers) and custom configurations in Tealium.
+      short:
+        pl: Wdrażałam tagi (Campaign Manager, Meta, Google Ads) i niestandardowe konfiguracje w Tealium.
+        en: Implemented tags (Campaign Manager, Meta, Google Ads) and custom configurations in Tealium.
     - id: exchange
       pl: >-
         Uczestniczyłam w międzynarodowym projekcie wymiany kompetencji.
@@ -162,10 +192,18 @@ dryg:
     en: >-
       At a job-listings start-up I built analytics for the website and the mobile app from
       scratch and worked closely with product, from user research to retention features.
+  printSummary:
+    pl: >-
+      W startupie z ofertami pracy zbudowałam od zera analitykę serwisu i aplikacji mobilnej. Pracowałam blisko produktu, od badań z użytkownikami po mechaniki retencyjne.
+    en: >-
+      At a job-listings start-up, built analytics for the website and the mobile app from scratch. Worked closely with product, from user research to retention features.
   highlights:
     - id: usability
       pl: Prowadziłam testy użyteczności z około 20 osobami i tworzyłam persony z danych ilościowych i jakościowych.
       en: Ran usability tests with around 20 people and built personas from quantitative and qualitative data.
+      short:
+        pl: Prowadziłam testy użyteczności z około 20 osobami i tworzyłam persony użytkowników.
+        en: Ran usability tests with around 20 people and built user personas.
     - id: metrics
       pl: >-
         Opracowałam metryki aplikacji (skala, konwersja, retencja) i raport dla zespołu w Looker
@@ -183,6 +221,9 @@ dryg:
         Budowałam raporty według wymagań działów, a dla deweloperów pisałam specyfikacje wdrożeń i zmian UX.
       en: >-
         Built reports to each department’s requirements and wrote tracking and UX specifications for developers.
+      short:
+        pl: Budowałam raporty dla działów, a dla deweloperów pisałam specyfikacje wdrożeń i zmian UX.
+        en: Built reports for individual departments and wrote tracking and UX specifications.
     - id: campaigns
       pl: >-
         Prowadziłam kampanie Google, Meta, Microsoft i TikTok Ads, mierzyłam skuteczność online i offline.
@@ -223,6 +264,9 @@ yetiz:
         Tworzyłam niestandardowe konfiguracje na zdarzeniach dataLayer, funkcjach JavaScript i
         selektorach CSS.
       en: Built custom configurations with dataLayer events, JavaScript functions and CSS selectors.
+      short:
+        pl: 'Budowałam niestandardowe śledzenie: zdarzenia dataLayer, funkcje JavaScript, selektory CSS.'
+        en: 'Built custom tracking: dataLayer events, JavaScript functions, CSS selectors.'
     - id: ab-tests
       pl: Prowadziłam proste testy A/B stron docelowych kampanii w Google Optimize.
       en: Ran simple A/B tests of campaign landing pages in Google Optimize.
@@ -241,4 +285,7 @@ yetiz:
       en: >-
         As Campaign Manager for one client, owned the results and the budget split and
         supervised the specialists.
+      short:
+        pl: Jako Campaign Manager jednego z klientów odpowiadałam za wynik, budżet i pracę specjalistów.
+        en: As Campaign Manager for one client, owned results and budget split and supervised the specialists.
   print: short

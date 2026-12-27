@@ -1,5 +1,5 @@
 # Certificates and courses. featured: true = always visible on the page (exactly four);
-# the CV document lists them all, grouped by area.
+# the CV document picks the ones it needs by id (src/content/cv/).
 # Expired certificates that were later renewed are not listed.
 
 google-analytics-2026:
@@ -12,7 +12,6 @@ google-analytics-2026:
   issued: 2026-12
   expires: 2027-12
   credentialId: '203101200'
-  area: analytics
   featured: true
 
 simmer-devtools:
@@ -24,7 +23,6 @@ simmer-devtools:
     en: Simmer
   issued: 2026-03
   credentialId: '50963'
-  area: analytics
   featured: true
 
 simmer-tracking-protections:
@@ -36,7 +34,6 @@ simmer-tracking-protections:
     en: Simmer
   issued: 2024-09
   credentialId: 1333C945F-1331D98BD-311C0EC
-  area: analytics
   featured: true
 
 cognity-data-storytelling:
@@ -48,7 +45,6 @@ cognity-data-storytelling:
     en: Cognity
   issued: 2026-04
   credentialId: Nr/8804436/2026
-  area: bi
   featured: true
 
 dashboard-in-a-day:
@@ -59,7 +55,6 @@ dashboard-in-a-day:
     pl: Clouds On Mars
     en: Clouds On Mars
   issued: 2025-10
-  area: bi
   featured: false
 
 scrum-master:
@@ -70,7 +65,6 @@ scrum-master:
     pl: Sii Poland
     en: Sii Poland
   issued: 2022-12
-  area: product
   featured: false
 
 analytics-mania-ga4:
@@ -81,7 +75,6 @@ analytics-mania-ga4:
     pl: Analytics Mania
     en: Analytics Mania
   issued: 2022-12
-  area: analytics
   featured: false
 
 udemy-ux-seo:
@@ -92,7 +85,6 @@ udemy-ux-seo:
     pl: Udemy
     en: Udemy
   issued: 2022-12
-  area: product
   featured: false
 
 swps-customer-experience:
@@ -103,7 +95,6 @@ swps-customer-experience:
     pl: Uniwersytet SWPS
     en: SWPS University
   issued: 2022-01
-  area: product
   featured: false
 
 cxl-digital-analyst:
@@ -114,7 +105,6 @@ cxl-digital-analyst:
     pl: CXL
     en: CXL
   issued: 2020-05
-  area: analytics
   featured: false
 
 pfr-creative-skills:
@@ -125,7 +115,6 @@ pfr-creative-skills:
     pl: Polski Fundusz Rozwoju (PFR)
     en: Polish Development Fund (PFR)
   issued: 2018-11
-  area: product
   featured: false
 
 gdansk-tech-creative-mind:
@@ -136,7 +125,6 @@ gdansk-tech-creative-mind:
     pl: Politechnika Gdańska
     en: Gdańsk University of Technology
   issued: 2018-11
-  area: bi
   featured: false
 
 gdansk-tech-bmc:
@@ -147,7 +135,6 @@ gdansk-tech-bmc:
     pl: Politechnika Gdańska
     en: Gdańsk University of Technology
   issued: 2018-11
-  area: product
   featured: false
 
 gdansk-tech-team-communication:
@@ -158,5 +145,4 @@ gdansk-tech-team-communication:
     pl: Politechnika Gdańska
     en: Gdańsk University of Technology
   issued: 2018-04
-  area: product
   featured: false

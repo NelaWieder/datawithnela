@@ -43,6 +43,10 @@ konkretne oferty.
 - **Żadnych obrazów, więc bez zdjęcia i logo.** eRecruiter, popularny polski system,
   podaje w dokumentacji, że jego asystent AI nie przeanalizuje pliku CV ze zdjęciem ani
   grafiką. Wersja pod ofertę, która prosi o zdjęcie, nadal może je włączyć.
+- **Wybór zamiast kompletu.** Od dwóch do pięciu punktów na rolę, sześć certyfikatów i tekst
+  co najmniej 10 pt. Pierwsza wersja miała wszystko, czcionkę 9,5 pt i była zbyt gęsta, żeby
+  ją przejrzeć. Pełne opisy i lista szkoleń zostają na stronie, a krótsze wersje tych samych
+  faktów leżą w plikach obok pełnych.
 - **Bez klauzuli zgody w pliku publicznym.** UODO nazywa zwyczaj jej dopisywania
   niewłaściwym. Część polskich rekruterów wciąż jej oczekuje, więc wersja pod ofertę
   może ją zawierać.

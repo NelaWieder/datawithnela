@@ -1,7 +1,6 @@
 # CV documents
 
-The two PDFs on the site are the **base CV**: complete, two A4 pages, one in Polish
-and one in English. They are printed from `src/content/`, the same files the site
+The two PDFs on the site are the **base CV**: two A4 pages, one in Polish and one in English, short enough to be read in a minute or two. They are printed from `src/content/`, the same files the site
 uses ([ADR-0015](adr/en/0015-cv-as-a-document.md)).
 
 | What to change                               | Where                      |
@@ -21,8 +20,7 @@ uses ([ADR-0015](adr/en/0015-cv-as-a-document.md)).
    - **`experience`, `projects`, `competencies`:** put the most relevant
      ids first and leave out the rest. The ids are in the other files of `src/content/`.
      An id that does not exist stops the build.
-   - **`certificates`:** areas under `listed` get a line per entry, areas under `inline`
-     one paragraph each.
+   - **`certificates`:** up to six ids that match the offer. The site keeps the full list.
    - **`sections`:** change the order, for example competencies before experience.
    - **`phone`** (optional): a number for this employer only.
    - **`consentClause`** (optional): only when the offer asks for it. Under Article 22¹ of

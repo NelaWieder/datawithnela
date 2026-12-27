@@ -42,10 +42,11 @@ const range = (start: string, end: string | null) =>
 const withoutProtocol = (url: string) => url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
 
 const site = Astro.site ?? new URL('https://datawithnela.com');
+const homeUrl = new URL(routes.home[lang], site).href;
 const contact = [
   { text: profile.email, href: `mailto:${profile.email}` },
   ...(cv.phone ? [{ text: cv.phone, href: `tel:${cv.phone.replaceAll(' ', '')}` }] : []),
-  { text: site.host, href: new URL(routes.home[lang], site).href },
+  { text: site.host, href: homeUrl },
   { text: withoutProtocol(profile.linkedin), href: profile.linkedin },
 ];
 
@@ -73,19 +74,10 @@ const projects = select(
 );
 const competencies = select(profile.competencies, cv.competencies, 'competency');
 const education = (await getCollection('education')).toSorted(byOrder);
-const allCertificates = (await getCollection('certificates')).toSorted((a, b) =>
+const allCertificates = await getCollection('certificates');
+const certificates = select(allCertificates, cv.certificates, 'certificate').toSorted((a, b) =>
   b.data.issued.localeCompare(a.data.issued),
 );
-const listedCertificates = allCertificates.filter(({ data }) =>
-  cv.certificates.listed.includes(data.area),
-);
-const inlineCertificates = cv.certificates.inline.map((area) => ({
-  area,
-  text: allCertificates
-    .filter(({ data }) => data.area === area)
-    .map(({ data }) => `${data.name[lang]} (${data.issuer[lang]}, ${month(data.issued)})`)
-    .join('; '),
-}));
 ---
 
 <!doctype html>
@@ -146,16 +138,21 @@ const inlineCertificates = cv.certificates.inline.map((area) => ({
                   {job.roles.map((role) => (
                     <h3 class="role">
                       <span>
-                        {role.title[lang]}, {job.company} <small>· {role.employment[lang]}</small>
+                        {role.title[lang]}, {job.company}
+                        {/* Full-time is what a reader assumes; anything else explains overlapping dates. */}
+                        {!role.employment.en.startsWith('full-time') && (
+                          <small> · {role.employment[lang]}</small>
+                        )}
                       </span>{' '}
                       <span class="dates">{range(role.start, role.end)}</span>
                     </h3>
                   ))}
-                  <p>{job.summary[lang]}</p>
+                  <p>{(job.printSummary ?? job.summary)[lang]}</p>
                   <ul>
                     {job.highlights.map((item) => (
                       <li>
-                        {item.label && <strong>{item.label[lang]}:</strong>} {item[lang]}
+                        {item.label && <strong>{item.label[lang]}:</strong>}{' '}
+                        {(item.short ?? item)[lang]}
                       </li>
                     ))}
                   </ul>
@@ -223,18 +220,18 @@ const inlineCertificates = cv.certificates.inline.map((area) => ({
             <>
               <h2>{t('section.training')}</h2>
               <ul>
-                {listedCertificates.map(({ data }) => (
+                {certificates.map(({ data }) => (
                   <li>
                     <strong>{data.name[lang]}</strong> · {data.issuer[lang]} · {month(data.issued)}
                     {data.expires && ` (${t('certificates.expires')} ${month(data.expires)})`}
                   </li>
                 ))}
               </ul>
-              {inlineCertificates.map((group) => (
-                <p>
-                  <strong>{t(`training.${group.area}`)}:</strong> {group.text}
+              {certificates.length < allCertificates.length && (
+                <p class="note">
+                  {t('training.all')} <a href={homeUrl}>{withoutProtocol(homeUrl)}</a>
                 </p>
-              ))}
+              )}
             </>
           )}
 

@@ -1,7 +1,7 @@
 # CLAUDE.md — datawithnela.com
 
 > Instrukcja dla Claude'a pracującego w tym repozytorium. Źródło prawdy o celach, architekturze i zasadach.
-> Wersja: 1.14 (2026-12-27). Zmiany w tym pliku tylko za zgodą Neli, z podniesieniem wersji i wpisem w historii na końcu.
+> Wersja: 1.15 (2026-12-27). Zmiany w tym pliku tylko za zgodą Neli, z podniesieniem wersji i wpisem w historii na końcu.
 
 ## 1. Po co istnieje ten projekt
 
@@ -183,7 +183,7 @@ SEO jest pełnoprawnym celem projektu i obszarem nauki Neli, nie dodatkiem. Każ
 
 - **Osobny dokument A4, nie wydruk strony** (ADR-0015): `src/cv/document.astro` składa go z tych samych plików `src/content/`, a Playwright drukuje w CI z opcjami `tagged` i `outline`. Zawsze jasny, prawdziwy tekst, typowe nagłówki, statyczne fonty.
 - **Maksymalnie 2 strony A4.** Test w CI liczy strony i jest czerwony przy 3+.
-- **Wersja bazowa jest kompletna:** nagłówek z kontaktem, podsumowanie z kluczowymi kwalifikacjami, doświadczenie ze szczegółami wszystkich ról, projekty, kompetencje, „Jak pracuję”, wykształcenie, **wszystkie certyfikaty i szkolenia**, języki, zainteresowania. Wybór i kolejność: `src/content/cv/base.yaml`.
+- **Wersja bazowa pokazuje najważniejsze:** wszystkie role z 2–5 punktami, projekty, kompetencje, „Jak pracuję”, wykształcenie, **sześć najważniejszych certyfikatów** z odnośnikiem do pełnej listy na stronie, języki, zainteresowania. Tekst ma co najmniej 10 pt. Pełne opisy zostają na stronie, a krótsze wersje tych samych faktów to pola `short` i `printSummary`. Wybór i kolejność: `src/content/cv/base.yaml`.
 - **Wersje pod oferty** powstają w `cv-private/` (poza Gitem) przez wybór i kolejność istniejących faktów, `npm run pdf -- <nazwa>`. Instrukcja: `docs/cv-documents.md`. Telefon i klauzula zgody tylko tam i tylko na potrzeby konkretnej oferty.
 - **Nie trafia do PDF:** galeria zrzutów i rekomendacje, poza jednym dosłownym cytatem w „Jak pracuję”.
 - **Jedna kolumna i żadnych obrazów** (bez zdjęcia i logo) w obu językach: część systemów rekrutacyjnych nie odczytuje CV z grafiką. Zdjęcie tylko w wersji pod ofertę, która o nie prosi.
@@ -230,6 +230,7 @@ Editorial minimalism z banera „Dane, którym można ufać.”:
 
 ## Historia zmian
 
+- **1.15 (2026-12-27):** lżejsze CV do pobrania: 2–5 punktów na rolę, sześć najważniejszych certyfikatów, tekst co najmniej 10 pt (ADR-0015).
 - **1.14 (2026-12-27):** CV do pobrania jako osobny, kompletny dokument ze wszystkimi certyfikatami i wersjami pod oferty, w jednej kolumnie i bez obrazów (ADR-0015).
 - **1.13 (2026-12-20):** migracje D1 tylko dodają (bezpieczne wycofanie wdrożenia), procedura wycofania w `docs/operations.md`.
 - **1.12 (2026-12-19):** nagrania sesji w Mouseflow zamiast Microsoft Clarity (ADR-0006), R3 zaktualizowany.
