@@ -173,20 +173,23 @@ dryg:
       en: >-
         Ran usability tests of prototypes with around 20 people from different trades and
         built personas from quantitative and qualitative data.
+    - id: metrics
+      pl: >-
+        Opracowałam metryki sukcesu aplikacji: skala, konwersja i retencja. Celowo pominęłam
+        średnią liczbę telefonów do pracodawców, bo już pierwszy może dać pracę.
+      en: >-
+        Defined the app’s success metrics: scale, conversion and retention. Deliberately left out
+        the average number of calls to employers, because the very first one can lead to a job.
     - id: specifications
       pl: >-
-        Pisałam dla deweloperów specyfikacje wdrożeń analitycznych i usprawnień UX, a dla
-        poszczególnych działów budowałam raporty na podstawie zebranych od nich wymagań.
+        Budowałam raporty według wymagań działów, a dla deweloperów pisałam specyfikacje wdrożeń i zmian UX.
       en: >-
-        Wrote specifications for tracking and UX improvements for the development team, and
-        gathered requirements from individual departments to build their reports.
+        Built reports to each department’s requirements and wrote tracking and UX specifications for developers.
     - id: campaigns
       pl: >-
-        Prowadziłam kampanie Google Ads, Meta Ads, Microsoft Ads i TikTok Ads oraz działania na
-        rzecz konwersji i retencji. Mierzyłam skuteczność kampanii internetowych i offline.
+        Prowadziłam kampanie Google, Meta, Microsoft i TikTok Ads, mierzyłam skuteczność online i offline.
       en: >-
-        Ran Google Ads, Meta Ads, Microsoft Ads and TikTok Ads campaigns and worked on
-        conversion and retention. Measured the effectiveness of online and offline campaigns.
+        Ran Google, Meta, Microsoft and TikTok Ads campaigns and measured online and offline results.
   print: short
 
 yetiz:
@@ -222,16 +225,17 @@ yetiz:
         Tworzyłam niestandardowe konfiguracje na zdarzeniach dataLayer, funkcjach JavaScript i
         selektorach CSS.
       en: Built custom configurations with dataLayer events, JavaScript functions and CSS selectors.
+    - id: ab-tests
+      pl: Prowadziłam proste testy A/B stron docelowych kampanii w Google Optimize.
+      en: Ran simple A/B tests of campaign landing pages in Google Optimize.
     - id: report-template
       pl: Opracowałam szablon raportów zarządczych i analitycznych w Google Data Studio, dopasowywany do klientów.
       en: Created a template for management and analytical reports in Google Data Studio, tailored per client.
     - id: audits
       pl: >-
-        Audytowałam konta Google Analytics i Google Ads, porównywałam działania konkurencji i
-        proponowałam zmiany w kampaniach, UX i analityce.
+        Audytowałam Google Analytics i Google Ads, badałam konkurencję, proponowałam zmiany w kampaniach i UX.
       en: >-
-        Audited Google Analytics and Google Ads accounts, analysed competitors and proposed
-        changes to campaigns, UX and analytics.
+        Audited Google Analytics and Google Ads, analysed competitors, proposed campaign and UX changes.
     - id: campaign-manager
       pl: >-
         Jako Campaign Manager jednego z klientów odpowiadałam za wynik, podział budżetu

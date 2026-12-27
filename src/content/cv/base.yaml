@@ -35,8 +35,8 @@ qualifications:
       en: Google Analytics 4 (GA4), Google Tag Manager (GTM), Matomo, Power BI, Consent Mode
   - label: { pl: Produkt, en: Product }
     text:
-      pl: testy użyteczności z około 20 osobami, persony, specyfikacje dla deweloperów
-      en: usability tests with around 20 people, personas, specifications for developers
+      pl: metryki aplikacji (konwersja, retencja), testy użyteczności z około 20 osobami, persony
+      en: app metrics (conversion, retention), usability tests with around 20 people, personas
 
 # The order of the sections after the summary.
 sections:
@@ -46,8 +46,8 @@ sections:
 experience:
   coi: [policies, architecture, taxonomy, audits, dashboards, training, ai-navigators]
   iprospect: [ga4-advice, tagging]
-  dryg: [usability, specifications, campaigns]
-  yetiz: [custom-tracking, report-template, audits, campaign-manager]
+  dryg: [usability, metrics, specifications, campaigns]
+  yetiz: [custom-tracking, ab-tests, report-template, audits, campaign-manager]
 
 projects: [lab, great-reversal-report]
 competencies: [analytics, privacy, research, bi, delivery]

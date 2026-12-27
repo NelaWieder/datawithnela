@@ -99,8 +99,8 @@ main:
         pl: Produkt i badania
         en: Product and research
       items:
-        pl: testy użyteczności, persony, heatmapy, mechaniki retencyjne, specyfikacje dla deweloperów
-        en: usability testing, personas, heatmaps, retention mechanics, specifications for developers
+        pl: testy użyteczności, proste testy A/B, persony, heatmapy, mechaniki retencyjne
+        en: usability testing, simple A/B tests, personas, heatmaps, retention mechanics
     - id: bi
       area:
         pl: BI i data storytelling
