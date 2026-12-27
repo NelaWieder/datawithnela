@@ -49,7 +49,7 @@ const number = (index: number) => String(index + 1).padStart(2, '0');
   <Hero lang={lang} profile={profile} job={job} />
   <SectionNav lang={lang} sections={sections} />
 
-  <Section id="about" title={t('section.about')} number="01" class="sm:mt-20">
+  <Section id="about" title={t('section.about')} number="01">
     <div class="grid gap-10 md:grid-cols-[1.4fr_1fr] md:gap-12 print:block">
       <div class="space-y-4 text-lg print:hidden">
         {profile.about.map((paragraph) => (
@@ -107,7 +107,7 @@ const number = (index: number) => String(index + 1).padStart(2, '0');
     <div class="mt-5 rounded-2xl bg-accent/10 p-6 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-10 print:hidden">
       <div>
         <h3 class="text-xl leading-snug font-semibold text-ink">{teaser.title[lang]}</h3>
-        <p class="mt-2 max-w-3xl">{teaser.text[lang]}</p>
+        <p class="mt-2 max-w-reading">{teaser.text[lang]}</p>
       </div>
       <a href={routes.lab[lang]} class="mt-4 inline-block font-semibold md:mt-0">
         {teaser.link[lang]} <span aria-hidden="true">→</span>

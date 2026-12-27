@@ -55,11 +55,13 @@ const bullet = 'list-disc space-y-1.5 pl-5 marker:text-accent';
       </li>
     ))}
   </ul>
-  <p class="mt-3 max-w-3xl print:mt-1 print:max-w-none">{data.summary[lang]}</p>
+  <p class="mt-3 max-w-reading print:mt-1 print:max-w-none">{data.summary[lang]}</p>
   {data.highlights.length > 0 &&
     (expanded ? (
       <>
-        <ul class:list={['mt-3 max-w-3xl print:mt-1 print:max-w-none print:space-y-0.5', bullet]}>
+        <ul
+          class:list={['mt-3 max-w-reading print:mt-1 print:max-w-none print:space-y-0.5', bullet]}
+        >
           {first.map((item) => (
             <li>{item[lang]}</li>
           ))}
@@ -69,7 +71,7 @@ const bullet = 'list-disc space-y-1.5 pl-5 marker:text-accent';
         </ul>
         {rest.length > 0 && (
           <details
-            class="mt-3 max-w-3xl print:hidden"
+            class="mt-3 max-w-reading print:hidden"
             data-track-content="experience_details"
             data-track-id={job.id}
           >
@@ -86,7 +88,7 @@ const bullet = 'list-disc space-y-1.5 pl-5 marker:text-accent';
       </>
     ) : (
       <details
-        class="group mt-3 max-w-3xl print:hidden"
+        class="group mt-3 max-w-reading print:hidden"
         data-track-content="experience_details"
         data-track-id={job.id}
       >

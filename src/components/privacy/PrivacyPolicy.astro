@@ -119,12 +119,12 @@ const historyRows = policyHistory.map((entry) => [
           id={section.id}
           title={section.heading[lang]}
           number={String(index + 1).padStart(2, '0')}
-          class="mt-16! first:mt-0! sm:mt-24!"
+          class="first:mt-0!"
         >
           {section.items && section.id !== 'rights' && (
             <ul class="space-y-4 rounded-2xl border border-line bg-surface p-5 sm:p-7">
               {visible(section.items).map((item) => (
-                <li class="relative pl-6 before:absolute before:top-[0.65em] before:left-0 before:size-2 before:rounded-full before:bg-accent">
+                <li class="relative max-w-reading pl-6 before:absolute before:top-[0.65em] before:left-0 before:size-2 before:rounded-full before:bg-accent">
                   <LinkedText text={item[lang]} />
                 </li>
               ))}
@@ -145,7 +145,7 @@ const historyRows = policyHistory.map((entry) => [
           )}
 
           {section.paragraphs && (
-            <div class:list={['max-w-[68ch] space-y-5', { 'mt-6': section.items }]}>
+            <div class:list={['max-w-reading space-y-5', { 'mt-6': section.items }]}>
               {visible(section.paragraphs).map((paragraph) => (
                 <p>
                   <LinkedText text={paragraph[lang]} />
