@@ -19,7 +19,7 @@ Gotowe platformy zgód (CMP) rozwiązują to dobrze dla dużych serwisów, ale d
 
 ## Jak to działa
 
-1. **Pierwsza wizyta.** Na komputerze u dołu strony pojawia się niski pasek, na telefonie karta przy dolnej krawędzi. Zakładka „Zgoda” zawiera krótki opis celu i trzy równorzędne przyciski: „Odrzuć wszystkie”, „Dostosuj”, „Akceptuj wszystkie”. Baner nie blokuje przewijania ani klikania. Dopóki nic nie wybierzesz, nic się nie włącza.
+1. **Pierwsza wizyta.** Na komputerze u dołu strony pojawia się niski pasek, na telefonie karta przy dolnej krawędzi. Zakładka „Zgoda” zawiera krótki opis celu, dwa równe przyciski „Odrzuć wszystkie” i „Akceptuj wszystkie” oraz „Dostosuj”. Baner nie blokuje przewijania ani klikania. Dopóki nic nie wybierzesz, nic się nie włącza.
 2. **Ustawienia.** Zakładka „Szczegóły” pokazuje każdą kategorię z jednym zdaniem opisu: kto dostaje dane (Google albo Mouseflow jako podmiot przetwarzający), jakie pliki cookie powstają i na jak długo. Przełączniki są domyślnie wyłączone. Link prowadzi do polityki prywatności z tabelą wszystkich zapisów w urządzeniu i informacją o ustawieniach przeglądarki.
 3. **Decyzja działa od razu, lokalnie.** Przeglądarka zapisuje wybór i losowy identyfikator decyzji (`consent_id`). Przy zgodzie strona dopiero teraz pobiera GTM, od razu z zapisanym stanem zgody i z wyłączonymi na stałe sygnałami reklamowymi (Consent Mode v2 w trybie Basic).
 4. **Dowód trafia na serwer.** Równolegle przeglądarka wysyła jeden rekord do mojego API na Cloudflare. Serwer sprawdza go ścisłym schematem, dopisuje swój czas odbioru i zapisuje w bazie D1 przechowywanej w UE.
@@ -65,7 +65,7 @@ Każda zmiana w repozytorium przechodzi automatyczne testy, zanim trafi na stron
 
 - **Przed decyzją nic się nie dzieje.** Przeglądarka testowa otwiera każdą stronę i sprawdza, że nie powstało żadne cookie ani wpis w pamięci przeglądarki i że nie było żadnego połączenia poza moją domeną.
 - **Wszystko jest opisane.** Każde cookie, klucz w pamięci przeglądarki i domena, z którą strona się łączy, musi być w rejestrze, z którego generuje się polityka prywatności. Inaczej test jest czerwony i zmiany nie da się opublikować.
-- **Przyciski są równe.** Test porównuje wygląd „Akceptuj” i „Odrzuć”.
+- **Przyciski są równe.** Test mierzy „Akceptuj” i „Odrzuć” na telefonie, tablecie i komputerze: ta sama szerokość, wysokość i kolory.
 - **Odmowa nie ładuje Google.** Po odmowie nie ma żądania do GTM; po zgodzie pierwsze polecenie w `dataLayer` to stan zgody z wyłączonymi sygnałami reklamowymi.
 - **Awaria API.** Test symuluje błąd serwera i sprawdza, że wybór działa, rekord czeka i jest ponowiony dokładnie raz.
 - **Nagrania tylko za osobną zgodą.** Zgoda wyłącznie na Statystyki nie wysyła ani jednego żądania do Mouseflow. Po zgodzie na nagrania skrypt się ładuje, a po jej wycofaniu przestaje nagrywać.

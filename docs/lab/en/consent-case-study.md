@@ -19,7 +19,7 @@ Off-the-shelf consent management platforms (CMPs) handle this well for large sit
 
 ## How it works
 
-1. **First visit.** On desktop a slim bar appears at the bottom of the page; on a phone, a card at the bottom edge. The "Consent" tab gives a short statement of purpose and three equal buttons: "Reject all", "Customise", "Accept all". The banner does not block scrolling or clicking. Until you choose, nothing is switched on.
+1. **First visit.** On desktop a slim bar appears at the bottom of the page; on a phone, a card at the bottom edge. The "Consent" tab gives a short statement of purpose, two equal buttons, "Reject all" and "Accept all", and "Customise". The banner does not block scrolling or clicking. Until you choose, nothing is switched on.
 2. **Settings.** The "Details" tab lists each category with a one-sentence description: who receives the data (Google or Mouseflow, each as a processor), which cookies are set and for how long. All switches are off by default. A link leads to the privacy policy, with a table of everything stored on the device and a note on browser settings.
 3. **The decision applies at once, locally.** The browser stores the choice and a random decision identifier (`consent_id`). Only on consent does the site download GTM, already carrying the stored consent state, with advertising signals permanently denied (Consent Mode v2, Basic mode).
 4. **The proof goes to the server.** In parallel, the browser sends one record to my API on Cloudflare. The server validates it against a strict schema, adds its own time of receipt and stores it in a D1 database kept in the EU.
@@ -65,7 +65,7 @@ Every change to the repository passes automated tests before it reaches the site
 
 - **Nothing happens before a decision.** A test browser opens every page and checks that no cookie or browser storage entry was created and that no connection left my domain.
 - **Everything is documented.** Every cookie, browser storage key and domain the site contacts must be in the registry the privacy policy is generated from. Otherwise the test fails and the change cannot be published.
-- **The buttons are equal.** A test compares how "Accept" and "Reject" look.
+- **The buttons are equal.** A test measures "Accept" and "Reject" on a phone, a tablet and a desktop: the same width, height and colours.
 - **Rejecting does not load Google.** After a refusal there is no request to GTM; after consent, the first command in the `dataLayer` is the consent state with advertising signals denied.
 - **API failure.** A test simulates a server error and checks that the choice applies, the record waits and is retried exactly once.
 - **Recordings only with their own consent.** Consent to Statistics alone sends not a single request to Mouseflow. Consent to recordings loads the script, and withdrawing it stops the recording.
