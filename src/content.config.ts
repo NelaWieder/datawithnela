@@ -115,7 +115,7 @@ const certificates = defineCollection({
   loader: file('src/content/certificates.yaml'),
   schema: z.object({
     name: localized,
-    issuer: z.string(),
+    issuer: localized,
     issued: yearMonth,
     expires: yearMonth.optional(),
     credentialId: z.string().optional(),

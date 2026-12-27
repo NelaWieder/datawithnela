@@ -21,7 +21,7 @@ const others = newestFirst.filter((entry) => !entry.data.featured);
       <span class="font-medium text-ink">{data.name[lang]}</span>
       <span class="text-muted">
         {' · '}
-        {data.issuer}
+        {data.issuer[lang]}
         {' · '}
         {formatYearMonth(data.issued, lang)}
         {data.expires && ` (${t('certificates.expires')} ${formatYearMonth(data.expires, lang)})`}
@@ -37,7 +37,7 @@ const others = newestFirst.filter((entry) => !entry.data.featured);
         <li>
           <span class="text-ink">{data.name[lang]}</span>
           {' · '}
-          {data.issuer}
+          {data.issuer[lang]}
           {' · '}
           {formatYearMonth(data.issued, lang)}
         </li>

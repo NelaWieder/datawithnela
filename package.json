@@ -26,6 +26,7 @@
     "deploy:check": "wrangler deploy --dry-run",
     "test:e2e": "playwright test",
     "og": "node scripts/generate-og-images.ts",
+    "icons": "node scripts/generate-icons.ts",
     "preview:codespace": "node scripts/codespace-preview.ts"
   },
   "dependencies": {

@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { satteri } from '@astrojs/markdown-satteri';
+import { languages, routes } from './src/i18n/ui.ts';
 import { labHeadings } from './src/lib/lab-headings.ts';
 
 // https://docs.astro.build/en/reference/configuration-reference/
@@ -26,6 +27,17 @@ export default defineConfig({
     // sitemap-index.xml with the same hreflang codes as the pages (pl, en).
     sitemap({
       i18n: { defaultLocale: 'en', locales: { pl: 'pl', en: 'en' } },
+      // The integration pairs pages by path, and the privacy policy has a translated one.
+      serialize(item) {
+        const paths = Object.values(routes.privacy);
+        if (paths.some((path) => item.url.endsWith(path))) {
+          item.links = languages.map((lang) => ({
+            lang,
+            url: new URL(routes.privacy[lang], item.url).href,
+          }));
+        }
+        return item;
+      },
     }),
   ],
   markdown: {
