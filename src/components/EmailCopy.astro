@@ -15,14 +15,16 @@ const t = useTranslations(lang);
   <a href={`mailto:${email}`} class="tap-target">
     {email}
   </a>
-  <!-- Hidden until the script confirms the Clipboard API is available; the link works without it. -->
+  <!--
+    Invisible until the script confirms the Clipboard API is available; the link works without it.
+    It keeps its place from the start, so the content below does not move when it appears.
+  -->
   <button
     type="button"
-    hidden
     data-copy-email={email}
     data-label-copied={t('contact.copied')}
     aria-label={t('contact.copy')}
-    class="group tap-target cursor-pointer rounded-full border border-line px-3 py-1 text-sm text-muted hover:text-ink print:hidden"
+    class="group tap-target invisible cursor-pointer data-ready:visible rounded-full border border-line px-3 py-1 text-sm text-muted hover:text-ink print:hidden"
   >
     <!-- Both labels share one grid cell, so the button keeps its width and nothing moves. -->
     <span class="inline-grid justify-items-center *:[grid-area:1/1]">
@@ -47,7 +49,7 @@ const t = useTranslations(lang);
     if (!navigator.clipboard || !status || !copyEmail || !labelCopied) continue;
 
     let timer = 0;
-    button.hidden = false;
+    button.dataset.ready = '';
     button.addEventListener('click', () => {
       navigator.clipboard.writeText(copyEmail).then(
         () => {
