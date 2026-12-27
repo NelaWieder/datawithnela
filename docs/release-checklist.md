@@ -49,7 +49,7 @@ The first deployment is hidden from search results
 ## 2. Right after the deployment
 
 1. **Smoke test** in the deploy job is green (`scripts/smoke-test.ts`): the
-   language redirect, all six pages, both PDFs, `/api` and two security
+   language redirect, every page, both PDFs, `/api` and two security
    headers, and `noindex` on every page and PDF while indexing is off. If it is red,
    roll back first and investigate later
    ([rolling back](operations.md#rolling-back-a-release)).

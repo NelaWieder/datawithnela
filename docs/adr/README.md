@@ -7,7 +7,7 @@ the published documentation and the repository cannot drift apart.
 Every record follows the same structure: front matter with a one-sentence
 summary for a non-technical reader, then Context, Decision, Alternatives
 considered, Consequences and trade-offs, and How we verify it. Records marked
-`featured: true` are presented on the Lab page; the build fails if a record
+a `topic` are presented on that page of the Lab; the build fails if a record
 exists in only one language.
 
 | ID                                             | Title                                                                | Status   |

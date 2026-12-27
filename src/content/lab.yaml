@@ -1,5 +1,5 @@
-# Texts of the Privacy & Analytics Lab page. The architecture decisions shown there
-# come from docs/adr/, not from this file.
+# Texts of the Privacy & Analytics Lab: its start page and the openings of the topic
+# pages. The articles come from docs/lab/ and the decisions from docs/adr/.
 
 main:
   title:
@@ -8,27 +8,67 @@ main:
   description:
     pl: 'Jak projektuję pomiar w modelu privacy-first na tej stronie: decyzje, kompromisy i testy, które je potwierdzają.'
     en: 'How I design privacy-first measurement on this site: decisions, trade-offs and the tests that prove them.'
-  intro:
-    - pl: 'Tu widać, jak projektuję pomiar: od pytania, przez zgodę odwiedzającego, po test, który pilnuje obietnicy. Gotowe są baner zgody, Google Analytics 4, własne liczniki i nagrania sesji za osobną zgodą. Następne w planie są analiza w BigQuery i server-side GTM.'
-      en: 'This is how I design measurement: from the question, through the visitor’s consent, to the test that keeps the promise. The consent banner, Google Analytics 4, the site’s own counters and session recordings behind a separate consent are in place. Analysis in BigQuery and server-side GTM come next.'
-    - pl: Każdą ważną decyzję zapisuję jako Architecture Decision Record (ADR). To krótki dokument, który mówi, co wybrałam, co odrzuciłam, ile mnie to kosztuje i jak sprawdzam, że rozwiązanie działa. Poniżej są te same pliki, które leżą w publicznym repozytorium.
-      en: I record every significant decision as an Architecture Decision Record (ADR), a short document stating what I chose, what I rejected, what it costs me and how I check that the solution works. The files below are the same ones that live in the public repository.
-  hero:
-    tagline:
-      pl: Najpierw „dlaczego?”, potem narzędzie.
-      en: First the “why?”, then the tool.
-    # The numbers come from the code: the consent categories and the files in docs/adr/.
-    facts:
-      beforeConsent:
-        pl: połączeń z Google przed zgodą
-        en: connections to Google before consent
-      consents:
-        pl: osobne zgody do wyboru
-        en: separate consents to choose from
-      decisions:
-        pl: spisanych decyzji (ADR)
-        en: decisions on record (ADRs)
-  # The diagram next to the page title.
+  lead:
+    pl: 'Lab pokazuje, jak pracuję, na przykładzie tej strony. Traktuję ją jak produkt: stawiam pytania, wybieram rozwiązania i sprawdzam, czy działają.'
+    en: 'The Lab shows how I work, using this site as the example. I treat it as a product: I ask questions, choose solutions and check whether they work.'
+  tagline:
+    pl: Najpierw „dlaczego?”, potem narzędzie.
+    en: First the “why?”, then the tool.
+  next:
+    pl: analiza w BigQuery i server-side GTM.
+    en: analysis in BigQuery and server-side GTM.
+  # One page per topic, in this order. The question is the title of the page, and
+  # the answer is its opening and its description for search engines (70–160 characters).
+  topics:
+    - id: consent
+      name: { pl: Zgoda i prywatność, en: Consent and privacy }
+      shortName: { pl: Zgoda, en: Consent }
+      question:
+        pl: Jak mierzyć stronę i dać ludziom prawdziwy wybór?
+        en: How do you measure a site and give people a real choice?
+      answer:
+        pl: Baner, który przed decyzją niczego nie ładuje, i dowód każdej zgody bez adresu IP. Możesz też sprawdzić swój status zgód.
+        en: A banner that loads nothing before you decide, and proof of every consent without an IP address. You can also check your own consent status.
+      contents: { pl: Case study, en: Case study }
+    - id: measurement
+      name: { pl: Pomiar i dane, en: Measurement and data }
+      shortName: { pl: Pomiar, en: Data }
+      question:
+        pl: Co warto mierzyć i jaką decyzję ma to wesprzeć?
+        en: What is worth measuring, and which decision should it support?
+      answer:
+        pl: Plan pomiaru, w którym każde zdarzenie odpowiada na konkretne pytanie, i powody, dla których wybrałam te narzędzia.
+        en: A measurement plan in which every event answers a specific question, and the reasons why I chose these tools.
+      contents: { pl: Plan pomiaru, en: Measurement plan }
+    - id: ux
+      name: { pl: UX i badania, en: UX and research }
+      shortName: { pl: UX, en: UX }
+      question:
+        pl: Skąd wiem, że ze strony da się wygodnie korzystać?
+        en: How do I know the site is comfortable to use?
+      answer:
+        pl: 'Audyt, który znalazł błędy mimo zielonych testów: co poprawiłam, co odrzuciłam i czego jeszcze nie wiem.'
+        en: 'An audit that found defects although every test was green: what I fixed, what I rejected and what I still do not know.'
+      contents: { pl: Audyt UX, en: UX audit }
+    - id: ai
+      name: { pl: Praca z AI, en: Working with AI }
+      shortName: { pl: AI, en: AI }
+      question:
+        pl: Co robi AI, a za co odpowiadam ja?
+        en: What does AI do, and what am I responsible for?
+      answer:
+        pl: Miejsca, w których zmieniłam kierunek zaproponowany przez AI, i droga każdej zmiany od pomysłu do publikacji.
+        en: The places where I changed the direction AI had proposed, and the path of every change from idea to release.
+      contents: { pl: Opis procesu, en: How the process works }
+  # The numbers next to the data flow. They come from the code, not from this file.
+  facts:
+    beforeConsent:
+      pl: połączeń z Google przed zgodą
+      en: connections to Google before consent
+    consents:
+      pl: osobne zgody do wyboru
+      en: separate consents to choose from
+  # The diagram on the consent page.
   flow:
     title:
       pl: Droga danych na tej stronie

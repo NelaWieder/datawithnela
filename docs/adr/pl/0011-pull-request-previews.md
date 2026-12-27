@@ -4,7 +4,6 @@ title: 'Podgląd każdej zmiany przed scaleniem, oddzielony od produkcji'
 summary: 'Każdy pull request dostaje własny adres testowy, więc zmianę widać na prawdziwym telefonie, zanim trafi na stronę. Podgląd ma osobną bazę testową i nigdy nie ładuje Google Analytics ani Mouseflow, więc testy nie mieszają się z danymi odwiedzających.'
 status: accepted
 date: 2026-12-20
-featured: false
 ---
 
 # ADR-0011: Podgląd każdej zmiany przed scaleniem, oddzielony od produkcji

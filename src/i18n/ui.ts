@@ -114,11 +114,17 @@ export const ui = {
     'privacy.history.version': 'Wersja',
     'privacy.history.effective': 'Obowiązuje od',
     'privacy.history.changes': 'Co się zmieniło',
-    'lab.nav.caseStudy': 'Case study',
-    'lab.nav.decisions': 'Decyzje',
-    'lab.nav.ux': 'Audyt UX',
-    'lab.nav.ai': 'AI w projekcie',
-    'lab.decisions': 'Decyzje architektoniczne',
+    'nav.labTopics': 'Tematy Labu',
+    'lab.nav.start': 'Start',
+    'lab.topics': 'Cztery tematy, cztery pytania',
+    'lab.topic.open': 'Otwórz',
+    'lab.topic.next': 'Następny temat',
+    'lab.topic.last': 'To był ostatni temat',
+    'lab.topic.back': 'Wróć na start Labu',
+    'lab.next': 'Następne w planie:',
+    'lab.decisions': 'Decyzje w tym temacie',
+    'lab.decisions.intro':
+      'Każdą ważną decyzję zapisuję w krótkim dokumencie (Architecture Decision Record, ADR): co wybrałam, co odrzuciłam, ile mnie to kosztuje i jak sprawdzam, że rozwiązanie działa. To te same pliki, które leżą w publicznym repozytorium.',
     // Keeps the Polish and English page titles distinct for search engines.
     'lab.titleTopic': 'decyzje i testy pomiaru',
     'lab.plan': 'Plan pomiaru',
@@ -247,11 +253,18 @@ export const ui = {
     'privacy.history.version': 'Version',
     'privacy.history.effective': 'Effective from',
     'privacy.history.changes': 'What changed',
-    'lab.nav.caseStudy': 'Case study',
-    'lab.nav.decisions': 'Decisions',
-    'lab.nav.ux': 'UX audit',
-    'lab.nav.ai': 'Use of AI',
-    'lab.decisions': 'Architecture decisions',
+    'nav.labTopics': 'Lab topics',
+    // Not "Start": search engines count that as a link text that says nothing.
+    'lab.nav.start': 'Overview',
+    'lab.topics': 'Four topics, four questions',
+    'lab.topic.open': 'Open',
+    'lab.topic.next': 'Next topic',
+    'lab.topic.last': 'That was the last topic',
+    'lab.topic.back': 'Back to the Lab overview',
+    'lab.next': 'Next in the plan:',
+    'lab.decisions': 'Decisions on this topic',
+    'lab.decisions.intro':
+      'I record every significant decision in a short document (an Architecture Decision Record, ADR): what I chose, what I rejected, what it costs me and how I check that the solution works. These are the same files that live in the public repository.',
     // Keeps the Polish and English page titles distinct for search engines.
     'lab.titleTopic': 'measurement decisions and tests',
     'lab.plan': 'Measurement plan',
@@ -284,7 +297,16 @@ export function useTranslations(lang: Lang) {
 export const routes = {
   home: { pl: '/pl/', en: '/en/' },
   lab: { pl: '/pl/lab/', en: '/en/lab/' },
+  labConsent: { pl: '/pl/lab/zgoda/', en: '/en/lab/consent/' },
+  labMeasurement: { pl: '/pl/lab/pomiar/', en: '/en/lab/measurement/' },
+  labUx: { pl: '/pl/lab/ux/', en: '/en/lab/ux/' },
+  labAi: { pl: '/pl/lab/ai/', en: '/en/lab/ai/' },
   privacy: { pl: '/pl/polityka-prywatnosci/', en: '/en/privacy-policy/' },
 } as const satisfies Record<string, Record<Lang, string>>;
 
 export type RouteKey = keyof typeof routes;
+
+/** The address of every page, in both languages. */
+export const pagePaths: readonly string[] = Object.values(routes).flatMap((paths) =>
+  languages.map((lang) => paths[lang]),
+);

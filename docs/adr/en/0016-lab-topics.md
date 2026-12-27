@@ -1,0 +1,58 @@
+---
+id: '0016'
+title: 'The Lab as a start page and four topics'
+summary: 'The Lab put five different things on one page, and it was hard to see the point of it. Now a short start page says what the Lab is, and each topic has a page of its own that answers one question.'
+status: accepted
+date: 2026-12-27
+---
+
+# ADR-0016: The Lab as a start page and four topics
+
+## Context
+
+The first plan allowed three pages per language, to keep the project from
+growing. The Lab was therefore a single page, and every new thing was added at
+its end: the consent case study, the decisions, the measurement plan, the UX
+audit and the account of working with AI. On a phone it took 16 screens and had
+24 collapsed panels. The introduction went straight to the tools, so it was not
+clear what the Lab was. The decisions stood apart from the topics they were
+about.
+
+## Decision
+
+- `/lab` is a start page: one sentence on what the Lab is, and four topics
+  written as questions.
+- Each topic has its own page: consent and privacy, measurement and data, UX and
+  research, working with AI. The topic menu is shown on all of them.
+- Decisions (ADRs) are shown with their topic, named by the `topic` field of the
+  record. Purely technical records stay in the repository.
+- New content joins one of the four topics. A new topic needs a new ADR, as a new
+  page did before.
+
+## Alternatives considered
+
+- **One page with a list of topics.** The smallest change, but the page would be
+  even longer: almost 20 screens on a phone.
+- **Topics in the main menu, next to the CV.** The shortest way to a topic, but
+  the CV would be one of five items, and on a phone the menu would have to hide
+  behind a button.
+
+## Consequences and trade-offs
+
+- Reading the whole Lab means moving between pages. Each topic ends with a link
+  to the next one.
+- The site has 14 addresses instead of 6. One file holds the list, and the menus,
+  the sitemap, the first-party statistics and the tests all use it.
+- The statistics will show which topic people open. Before, all of them were a
+  single page view.
+- The change was made before the site was opened to search engines, so no indexed
+  address stopped working.
+
+## How we verify it
+
+- `tests/lab-pages.spec.ts`: the start page leads through every topic and back,
+  both menus show where the visitor is, and the topic menu fits a 320 px screen.
+- The privacy, accessibility and SEO tests and the Lighthouse budget cover every
+  address on the list, so a new page cannot be left out.
+- Whether the split makes sense to other people is something only research with
+  users will show.

@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test';
+import { pagePaths } from '../src/i18n/ui';
 
 // Measured on the rendered lines, with every section open, at three widths.
-for (const path of ['/pl/', '/pl/lab/', '/pl/polityka-prywatnosci/']) {
+for (const path of pagePaths.filter((path) => path.startsWith('/pl/'))) {
   test(`${path} never ends a line with a one-letter word`, async ({ page }) => {
     await page.goto(path);
     await expect(page.locator('[data-consent-banner]')).toBeVisible();

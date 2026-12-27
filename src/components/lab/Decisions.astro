@@ -1,0 +1,30 @@
+---
+import Section from '../Section.astro';
+import ExternalArrow from '../ExternalArrow.astro';
+import DecisionCard from './DecisionCard.astro';
+import type { Adr } from '../../lib/adr';
+import { useTranslations, type Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  adrs: readonly Adr[];
+}
+
+const { lang, adrs } = Astro.props;
+const t = useTranslations(lang);
+const repository = 'https://github.com/NelaWieder/datawithnela/tree/main/docs/adr';
+---
+
+<Section id="decisions" title={t('lab.decisions')}>
+  <p class="mb-8 max-w-4xl text-lg">{t('lab.decisions.intro')}</p>
+  <div class="grid gap-5 md:grid-cols-2">
+    {adrs.map((adr) => (
+      <DecisionCard lang={lang} adr={adr} />
+    ))}
+  </div>
+  <p class="mt-8">
+    <a href={repository}>
+      {t('lab.repository')} <ExternalArrow />
+    </a>
+  </p>
+</Section>

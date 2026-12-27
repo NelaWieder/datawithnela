@@ -1,5 +1,6 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import { deviceStorage, matchesStorageKey, vendors } from '../src/data/vendors';
+import { pagePaths } from '../src/i18n/ui';
 
 /**
  * R1 promise (CLAUDE.md, section 12): the site writes nothing to the visitor's
@@ -13,16 +14,7 @@ async function storageKeys(page: Page) {
   }));
 }
 
-const pages = [
-  '/pl/',
-  '/en/',
-  '/pl/lab/',
-  '/en/lab/',
-  '/pl/polityka-prywatnosci/',
-  '/en/privacy-policy/',
-];
-
-for (const path of pages) {
+for (const path of pagePaths) {
   test(`${path} stores nothing and calls no other domain before any interaction`, async ({
     page,
     context,
@@ -69,7 +61,7 @@ test('everything stored on the device is documented in the privacy policy', asyn
   page,
   context,
 }) => {
-  for (const path of pages) {
+  for (const path of pagePaths) {
     await page.goto(path);
     await page.locator('[data-theme-toggle]').click();
     for (const item of await storedItems(page, context)) {
@@ -95,7 +87,7 @@ test('every domain the browser contacts is documented in the privacy policy', as
     if (url.protocol !== 'data:' && url.host !== ownHost) contacted.set(url.host, page.url());
   });
 
-  for (const path of pages) {
+  for (const path of pagePaths) {
     await page.goto(path, { waitUntil: 'networkidle' });
     await page.locator('[data-theme-toggle]').click();
   }

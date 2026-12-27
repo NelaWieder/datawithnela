@@ -1,18 +1,11 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { pagePaths } from '../src/i18n/ui';
 
 // WCAG 2.2 level AA, the target in CLAUDE.md, section 10.
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
-const pages = [
-  '/pl/',
-  '/en/',
-  '/pl/lab/',
-  '/en/lab/',
-  '/pl/polityka-prywatnosci/',
-  '/en/privacy-policy/',
-  '/404.html',
-];
+const pages = [...pagePaths, '/404.html'];
 
 for (const path of pages) {
   for (const colorScheme of ['light', 'dark'] as const) {
@@ -64,7 +57,7 @@ test('the gallery preview is accessible when open', async ({ page }) => {
 });
 
 test('an expanded architecture decision is accessible', async ({ page }) => {
-  await page.goto('/en/lab/');
+  await page.goto('/en/lab/consent/');
   const record = page.locator('article[id^="adr-"] details').first();
   await record.locator('summary').click();
   await expect(record).toHaveAttribute('open');
@@ -80,7 +73,7 @@ for (const viewport of [
 ]) {
   test(`the expanded case study is accessible at ${String(viewport.width)}px`, async ({ page }) => {
     await page.setViewportSize(viewport);
-    await page.goto('/pl/lab/');
+    await page.goto('/pl/lab/zgoda/');
     const chapters = page.locator('#case-study details');
     for (const chapter of await chapters.all()) {
       await chapter.locator('summary').click();

@@ -4,7 +4,7 @@ title: 'Najpierw strona bez analityki, potem pomiar warstwami'
 summary: 'Najpierw powstała strona, która niczego nie mierzy i sama z siebie niczego nie zapisuje w urządzeniu. Każde narzędzie pomiarowe dochodzi osobno, razem z mechanizmem zgody i testem, który to potwierdza.'
 status: accepted
 date: 2026-12-15
-featured: true
+topic: measurement
 ---
 
 # ADR-0004: Najpierw strona bez analityki, potem pomiar warstwami

@@ -157,6 +157,9 @@ const recommendations = defineCollection({
   }),
 });
 
+/** The topics of the Lab, each with a page of its own (ADR-0016). */
+const labTopic = z.enum(['consent', 'measurement', 'ux', 'ai']);
+
 const labStep = z.object({ title: localized, text: localized });
 
 const lab = defineCollection({
@@ -164,12 +167,25 @@ const lab = defineCollection({
   schema: z.object({
     title: localized,
     description: localized,
-    // The first paragraph opens the page, the second introduces the decisions.
-    intro: z.tuple([localized, localized]),
-    hero: z.object({
-      tagline: localized,
-      facts: z.object({ beforeConsent: localized, consents: localized, decisions: localized }),
-    }),
+    lead: localized,
+    tagline: localized,
+    /** What the Lab will cover next, shown under the topics. */
+    next: localized,
+    // One page per topic; src/lib/lab-topics.ts gives each one its address.
+    topics: z
+      .array(
+        z.strictObject({
+          id: labTopic,
+          name: localized,
+          /** For the menu on a phone. */
+          shortName: localized,
+          question: localized,
+          answer: localized,
+          contents: localized,
+        }),
+      )
+      .length(labTopic.options.length),
+    facts: z.object({ beforeConsent: localized, consents: localized }),
     flow: z.object({
       title: localized,
       enter: labStep,
@@ -220,7 +236,7 @@ const privacy = defineCollection({
 
 /**
  * Architecture Decision Records, one Markdown file per language in docs/adr/{pl,en}/.
- * The Lab page renders them directly, so the published reasoning is the same file
+ * The Lab renders them directly, so the published reasoning is the same file
  * that is reviewed in pull requests.
  */
 const adr = defineCollection({
@@ -232,8 +248,8 @@ const adr = defineCollection({
     summary: z.string().trim().min(1),
     status: z.enum(['proposed', 'accepted', 'superseded', 'deprecated']),
     date: z.coerce.date(),
-    // Featured records are presented on the Lab page; technical ones stay in the repository.
-    featured: z.boolean(),
+    // The Lab topic that shows the record; technical records without one stay in the repository.
+    topic: labTopic.optional(),
   }),
 });
 

@@ -4,7 +4,6 @@ title: 'Osobne licencje dla kodu i treści osobistych'
 summary: 'Każdy może wykorzystać kod tej strony, ale nikt nie może wykorzystać mojego CV, zdjęć ani tekstów jako własnych.'
 status: accepted
 date: 2026-12-13
-featured: false
 ---
 
 # ADR-0000: Osobne licencje dla kodu i treści osobistych

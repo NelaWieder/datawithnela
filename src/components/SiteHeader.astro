@@ -21,6 +21,12 @@ const pages = [
   { route: 'home', label: 'nav.cv' },
   { route: 'lab', label: 'nav.lab' },
 ] as const satisfies readonly { route: RouteKey; label: UiKey }[];
+
+/** "page" on the tab's own page, "true" on a page below it, such as a Lab topic. */
+function currentState(tab: RouteKey): 'page' | 'true' | undefined {
+  if (route === tab) return 'page';
+  return tab === 'lab' && route?.startsWith('lab') ? 'true' : undefined;
+}
 ---
 
 <!--
@@ -44,8 +50,8 @@ const pages = [
           <li>
             <a
               href={routes[page.route][lang]}
-              aria-current={route === page.route ? 'page' : undefined}
-              class="tap-target block rounded-lg px-3 py-1.5 text-sm font-medium text-muted no-underline transition-colors hover:text-ink aria-[current=page]:bg-accent aria-[current=page]:text-paper sm:px-5"
+              aria-current={currentState(page.route)}
+              class="tap-target block rounded-lg px-3 py-1.5 text-sm font-medium text-muted no-underline transition-colors hover:text-ink aria-[current]:bg-accent aria-[current]:text-paper sm:px-5"
             >
               {t(page.label)}
             </a>

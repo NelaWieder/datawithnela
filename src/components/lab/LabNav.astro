@@ -1,0 +1,48 @@
+---
+import { getLab, topicRoutes } from '../../lib/lab-topics';
+import { routes, useTranslations, type Lang, type RouteKey } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  /** The page being shown. */
+  current: RouteKey;
+}
+
+const { lang, current } = Astro.props;
+const t = useTranslations(lang);
+const { topics } = await getLab();
+const start = t('lab.nav.start');
+const pages: { route: RouteKey; name: string; shortName: string }[] = [
+  { route: 'lab', name: start, shortName: start },
+  ...topics.map((topic) => ({
+    route: topicRoutes[topic.id],
+    name: topic.name[lang],
+    shortName: topic.shortName[lang],
+  })),
+];
+---
+
+<!--
+  The pages of the Lab, one row below the main menu. It looks like the section
+  list of the CV, but every link opens a page. On a phone the names are short
+  enough to fit without scrolling sideways.
+-->
+<nav
+  aria-label={t('nav.labTopics')}
+  class="sticky top-16 z-20 -mx-5 border-b border-line bg-paper/90 backdrop-blur-md supports-[not(backdrop-filter:blur(1px))]:bg-paper sm:-mx-8 print:hidden"
+>
+  <ul class="flex gap-0.5 overflow-x-auto px-2 py-2 [scrollbar-width:none] sm:gap-1 sm:px-6">
+    {pages.map(({ route, name, shortName }) => (
+      <li>
+        <a
+          href={routes[route][lang]}
+          aria-current={route === current ? 'page' : undefined}
+          class="tap-target block rounded-full px-2.5 py-1.5 text-sm whitespace-nowrap text-muted no-underline transition-colors hover:text-ink aria-[current=page]:bg-accent/12 aria-[current=page]:font-semibold aria-[current=page]:text-accent sm:px-3"
+        >
+          <span class="sm:hidden">{shortName}</span>
+          <span class="max-sm:hidden">{name}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

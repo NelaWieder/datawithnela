@@ -1,0 +1,38 @@
+---
+import Section from '../Section.astro';
+import Chapters from './Chapters.astro';
+import { getLabArticle } from '../../lib/lab-articles';
+import { splitChapters } from '../../lib/lab-chapters';
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  /** The file in docs/lab/{pl,en}/, without the extension. */
+  name: string;
+}
+
+const { lang, name } = Astro.props;
+const article = await getLabArticle(name, lang);
+const { intro, chapters } = splitChapters(article.rendered?.html ?? '');
+// A numbered process is shown as steps, not as a panel.
+const process = chapters.find((chapter) => chapter.html.includes('<ol'));
+const panels = chapters.filter((chapter) => chapter !== process);
+---
+
+<Section id={name} title={article.data.title}>
+  <p class="max-w-4xl border-l-4 border-accent pl-5 font-serif text-2xl leading-snug text-ink sm:pl-7 sm:text-3xl">
+    {article.data.summary}
+  </p>
+  <div class="mt-8 max-w-4xl text-lg" set:html={intro} />
+  <div class="mt-8">
+    <Chapters chapters={panels} openFirst />
+  </div>
+  {process && (
+    <div class="mt-14">
+      <h3 id={process.id} class="text-2xl font-semibold text-ink">
+        <Fragment set:html={process.title} />
+      </h3>
+      <div class="lab-steps mt-3" set:html={process.html} />
+    </div>
+  )}
+</Section>

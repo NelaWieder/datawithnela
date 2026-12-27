@@ -4,7 +4,7 @@ title: 'Speed measured in real visits, only after consent'
 summary: 'A lab test shows whether the site can be fast. Whether it is fast on visitors’ phones is measured for people who consented to Statistics, with the same Google Analytics and no additional company.'
 status: accepted
 date: 2026-12-22
-featured: false
+topic: measurement
 ---
 
 # ADR-0013: Speed measured in real visits, only after consent

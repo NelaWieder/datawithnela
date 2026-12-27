@@ -4,7 +4,6 @@ title: 'The downloadable CV as a document of its own'
 summary: 'The CV to download is no longer a printout of the web page. It is a separate two-page layout built from the same facts, and it can be adapted to a job offer without retyping or inventing anything.'
 status: accepted
 date: 2026-12-27
-featured: false
 ---
 
 # ADR-0015: The downloadable CV as a document of its own

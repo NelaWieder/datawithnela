@@ -4,7 +4,6 @@ title: 'Otwarta na wyszukiwarki i trening AI, z pomiarem zamiast założeń'
 summary: 'Coraz więcej rekruterów pyta asystenta AI zamiast wyszukiwarki, więc stronę mogą czytać wszystkie boty AI, także te trenujące modele. Streszczenie w /llms.txt i dane strukturalne pomagają asystentom poprawnie opisać CV, a dziennik agentów AI pokazuje, z czego naprawdę korzystają.'
 status: accepted
 date: 2026-12-19
-featured: false
 ---
 
 # ADR-0010: Otwarta na wyszukiwarki i trening AI, z pomiarem zamiast założeń

@@ -4,7 +4,7 @@ title: 'Nagrania sesji oddzielone od statystyk'
 summary: 'Zgoda na statystyki nie oznacza zgody na nagrywanie tego, jak ktoś korzysta ze strony. Dlatego nagrania sesji mają osobną zgodę, a bez niej ich skrypt w ogóle się nie ładuje.'
 status: accepted
 date: 2026-12-15
-featured: true
+topic: consent
 ---
 
 # ADR-0001: Nagrania sesji oddzielone od statystyk

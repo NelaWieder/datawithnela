@@ -4,7 +4,7 @@ title: 'GA4 events copied to BigQuery for 60 days'
 summary: 'Ready-made reports do not answer every question about the site. A daily copy of the events goes to my own database in the EU, only for people who consented to Statistics, and disappears after 60 days.'
 status: accepted
 date: 2026-12-23
-featured: false
+topic: measurement
 ---
 
 # ADR-0014: GA4 events copied to BigQuery for 60 days

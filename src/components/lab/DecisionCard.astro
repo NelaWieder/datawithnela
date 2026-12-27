@@ -5,10 +5,9 @@ import { useTranslations, type Lang } from '../../i18n/ui';
 interface Props {
   lang: Lang;
   adr: Adr;
-  class?: string;
 }
 
-const { lang, adr, class: className } = Astro.props;
+const { lang, adr } = Astro.props;
 const { id, title, summary, date, status } = adr.data;
 const t = useTranslations(lang);
 const day = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
@@ -21,10 +20,7 @@ const day = new Intl.DateTimeFormat(lang === 'pl' ? 'pl-PL' : 'en-GB', {
 <article
   id={`adr-${id}`}
   aria-labelledby={`adr-${id}-title`}
-  class:list={[
-    'flex flex-col rounded-2xl border border-line bg-surface p-6 transition-colors duration-300 hover:border-accent has-[details[open]]:md:col-span-full',
-    className,
-  ]}
+  class="flex flex-col rounded-2xl border border-line bg-surface p-6 transition-colors duration-300 hover:border-accent has-[details[open]]:md:col-span-full"
 >
   <p class="text-sm font-semibold text-accent">
     {t('lab.adr')}-{id}

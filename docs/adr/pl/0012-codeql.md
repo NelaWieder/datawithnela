@@ -4,7 +4,6 @@ title: 'Automatyczna analiza bezpieczeństwa kodu (CodeQL)'
 summary: 'Każda zmiana w kodzie jest automatycznie sprawdzana pod kątem typowych luk bezpieczeństwa, zanim trafi na stronę. To druga para oczu dla kodu pisanego z pomocą AI, darmowa dla publicznych repozytoriów i działająca wyłącznie po stronie GitHuba.'
 status: accepted
 date: 2026-12-20
-featured: false
 ---
 
 # ADR-0012: Automatyczna analiza bezpieczeństwa kodu (CodeQL)

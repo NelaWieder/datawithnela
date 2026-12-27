@@ -4,7 +4,7 @@ title: 'Szybkość mierzona w prawdziwych wizytach, tylko po zgodzie'
 summary: 'Test w laboratorium pokazuje, czy strona może być szybka. Czy jest szybka na telefonach odwiedzających, mierzę u osób, które zgodziły się na Statystyki, tym samym Google Analytics i bez kolejnej firmy.'
 status: accepted
 date: 2026-12-22
-featured: false
+topic: measurement
 ---
 
 # ADR-0013: Szybkość mierzona w prawdziwych wizytach, tylko po zgodzie

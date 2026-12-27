@@ -18,6 +18,7 @@ import { preview } from 'astro';
 import * as chromeLauncher from 'chrome-launcher';
 import lighthouse, { type RunnerResult } from 'lighthouse';
 import { chromium } from 'playwright';
+import { pagePaths } from '../src/i18n/ui.ts';
 
 /** Minimum score per category, from 0 to 100. */
 const BUDGET = {
@@ -32,15 +33,6 @@ const LCP_LIMIT = 2500;
 
 const RUNS = 3;
 
-const PATHS = [
-  '/pl/',
-  '/en/',
-  '/pl/lab/',
-  '/en/lab/',
-  '/pl/polityka-prywatnosci/',
-  '/en/privacy-policy/',
-];
-
 const server = await preview({ logLevel: 'warn' });
 const chrome = await chromeLauncher.launch({
   chromePath: process.env.CHROMIUM_PATH ?? chromium.executablePath(),
@@ -51,7 +43,7 @@ const failures: string[] = [];
 try {
   await mkdir('lighthouse', { recursive: true });
 
-  for (const path of PATHS) {
+  for (const path of pagePaths) {
     const url = `http://localhost:${String(server.port)}${path}`;
     const runs: RunnerResult[] = [];
     for (let run = 0; run < RUNS; run++) {

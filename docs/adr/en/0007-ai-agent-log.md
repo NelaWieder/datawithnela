@@ -4,7 +4,6 @@ title: 'An AI agent log that never records people'
 summary: 'The site counts how often AI agents such as ChatGPT or Claude read each page, as daily totals per bot. Requests from people are recognised in memory and dropped, so nothing about a visitor is ever written.'
 status: accepted
 date: 2026-12-18
-featured: false
 ---
 
 # ADR-0007: An AI agent log that never records people
