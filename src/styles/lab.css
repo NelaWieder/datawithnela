@@ -8,7 +8,7 @@
   @apply text-[1.0625rem] leading-relaxed;
 
   :is(p, ul, ol, h4) {
-    @apply max-w-[68ch];
+    @apply max-w-reading;
   }
 
   p,
@@ -62,6 +62,61 @@
   }
 }
 
+/* A labelled point: the label above its text, or beside it on a computer. */
+.lab-points {
+  :is(ul, ol):has(> .lab-point) {
+    counter-reset: point;
+    @apply max-w-none list-none pl-0;
+  }
+
+  .lab-point {
+    @apply my-0 max-w-none border-t border-line py-4 pl-0;
+
+    > strong {
+      @apply mb-1 block;
+    }
+
+    > span {
+      @apply block;
+    }
+  }
+
+  ol > .lab-point {
+    counter-increment: point;
+
+    > strong::before {
+      content: counter(point) '. ';
+    }
+  }
+}
+
+@media (width >= 64rem) {
+  .lab-point {
+    @apply grid grid-cols-[16rem_1fr] gap-x-10;
+  }
+
+  .lab-split {
+    @apply grid grid-cols-[1fr_1.25fr] gap-x-12;
+
+    > :is(ul, ol),
+    :is(p, li):first-child {
+      @apply mt-0;
+    }
+  }
+
+  .lab-columns {
+    @apply columns-2 gap-x-12;
+
+    :is(p, li) {
+      @apply mt-0 break-inside-avoid;
+    }
+
+    ul {
+      @apply mt-0;
+    }
+  }
+}
+
 /* On a phone every table row becomes a card, so nothing has to be scrolled sideways. */
 @media (width < 48rem) {
   .lab-prose {
@@ -98,7 +153,7 @@
 /* The path of a change: numbered steps, three in a row on a computer. */
 .lab-steps {
   > p {
-    @apply max-w-3xl text-lg;
+    @apply max-w-4xl text-lg;
   }
 
   ol {

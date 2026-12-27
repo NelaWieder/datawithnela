@@ -44,12 +44,19 @@
   --color-line: var(--line);
 
   --font-serif: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
+  /*
+   * Widest running text: about 100 characters in a line. Wide panels are filled
+   * with a label column or two columns of text instead of longer lines.
+   */
+  --container-reading: 48rem;
+  --text-lg--line-height: 1.6;
   --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
 @layer base {
   html {
     @apply bg-paper font-sans text-ink antialiased;
+    line-height: 1.6;
     text-size-adjust: 100%;
     /* Long words, addresses and code break instead of widening the page at 320 px (WCAG 1.4.10). */
     overflow-wrap: break-word;
@@ -93,7 +100,21 @@
   h1,
   h2,
   h3 {
-    @apply font-serif text-balance;
+    @apply font-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-balance;
+  }
+
+  /* Digits of equal width, so numbers and dates line up in columns. */
+  table,
+  dl,
+  time {
+    @apply tabular-nums;
   }
 
   a {
@@ -214,6 +235,7 @@
 @media print {
   html {
     font-size: 12.5px;
+    line-height: 1.5;
   }
 
   main {
