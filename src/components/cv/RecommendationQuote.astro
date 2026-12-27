@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { formatYearMonth } from '../../lib/dates';
 import type { Lang } from '../../i18n/ui';
+import ExternalArrow from '../ExternalArrow.astro';
 
 interface Props {
   lang: Lang;
@@ -13,7 +14,7 @@ interface Props {
 const { lang, recommendation, source } = Astro.props;
 ---
 
-<figure class="flex w-full flex-col rounded-2xl border border-line bg-surface p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+<figure class="flex w-full flex-col rounded-2xl border border-line bg-surface p-6">
   <span aria-hidden="true" class="font-serif text-5xl leading-none text-accent/75">
     “
   </span>
@@ -21,7 +22,9 @@ const { lang, recommendation, source } = Astro.props;
     <p>{recommendation.quote[lang]}</p>
   </blockquote>
   <figcaption class="mt-auto pt-4 text-sm text-muted">
-    <a href={source}>{recommendation.relation[lang]}</a> ·{' '}
-    {formatYearMonth(recommendation.date, lang)}
+    <a href={source}>
+      {recommendation.relation[lang]} <ExternalArrow />
+    </a>{' '}
+    · {formatYearMonth(recommendation.date, lang)}
   </figcaption>
 </figure>
