@@ -14,11 +14,11 @@ const { id, title, number, class: className } = Astro.props;
   id={id}
   aria-labelledby={`${id}-title`}
   data-reveal
-  class:list={['mt-20 sm:mt-28 print:mt-5', className]}
+  class:list={['mt-20 sm:mt-28 print:mt-4', className]}
 >
   <h2
     id={`${id}-title`}
-    class="mb-8 flex items-baseline gap-4 text-3xl font-semibold tracking-tight text-ink sm:text-4xl print:mb-2 print:text-lg print:break-after-avoid"
+    class="mb-8 flex items-baseline gap-4 text-3xl font-semibold tracking-tight text-ink sm:text-4xl print:mb-1.5 print:text-lg print:break-after-avoid"
   >
     {number && (
       <span
