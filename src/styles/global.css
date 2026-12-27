@@ -43,11 +43,10 @@
 
   --font-serif: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
   /*
-   * Line length for running text: 50 to 75 characters. In Inter a letter is on
-   * average narrower than the "0" behind the ch unit, so 65ch would give up to
-   * 88 characters (measured in tests/reading-comfort.spec.ts).
+   * Widest running text: about 100 characters in a line. Wide panels are filled
+   * with a label column or two columns of text instead of longer lines.
    */
-  --container-reading: 52ch;
+  --container-reading: 48rem;
   --text-lg--line-height: 1.6;
   --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }

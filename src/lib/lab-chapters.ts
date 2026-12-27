@@ -5,6 +5,25 @@ export interface Chapter {
   html: string;
 }
 
+/** How a panel fills its width on a computer (src/styles/lab.css). */
+export type ChapterLayout = 'points' | 'split' | 'columns';
+
+/**
+ * Prepares a chapter for a wide panel. An item that opens with a bold label
+ * becomes a row: the label on the left, its description on the right. Text
+ * followed by a list stands beside that list; any other text runs in two columns.
+ */
+export function layOutChapter(html: string): { layout: ChapterLayout; html: string } {
+  const points = html.replace(
+    /<(li|p)>\s*<strong>([^<]+?)\.?<\/strong>\s*([^\s<][\s\S]*?|<(?!\/\1>)[\s\S]*?)<\/\1>/g,
+    '<$1 class="lab-point"><strong>$2</strong> <span>$3</span></$1>',
+  );
+  if (points !== html || html.includes('<table')) return { layout: 'points', html: points };
+  const list = /^\s*(<p>[\s\S]*?)(<(ol|ul)>[\s\S]*<\/\3>)\s*$/.exec(html);
+  if (list?.[1] && list[2]) return { layout: 'split', html: `<div>${list[1]}</div>${list[2]}` };
+  return { layout: 'columns', html };
+}
+
 /**
  * Splits a rendered Lab article (docs/lab/) into its opening text and chapters,
  * so the page can lay the chapters out as separate panels while the Markdown

@@ -1,13 +1,13 @@
 import { expect, test, type Page } from '@playwright/test';
 
 /**
- * Comfortable reading on a wide screen: at most 75 characters in a line and at
- * least 1.6 line height for running text. Measured on the rendered lines,
+ * Comfortable reading on a wide screen: at most 110 characters in a line and at
+ * least 1.6 line height for running text, with no half-empty panels. Measured on the rendered lines,
  * because a width in `ch` says little: in Inter an average letter is much
  * narrower than the "0" that defines the unit.
  */
 
-const MAX_CHARACTERS = 75;
+const MAX_CHARACTERS = 110;
 const MIN_LINE_HEIGHT = 1.6;
 
 /** Running text: paragraphs, list items and definitions of three lines or more. */
@@ -15,8 +15,12 @@ async function readingText(page: Page) {
   return page.evaluate(() => {
     for (const details of document.querySelectorAll('details')) details.open = true;
     const result: { text: string; longest: number; lineHeight: number }[] = [];
-    for (const element of document.querySelectorAll<HTMLElement>('main :is(p, li, dd)')) {
-      const nested = element.querySelector('p, li, dd, ul, ol, dl, figure, details');
+    for (const element of document.querySelectorAll<HTMLElement>(
+      'main :is(p, li, dd, .lab-point > span)',
+    )) {
+      const nested = element.querySelector(
+        'p, li, dd, ul, ol, dl, figure, details, .lab-point > span',
+      );
       const { fontSize, lineHeight, fontFamily } = getComputedStyle(element);
       // Labels, notes and quotes in the display face follow their own rhythm.
       if (nested || !element.checkVisibility() || parseFloat(fontSize) < 16) continue;
@@ -68,3 +72,43 @@ for (const path of [
     expect(texts.filter(({ lineHeight }) => lineHeight < MIN_LINE_HEIGHT)).toEqual([]);
   });
 }
+
+for (const path of ['/pl/lab/', '/en/lab/']) {
+  test(`${path} fills its panels instead of leaving half of them empty`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(path);
+    const filled = await page.evaluate(() => {
+      for (const details of document.querySelectorAll('details')) details.open = true;
+      const panels = document.querySelectorAll(':is(.lab-points, .lab-split, .lab-columns)');
+      return [...panels].map((panel) => {
+        const box = panel.getBoundingClientRect();
+        const range = document.createRange();
+        const texts = [...panel.querySelectorAll('p, li, td, .lab-point > span')];
+        const farthest = Math.max(
+          ...texts.flatMap((text) => {
+            range.selectNodeContents(text);
+            return [...range.getClientRects()].map((rect) => rect.right);
+          }),
+        );
+        return farthest - box.left > box.width * 0.8;
+      });
+    });
+    expect(filled.length).toBeGreaterThan(5);
+    expect(filled).not.toContain(false);
+  });
+}
+
+test('a phone keeps labels above their text', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/pl/lab/');
+  await page
+    .locator('#ai details')
+    .first()
+    .evaluate((details) => {
+      (details as HTMLDetailsElement).open = true;
+    });
+  const point = page.locator('#ai .lab-point').first();
+  const label = await point.locator('> strong').boundingBox();
+  const text = await point.locator('> span').boundingBox();
+  expect(text?.y).toBeGreaterThanOrEqual((label?.y ?? 0) + (label?.height ?? 0));
+});

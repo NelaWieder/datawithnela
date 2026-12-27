@@ -27,7 +27,7 @@ const bullet = 'list-disc space-y-1.5 pl-5 marker:text-accent';
 <article
   aria-labelledby={`job-${job.id}`}
   class:list={[
-    'relative pb-10 last:pb-0 print:pb-0',
+    'relative pb-10 last:pb-0 lg:grid lg:grid-cols-[16rem_1fr] lg:gap-x-10 print:block print:pb-0',
     { 'print:break-inside-avoid': !expanded },
     { 'print:hidden': data.print === 'hidden' },
   ]}
@@ -39,68 +39,70 @@ const bullet = 'list-disc space-y-1.5 pl-5 marker:text-accent';
       current ? 'bg-accent' : 'bg-paper',
     ]}
   ></span>
-  <h3 id={`job-${job.id}`} class="text-xl font-semibold text-ink print:text-base">
-    {data.company}
-  </h3>
-  <ul class="mt-1.5 space-y-1">
-    {data.roles.map((role) => (
-      <li>
-        <span class="font-medium text-ink">{role.title[lang]}</span>
-        <span class="text-muted">
-          {' · '}
-          {formatRange(role.start, role.end, lang, t('date.present'))}
-          {' · '}
-          {role.employment[lang]}
-        </span>
-      </li>
-    ))}
-  </ul>
-  <p class="mt-3 max-w-reading print:mt-1 print:max-w-none">{data.summary[lang]}</p>
-  {data.highlights.length > 0 &&
-    (expanded ? (
-      <>
-        <ul
-          class:list={['mt-3 max-w-reading print:mt-1 print:max-w-none print:space-y-0.5', bullet]}
+  <div>
+    <h3 id={`job-${job.id}`} class="text-xl font-semibold text-ink print:text-base">
+      {data.company}
+    </h3>
+    <ul class="mt-1.5 space-y-1">
+      {data.roles.map((role) => (
+        <li>
+          <span class="font-medium text-ink">{role.title[lang]}</span>
+          <span class="text-muted lg:block print:inline">
+            <span class="lg:hidden print:inline">{' · '}</span>
+            {formatRange(role.start, role.end, lang, t('date.present'))}
+            {' · '}
+            {role.employment[lang]}
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="max-w-reading print:max-w-none">
+    <p class="mt-3 lg:mt-0 print:mt-1">{data.summary[lang]}</p>
+    {data.highlights.length > 0 &&
+      (expanded ? (
+        <>
+          <ul class:list={['mt-3 print:mt-1 print:space-y-0.5', bullet]}>
+            {first.map((item) => (
+              <li>{item[lang]}</li>
+            ))}
+            {rest.map((item) => (
+              <li class="hidden print:list-item">{item[lang]}</li>
+            ))}
+          </ul>
+          {rest.length > 0 && (
+            <details
+              class="mt-3 print:hidden"
+              data-track-content="experience_details"
+              data-track-id={job.id}
+            >
+              <summary class="tap-target cursor-pointer font-medium text-accent">
+                {t('experience.all')} ({rest.length})<span class="sr-only">: {data.company}</span>
+              </summary>
+              <ul class:list={['mt-1.5', bullet]}>
+                {rest.map((item) => (
+                  <li>{item[lang]}</li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </>
+      ) : (
+        <details
+          class="group mt-3 print:hidden"
+          data-track-content="experience_details"
+          data-track-id={job.id}
         >
-          {first.map((item) => (
-            <li>{item[lang]}</li>
-          ))}
-          {rest.map((item) => (
-            <li class="hidden print:list-item">{item[lang]}</li>
-          ))}
-        </ul>
-        {rest.length > 0 && (
-          <details
-            class="mt-3 max-w-reading print:hidden"
-            data-track-content="experience_details"
-            data-track-id={job.id}
-          >
-            <summary class="tap-target cursor-pointer font-medium text-accent">
-              {t('experience.all')} ({rest.length})<span class="sr-only">: {data.company}</span>
-            </summary>
-            <ul class:list={['mt-1.5', bullet]}>
-              {rest.map((item) => (
-                <li>{item[lang]}</li>
-              ))}
-            </ul>
-          </details>
-        )}
-      </>
-    ) : (
-      <details
-        class="group mt-3 max-w-reading print:hidden"
-        data-track-content="experience_details"
-        data-track-id={job.id}
-      >
-        <summary class="tap-target cursor-pointer font-medium text-accent">
-          {t('experience.more')}
-          <span class="sr-only">: {data.company}</span>
-        </summary>
-        <ul class="mt-3 list-disc space-y-1.5 pl-5 marker:text-accent">
-          {data.highlights.map((item) => (
-            <li>{item[lang]}</li>
-          ))}
-        </ul>
-      </details>
-    ))}
+          <summary class="tap-target cursor-pointer font-medium text-accent">
+            {t('experience.more')}
+            <span class="sr-only">: {data.company}</span>
+          </summary>
+          <ul class="mt-3 list-disc space-y-1.5 pl-5 marker:text-accent">
+            {data.highlights.map((item) => (
+              <li>{item[lang]}</li>
+            ))}
+          </ul>
+        </details>
+      ))}
+  </div>
 </article>

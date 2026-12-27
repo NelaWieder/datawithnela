@@ -63,12 +63,12 @@ const common = Object.entries(commonParameters as Record<string, ParameterSpec>)
   <SectionNav lang={lang} sections={sections} pdf={false} />
 
   <Section id="case-study" title={caseStudy.data.title} number="01">
-    <p class="mb-8 max-w-reading text-lg sm:text-xl sm:leading-relaxed">{caseStudy.data.summary}</p>
+    <p class="mb-8 max-w-4xl text-lg sm:text-xl sm:leading-relaxed">{caseStudy.data.summary}</p>
     <Chapters chapters={study.chapters} />
   </Section>
 
   <Section id="decisions" title={t('lab.decisions')} number="02">
-    <p class="mb-8 max-w-reading text-lg">{lab.intro[1][lang]}</p>
+    <p class="mb-8 max-w-4xl text-lg">{lab.intro[1][lang]}</p>
     <div class="group/decisions grid gap-5 md:grid-cols-6">
       {featured.map((adr, index) => (
         <DecisionCard
@@ -88,7 +88,7 @@ const common = Object.entries(commonParameters as Record<string, ParameterSpec>)
   </Section>
 
   <Section id="tracking-plan" title={t('lab.plan')} number="03">
-    <p class="mb-8 max-w-reading text-lg">{t('lab.plan.intro')}</p>
+    <p class="mb-8 max-w-4xl text-lg">{t('lab.plan.intro')}</p>
     <div class="grid items-start gap-5 md:grid-cols-2">
       {events.map((event) => (
         <article
@@ -153,7 +153,7 @@ const common = Object.entries(commonParameters as Record<string, ParameterSpec>)
     <p class="max-w-4xl border-l-4 border-accent pl-5 font-serif text-2xl leading-snug text-ink sm:pl-7 sm:text-3xl">
       {ai.data.summary}
     </p>
-    <div class="mt-8 max-w-reading text-lg" set:html={aiText.intro} />
+    <div class="mt-8 max-w-4xl text-lg" set:html={aiText.intro} />
     <div class="mt-8">
       <Chapters chapters={aiChapters} openFirst />
     </div>
