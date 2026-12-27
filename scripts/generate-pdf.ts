@@ -50,7 +50,12 @@ function hasSplitLetters(pdf: Buffer): boolean {
 await build({ configFile, logLevel: 'warn' });
 const server = await preview({ configFile, logLevel: 'warn' });
 const executablePath = process.env.CHROMIUM_PATH;
-const browser = await chromium.launch(executablePath ? { executablePath } : {});
+const browser = await chromium.launch({
+  // Headless Chromium otherwise rounds letter widths to the screen's pixels, so the
+  // same text takes more lines in one build of the browser than in another.
+  args: ['--font-render-hinting=none'],
+  ...(executablePath ? { executablePath } : {}),
+});
 const failures: string[] = [];
 
 try {
