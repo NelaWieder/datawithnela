@@ -105,6 +105,7 @@ export const ui = {
     'privacy.history.changes': 'Co się zmieniło',
     'lab.nav.caseStudy': 'Case study',
     'lab.nav.decisions': 'Decyzje',
+    'lab.nav.ux': 'Audyt UX',
     'lab.nav.ai': 'AI w projekcie',
     'lab.decisions': 'Decyzje architektoniczne',
     // Keeps the Polish and English page titles distinct for search engines.
@@ -226,6 +227,7 @@ export const ui = {
     'privacy.history.changes': 'What changed',
     'lab.nav.caseStudy': 'Case study',
     'lab.nav.decisions': 'Decisions',
+    'lab.nav.ux': 'UX audit',
     'lab.nav.ai': 'Use of AI',
     'lab.decisions': 'Architecture decisions',
     // Keeps the Polish and English page titles distinct for search engines.
