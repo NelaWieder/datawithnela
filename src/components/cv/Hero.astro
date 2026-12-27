@@ -35,13 +35,14 @@ const linkedinHost = `${linkedin.host.replace(/^www\./, '')}${linkedin.pathname.
       <h1 class="mt-1 text-3xl leading-[1.02] min-[22.5rem]:text-4xl font-semibold tracking-tight text-ink sm:mt-3 sm:text-7xl print:mt-0 print:text-3xl">
         {profile.name}
       </h1>
-      <p class="mt-2 leading-snug text-muted sm:hidden print:hidden" data-hero-role>
+      <p class="mt-2 leading-snug text-muted sm:mt-4 sm:text-xl print:hidden" data-hero-role>
         {job && (
           <span class="block text-ink">
             {job.title} {t('hero.at')} {job.company}
           </span>
         )}
-        <span class="block">{profile.location[lang]}</span>
+        <!-- On a wider screen the location stands beside the photo. -->
+        <span class="block sm:hidden">{profile.location[lang]}</span>
       </p>
     </div>
     <p class="mt-4 sm:mt-5 max-w-xl text-lg text-ink sm:text-xl sm:leading-relaxed print:hidden">
@@ -97,12 +98,15 @@ const linkedinHost = `${linkedin.host.replace(/^www\./, '')}${linkedin.pathname.
         </svg>
         {t('contact.pdf')}
       </ButtonLink>
-      <ButtonLink href={profile.linkedin} rel="me">
-        LinkedIn <ExternalArrow />
-      </ButtonLink>
     </div>
-    <div class="mt-3 text-sm print:hidden">
+    <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-6 text-sm print:hidden">
       <EmailCopy lang={lang} email={profile.email} />
+      <a href={profile.linkedin} rel="me" class="tap-target">
+        LinkedIn <ExternalArrow />
+      </a>
+      <a href={routes.lab[lang]} class="tap-target font-semibold">
+        {t('contact.lab')} <span aria-hidden="true">→</span>
+      </a>
     </div>
 
     <dl class="mt-10 grid grid-cols-3 gap-4 border-t border-line pt-6 print:hidden">
