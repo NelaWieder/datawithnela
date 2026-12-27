@@ -73,7 +73,7 @@ const bullet = 'list-disc space-y-1.5 pl-5 marker:text-accent';
             data-track-content="experience_details"
             data-track-id={job.id}
           >
-            <summary class="cursor-pointer font-medium text-accent">
+            <summary class="tap-target cursor-pointer font-medium text-accent">
               {t('experience.all')} ({rest.length})<span class="sr-only">: {data.company}</span>
             </summary>
             <ul class:list={['mt-1.5', bullet]}>
@@ -90,7 +90,7 @@ const bullet = 'list-disc space-y-1.5 pl-5 marker:text-accent';
         data-track-content="experience_details"
         data-track-id={job.id}
       >
-        <summary class="cursor-pointer font-medium text-accent">
+        <summary class="tap-target cursor-pointer font-medium text-accent">
           {t('experience.more')}
           <span class="sr-only">: {data.company}</span>
         </summary>

@@ -10,16 +10,18 @@ const { lang, email } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<p class="flex flex-wrap items-center gap-x-3 gap-y-1">
+<p class="flex flex-wrap items-center gap-x-3 gap-y-4">
   <span class="sr-only">{t('contact.email')}:</span>
-  <a href={`mailto:${email}`}>{email}</a>
+  <a href={`mailto:${email}`} class="tap-target">
+    {email}
+  </a>
   <!-- Hidden until the script confirms the Clipboard API is available; the link works without it. -->
   <button
     type="button"
     hidden
     data-copy-email={email}
     data-label-copied={t('contact.copied')}
-    class="cursor-pointer rounded-full border border-line px-3 py-1 text-sm text-muted hover:text-ink print:hidden"
+    class="tap-target cursor-pointer rounded-full border border-line px-3 py-1 text-sm text-muted hover:text-ink print:hidden"
   >
     {t('contact.copy')}
   </button>

@@ -107,7 +107,7 @@ const historyRows = policyHistory.map((entry) => [
         </summary>
         <PolicyContents lang={lang} sections={sections} class="border-t border-line px-2 py-2" />
       </details>
-      <div class="sticky top-24 hidden max-h-[calc(100vh-7rem)] overflow-y-auto text-sm lg:block">
+      <div class="sticky top-24 -mx-1 hidden max-h-[calc(100vh-7rem)] overflow-y-auto px-1 pb-1 text-sm lg:block">
         <p class="px-3 pb-2 font-semibold text-muted">{t('privacy.toc')}</p>
         <PolicyContents lang={lang} sections={sections} />
       </div>

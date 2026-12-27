@@ -65,6 +65,15 @@
       scroll-behavior: smooth;
     }
 
+    /*
+     * The bars themselves sit inside that padding. Without this, every Tab
+     * between their links would scroll the page to bring the link below them.
+     */
+    body > header :is(a, button),
+    [data-section-strip] a {
+      scroll-margin-top: -8rem;
+    }
+
     body {
       padding-bottom: var(--banner-space, 0);
     }
