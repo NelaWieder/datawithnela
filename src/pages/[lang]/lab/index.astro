@@ -7,6 +7,7 @@ import Section from '../../../components/Section.astro';
 import SectionNav from '../../../components/cv/SectionNav.astro';
 import ExternalArrow from '../../../components/ExternalArrow.astro';
 import Chapters from '../../../components/lab/Chapters.astro';
+import ConsentStatus from '../../../components/lab/ConsentStatus.astro';
 import DecisionCard from '../../../components/lab/DecisionCard.astro';
 import LabHero from '../../../components/lab/LabHero.astro';
 import { getAdrs } from '../../../lib/adr';
@@ -65,6 +66,7 @@ const common = Object.entries(commonParameters as Record<string, ParameterSpec>)
 
   <Section id="case-study" title={caseStudy.data.title} number="01">
     <p class="mb-8 max-w-reading text-lg sm:text-xl sm:leading-relaxed">{caseStudy.data.summary}</p>
+    <ConsentStatus lang={lang} />
     <Chapters chapters={study.chapters} />
   </Section>
 

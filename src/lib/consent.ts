@@ -12,6 +12,13 @@ import type { ConsentRecord } from '../../worker/consent';
 export const CONSENT_STORAGE_KEY = 'consent';
 
 /**
+ * Sent on the document after a decision and again once its proof was sent or
+ * failed; `detail` is the StoredConsent. Only for parts of this page, such as
+ * the status card in the Lab.
+ */
+export const CONSENT_EVENT = 'consent:change';
+
+/**
  * Whether the proof of this decision reached the server: "sent", "pending"
  * (the first attempt failed; retried once on the next page view) or "failed"
  * (the retry failed too; the gap is a documented risk, ADR-0003).
@@ -90,7 +97,7 @@ function major(version: string): number {
  */
 export function isCurrent(
   consent: StoredConsent,
-  context: ConsentContext,
+  context: Pick<ConsentContext, 'policyVersion' | 'maxAgeDays'>,
   now = Date.now(),
 ): boolean {
   const age = now - new Date(consent.decidedAt).getTime();
