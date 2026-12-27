@@ -20,29 +20,54 @@ public-sector-measurement:
     en: >-
       How do you produce data that decision-makers can trust without sending citizens’ data
       to third-party vendors?
-  approach:
+  role:
     pl: >-
-      Pomiar działa na Matomo On-Premise i Matomo Tag Manager, więc dane zostają na własnej
-      infrastrukturze. Razem z kolegą z zespołu zaprojektowałam wspólną taksonomię zdarzeń, żeby
-      to samo zdarzenie znaczyło to samo w każdym serwisie. Audyty cookies i zgód zautomatyzowałam w Pythonie.
-      Zaproponowałam też dyrekcji ujednolicenie polityk prywatności i cookies i prowadzę
-      ten projekt, koordynując współpracę Inspektora Ochrony Danych, prawników, biznesu i
-      deweloperów.
+      Projektuję pomiar, współtworzę taksonomię, automatyzuję audyty i prowadzę projekt
+      ujednolicenia polityk.
     en: >-
-      Measurement runs on self-hosted Matomo and Matomo Tag Manager, so the data stays on the
-      organisation’s own infrastructure. A colleague and I designed a shared event taxonomy, so
-      that the same event means the same thing in every service. I automated cookie and consent audits in
-      Python. I also proposed to senior management that the privacy and cookie policies
-      be unified, and I lead that project, coordinating work between the Data Protection
-      Officer, legal, business and developers.
+      I design the measurement, co-create the taxonomy, automate audits and lead the project
+      to unify policies.
+  result:
+    pl: >-
+      Wspólny standard pomiaru, wdrażany w kilkunastu serwisach, i skrypt, który sprawdza
+      cookies i zgody.
+    en: >-
+      A shared measurement standard, being rolled out across a dozen or so services, and a
+      script that checks cookies and consent.
+  approach:
+    - pl: >-
+        Pomiar działa na Matomo On-Premise i Matomo Tag Manager, więc dane zostają na
+        własnej infrastrukturze.
+      en: >-
+        Measurement runs on self-hosted Matomo and Matomo Tag Manager, so the data stays on
+        the organisation’s own infrastructure.
+    - pl: >-
+        Razem z kolegą z zespołu zaprojektowałam wspólną taksonomię zdarzeń, żeby to samo
+        zdarzenie znaczyło to samo w każdym serwisie.
+      en: >-
+        A colleague and I designed a shared event taxonomy, so that the same event means the
+        same thing in every service.
+    - pl: >-
+        Audyty cookies i zgód zautomatyzowałam w Pythonie.
+      en: >-
+        I automated cookie and consent audits in Python.
+    - pl: >-
+        Zaproponowałam dyrekcji ujednolicenie polityk prywatności i cookies i prowadzę ten
+        projekt, koordynując współpracę Inspektora Ochrony Danych, prawników, biznesu i
+        deweloperów.
+      en: >-
+        I proposed to senior management that the privacy and cookie policies be unified, and
+        I lead that project, coordinating work between the Data Protection Officer, legal,
+        business and developers.
   outcome:
     pl: >-
-      Kilkanaście serwisów ma jeden standard pomiaru, cookies i zgody sprawdza skrypt, a dane
-      pomagają decydować o przyszłości serwisów: co utrzymać, a co poprawić.
+      Wspólny standard pomiaru jest wdrażany w kilkunastu serwisach, cookies i zgody
+      sprawdza skrypt, a dane pomagają decydować o przyszłości serwisów: co utrzymać, a co
+      poprawić.
     en: >-
-      A dozen or so services share one measurement standard, a script checks cookies and
-      consent, and the data helps decide the future of the services: what to keep and what to
-      improve.
+      A shared measurement standard is being rolled out across a dozen or so services, a
+      script checks cookies and consent, and the data helps decide the future of the
+      services: what to keep and what to improve.
   printSummary:
     pl: >-
       Wspólny standard pomiaru dla kilkunastu serwisów publicznych na Matomo On-Premise:
@@ -71,23 +96,52 @@ startup-product-analytics:
       Co naprawdę zatrzymuje użytkowników i które funkcje warto budować w pierwszej
       kolejności?
     en: What actually keeps users coming back, and which features are worth building first?
-  approach:
+  role:
     pl: >-
-      Zbudowałam od zera analitykę serwisu i aplikacji (Google Analytics, GTM, Firebase). Potem
-      sprawdzałam prototypy z około dwudziestoma osobami z różnych branż, m.in. z kierowcami,
-      spawaczem i osobami sprzątającymi. Zobaczyłam to, czego nie widać w liczbach: starsze
-      osoby korzystały z obsługi głosem, ktoś pytał żonę albo dziecko, co kliknąć, a ogromną
-      rolę w szukaniu pracy odgrywały grupy na Facebooku. Z danych i rozmów budowałam persony i
-      specyfikacje dla zespołu deweloperskiego. Mierzyłam też skuteczność kampanii
-      marketingowych: internetowych i offline, na przykład muralu.
+      Zbudowałam analitykę od zera, testowałam prototypy z użytkownikami i mierzyłam
+      kampanie.
     en: >-
-      I built analytics for the website and the app from scratch (Google Analytics, GTM,
-      Firebase). Then I tested prototypes with around twenty people from different trades,
-      including drivers, a welder and cleaners. I saw what the numbers do not show: older people
-      relied on the voice feature, some users asked their wife or child what to tap, and
-      Facebook groups played a huge part in how people looked for work. From the data and the
-      conversations I built personas and wrote specifications for the development team. I also
-      measured how well marketing campaigns worked, both online and offline, a mural included.
+      I built the analytics from scratch, tested prototypes with users and measured
+      campaigns.
+  result:
+    pl: >-
+      Propozycje funkcji wychodziły od problemów prawdziwych użytkowników.
+    en: >-
+      Feature proposals started from the problems of real users.
+  approach:
+    - pl: >-
+        Zbudowałam od zera analitykę serwisu i aplikacji (Google Analytics, GTM, Firebase).
+      en: >-
+        I built analytics for the website and the app from scratch (Google Analytics, GTM,
+        Firebase).
+    - pl: >-
+        Sprawdzałam prototypy z około dwudziestoma osobami z różnych branż, m.in. z
+        kierowcami, spawaczem i osobami sprzątającymi.
+      en: >-
+        I tested prototypes with around twenty people from different trades, including
+        drivers, a welder and cleaners.
+    - pl: >-
+        Zobaczyłam to, czego nie widać w liczbach: starsze osoby korzystały z obsługi
+        głosem, ktoś pytał żonę albo dziecko, co kliknąć, a ogromną rolę w szukaniu pracy
+        odgrywały grupy na Facebooku.
+      en: >-
+        I saw what the numbers do not show: older people relied on the voice feature, some
+        users asked their wife or child what to tap, and Facebook groups played a huge part
+        in how people looked for work.
+    - pl: >-
+        Z danych i rozmów budowałam persony i specyfikacje dla zespołu deweloperskiego.
+        Zgłaszałam zespołowi usprawnienia, m.in. ulubione oferty i czytelniejszy filtr
+        stawki.
+      en: >-
+        From the data and the conversations I built personas and wrote specifications for
+        the development team. I suggested improvements to the team, such as favourite offers
+        and a clearer pay filter.
+    - pl: >-
+        Mierzyłam skuteczność kampanii marketingowych: internetowych i offline, na przykład
+        muralu.
+      en: >-
+        I measured how well marketing campaigns worked, both online and offline, a mural
+        included.
   outcome:
     pl: >-
       Propozycje funkcji wychodziły od problemów prawdziwych użytkowników, ludzi zupełnie spoza
@@ -125,19 +179,39 @@ great-reversal-report:
       Dlaczego w ciągu dwóch dekad dwa kraje zamieniły się miejscami pod względem zdrowia i
       gospodarki?
     en: Why did two countries swap places in health and economic outcomes within two decades?
-  approach:
+  role:
     pl: >-
-      Raport prowadzi przez historię jak reportaż: przy każdym załamaniu na wykresie widać
-      wydarzenie, które je tłumaczy. Spadek PKB Madagaskaru w 2009 roku przestaje być zagadką,
-      gdy obok pojawia się zamach stanu. Dlatego model ma dwie tabele faktów, wskaźniki i
-      wydarzenia, połączone wspólnym kalendarzem i krajem. Słownik pojęć celowo zostawiłam poza
-      relacjami, żeby uniknąć kosztownych relacji wiele-do-wielu.
+      Cały raport: model danych, wizualizacje i opowieść, która je łączy.
     en: >-
-      The report reads like long-form journalism: next to every break in a chart is the event
-      that explains it. The fall in Madagascar’s GDP in 2009 stops being a puzzle once the coup
-      appears beside it. That is why the model has two fact tables, indicators and events,
-      joined through a shared calendar and country dimension. I deliberately kept the glossary
-      out of the relationships to avoid costly many-to-many joins.
+      The whole report: the data model, the visuals and the story that connects them.
+  result:
+    pl: >-
+      Raport, który tłumaczy przyczyny. Prowadzący napisał o „dojrzałej analizie
+      porównawczej”.
+    en: >-
+      A report that explains causes. The course leader called it “a mature comparative
+      analysis”.
+  approach:
+    - pl: >-
+        Raport prowadzi przez historię jak reportaż: przy każdym załamaniu na wykresie widać
+        wydarzenie, które je tłumaczy. Spadek PKB Madagaskaru w 2009 roku przestaje być
+        zagadką, gdy obok pojawia się zamach stanu.
+      en: >-
+        The report reads like long-form journalism: next to every break in a chart is the
+        event that explains it. The fall in Madagascar’s GDP in 2009 stops being a puzzle
+        once the coup appears beside it.
+    - pl: >-
+        Żeby to pokazać, model ma dwie tabele faktów, wskaźniki i wydarzenia, połączone wspólnym
+        kalendarzem i krajem.
+      en: >-
+        To show this, the model has two fact tables, indicators and events, joined through a
+        shared calendar and country dimension.
+    - pl: >-
+        Słownik pojęć celowo zostawiłam poza relacjami, żeby uniknąć kosztownych relacji
+        wiele-do-wielu.
+      en: >-
+        I deliberately kept the glossary out of the relationships to avoid costly
+        many-to-many joins.
   outcome:
     pl: >-
       Raport, który tłumaczy przyczyny. Prowadzący docenił przede wszystkim formę prezentacji i

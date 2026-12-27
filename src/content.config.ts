@@ -97,7 +97,10 @@ const projects = defineCollection({
       title: localized,
       context: localized,
       question: localized,
-      approach: localized,
+      // Shown on the closed card: what was mine and what came of it.
+      role: localized,
+      result: localized,
+      approach: z.array(localized).min(2),
       outcome: localized,
       // Two or three sentences for the PDF and llms.txt, where space is limited.
       printSummary: localized,
@@ -245,6 +248,11 @@ const labArticles = defineCollection({
     title: z.string().trim().min(1),
     // One sentence shown before the full text.
     summary: z.string().trim().min(1),
+    // The whole text in a few labelled sentences, for a reader in a hurry.
+    brief: z
+      .array(z.strictObject({ label: z.string().trim().min(1), text: z.string().trim().min(1) }))
+      .length(3)
+      .optional(),
   }),
 });
 

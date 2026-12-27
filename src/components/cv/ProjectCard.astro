@@ -12,6 +12,10 @@ interface Props {
 const { lang, project, number } = Astro.props;
 const { data } = project;
 const t = useTranslations(lang);
+const summary = [
+  ['project.role', data.role],
+  ['project.outcome', data.result],
+] as const;
 const parts = [
   ['project.context', data.context],
   ['project.approach', data.approach],
@@ -41,6 +45,15 @@ const parts = [
     <span class="sr-only">{t('project.question')}: </span>
     {data.question[lang]}
   </p>
+  <!-- The open card tells the same in full, so the short version steps aside. -->
+  <dl class="mt-5 space-y-3 group-has-[details[open]]/card:hidden print:hidden">
+    {summary.map(([label, text]) => (
+      <div>
+        <dt class="text-sm font-semibold text-accent">{t(label)}</dt>
+        <dd>{text[lang]}</dd>
+      </div>
+    ))}
+  </dl>
   <ul class="mt-4 flex flex-wrap gap-2 print:hidden" aria-label={t('project.tools')}>
     {data.tools.map((tool) => (
       <li class="rounded-full border border-line px-3 py-0.5 text-sm text-muted">{tool}</li>
@@ -62,7 +75,17 @@ const parts = [
       {parts.map(([label, text]) => (
         <div class="md:grid md:grid-cols-[9rem_1fr] md:gap-6 lg:grid-cols-[16rem_1fr] lg:gap-10">
           <dt class="text-sm font-semibold tracking-wide text-muted uppercase">{t(label)}</dt>
-          <dd class="max-w-reading">{text[lang]}</dd>
+          <dd class="max-w-reading">
+            {Array.isArray(text) ? (
+              <ul class="list-disc space-y-2 pl-5 marker:text-accent">
+                {text.map((item) => (
+                  <li>{item[lang]}</li>
+                ))}
+              </ul>
+            ) : (
+              text[lang]
+            )}
+          </dd>
         </div>
       ))}
     </dl>

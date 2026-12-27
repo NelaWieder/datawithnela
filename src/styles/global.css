@@ -112,7 +112,6 @@
 
   /* Digits of equal width, so numbers and dates line up in columns. */
   table,
-  dl,
   time {
     @apply tabular-nums;
   }

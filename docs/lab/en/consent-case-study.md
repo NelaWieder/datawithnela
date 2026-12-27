@@ -1,6 +1,13 @@
 ---
 title: 'Case study: cookie consent on this site'
 summary: 'How I built a consent banner that offers a real choice, loads nothing before a decision and can prove every consent without storing an IP address or browser details.'
+brief:
+  - label: 'Question'
+    text: 'How do I learn what is useful on a CV site and still leave visitors a real choice?'
+  - label: 'Decision'
+    text: 'A banner of my own in the site’s code. Nothing optional loads before consent, and refusing is as easy as accepting.'
+  - label: 'Proof'
+    text: 'Every decision is a row in a database in the EU, without an IP address or user agent. Tests check the whole mechanism on every change.'
 ---
 
 # Case study: cookie consent on this site
