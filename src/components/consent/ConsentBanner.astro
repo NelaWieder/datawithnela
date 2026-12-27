@@ -157,6 +157,7 @@ const button =
 
 <script>
   import {
+    CONSENT_EVENT,
     decide,
     isCurrent,
     readConsent,
@@ -276,12 +277,20 @@ const button =
       returnFocusTo = null;
     }
 
+    function announce(consent: StoredConsent): void {
+      document.dispatchEvent(new CustomEvent(CONSENT_EVENT, { detail: consent }));
+    }
+
     function choose(choices: Choices, method: StoredConsent['method']): void {
       const { consent, synced } = decide(choices, method, context);
       applyThemeConsent(consent.preferences);
       apply(consent);
+      announce(consent);
       close();
-      void synced.then(showReceipt);
+      void synced.then((updated) => {
+        showReceipt(updated);
+        announce(updated);
+      });
     }
 
     choice('accept')?.addEventListener('click', () => {
@@ -335,7 +344,7 @@ const button =
     const stored = readConsent();
     if (stored && isCurrent(stored, context)) {
       apply(stored);
-      void retryPending();
+      void retryPending()?.then(announce);
     } else {
       // No decision, an expired one or a new major policy version: nothing
       // analytical runs until the visitor decides again.

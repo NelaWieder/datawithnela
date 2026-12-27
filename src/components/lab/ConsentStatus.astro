@@ -1,0 +1,141 @@
+---
+import { CONSENT_MAX_AGE_DAYS, consentCategories, policy } from '../../data/consent-config';
+import { useTranslations, type Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<!--
+  The visitor's own consent decision, shown as a live example in the case study.
+  The page is built with the state before any decision, which is also what a
+  visitor without JavaScript has: nothing optional runs. The script only reads
+  the record the banner already keeps; it stores and sends nothing.
+-->
+<section
+  aria-labelledby="consent-status-title"
+  data-consent-status
+  data-policy-version={policy.version}
+  data-max-age-days={CONSENT_MAX_AGE_DAYS}
+  data-label-undecided={t('status.undecided')}
+  data-label-granted={t('status.granted')}
+  data-label-denied={t('status.denied')}
+  class="group/status mb-8 rounded-2xl border border-line bg-surface p-5 sm:p-7"
+>
+  <h3 id="consent-status-title" class="text-xl font-semibold text-ink">
+    {t('status.title')}
+  </h3>
+  <p class="mt-2 max-w-4xl text-muted">{t('status.intro')}</p>
+  <ul class="mt-5 grid gap-x-10 border-t border-line sm:grid-cols-2">
+    {consentCategories.map((category) => (
+      <li
+        data-category={category.id}
+        data-status={category.id === 'necessary' ? 'granted' : 'undecided'}
+        class="group flex items-baseline gap-3 border-b border-line py-3"
+      >
+        <span aria-hidden="true" class="w-4 shrink-0 text-center font-semibold text-accent">
+          <span class="hidden group-data-[status=granted]:inline">✓</span>
+          <span class="hidden group-data-[status=denied]:inline">✕</span>
+          <span class="hidden group-data-[status=undecided]:inline">–</span>
+        </span>
+        <span>
+          <span class="font-medium text-ink">{category.name[lang]}:</span>{' '}
+          <span class="text-muted" data-category-label>
+            {t(category.id === 'necessary' ? 'status.necessary' : 'status.undecided')}
+          </span>
+        </span>
+      </li>
+    ))}
+  </ul>
+  <dl
+    data-status-record
+    hidden
+    class="mt-5 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-[auto_1fr] sm:gap-y-2"
+  >
+    <dt class="text-muted">{t('consent.decided')}</dt>
+    <dd class="mb-2 text-ink sm:mb-0" data-status-decided></dd>
+    <dt class="text-muted">{t('consent.id')}</dt>
+    <dd class="mb-2 text-ink sm:mb-0">
+      <code class="break-all" data-status-id></code>
+      <span class="mt-1 block text-muted">{t('status.idNote')}</span>
+    </dd>
+    <dt class="text-muted">{t('consent.sync')}</dt>
+    <dd
+      class="text-ink"
+      data-status-sync
+      data-label-sent={t('consent.sync.sent')}
+      data-label-pending={t('consent.sync.pending')}
+      data-label-failed={t('consent.sync.failed')}
+    ></dd>
+  </dl>
+  <!-- Shown and handled by the banner's script, like the link in the footer. -->
+  <button
+    type="button"
+    hidden
+    data-consent-open
+    class="tap-target mt-5 cursor-pointer rounded-full border border-accent px-4 py-2 text-sm font-medium text-accent hover:bg-accent hover:text-paper"
+  >
+    {t('status.change')}
+  </button>
+</section>
+
+<script>
+  import { CONSENT_EVENT, isCurrent, readConsent, type StoredConsent } from '../../lib/consent';
+
+  const card = document.querySelector<HTMLElement>('[data-consent-status]');
+  if (card) setUp(card);
+
+  function setUp(card: HTMLElement): void {
+    const context = {
+      policyVersion: card.dataset.policyVersion ?? '',
+      maxAgeDays: Number(card.dataset.maxAgeDays),
+    };
+    const labels = {
+      undecided: card.dataset.labelUndecided ?? '',
+      granted: card.dataset.labelGranted ?? '',
+      denied: card.dataset.labelDenied ?? '',
+    };
+    const record = card.querySelector<HTMLElement>('[data-status-record]');
+    const decided = card.querySelector<HTMLElement>('[data-status-decided]');
+    const id = card.querySelector<HTMLElement>('[data-status-id]');
+    const sync = card.querySelector<HTMLElement>('[data-status-sync]');
+
+    function show(stored: StoredConsent | null): void {
+      // An expired decision, or one for an older policy, allows nothing: the
+      // banner asks again, so the card shows the state before a decision.
+      const consent = stored && isCurrent(stored, context) ? stored : null;
+      for (const category of ['preferences', 'statistics', 'recordings'] as const) {
+        const item = card.querySelector<HTMLElement>(`[data-category="${category}"]`);
+        const label = item?.querySelector('[data-category-label]');
+        if (!item || !label) continue;
+        const status = !consent ? 'undecided' : consent[category] ? 'granted' : 'denied';
+        item.dataset.status = status;
+        label.textContent = labels[status];
+      }
+      if (!record || !decided || !id || !sync) return;
+      record.hidden = !consent;
+      if (!consent) return;
+      decided.textContent = new Date(consent.decidedAt).toLocaleString(
+        document.documentElement.lang,
+      );
+      id.textContent = consent.consentId;
+      sync.textContent =
+        {
+          sent: sync.dataset.labelSent,
+          pending: sync.dataset.labelPending,
+          failed: sync.dataset.labelFailed,
+        }[consent.sync] ?? '';
+    }
+
+    show(readConsent());
+    // The banner passes the decision along, so the card is right even when the
+    // browser refuses to store it.
+    document.addEventListener(CONSENT_EVENT, (event) => {
+      show((event as CustomEvent<StoredConsent>).detail);
+    });
+  }
+</script>
