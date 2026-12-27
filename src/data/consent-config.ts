@@ -34,7 +34,7 @@ export interface PolicyVersion {
 export const policyHistory: readonly [PolicyVersion, ...PolicyVersion[]] = [
   {
     version: '3.0',
-    effective: '2026-12-23',
+    effective: '2026-12-27',
     changes: {
       pl: 'Statystyki obejmują też szybkość strony: po zgodzie na Statystyki Google Analytics 4 dostaje czas wczytania, czas reakcji na kliknięcie i stabilność układu. To nowy cel, więc strona ponownie pyta o zgodę.',
       en: 'Statistics now also cover the speed of the site: after consent to Statistics, Google Analytics 4 receives the loading time, the reaction time to a click and the layout stability. This is a new purpose, so the site asks for consent again.',
