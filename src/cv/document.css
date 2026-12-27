@@ -118,7 +118,7 @@ h1 {
 }
 
 section {
-  margin-top: 8pt;
+  margin-top: 7pt;
 }
 
 h2 {
@@ -189,6 +189,10 @@ h3 small {
 
 .education article + article {
   margin-top: 3pt;
+}
+
+.certificates li + li {
+  margin-top: 0.4pt;
 }
 
 .certificates ul + p {
