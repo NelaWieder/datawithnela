@@ -33,6 +33,8 @@ const previews = await Promise.all(
             href={previews[index]?.src}
             data-gallery-item={index}
             data-caption={shot.caption[lang]}
+            data-width={shot.src.width}
+            data-height={shot.src.height}
             class="block no-underline"
           >
             <Image
@@ -73,7 +75,7 @@ const previews = await Promise.all(
             type="button"
             data-gallery-step="-1"
             aria-label={t('gallery.previous')}
-            class="grid size-10 cursor-pointer place-items-center rounded-full border border-line hover:text-accent"
+            class="grid size-11 cursor-pointer place-items-center rounded-full border border-line hover:text-accent"
           >
             <svg
               aria-hidden="true"
@@ -90,7 +92,7 @@ const previews = await Promise.all(
             type="button"
             data-gallery-step="1"
             aria-label={t('gallery.next')}
-            class="grid size-10 cursor-pointer place-items-center rounded-full border border-line hover:text-accent"
+            class="grid size-11 cursor-pointer place-items-center rounded-full border border-line hover:text-accent"
           >
             <svg
               aria-hidden="true"
@@ -108,7 +110,7 @@ const previews = await Promise.all(
             data-gallery-close
             autofocus
             aria-label={t('gallery.close')}
-            class="grid size-10 cursor-pointer place-items-center rounded-full border border-line hover:text-accent"
+            class="grid size-11 cursor-pointer place-items-center rounded-full border border-line hover:text-accent"
           >
             <svg
               aria-hidden="true"
@@ -146,6 +148,9 @@ const previews = await Promise.all(
       const item = items[current];
       const thumbnail = item?.querySelector('img');
       if (!item || !thumbnail) return;
+      // The size first, so the window has its final shape before the image loads.
+      image.width = Number(item.dataset.width);
+      image.height = Number(item.dataset.height);
       image.src = item.href;
       image.alt = thumbnail.alt;
       caption.textContent = item.dataset.caption ?? '';

@@ -74,14 +74,26 @@ const t = useTranslations(lang);
     .map((id) => document.getElementById(id))
     .filter((section): section is HTMLElement => section !== null);
 
-  // On a phone the list scrolls sideways: keep the marked link inside it.
+  // On a phone the list scrolls sideways: keep the given link inside it, with
+  // room for its focus ring.
   function reveal(link: HTMLElement): void {
     const strip = link.closest<HTMLElement>('[data-section-strip]');
     if (!strip) return;
     const left = link.offsetLeft - strip.offsetLeft;
-    if (left < strip.scrollLeft || left + link.offsetWidth > strip.scrollLeft + strip.clientWidth) {
+    const right = left + link.offsetWidth;
+    if (left - 4 < strip.scrollLeft || right + 4 > strip.scrollLeft + strip.clientWidth) {
       strip.scrollLeft = left - 12;
     }
+  }
+
+  // While the keyboard is in the list, the focused link decides what is in view,
+  // not the section being read.
+  const keyboardInList = (): boolean =>
+    document.querySelector('[data-section-link]:focus-visible') !== null;
+  for (const link of links.values()) {
+    link.addEventListener('focus', () => {
+      if (keyboardInList()) reveal(link);
+    });
   }
 
   function mark(): void {
@@ -93,7 +105,7 @@ const t = useTranslations(lang);
     for (const [id, link] of links) {
       if (id === current) {
         link.setAttribute('aria-current', 'location');
-        reveal(link);
+        if (!keyboardInList()) reveal(link);
       } else link.removeAttribute('aria-current');
     }
   }

@@ -110,7 +110,7 @@ const common = Object.entries(commonParameters as Record<string, ParameterSpec>)
             <p class="mt-1.5 text-sm text-muted">{t(`lab.plan.kind.${event.kind}`)}</p>
             {event.parameters.length > 0 && (
               <details class="group mt-4 border-t border-line pt-4">
-                <summary class="inline-flex cursor-pointer list-none items-center gap-1.5 font-semibold text-accent [&::-webkit-details-marker]:hidden">
+                <summary class="tap-target inline-flex cursor-pointer list-none items-center gap-1.5 font-semibold text-accent [&::-webkit-details-marker]:hidden">
                   {t('lab.plan.parameters')}
                   <span class="sr-only">: {event.name}</span>
                   <span aria-hidden="true" class="transition-transform group-open:rotate-90">
