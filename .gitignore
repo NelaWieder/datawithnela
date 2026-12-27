@@ -34,3 +34,6 @@ desktop.ini
 !.vscode/extensions.json
 !.vscode/settings.json
 .idea/
+
+# Import files for Tag Manager (npm run gtm:event)
+gtm-event-*.json

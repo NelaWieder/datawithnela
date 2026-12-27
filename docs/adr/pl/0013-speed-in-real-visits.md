@@ -60,6 +60,6 @@ wyłączony.
 - `tests/consent.spec.ts`: bez zgody i po odmowie biblioteka się nie pobiera;
   po zgodzie zdarzenie ma dokładnie parametry z planu; po wycofaniu zgody nic
   nie trafia do `dataLayer`.
-- `tests/gtm-container.test.ts`: kontener GTM wysyła zdarzenie z tymi samymi
+- `tests/gtm-event.test.ts`: wygenerowany tag GTM wysyła zdarzenie z tymi samymi
   parametrami.
 - `worker/events.test.ts`: własny licznik odrzuca `web_vitals`.

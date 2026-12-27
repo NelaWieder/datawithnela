@@ -59,6 +59,6 @@ been switched off.
 - `tests/consent.spec.ts`: without consent and after a refusal the library is
   not downloaded; after consent the event has exactly the planned parameters;
   after a withdrawal nothing reaches the `dataLayer`.
-- `tests/gtm-container.test.ts`: the GTM container sends the event with the same
+- `tests/gtm-event.test.ts`: the generated GTM tag sends the event with the same
   parameters.
 - `worker/events.test.ts`: the first-party counter refuses `web_vitals`.
