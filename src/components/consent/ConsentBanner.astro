@@ -20,15 +20,19 @@ const text = (key: keyof typeof bannerTexts) => bannerTexts[key][lang];
 const storageTable = `${routes.privacy[lang]}#storage`;
 
 // Accept and reject look the same on purpose: neither choice is nudged (EDPB 03/2022).
+// Below 390 px the text is slightly smaller, so the Polish labels fit side by side.
 const button =
-  'cursor-pointer rounded-full border border-accent px-1.5 min-[22.5rem]:px-2.5 py-2 text-[0.8125rem] min-[22.5rem]:text-sm lg:px-3 font-medium text-accent hover:bg-accent hover:text-paper';
+  'tap-target cursor-pointer rounded-full border border-accent px-1.5 min-[24.375rem]:px-2.5 py-2 text-[0.8125rem] min-[24.375rem]:text-sm lg:px-3 font-medium text-accent hover:bg-accent hover:text-paper';
 ---
 
 <!--
   Non-blocking consent banner: a bar at the bottom on desktop, a card on
-  smaller screens (CLAUDE.md, section 6). It is hidden until the
-  script finds no valid decision, so without JavaScript nothing analytical
-  ever loads and the card never shows.
+  smaller screens (CLAUDE.md, section 6). It is hidden until a script finds
+  no valid decision (the first check is inline in BaseLayout.astro), so without
+  JavaScript the card never shows.
+  It stands before the header in the document, so a keyboard or screen reader
+  meets the question first. Its title is a paragraph for that reason: a heading
+  here would come before the page's own h1.
 -->
 <section
   hidden
@@ -44,9 +48,13 @@ const button =
 >
   <div class="lg:mx-auto lg:grid lg:max-w-5xl lg:grid-cols-[1fr_15rem] lg:items-end lg:gap-10">
     <div>
-      <h2 id="consent-title" tabindex="-1" class="text-lg font-semibold text-ink">
+      <p
+        id="consent-title"
+        tabindex="-1"
+        class="font-serif text-lg font-semibold text-balance text-ink"
+      >
         {text('title')}
-      </h2>
+      </p>
 
       <div
         role="tablist"
@@ -62,7 +70,7 @@ const button =
             aria-selected={layer === 'summary' ? 'true' : 'false'}
             tabindex={layer === 'summary' ? 0 : -1}
             data-consent-tab={layer}
-            class="-mb-px cursor-pointer border-b-2 border-transparent pb-2 font-medium text-muted aria-selected:border-accent aria-selected:text-ink forced-colors:border-[Canvas] forced-colors:aria-selected:border-[Highlight]"
+            class="tap-target -mb-px cursor-pointer border-b-2 border-transparent pb-2 font-medium text-muted aria-selected:border-accent aria-selected:text-ink forced-colors:border-[Canvas] forced-colors:aria-selected:border-[Highlight]"
           >
             {text(layer === 'summary' ? 'tabConsent' : 'tabDetails')}
           </button>
@@ -130,18 +138,18 @@ const button =
         </dl>
       </form>
     </div>
-    <div class="mt-4 grid grid-cols-2 gap-2 *:last:col-span-2 lg:mt-0 lg:flex lg:flex-col">
+    <div data-consent-actions class="mt-4 grid grid-cols-2 gap-2 lg:mt-0 lg:flex lg:flex-col">
       <button type="button" class={button} data-consent-choice="reject">
         {text('rejectAll')}
       </button>
-      <button type="button" class={button} data-consent-choice="settings">
-        {text('settings')}
-      </button>
-      <button type="button" class={button} data-consent-choice="save" hidden>
-        {text('save')}
-      </button>
       <button type="button" class={button} data-consent-choice="accept">
         {text('acceptAll')}
+      </button>
+      <button type="button" class:list={[button, 'col-span-2']} data-consent-choice="settings">
+        {text('settings')}
+      </button>
+      <button type="button" class:list={[button, 'col-span-2']} data-consent-choice="save" hidden>
+        {text('save')}
       </button>
     </div>
   </div>
@@ -261,7 +269,10 @@ const button =
     function close(): void {
       banner.hidden = true;
       reserveSpace();
-      returnFocusTo?.focus();
+      // The button that had focus is gone. Without a new place for focus, the
+      // next Tab would start from the top of the page again.
+      if (returnFocusTo) returnFocusTo.focus();
+      else document.getElementById('main')?.focus({ preventScroll: true });
       returnFocusTo = null;
     }
 

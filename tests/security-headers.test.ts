@@ -56,6 +56,14 @@ test('the content security policy blocks framing, plugins and base-tag hijacking
   assert.equal(directives.get('form-action'), "'self'");
 });
 
+test('the content security policy lets the inline theme and banner scripts run', () => {
+  // Both run before the first paint (BaseLayout.astro, ConsentBanner.astro).
+  // A future script-src or default-src has to allow them, by hash for example.
+  const policy = everyPage.get('content-security-policy') ?? '';
+  const scripts = /(?:script-src(?:-elem)?|default-src)\s[^;]*/.exec(policy)?.[0];
+  if (scripts !== undefined) assert.match(scripts, /'(?:unsafe-inline|sha256-[^']+)'/);
+});
+
 test('browser features the site never uses are switched off', () => {
   const policy = everyPage.get('permissions-policy') ?? '';
   for (const feature of ['camera', 'geolocation', 'microphone', 'payment']) {

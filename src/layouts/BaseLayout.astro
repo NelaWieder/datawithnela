@@ -141,12 +141,37 @@ const jsonLd = structuredData({
     >
       {t('nav.skip')}
     </a>
+    {usesConsent && <ConsentBanner lang={lang} />}
     <SiteHeader lang={lang} route={route} />
-    <main id="main" class:list={['mx-auto px-5 pb-24 sm:px-8', wide ? 'max-w-6xl' : 'max-w-3xl']}>
+    <main
+      id="main"
+      tabindex="-1"
+      class:list={[
+        'mx-auto px-5 pb-24 focus:outline-none sm:px-8',
+        wide ? 'max-w-6xl' : 'max-w-3xl',
+      ]}
+    >
       <slot />
     </main>
     <SiteFooter lang={lang} />
-    {usesConsent && <ConsentBanner lang={lang} />}
+    {
+      /*
+       * Shows the consent banner with the first paint instead of after its
+       * module has loaded: on a phone it is the largest element of the CV, so
+       * waiting delayed LCP by over a second. It only reads; the module still
+       * decides whether a stored decision is valid, and nothing loads without
+       * one. At the end of the body on purpose: next to the banner it made the
+       * browser paint before the fonts arrived, which slowed down other pages.
+       */
+      usesConsent && <script is:inline>
+        try {
+          if (!localStorage.getItem('consent'))
+            document.querySelector('[data-consent-banner]').hidden = false;
+        } catch {
+          /* Storage unavailable: the module opens the banner. */
+        }
+      </script>
+    }
   </body>
 </html>
 

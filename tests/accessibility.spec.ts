@@ -145,8 +145,11 @@ for (const path of pages) {
 for (const viewport of [
   { width: 1280, height: 800 },
   { width: 390, height: 844 },
+  // A phone held sideways, and a 1280x1024 window zoomed to 400%.
+  { width: 667, height: 375 },
+  { width: 320, height: 256 },
 ]) {
-  test(`keyboard focus never hides behind the open banner at ${String(viewport.width)} px`, async ({
+  test(`keyboard focus is never hidden at ${String(viewport.width)}x${String(viewport.height)}`, async ({
     page,
   }) => {
     await page.setViewportSize(viewport);
@@ -154,23 +157,25 @@ for (const viewport of [
     const banner = page.locator('[data-consent-banner]');
     await expect(banner).toBeVisible();
 
-    // Tab through the whole page once; WCAG 2.4.11 Focus Not Obscured.
+    // Tab through the page with the banner open; WCAG 2.4.11 Focus Not Obscured.
+    // The element is hidden when no point of it is on top: the banner, the
+    // header and the section list can each cover a part.
     for (let step = 0; step < 120; step++) {
       await page.keyboard.press('Tab');
       const hidden = await page.evaluate(() => {
         const element = document.activeElement;
-        const box = document.querySelector('[data-consent-banner]');
-        if (!element || !box || box.contains(element) || element === document.body) return null;
-        const focus = element.getBoundingClientRect();
-        const cover = box.getBoundingClientRect();
-        const covered =
-          focus.top >= cover.top &&
-          focus.bottom <= cover.bottom &&
-          focus.left >= cover.left &&
-          focus.right <= cover.right;
-        return covered ? element.outerHTML.slice(0, 60) : null;
+        if (!element || element === document.body) return null;
+        const { left, top, width, height } = element.getBoundingClientRect();
+        const steps = [0.1, 0.3, 0.5, 0.7, 0.9];
+        const visible = steps.some((x) =>
+          steps.some((y) => {
+            const hit = document.elementFromPoint(left + width * x, top + height * y);
+            return hit !== null && element.contains(hit);
+          }),
+        );
+        return visible ? null : element.outerHTML.slice(0, 80);
       });
-      expect(hidden, `"${String(hidden)}" is hidden behind the banner`).toBeNull();
+      expect(hidden, `"${String(hidden)}" has focus but is covered`).toBeNull();
     }
   });
 }
@@ -196,14 +201,6 @@ for (const path of ['/pl/', '/en/']) {
         const box = await page.locator(selector).boundingBox();
         expect((box?.y ?? Infinity) + (box?.height ?? 0)).toBeLessThanOrEqual(bannerTop);
       }
-
-      // Neither choice is nudged: "Reject all" and "Customise" stay the same size.
-      const [reject, settings] = await Promise.all(
-        ['reject', 'settings'].map((choice) =>
-          page.locator(`[data-consent-choice="${choice}"]`).boundingBox(),
-        ),
-      );
-      expect(Math.abs((reject?.width ?? 0) - (settings?.width ?? Infinity))).toBeLessThan(1);
     });
   }
 }
@@ -225,5 +222,30 @@ test('header and footer controls have a 44 px touch area on a phone', async ({ p
   );
   for (const { text, height } of touchHeights) {
     expect(height, `"${text}" is too small to tap`).toBeGreaterThanOrEqual(44);
+  }
+});
+
+test('banner buttons and tabs react to touch over 44 px of height', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/pl/');
+  await expect(page.locator('[data-consent-banner]')).toBeVisible();
+  const controls = page.locator('[data-consent-banner] button:visible');
+  await expect(controls).toHaveCount(5);
+
+  // Asks the browser what a finger would hit on every pixel row around the
+  // centre, so an area that is clipped or covered fails too.
+  const heights = await controls.evaluateAll((elements) =>
+    elements.map((element) => {
+      const { left, top, width, height } = element.getBoundingClientRect();
+      const rows = Array.from({ length: 80 }, (_, row) => top + height / 2 - 40 + row);
+      const hit = rows.filter(
+        (y) => document.elementFromPoint(left + width / 2, y) === element,
+      ).length;
+      return { text: element.textContent.trim(), hit };
+    }),
+  );
+  for (const { text, hit } of heights) {
+    // One row less, because the edges rarely fall on whole pixels.
+    expect(hit, `"${text}" is too small to tap`).toBeGreaterThanOrEqual(43);
   }
 });

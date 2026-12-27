@@ -102,15 +102,114 @@ async function hidePage(page: Page): Promise<void> {
   });
 }
 
-test('the banner asks first and offers accept and reject with equal weight', async ({ page }) => {
+/** What a visitor sees of a banner button: its size, colours and label. */
+async function look(page: Page, choice: string) {
+  return banner(page)
+    .locator(`[data-consent-choice="${choice}"]`)
+    .evaluate((button) => {
+      const box = button.getBoundingClientRect();
+      const label = document.createRange();
+      label.selectNodeContents(button);
+      const text = label.getBoundingClientRect();
+      const card = button.closest('[data-consent-banner]')?.getBoundingClientRect();
+      const { color, backgroundColor, borderColor, fontSize, fontWeight } =
+        getComputedStyle(button);
+      return {
+        size: { width: Math.round(box.width), height: Math.round(box.height) },
+        style: { color, backgroundColor, borderColor, fontSize, fontWeight },
+        labelFits:
+          text.left >= box.left &&
+          text.right <= box.right &&
+          text.top >= box.top &&
+          text.bottom <= box.bottom,
+        insideBanner: card !== undefined && box.left >= card.left && box.right <= card.right,
+      };
+    });
+}
+
+test('the banner asks first, before any request to Google', async ({ page }) => {
   const stubs = await stub(page);
   await page.goto('/pl/', { waitUntil: 'networkidle' });
 
   await expect(banner(page)).toBeVisible();
-  const accept = banner(page).locator('[data-consent-choice="accept"]');
-  const reject = banner(page).locator('[data-consent-choice="reject"]');
-  expect(await accept.getAttribute('class')).toBe(await reject.getAttribute('class'));
   expect(stubs.googleRequests).toEqual([]);
+});
+
+// Measured on screen: equal classes do not make equal buttons when the grid
+// around them gives one more space (EDPB 03/2022).
+for (const path of ['/pl/', '/en/']) {
+  for (const width of [320, 360, 390, 768, 1280]) {
+    test(`${path} offers accept and reject with equal weight at ${String(width)} px`, async ({
+      page,
+    }) => {
+      await stub(page);
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(path);
+      await expect(banner(page)).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
+
+      for (const layer of ['summary', 'settings'] as const) {
+        await banner(page).locator(`[data-consent-tab="${layer}"]`).click();
+        const reject = await look(page, 'reject');
+        const accept = await look(page, 'accept');
+        const third = await look(page, layer === 'summary' ? 'settings' : 'save');
+        expect(accept, `the ${layer} tab`).toEqual(reject);
+        for (const button of [reject, accept, third]) {
+          expect(button).toMatchObject({ labelFits: true, insideBanner: true });
+        }
+      }
+    });
+  }
+}
+
+test('on a phone held sideways the choices are in view without scrolling', async ({ page }) => {
+  await stub(page);
+  await page.setViewportSize({ width: 667, height: 375 });
+  await page.goto('/pl/');
+  await expect(banner(page)).toBeVisible();
+  expect((await look(page, 'accept')).size).toEqual((await look(page, 'reject')).size);
+  for (const choice of ['reject', 'accept', 'settings']) {
+    await expect(banner(page).locator(`[data-consent-choice="${choice}"]`)).toBeInViewport({
+      ratio: 1,
+    });
+  }
+});
+
+test('the banner appears with the page, without waiting for the site scripts', async ({ page }) => {
+  await stub(page);
+  // On a slow phone the scripts arrive late; the banner is the largest element
+  // there, so waiting for them would delay LCP.
+  await page.route('**/_astro/*.js', (route) => route.abort());
+  await page.goto('/pl/');
+  await expect(banner(page)).toBeVisible();
+});
+
+test('a visitor who has decided never sees the banner flash', async ({ page }) => {
+  await stub(page);
+  await page.goto('/pl/');
+  await banner(page).locator('[data-consent-choice="reject"]').click();
+  await expect(banner(page)).toBeHidden();
+
+  await page.route('**/_astro/*.js', (route) => route.abort());
+  await page.reload();
+  await expect(banner(page)).toBeHidden();
+});
+
+test('a keyboard reaches the banner first and continues with the content', async ({ page }) => {
+  await stub(page);
+  await page.goto('/pl/');
+  await expect(banner(page)).toBeVisible();
+
+  // The skip link, then the banner, before the header.
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await expect(banner(page).locator('[data-consent-tab="summary"]')).toBeFocused();
+
+  await banner(page).locator('[data-consent-choice="reject"]').press('Enter');
+  await expect(banner(page)).toBeHidden();
+  await expect(page.locator('main')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('main :focus')).toHaveCount(1);
 });
 
 test('rejecting stores only the decision and never contacts Google', async ({ page }) => {
