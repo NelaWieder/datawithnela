@@ -16,3 +16,16 @@ export function formatYearMonth(value: string, lang: Lang): string {
 export function formatRange(start: string, end: string | null, lang: Lang, present: string) {
   return `${formatYearMonth(start, lang)} – ${end === null ? present : formatYearMonth(end, lang)}`;
 }
+
+/**
+ * Formats "2023-09" for the CV document: "09.2023" (pl) or "Sep 2023" (en). Systems that
+ * read a CV recognise these forms, unlike "wrz 2023" or "Sept 2023".
+ */
+export function formatDocumentMonth(value: string, lang: Lang): string {
+  if (lang === 'pl') return value.split('-').reverse().join('.');
+  return new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(new Date(`${value}-01T00:00:00Z`));
+}

@@ -10,7 +10,8 @@ example of privacy-first measurement, designed and documented end to end.
 
 - **A CV that cannot go stale.** All CV content lives in typed data files with
   Polish and English side by side. The build fails when a translation is
-  missing, and the PDF versions are generated from the same pages.
+  missing, and the PDF versions are laid out as documents of their own from the
+  same files.
 - **Documentation that cannot lie.** The privacy policy, the storage table, the
   consent banner and the Lab pages are rendered from the same configuration
   files that drive the site. Automated tests fail when the site sets a cookie

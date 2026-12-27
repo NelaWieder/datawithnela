@@ -80,36 +80,41 @@ main:
       projects where product, legal and engineering meet.
 
   competencies:
-    - area:
+    - id: analytics
+      area:
         pl: Analityka produktowa i webowa
         en: Product and digital analytics
       items:
-        pl: GA4, Google Tag Manager, Matomo i Matomo Tag Manager, taksonomia zdarzeń, server-side GTM (rozwijam), SQL w BigQuery (rozwijam)
-        en: GA4, Google Tag Manager, Matomo and Matomo Tag Manager, event taxonomy design, server-side GTM (learning), SQL in BigQuery (learning)
-    - area:
+        pl: GA4, Google Tag Manager, Matomo i Matomo Tag Manager, Firebase, Tealium, taksonomia zdarzeń, server-side GTM (rozwijam), SQL w BigQuery (rozwijam)
+        en: GA4, Google Tag Manager, Matomo and Matomo Tag Manager, Firebase, Tealium, event taxonomy design, server-side GTM (learning), SQL in BigQuery (learning)
+    - id: privacy
+      area:
         pl: Prywatność i data governance
         en: Privacy and data governance
       items:
         pl: RODO w analityce, Consent Mode, audyty cookies i mechanizmów zgód, automatyzacja audytów w Pythonie, jakość danych
         en: GDPR in analytics, Consent Mode, cookie and consent audits, audit automation in Python, data quality
-    - area:
+    - id: research
+      area:
         pl: Produkt i badania
         en: Product and research
       items:
-        pl: testy użyteczności, persony, heatmapy, mechaniki retencyjne, specyfikacje dla zespołów deweloperskich
-        en: usability testing, personas, heatmaps, retention mechanics, specifications for development teams
-    - area:
+        pl: testy użyteczności, proste testy A/B, persony, heatmapy, mechaniki retencyjne
+        en: usability testing, simple A/B tests, personas, heatmaps, retention mechanics
+    - id: bi
+      area:
         pl: BI i data storytelling
         en: BI and data storytelling
       items:
         pl: Power BI, DAX, modelowanie wymiarowe, raporty zarządcze
         en: Power BI, DAX, dimensional modelling, management reporting
-    - area:
+    - id: delivery
+      area:
         pl: Ludzie i procesy
         en: People and delivery
       items:
-        pl: prowadzenie projektów między działami, szkolenia z web analityki, praca z AI i weryfikacja jej wyników, Scrum
-        en: leading cross-team projects, web analytics training, working with AI and verifying its output, Scrum
+        pl: prowadzenie projektów między działami, szkolenia, praca z AI i weryfikacja jej wyników, Scrum
+        en: leading cross-team projects, training, working with AI and verifying its output, Scrum
 
   facts:
     - value:

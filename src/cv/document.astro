@@ -1,0 +1,264 @@
+---
+import '@fontsource/source-serif-4/latin-400.css';
+import '@fontsource/source-serif-4/latin-600.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/600.css';
+import './document.css';
+import type { GetStaticPaths } from 'astro';
+import { Image } from 'astro:assets';
+import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import { languages, routes, useTranslations, type Lang } from '../i18n/ui';
+import { formatDocumentMonth } from '../lib/dates';
+import { select } from './select';
+
+/**
+ * The CV as an A4 document, printed to PDF by scripts/generate-pdf.ts. It shows the
+ * same facts as the site, but it is laid out for a recruiter's first look and for
+ * the systems that read a CV as plain text: one column, real text, usual headings.
+ */
+interface Props {
+  version: CollectionEntry<'cv'>;
+}
+
+export const getStaticPaths = (async () => {
+  const versions = await getCollection('cv');
+  return versions.flatMap((version) =>
+    languages.map((lang) => ({ params: { version: version.id, lang }, props: { version } })),
+  );
+}) satisfies GetStaticPaths;
+
+const cv = Astro.props.version.data;
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+
+const profile = (await getEntry('profile', 'main'))?.data;
+const lab = (await getEntry('lab', 'main'))?.data;
+if (!profile || !lab) throw new Error('profile.yaml and lab.yaml must define the "main" entry.');
+
+const byOrder = <T extends { data: { order: number } }>(a: T, b: T) => a.data.order - b.data.order;
+const month = (value: string) => formatDocumentMonth(value, lang);
+const range = (start: string, end: string | null) =>
+  `${month(start)} – ${end === null ? t('date.present') : month(end)}`;
+const withoutProtocol = (url: string) => url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
+
+const site = Astro.site ?? new URL('https://datawithnela.com');
+const contact = [
+  { text: profile.email, href: `mailto:${profile.email}` },
+  ...(cv.phone ? [{ text: cv.phone, href: `tel:${cv.phone.replaceAll(' ', '')}` }] : []),
+  { text: site.host, href: new URL(routes.home[lang], site).href },
+  { text: withoutProtocol(profile.linkedin), href: profile.linkedin },
+];
+
+// Jobs stay in reverse chronological order whatever the version says.
+const allJobs = (await getCollection('experience')).toSorted(byOrder);
+select(allJobs, Object.keys(cv.experience), 'job');
+const jobs = allJobs.flatMap((job) => {
+  const ids = cv.experience[job.id];
+  return ids ? [{ ...job.data, highlights: select(job.data.highlights, ids, 'highlight') }] : [];
+});
+
+const labUrl = new URL(routes.lab[lang], site).href;
+const projects = select(
+  [
+    { id: 'lab', title: lab.printProject.title, summary: lab.printProject.summary, url: labUrl },
+    ...(await getCollection('projects')).map(({ id, data }) => ({
+      id,
+      title: data.title,
+      summary: data.printSummary,
+      url: undefined,
+    })),
+  ],
+  cv.projects,
+  'project',
+);
+const competencies = select(profile.competencies, cv.competencies, 'competency');
+const education = (await getCollection('education')).toSorted(byOrder);
+const allCertificates = (await getCollection('certificates')).toSorted((a, b) =>
+  b.data.issued.localeCompare(a.data.issued),
+);
+const listedCertificates = allCertificates.filter(({ data }) =>
+  cv.certificates.listed.includes(data.area),
+);
+const inlineCertificates = cv.certificates.inline.map((area) => ({
+  area,
+  text: allCertificates
+    .filter(({ data }) => data.area === area)
+    .map(({ data }) => `${data.name[lang]} (${data.issuer[lang]}, ${month(data.issued)})`)
+    .join('; '),
+}));
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <title>{`${profile.name} · CV · ${cv.headline[lang]}`}</title>
+    <meta name="author" content={profile.name} />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>{profile.name}</h1>
+          <p class="headline">{cv.headline[lang]}</p>
+          <p class="contact">
+            <span>{profile.location[lang]}</span>
+            {contact.map((item) => (
+              <>
+                {' '}
+                <a href={item.href}>{item.text}</a>
+              </>
+            ))}
+          </p>
+        </div>
+        {cv.photo.includes(lang) && (
+          <div class="photo">
+            <Image
+              src={profile.portrait}
+              alt={profile.portraitAlt[lang]}
+              width={400}
+              format="png"
+            />
+          </div>
+        )}
+      </header>
+
+      <section class="profile">
+        <h2>{t('section.profile')}</h2>
+        <p>{cv.summary[lang]}</p>
+        <ul>
+          {cv.qualifications.map((item) => (
+            <li>
+              <strong>{item.label[lang]}:</strong> {item.text[lang]}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {cv.sections.map((section) => (
+        <section class={section}>
+          {section === 'experience' && (
+            <>
+              <h2>{t('section.experience')}</h2>
+              {jobs.map((job) => (
+                <article>
+                  {job.roles.map((role) => (
+                    <h3 class="role">
+                      <span>
+                        {role.title[lang]}, {job.company} <small>· {role.employment[lang]}</small>
+                      </span>{' '}
+                      <span class="dates">{range(role.start, role.end)}</span>
+                    </h3>
+                  ))}
+                  <p>{job.summary[lang]}</p>
+                  <ul>
+                    {job.highlights.map((item) => (
+                      <li>
+                        {item.label && <strong>{item.label[lang]}:</strong>} {item[lang]}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </>
+          )}
+
+          {section === 'projects' && (
+            <>
+              <h2>{t('section.projects')}</h2>
+              {projects.map((project) => (
+                <article>
+                  <h3>{project.title[lang]}</h3>
+                  <p>
+                    {project.summary[lang]}{' '}
+                    {project.url && <a href={project.url}>{withoutProtocol(project.url)}</a>}
+                  </p>
+                </article>
+              ))}
+            </>
+          )}
+
+          {section === 'competencies' && (
+            <>
+              <h2>{t('section.competencies')}</h2>
+              {competencies.map((group) => (
+                <p>
+                  <strong>{group.area[lang]}:</strong> {group.items[lang]}
+                </p>
+              ))}
+            </>
+          )}
+
+          {section === 'principles' && (
+            <>
+              <h2>{t('section.principles')}</h2>
+              {cv.principles.map((principle) => (
+                <p>
+                  <strong>{principle.title[lang]}</strong> {principle.text[lang]}
+                </p>
+              ))}
+            </>
+          )}
+
+          {section === 'education' && (
+            <>
+              <h2>{t('section.education')}</h2>
+              {education.map(({ data }) => (
+                <article>
+                  <p class="role">
+                    <span>
+                      <strong>{data.programme[lang]}</strong>, {data.level[lang]} ·{' '}
+                      {data.institution[lang]}
+                    </span>{' '}
+                    <span class="dates">{range(data.start, data.end)}</span>
+                  </p>
+                  {data.note && <p class="note">{data.note[lang]}</p>}
+                </article>
+              ))}
+            </>
+          )}
+
+          {section === 'certificates' && (
+            <>
+              <h2>{t('section.training')}</h2>
+              <ul>
+                {listedCertificates.map(({ data }) => (
+                  <li>
+                    <strong>{data.name[lang]}</strong> · {data.issuer[lang]} · {month(data.issued)}
+                    {data.expires && ` (${t('certificates.expires')} ${month(data.expires)})`}
+                  </li>
+                ))}
+              </ul>
+              {inlineCertificates.map((group) => (
+                <p>
+                  <strong>{t(`training.${group.area}`)}:</strong> {group.text}
+                </p>
+              ))}
+            </>
+          )}
+
+          {section === 'languages' && (
+            <>
+              <h2>{t('section.languages')}</h2>
+              <p>
+                {profile.languages
+                  .map((language) => `${language.name[lang]}: ${language.level[lang]}`)
+                  .join(' · ')}
+              </p>
+            </>
+          )}
+
+          {section === 'interests' && cv.interests && (
+            <>
+              <h2>{t('section.interests')}</h2>
+              <p>{cv.interests[lang]}</p>
+            </>
+          )}
+        </section>
+      ))}
+
+      {cv.consentClause && <p class="clause">{cv.consentClause[lang]}</p>}
+    </main>
+  </body>
+</html>

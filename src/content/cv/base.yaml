@@ -1,0 +1,90 @@
+# The base CV: the two PDFs people download from the site (npm run pdf).
+#
+# A version for one job offer is a copy of this file in cv-private/, which Git
+# ignores (docs/cv-documents.md). A version chooses and orders facts by id; the
+# facts themselves live only in the other files of src/content/, so no version can
+# claim something the site does not. Only the texts below are written per version.
+
+headline:
+  pl: Analityczka produktowa i webowa · pomiar privacy-first
+  en: Product & Digital Analyst · Privacy-first measurement
+summary:
+  pl: >-
+    Ustalam, co warto zmierzyć i po co, uzgadniam to z zespołami produktu, prawa i IT, a wyniki
+    przekładam na decyzje. Najwięcej wnoszę tam, gdzie spotykają się dane, badania użytkowników
+    i RODO.
+  en: >-
+    I work out what is worth measuring and why, align product, legal and engineering teams
+    around it, and turn the results into decisions. I add the most where data, user research and
+    GDPR meet.
+
+# The qualifications an offer asks for first, so that nobody has to look for them.
+# Recruitment systems compare them with the offer one by one.
+qualifications:
+  - label: { pl: Doświadczenie, en: Experience }
+    text:
+      pl: ponad 7 lat w analityce i marketingu internetowym, w agencji, startupie i sektorze publicznym
+      en: 7+ years in digital analytics and marketing, at an agency, a start-up and in the public sector
+  - label: { pl: Skala, en: Scale }
+    text:
+      pl: pomiar w ponad 50 serwisach, dziś w kilkunastu publicznych z wielomilionowym ruchem
+      en: measurement on 50+ websites, now a dozen or so public-sector services with traffic in the millions
+  - label: { pl: Narzędzia, en: Tools }
+    text:
+      pl: Google Analytics 4 (GA4), Google Tag Manager, Matomo, Power BI, Looker Studio, Consent Mode
+      en: Google Analytics 4 (GA4), Google Tag Manager, Matomo, Power BI, Looker Studio, Consent Mode
+  - label: { pl: Produkt, en: Product }
+    text:
+      pl: metryki aplikacji (konwersja, retencja), testy użyteczności z około 20 osobami, persony
+      en: app metrics (conversion, retention), usability tests with around 20 people, personas
+
+# The order of the sections after the summary.
+sections:
+  [experience, projects, competencies, principles, education, certificates, languages, interests]
+
+# Highlights per job, most relevant first. A job left out here is not printed.
+experience:
+  coi: [policies, architecture, taxonomy, audits, dashboards, training, ai-navigators]
+  iprospect: [ga4-advice, tagging]
+  dryg: [usability, metrics, improvements, specifications, campaigns]
+  yetiz: [custom-tracking, ab-tests, report-template, audits, campaign-manager]
+
+projects: [lab, great-reversal-report]
+competencies: [analytics, privacy, research, bi, delivery]
+# Listed one per line, newest first; the other areas follow as one paragraph each.
+certificates: { listed: [analytics, bi], inline: [product] }
+
+# How I work: what a list of tools cannot show.
+principles:
+  - title:
+      pl: Najpierw „dlaczego?”, potem narzędzie.
+      en: First the “why?”, then the tool.
+    text:
+      pl: Wykres rzadko mówi, skąd wzięła się zmiana, więc szukam przyczyny.
+      en: A chart rarely says what caused a change, so I look for the cause.
+  - title:
+      pl: AI przyspiesza, ja odpowiadam.
+      en: AI speeds up the work, I own the result.
+    text:
+      pl: Pytanie, sprawdzenie odpowiedzi i decyzja należą do mnie.
+      en: The question, the check and the decision are mine.
+  - title:
+      pl: Przychodzę z pomysłami.
+      en: I bring ideas.
+    # A verbatim excerpt from recommendations.yaml (team-colleague-communications).
+    text:
+      pl: „Na tzw. brainstorming, ogłoszony z dnia na dzień, przychodzi z listą 33 pomysłów rozpisanych w tabelce. I każdy fajny!” (z rekomendacji na LinkedIn)
+      en: “To a brainstorming session announced the day before, she comes with a list of 33 ideas laid out in a table. And every one of them is good!” (LinkedIn recommendation, translated)
+
+interests:
+  pl: >-
+    Reportaże i pytanie o przyczyny: skąd bierze się migracja z Senegalu i Mali, w jakich warunkach
+    wydobywa się kobalt w DR Konga; także „Emirat to my” Jagody Grondeckiej o Afganistanie. Podróże na
+    własną rękę (pięć wysp Indonezji i Singapur w 4 tygodnie). Psychologia.
+  en: >-
+    Long-form reporting and the question of causes: why people leave Senegal and Mali, in what
+    conditions cobalt is mined in DR Congo; also Polish reporting from Afghanistan. Independent travel
+    (five Indonesian islands and Singapore in four weeks). Psychology.
+
+# No photo: some recruitment systems cannot read a CV that contains an image (ADR-0015).
+photo: []

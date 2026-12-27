@@ -27,3 +27,4 @@ exists in only one language.
 | [0012](en/0012-codeql.md)                      | Automated security analysis of the code (CodeQL)                     | Accepted |
 | [0013](en/0013-speed-in-real-visits.md)        | Speed measured in real visits, only after consent                    | Accepted |
 | [0014](en/0014-ga4-events-in-bigquery.md)      | GA4 events copied to BigQuery for 60 days                            | Accepted |
+| [0015](en/0015-cv-as-a-document.md)            | The downloadable CV as a document of its own                         | Accepted |

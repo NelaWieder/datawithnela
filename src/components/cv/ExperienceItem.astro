@@ -13,10 +13,10 @@ const { lang, job, current } = Astro.props;
 const { data } = job;
 const t = useTranslations(lang);
 // "full" entries show every highlight; "short" ones keep them in an expandable block
-// that is left out of the PDF (CLAUDE.md, section 9).
+// that is left out when a visitor prints the page.
 const expanded = data.print === 'full';
 // On screen a full entry shows its first highlights and keeps the rest one click
-// away; the PDF prints them all.
+// away; a printed page shows them all.
 const shown = 4;
 const first = data.highlights.slice(0, shown);
 const rest = data.highlights.slice(shown);

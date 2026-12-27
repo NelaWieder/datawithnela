@@ -1,5 +1,7 @@
 # Work experience, newest first (order: 1 = top).
-# print: full = all highlights in the PDF, short = summary only, hidden = website only.
+# Every highlight has an id, so a CV document (src/content/cv/) can pick and order them.
+# label = the bold words that open the bullet in the CV document.
+# print: full = the first highlights stay open on the page, short = all sit in a folded block.
 
 coi:
   order: 1
@@ -23,7 +25,11 @@ coi:
       public sector. I am responsible for the analytics ecosystem of a dozen or so services
       with traffic in the millions, built on self-hosted Matomo and Matomo Tag Manager.
   highlights:
-    - pl: >-
+    - id: policies
+      label:
+        pl: Projekt między działami
+        en: Cross-team lead
+      pl: >-
         Zaproponowałam dyrekcji ujednolicenie polityk prywatności i cookies w
         kilkunastu serwisach i prowadzę ten projekt. Koordynuję współpracę Inspektora
         Ochrony Danych, prawników, biznesu i deweloperów, pilnuję postępów i współtworzę
@@ -33,41 +39,69 @@ coi:
         or so services be unified, and now lead the project: coordinate work between the
         Data Protection Officer, legal, business and developers, keep it on track and
         co-write the policies and consent texts.
-    - pl: >-
+    - id: architecture
+      label:
+        pl: Architektura pomiaru
+        en: Measurement architecture
+      pl: >-
         Projektuję, wdrażam i utrzymuję architekturę pomiaru, w której dane nie opuszczają
         infrastruktury organizacji.
       en: >-
         Design, implement and maintain a measurement architecture in which data never leaves the
         organisation’s own infrastructure.
-    - pl: >-
-        Razem z kolegą z zespołu zaprojektowałam wspólną taksonomię zdarzeń dla zespołów
-        deweloperskich i produktowych. Wykrywam anomalie w danych i nadzoruję poprawność
-        wdrożeń.
+    - id: taxonomy
+      label:
+        pl: Taksonomia i jakość danych
+        en: Taxonomy and data quality
+      pl: >-
+        Razem z kolegą z zespołu zaprojektowałam wspólną taksonomię zdarzeń. Dzięki niej wnioski z
+        różnych serwisów można porównywać, a wdrożenia idą szybciej. Wykrywam anomalie w danych i
+        nadzoruję poprawność wdrożeń.
       en: >-
-        Designed, together with a colleague, a shared event taxonomy for development and
-        product teams; detect data anomalies and review tracking implementations.
-    - pl: >-
-        Zautomatyzowałam audyty cookies i mechanizmów zgód skryptami w Pythonie, napisanymi z
-        pomocą AI.
+        Designed a shared event taxonomy with a colleague, so findings can be compared across
+        services and implementations go faster. Detect data anomalies and review tracking
+        implementations.
+    - id: audits
+      label:
+        pl: Audyty
+        en: Audits
+      pl: >-
+        Zautomatyzowałam audyty cookies i mechanizmów zgód skryptami w Pythonie, pisanymi z pomocą AI.
       en: >-
         Automated cookie and consent audits with Python scripts written with AI assistance.
-    - pl: >-
+    - id: consent
+      label:
+        pl: Zgody i RODO
+        en: Consent and GDPR
+      pl: >-
         Wdrażam i audytuję mechanizmy zgód oraz dbam o zgodność procesów analitycznych z RODO.
       en: >-
         Deploy and audit consent mechanisms, and keep analytics processes compliant with GDPR.
-    - pl: >-
+    - id: dashboards
+      label:
+        pl: Raporty dla decydentów
+        en: Reporting for decision-makers
+      pl: >-
         Buduję dashboardy w Power BI, które tłumaczą zachowania użytkowników na kontekst
         biznesowy zrozumiały dla decydentów.
       en: >-
         Build Power BI dashboards that translate user behaviour into business context for
         decision-makers.
-    - pl: >-
-        Przygotowałam i poprowadziłam godzinne szkolenie wprowadzające do web analityki dla
-        ponad 100 pracowników.
+    - id: training
+      label:
+        pl: Edukacja
+        en: Training
+      pl: >-
+        Przygotowałam i poprowadziłam godzinne szkolenie z podstaw web analityki dla
+        ponad 100 osób.
       en: >-
         Prepared and delivered a one-hour introduction to web analytics for more than 100
         employees.
-    - pl: >-
+    - id: ai-navigators
+      label:
+        pl: AI w organizacji
+        en: AI adoption
+      pl: >-
         Należę do wewnętrznej sieci Nawigatorów AI, która pomaga zespołom korzystać z
         Copilota.
       en: >-
@@ -89,22 +123,21 @@ iprospect:
   summary:
     pl: >-
       Analityka i tagowanie dla klientów agencji mediowej, w tym koncepcja pomiaru aplikacji
-      mobilnej jednego z największych banków w Polsce. W dużym przetargu omawiałam możliwości
-      wdrożenia analityki przed grupą decydentów.
+      mobilnej jednego z największych banków w Polsce. W dużym przetargu omawiałam z
+      decydentami możliwości wdrożenia analityki.
     en: >-
       Analytics and tagging for media agency clients, including the tracking concept for the
       mobile app of one of Poland’s largest banks. In a major tender, I presented the options
-      for implementing analytics to a group of decision-makers.
+      for implementing analytics to decision-makers.
   highlights:
-    - pl: Doradzałam klientom przy wdrożeniach GA4 i Universal Analytics.
+    - id: ga4-advice
+      pl: Doradzałam klientom przy wdrożeniach GA4 i Universal Analytics.
       en: Advised clients on GA4 and Universal Analytics implementations.
-    - pl: >-
-        Wdrażałam tagi Campaign Manager, Meta Pixel, Google Ads, HasOffers i wydawców oraz
-        niestandardowe konfiguracje w Tealium.
-      en: >-
-        Implemented Campaign Manager, Meta Pixel, Google Ads, HasOffers and publisher tags, and
-        custom configurations in Tealium.
-    - pl: >-
+    - id: tagging
+      pl: Wdrażałam tagi (Campaign Manager, Meta, Google Ads, HasOffers) i niestandardowe konfiguracje w Tealium.
+      en: Implemented tags (Campaign Manager, Meta, Google Ads, HasOffers) and custom configurations in Tealium.
+    - id: exchange
+      pl: >-
         Uczestniczyłam w międzynarodowym projekcie wymiany kompetencji.
       en: >-
         Took part in an international knowledge-exchange programme.
@@ -112,7 +145,7 @@ iprospect:
 
 dryg:
   order: 3
-  company: dryg.pl
+  company: dryg.pl (Grupa Pracuj)
   roles:
     - title:
         pl: Starszy Specjalista ds. Marketingu Internetowego
@@ -130,24 +163,31 @@ dryg:
       At a job-listings start-up I built analytics for the website and the mobile app from
       scratch and worked closely with product, from user research to retention features.
   highlights:
-    - pl: >-
-        Prowadziłam testy użyteczności prototypów z około 20 osobami z różnych branż i
-        tworzyłam persony z danych ilościowych i jakościowych.
+    - id: usability
+      pl: Prowadziłam testy użyteczności z około 20 osobami i tworzyłam persony z danych ilościowych i jakościowych.
+      en: Ran usability tests with around 20 people and built personas from quantitative and qualitative data.
+    - id: metrics
+      pl: >-
+        Opracowałam metryki aplikacji (skala, konwersja, retencja) i raport dla zespołu w Looker
+        Studio. Celowo pominęłam średnią liczbę telefonów do pracodawców, bo już pierwszy może dać
+        pracę.
       en: >-
-        Ran usability tests of prototypes with around 20 people from different trades and
-        built personas from quantitative and qualitative data.
-    - pl: >-
-        Pisałam dla deweloperów specyfikacje wdrożeń analitycznych i usprawnień UX, a dla
-        poszczególnych działów budowałam raporty na podstawie zebranych od nich wymagań.
+        Defined the app’s metrics (scale, conversion, retention) and built the team’s Looker Studio
+        report. Left out average calls to employers on purpose: the very first one can lead to a
+        job.
+    - id: improvements
+      pl: Zgłaszałam zespołowi usprawnienia, m.in. ulubione oferty i czytelniejszy filtr stawki.
+      en: Suggested improvements to the team, such as favourite job offers and a clearer pay filter.
+    - id: specifications
+      pl: >-
+        Budowałam raporty według wymagań działów, a dla deweloperów pisałam specyfikacje wdrożeń i zmian UX.
       en: >-
-        Wrote specifications for tracking and UX improvements for the development team, and
-        gathered requirements from individual departments to build their reports.
-    - pl: >-
-        Prowadziłam kampanie Google Ads, Meta Ads, Microsoft Ads i TikTok Ads oraz działania na
-        rzecz konwersji i retencji. Mierzyłam skuteczność kampanii internetowych i offline.
+        Built reports to each department’s requirements and wrote tracking and UX specifications for developers.
+    - id: campaigns
+      pl: >-
+        Prowadziłam kampanie Google, Meta, Microsoft i TikTok Ads, mierzyłam skuteczność online i offline.
       en: >-
-        Ran Google Ads, Meta Ads, Microsoft Ads and TikTok Ads campaigns and worked on
-        conversion and retention. Measured the effectiveness of online and offline campaigns.
+        Ran Google, Meta, Microsoft and TikTok Ads campaigns and measured online and offline results.
   print: short
 
 yetiz:
@@ -178,22 +218,27 @@ yetiz:
       Implemented analytics on more than 50 client websites, ran audits and reporting, and
       later advised on Google Analytics and consent management.
   highlights:
-    - pl: >-
+    - id: custom-tracking
+      pl: >-
         Tworzyłam niestandardowe konfiguracje na zdarzeniach dataLayer, funkcjach JavaScript i
         selektorach CSS.
       en: Built custom configurations with dataLayer events, JavaScript functions and CSS selectors.
-    - pl: Opracowałam szablon raportów zarządczych i analitycznych w Google Data Studio, dopasowywany do klientów.
+    - id: ab-tests
+      pl: Prowadziłam proste testy A/B stron docelowych kampanii w Google Optimize.
+      en: Ran simple A/B tests of campaign landing pages in Google Optimize.
+    - id: report-template
+      pl: Opracowałam szablon raportów zarządczych i analitycznych w Google Data Studio, dopasowywany do klientów.
       en: Created a template for management and analytical reports in Google Data Studio, tailored per client.
-    - pl: >-
-        Audytowałam konta Google Analytics i Google Ads, porównywałam działania konkurencji i
-        proponowałam zmiany w kampaniach, UX i analityce.
+    - id: audits
+      pl: >-
+        Audytowałam Google Analytics i Google Ads, badałam konkurencję, proponowałam zmiany w kampaniach i UX.
       en: >-
-        Audited Google Analytics and Google Ads accounts, analysed competitors and proposed
-        changes to campaigns, UX and analytics.
-    - pl: >-
-        Jako Campaign Manager jednego z klientów odpowiadałam za wynik i podział budżetu oraz
-        nadzorowałam pracę specjalistów.
+        Audited Google Analytics and Google Ads, analysed competitors, proposed campaign and UX changes.
+    - id: campaign-manager
+      pl: >-
+        Jako Campaign Manager jednego z klientów odpowiadałam za wynik, podział budżetu
+        i pracę specjalistów.
       en: >-
         As Campaign Manager for one client, owned the results and the budget split and
-        supervised the specialists’ work.
+        supervised the specialists.
   print: short
