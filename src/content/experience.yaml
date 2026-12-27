@@ -175,11 +175,13 @@ dryg:
         built personas from quantitative and qualitative data.
     - id: metrics
       pl: >-
-        Opracowałam metryki sukcesu aplikacji: skala, konwersja i retencja. Celowo pominęłam
-        średnią liczbę telefonów do pracodawców, bo już pierwszy może dać pracę.
+        Opracowałam metryki aplikacji (skala, konwersja, retencja) i raport dla zespołu w Looker
+        Studio. Celowo pominęłam średnią liczbę telefonów do pracodawców, bo już pierwszy może dać
+        pracę.
       en: >-
-        Defined the app’s success metrics: scale, conversion and retention. Deliberately left out
-        the average number of calls to employers, because the very first one can lead to a job.
+        Defined the app’s metrics (scale, conversion, retention) and built the team’s Looker Studio
+        report. Left out average calls to employers on purpose: the very first one can lead to a
+        job.
     - id: specifications
       pl: >-
         Budowałam raporty według wymagań działów, a dla deweloperów pisałam specyfikacje wdrożeń i zmian UX.

@@ -31,8 +31,8 @@ qualifications:
       en: measurement on 50+ websites, now a dozen or so public-sector services with traffic in the millions
   - label: { pl: Narzędzia, en: Tools }
     text:
-      pl: Google Analytics 4 (GA4), Google Tag Manager (GTM), Matomo, Power BI, Consent Mode
-      en: Google Analytics 4 (GA4), Google Tag Manager (GTM), Matomo, Power BI, Consent Mode
+      pl: Google Analytics 4 (GA4), Google Tag Manager, Matomo, Power BI, Looker Studio, Consent Mode
+      en: Google Analytics 4 (GA4), Google Tag Manager, Matomo, Power BI, Looker Studio, Consent Mode
   - label: { pl: Produkt, en: Product }
     text:
       pl: metryki aplikacji (konwersja, retencja), testy użyteczności z około 20 osobami, persony
