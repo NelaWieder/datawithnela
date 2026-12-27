@@ -2,6 +2,7 @@
 import { getEntry } from 'astro:content';
 import { usesConsent } from '../data/processing';
 import { routes, useTranslations, type Lang } from '../i18n/ui';
+import ExternalArrow from './ExternalArrow.astro';
 
 interface Props {
   lang: Lang;
@@ -38,7 +39,7 @@ if (!profile) throw new Error('src/content/profile.yaml must define the "main" e
         </button>
       )}
       <a href="https://github.com/NelaWieder/datawithnela" class="tap-target">
-        {t('footer.source')}
+        {t('footer.source')} <ExternalArrow />
       </a>
     </p>
   </div>
