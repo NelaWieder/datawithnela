@@ -78,12 +78,15 @@ for (const viewport of [
   { width: 1280, height: 800 },
   { width: 390, height: 844 },
 ]) {
-  test(`the expanded case study is accessible at ${String(viewport.width)}px`, async ({ page }) => {
+  test(`the expanded Lab articles are accessible at ${String(viewport.width)}px`, async ({
+    page,
+  }) => {
     await page.setViewportSize(viewport);
     await page.goto('/pl/lab/');
-    const chapters = page.locator('#case-study details');
+    const chapters = page.locator('#case-study details, #ab-test details');
     for (const chapter of await chapters.all()) {
-      await chapter.locator('summary').click();
+      // The first chapter of the test plan is already open.
+      if ((await chapter.getAttribute('open')) === null) await chapter.locator('summary').click();
       await expect(chapter).toHaveAttribute('open');
     }
 
