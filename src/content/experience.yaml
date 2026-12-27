@@ -133,12 +133,8 @@ iprospect:
       pl: Doradzałam klientom przy wdrożeniach GA4 i Universal Analytics.
       en: Advised clients on GA4 and Universal Analytics implementations.
     - id: tagging
-      pl: >-
-        Wdrażałam tagi Campaign Manager, Meta Pixel, Google Ads, HasOffers i wydawców oraz
-        niestandardowe konfiguracje w Tealium.
-      en: >-
-        Implemented Campaign Manager, Meta Pixel, Google Ads, HasOffers and publisher tags, and
-        custom configurations in Tealium.
+      pl: Wdrażałam tagi (Campaign Manager, Meta, Google Ads, HasOffers) i niestandardowe konfiguracje w Tealium.
+      en: Implemented tags (Campaign Manager, Meta, Google Ads, HasOffers) and custom configurations in Tealium.
     - id: exchange
       pl: >-
         Uczestniczyłam w międzynarodowym projekcie wymiany kompetencji.
@@ -167,12 +163,8 @@ dryg:
       scratch and worked closely with product, from user research to retention features.
   highlights:
     - id: usability
-      pl: >-
-        Prowadziłam testy użyteczności prototypów z około 20 osobami z różnych branż i
-        tworzyłam persony z danych ilościowych i jakościowych.
-      en: >-
-        Ran usability tests of prototypes with around 20 people from different trades and
-        built personas from quantitative and qualitative data.
+      pl: Prowadziłam testy użyteczności z około 20 osobami i tworzyłam persony z danych ilościowych i jakościowych.
+      en: Ran usability tests with around 20 people and built personas from quantitative and qualitative data.
     - id: metrics
       pl: >-
         Opracowałam metryki aplikacji (skala, konwersja, retencja) i raport dla zespołu w Looker
@@ -182,6 +174,9 @@ dryg:
         Defined the app’s metrics (scale, conversion, retention) and built the team’s Looker Studio
         report. Left out average calls to employers on purpose: the very first one can lead to a
         job.
+    - id: improvements
+      pl: Zgłaszałam zespołowi usprawnienia, m.in. ulubione oferty i czytelniejszy filtr stawki.
+      en: Suggested improvements to the team, such as favourite job offers and a clearer pay filter.
     - id: specifications
       pl: >-
         Budowałam raporty według wymagań działów, a dla deweloperów pisałam specyfikacje wdrożeń i zmian UX.

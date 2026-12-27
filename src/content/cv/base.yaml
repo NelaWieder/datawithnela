@@ -46,7 +46,7 @@ sections:
 experience:
   coi: [policies, architecture, taxonomy, audits, dashboards, training, ai-navigators]
   iprospect: [ga4-advice, tagging]
-  dryg: [usability, metrics, specifications, campaigns]
+  dryg: [usability, metrics, improvements, specifications, campaigns]
   yetiz: [custom-tracking, ab-tests, report-template, audits, campaign-manager]
 
 projects: [lab, great-reversal-report]
