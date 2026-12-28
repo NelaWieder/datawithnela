@@ -39,6 +39,21 @@ test('with motion on, every section ends fully visible once scrolled into view',
   }
 });
 
+// A tiny duration instead of none left text black on black in Safari's engine.
+test('with less motion no element has a transition or an animation', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/pl/');
+  const moving = await page.evaluate(() =>
+    [...document.querySelectorAll('*')]
+      .filter((element) => {
+        const { transitionDuration, animationName } = getComputedStyle(element);
+        return parseFloat(transitionDuration) > 0 || animationName !== 'none';
+      })
+      .map((element) => element.outerHTML.slice(0, 80)),
+  );
+  expect(moving).toEqual([]);
+});
+
 test('without JavaScript the reveal hides nothing', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
@@ -162,20 +177,22 @@ for (const viewport of [
     // header and the section list can each cover a part.
     for (let step = 0; step < 120; step++) {
       await page.keyboard.press('Tab');
-      const hidden = await page.evaluate(() => {
-        const element = document.activeElement;
-        if (!element || element === document.body) return null;
-        const { left, top, width, height } = element.getBoundingClientRect();
-        const steps = [0.1, 0.3, 0.5, 0.7, 0.9];
-        const visible = steps.some((x) =>
-          steps.some((y) => {
-            const hit = document.elementFromPoint(left + width * x, top + height * y);
-            return hit !== null && element.contains(hit);
-          }),
-        );
-        return visible ? null : element.outerHTML.slice(0, 80);
-      });
-      expect(hidden, `"${String(hidden)}" has focus but is covered`).toBeNull();
+      // Polled, because Safari's engine scrolls to the element a moment after focusing it.
+      const covered = () =>
+        page.evaluate(() => {
+          const element = document.activeElement;
+          if (!element || element === document.body) return null;
+          const { left, top, width, height } = element.getBoundingClientRect();
+          const steps = [0.1, 0.3, 0.5, 0.7, 0.9];
+          const visible = steps.some((x) =>
+            steps.some((y) => {
+              const hit = document.elementFromPoint(left + width * x, top + height * y);
+              return hit !== null && element.contains(hit);
+            }),
+          );
+          return visible ? null : element.outerHTML.slice(0, 80);
+        });
+      await expect.poll(covered, 'the focused element is covered').toBeNull();
     }
   });
 }
