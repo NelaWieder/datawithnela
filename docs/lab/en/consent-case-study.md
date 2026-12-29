@@ -16,7 +16,7 @@ brief:
 
 On my CV site I wanted to know which sections readers actually find useful, and to leave everyone a real choice. Off-the-shelf consent management platforms (CMPs) handle this well for large sites, but they bring their own script, their own cookies and another data vendor. So I built the banner into the site's own code, around four rules:
 
-1. Before a decision, the site stores nothing in the browser and connects to no analytics service.
+1. Before a decision, the site stores nothing in the browser on its own (it only keeps the theme for the visit if someone switches it) and connects to no analytics service.
 2. Rejecting is as easy as accepting.
 3. Every tool with a different level of intrusion gets its own consent: Preferences (remembering the theme between visits), Statistics (Google Analytics 4 and the site's own daily event counts), and Session recordings and heatmaps (Mouseflow).
 4. The proof of consent does not say who the visitor is, and a failure to store it never blocks the page.
@@ -64,7 +64,7 @@ Separate consent for recordings, loading Google only after consent and the scope
 
 Every change passes automated tests before it reaches the site:
 
-- **Without consent.** Before a decision nothing is stored and no connection leaves my domain. After a refusal there is no request to Google.
+- **Without consent.** Opening a page stores nothing and makes no connection outside my domain. After a refusal there is no request to Google.
 - **Separate consents.** Consent to Statistics alone sends not a single request to Mouseflow.
 - **Withdrawal.** The `_ga` cookies are gone and the recording stops.
 - **Equal buttons.** "Accept" and "Reject" have the same width, height and colours on a phone, a tablet and a desktop.

@@ -16,7 +16,7 @@ brief:
 
 Na stronie-CV chciałam wiedzieć, które sekcje są przydatne dla czytających, i zostawić każdemu realny wybór. Gotowe platformy zgód (CMP) rozwiązują to dobrze dla dużych serwisów, ale dokładają własny skrypt, własne cookies i kolejnego dostawcę danych. Zbudowałam więc baner w kodzie strony, z czterema zasadami:
 
-1. Przed decyzją strona nie zapisuje niczego w przeglądarce i nie łączy się z żadną usługą analityczną.
+1. Przed decyzją strona sama niczego nie zapisuje w przeglądarce (pamięta tylko motyw na czas wizyty, jeśli ktoś go przełączy) i nie łączy się z żadną usługą analityczną.
 2. Odmowa jest tak samo łatwa jak zgoda.
 3. Każde narzędzie o innym stopniu ingerencji ma osobną zgodę: Preferencje (zapamiętanie motywu między wizytami), Statystyki (Google Analytics 4 i własne dzienne liczniki zdarzeń) oraz Nagrania sesji i mapy ciepła (Mouseflow).
 4. Dowód zgody nie mówi, kim jest odwiedzający, a awaria jego zapisu nigdy nie blokuje strony.
@@ -64,7 +64,7 @@ Osobna zgoda na nagrania, ładowanie Google dopiero po zgodzie i zakres dowodu m
 
 Każda zmiana przechodzi automatyczne testy, zanim trafi na stronę:
 
-- **Bez zgody.** Przed decyzją nie powstaje żaden zapis i nie ma połączeń poza moją domeną. Po odmowie nie ma żądania do Google.
+- **Bez zgody.** Samo wejście na stronę nie tworzy żadnego zapisu ani połączeń poza moją domeną. Po odmowie nie ma żądania do Google.
 - **Osobne zgody.** Zgoda wyłącznie na Statystyki nie wysyła ani jednego żądania do Mouseflow.
 - **Wycofanie.** Cookies `_ga` znikają, a nagrywanie się kończy.
 - **Równe przyciski.** „Akceptuj” i „Odrzuć” mają tę samą szerokość, wysokość i kolory na telefonie, tablecie i komputerze.
