@@ -9,69 +9,32 @@ topic: consent
 
 # ADR-0001: Session recordings separated from statistics
 
-**Update (19 December 2026):** accepted. The recording tool is Mouseflow
-instead of Clarity (ADR-0006), and "Clarity" in the text below now means the
-recording tool. Mouseflow does not read Google Consent Mode signals, so the
-trap described here does not apply to it, but the rule stays the same: a
-separate consent and a hard block on the script. The tests in
-`tests/consent.spec.ts` guard it.
-
 ## Context
 
-Most implementations put session recordings and heatmaps in the same category
-as statistics. They are two different levels of intrusion. Statistics tell how
-many people opened a page and what they clicked. A recording replays one
-person's cursor movements, scrolling and steps, so it reveals far more about
-them. Consent that must be informed and specific (Article 4(11) GDPR) should
-not bundle both purposes behind one switch.
+Most implementations put session recordings and heatmaps in the same category as statistics. They are two different levels of intrusion. Statistics tell how many people opened a page and what they clicked. A recording replays one person's cursor movements, scrolling and steps, so it reveals far more about them. Consent that must be informed and specific (Article 4(11) GDPR) should not bundle both purposes behind one switch.
 
-We plan to use Microsoft Clarity for recordings. Two of its properties make
-separate consent harder:
-
-- Clarity reads Google Consent Mode signals on its own, including
-  `analytics_storage`. Consent to statistics for GA4 would therefore switch
-  Clarity on fully, without a separate decision by the visitor.
-- When consent is denied, Clarity does not stop. It switches to a cookieless
-  mode with limited tracking, and the script keeps running in the browser.
+I first planned to use Microsoft Clarity, which reads the consent to statistics meant for Google. That consent would therefore have switched on the recordings as well. The tool is now Mouseflow (ADR-0006), and the rule has stayed the same.
 
 ## Decision
 
-- Session recordings and heatmaps are a separate, third consent category,
-  next to Necessary and Statistics.
-- **Hard block:** the Clarity script is not loaded until the visitor
-  consents to this category. Without that consent the browser sends no
-  request to Clarity domains.
-- After consent, we pass the decision to Clarity through its Consent API
-  (`consentv2`), so its state never depends on signals meant for GA4.
-- Clarity masks page content in Strict mode.
-- Withdrawing consent is as easy as giving it.
+- Session recordings and heatmaps have their own consent category.
+- **Hard block:** without consent to this category, the recording script is not downloaded. Consent to Statistics does not start it.
+- Withdrawing consent is as easy as giving it. It ends the recording and removes the Mouseflow cookies.
 
 ## Alternatives considered
 
-- **One "Statistics" category for GA4 and Clarity.** A simpler banner, but
-  consent is no longer specific and a visitor cannot accept statistics alone.
-- **Always loading Clarity and relying on its no-consent mode.** Less code,
-  but a recording script would run for people who said no.
-- **Hotjar instead of Clarity.** Similar recording features. One behavioural
-  tool is enough, and Clarity is free.
-- **No recordings.** The safest option, but the Lab exists to show how to
-  run a behavioural tool responsibly.
+- **One "Statistics" category.** A simpler banner, but a visitor cannot accept statistics alone.
+- **A script that always loads, in a limited mode without consent.** Less code, but a recording tool would run for people who said no.
+- **No recordings.** The safest option, but the Lab exists to show how to run such a tool responsibly.
 
 ## Consequences and trade-offs
 
-- The banner has three categories instead of two. That is slightly more to
-  decide, but each choice is easy to understand.
-- There will be fewer recordings, because they need separate consent. This
-  is acceptable: at this traffic level recordings serve qualitative insight,
-  not statistics.
-- The consent logic has to drive two mechanisms at once: Google Consent Mode
-  for GA4 and the Consent API for Clarity.
+- Visitors have one more decision to make in the banner.
+- There will be fewer recordings. At this traffic level they serve qualitative insight, not statistics.
 
 ## How we verify it
 
-The original acceptance condition, a Playwright test in CI:
+Tests in `tests/consent.spec.ts`:
 
-- consent to Statistics only: no requests to Clarity domains,
-- everything declined: no requests to Clarity or Google domains,
-- consent to recordings: the Clarity script loads, and after consent is
-  withdrawn it does not load on the next page view.
+- a refusal, or consent to Statistics only: no requests to Mouseflow domains,
+- consent to recordings: the script loads, and after consent is withdrawn it does not load on the next page view.
