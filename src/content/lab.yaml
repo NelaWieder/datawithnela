@@ -49,7 +49,7 @@ main:
       answer:
         pl: 'Audyt, który znalazł błędy mimo zielonych testów: co poprawiłam, co odrzuciłam i czego jeszcze nie wiem.'
         en: 'An audit that found defects although every test was green: what I fixed, what I rejected and what I still do not know.'
-      contents: { pl: Audyt UX, en: UX audit }
+      contents: { pl: 'Audyt UX, plan testu użyteczności', en: 'UX audit, usability test plan' }
     - id: ai
       name: { pl: Praca z AI, en: Working with AI }
       shortName: { pl: AI, en: AI }
