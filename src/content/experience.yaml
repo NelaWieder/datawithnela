@@ -206,13 +206,13 @@ dryg:
         en: Ran usability tests with around 20 people and built user personas.
     - id: metrics
       pl: >-
-        Opracowałam metryki aplikacji (skala, konwersja, retencja) i raport dla zespołu w Looker
-        Studio. Celowo pominęłam średnią liczbę telefonów do pracodawców, bo już pierwszy może dać
-        pracę.
+        Opracowałam metryki aplikacji (skala, konwersja, retencja) i raport dla zespołu w Google
+        Data Studio. Celowo pominęłam średnią liczbę telefonów do pracodawców, bo już pierwszy może
+        dać pracę.
       en: >-
-        Defined the app’s metrics (scale, conversion, retention) and built the team’s Looker Studio
-        report. Left out average calls to employers on purpose: the very first one can lead to a
-        job.
+        Defined the app’s metrics (scale, conversion, retention) and built the team’s Google Data
+        Studio report. Left out average calls to employers on purpose: the very first one can lead
+        to a job.
     - id: improvements
       pl: Zgłaszałam zespołowi usprawnienia, m.in. ulubione oferty i czytelniejszy filtr stawki.
       en: Suggested improvements to the team, such as favourite job offers and a clearer pay filter.

@@ -31,8 +31,8 @@ qualifications:
       en: 50+ client websites, now a dozen or so public services with traffic in the millions
   - label: { pl: Narzędzia, en: Tools }
     text:
-      pl: Google Analytics 4 (GA4), Google Tag Manager, Matomo, Power BI, Looker Studio
-      en: Google Analytics 4 (GA4), Google Tag Manager, Matomo, Power BI, Looker Studio
+      pl: Google Analytics 4 (GA4), Google Tag Manager, Matomo, Power BI, Google Data Studio (Looker Studio)
+      en: Google Analytics 4 (GA4), Google Tag Manager, Matomo, Power BI, Google Data Studio (Looker Studio)
   - label: { pl: Produkt, en: Product }
     text:
       pl: metryki aplikacji (konwersja, retencja), testy użyteczności, persony
