@@ -62,7 +62,7 @@ export const GET: APIRoute = async ({ site }) => {
     ...topics.flatMap((topic) => {
       const address = url(routes[topicRoutes[topic.id]].en);
       return [
-        `- [${topic.name.en}](${address}): ${topic.answer.en}`,
+        `- [${topic.name.en}](${address}): ${topic.description.en}`,
         ...decisions
           .filter((adr) => adr.data.topic === topic.id)
           .map(

@@ -160,6 +160,19 @@ const recommendations = defineCollection({
 /** The topics of the Lab, each with a page of its own (ADR-0016). */
 const labTopic = z.enum(['consent', 'measurement', 'ux', 'ai']);
 
+/** What was wrong, what was done about it and what came of it. */
+const labResult = z.strictObject({
+  /** Left out when there is nothing to compare with. */
+  before: localized.optional(),
+  after: localized,
+  /** What the figure in `after` counts. */
+  unit: localized,
+  title: localized,
+  problem: localized,
+  action: localized,
+  outcome: localized,
+});
+
 const labStep = z.object({ title: localized, text: localized });
 
 const lab = defineCollection({
@@ -179,9 +192,9 @@ const lab = defineCollection({
           name: localized,
           /** For the menu on a phone. */
           shortName: localized,
-          question: localized,
-          answer: localized,
-          contents: localized,
+          description: localized,
+          /** The first one is the title of the page and the card on the start page. */
+          results: z.tuple([labResult, labResult, labResult]),
         }),
       )
       .length(labTopic.options.length),

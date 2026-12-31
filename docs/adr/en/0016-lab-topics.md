@@ -1,7 +1,7 @@
 ---
 id: '0016'
 title: 'The Lab as a start page and four topics'
-summary: 'The Lab put five different things on one page, and it was hard to see the point of it. Now a short start page says what the Lab is, and each topic has a page of its own that answers one question.'
+summary: 'The Lab put five different things on one page, and it was hard to see the point of it. Now the start page shows one concrete result from each of four topics, and each topic has a page of its own.'
 status: accepted
 date: 2026-12-27
 ---
@@ -20,8 +20,9 @@ about.
 
 ## Decision
 
-- `/lab` is a start page: one sentence on what the Lab is, and four topics
-  written as questions.
+- `/lab` is a start page: one result from each of the four topics.
+- Each topic opens with three results: what the problem was, what I did and what
+  came of it. A result needs a source in an article, an ADR or a pull request.
 - Each topic has its own page: consent and privacy, measurement and data, UX and
   research, working with AI. The topic menu is shown on all of them.
 - Decisions (ADRs) are shown with their topic, named by the `topic` field of the
@@ -33,6 +34,9 @@ about.
 
 - **One page with a list of topics.** The smallest change, but the page would be
   even longer: almost 20 screens on a phone.
+- **Cards with a question and a description of the contents.** The first version of
+  this split. It was orderly, but it said what was inside instead of showing
+  anything concrete, so I rejected it before publishing (31 December 2026).
 - **Topics in the main menu, next to the CV.** The shortest way to a topic, but
   the CV would be one of five items, and on a phone the menu would have to hide
   behind a button.
@@ -43,6 +47,8 @@ about.
   to the next one.
 - The site has 14 addresses instead of 6. One file holds the list, and the menus,
   the sitemap, the first-party statistics and the tests all use it.
+- The results on the cards are a shorter version of facts from the articles and
+  decisions, so a changed fact has to be corrected in both places.
 - The statistics will show which topic people open. Before, all of them were a
   single page view.
 - The change was made before the site was opened to search engines, so no indexed

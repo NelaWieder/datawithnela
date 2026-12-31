@@ -27,6 +27,16 @@ for (const lang of ['pl', 'en'] as const) {
   });
 }
 
+test('every topic opens with the result its card shows, and two more', async ({ page }) => {
+  await page.goto('/pl/lab/');
+  const titles = await page.locator('main section li h3').allTextContents();
+  for (const [index, topic] of topics.entries()) {
+    await page.goto(topic.pl);
+    await expect(page.locator('h1')).toHaveText(titles[index]?.trim() ?? '');
+    await expect(page.locator('main section').first().locator('article')).toHaveCount(3);
+  }
+});
+
 test('both menus say where the visitor is, and the language switch keeps the topic', async ({
   page,
 }) => {

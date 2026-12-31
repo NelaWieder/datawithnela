@@ -2,9 +2,9 @@
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import LabNav from '../../../components/lab/LabNav.astro';
-import TopicCard from '../../../components/lab/TopicCard.astro';
-import { getLab } from '../../../lib/lab-topics';
-import { languages, useTranslations, type Lang } from '../../../i18n/ui';
+import ResultCard from '../../../components/lab/ResultCard.astro';
+import { getLab, topicRoutes } from '../../../lib/lab-topics';
+import { languages, routes, useTranslations, type Lang } from '../../../i18n/ui';
 
 export const getStaticPaths = (() =>
   languages.map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
@@ -39,7 +39,13 @@ const lab = await getLab();
     </h2>
     <ul class="mt-6 grid gap-5 md:grid-cols-2">
       {lab.topics.map((topic) => (
-        <TopicCard lang={lang} topic={topic} />
+        <li class="grid">
+          <ResultCard
+            lang={lang}
+            result={topic.results[0]}
+            topic={{ name: topic.name[lang], href: routes[topicRoutes[topic.id]][lang] }}
+          />
+        </li>
       ))}
     </ul>
     <p class="mt-10 text-muted">
