@@ -78,6 +78,17 @@ test('the gallery preview is accessible when open', async ({ page }) => {
   expect(violations).toEqual([]);
 });
 
+test('moving through the gallery reads out what the next screenshot shows', async ({ page }) => {
+  await page.goto('/en/');
+  await page.locator('details:has([data-gallery-item]) summary').click();
+  await page.locator('[data-gallery-item]').first().click();
+  await page.keyboard.press('ArrowRight');
+
+  const announced = page.locator('dialog[open] [aria-live="polite"][aria-atomic="true"]');
+  await expect(announced).toContainText('Life expectancy and poverty');
+  await expect(announced).toContainText('2 of 6');
+});
+
 test('an expanded architecture decision is accessible', async ({ page }) => {
   await page.goto('/en/lab/');
   const record = page.locator('article[id^="adr-"] details').first();

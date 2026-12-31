@@ -119,8 +119,13 @@ test('the 404 page offers a way back and keeps the footer at the bottom', async 
   await page.setViewportSize({ width: 1280, height: 900 });
   await open(page, '/404.html');
   await expect(page.locator('main [data-button]')).toHaveCount(2);
-  const footer = await page.locator('footer').boundingBox();
-  expect(Math.round((footer?.y ?? 0) + (footer?.height ?? 0))).toBe(900);
+  // The room kept for the banner is released on the next frame after it closes.
+  await expect
+    .poll(async () => {
+      const footer = await page.locator('footer').boundingBox();
+      return Math.round((footer?.y ?? 0) + (footer?.height ?? 0));
+    })
+    .toBe(900);
 });
 
 for (const path of ['/pl/', '/en/lab/']) {

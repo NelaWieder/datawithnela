@@ -212,6 +212,20 @@ test('a keyboard reaches the banner first and continues with the content', async
   await expect(page.locator('main :focus')).toHaveCount(1);
 });
 
+test('a screen reader hears that the choice is saved', async ({ page }) => {
+  await stub(page);
+  await page.goto('/en/');
+  const status = page.locator('[data-consent-announcement]');
+  await expect(status).toBeEmpty();
+
+  await banner(page).locator('[data-consent-choice="reject"]').click();
+  await expect(status).toHaveText(/Your choice is saved/);
+  await expect(page.locator('main')).toBeFocused();
+
+  await page.locator('[data-consent-open]').first().click();
+  await expect(status).toBeEmpty();
+});
+
 test('rejecting stores only the decision and never contacts Google', async ({ page }) => {
   const stubs = await stub(page);
   await page.goto('/en/');
