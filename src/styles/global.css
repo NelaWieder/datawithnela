@@ -95,6 +95,14 @@
     dd {
       text-wrap: pretty;
     }
+
+    /*
+     * Not in the consent banner: Safari evens out whole paragraphs, which can
+     * add a line there and push the banner over the name on narrow phones.
+     */
+    [data-consent-banner] p {
+      text-wrap: auto;
+    }
   }
 
   h1,
@@ -161,12 +169,17 @@
     @apply rounded-sm outline-2 outline-offset-2 outline-accent;
   }
 
+  /*
+   * Off, not shortened to a fraction of a millisecond: a duration on every
+   * element makes every colour change a transition, and Safari's engine
+   * sometimes left inherited text black in the dark theme.
+   */
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
+      animation: none !important;
+      transition: none !important;
       scroll-behavior: auto !important;
     }
   }

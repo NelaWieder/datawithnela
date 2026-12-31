@@ -67,6 +67,8 @@ export const ui = {
     'footer.source': 'Kod źródłowy',
     'footer.privacy': 'Polityka prywatności',
     'footer.consent': 'Ustawienia prywatności',
+    'consent.saved':
+      'Twój wybór jest zapisany. Zmienisz go w stopce strony, w „Ustawieniach prywatności”.',
     'consent.id': 'Identyfikator zgody',
     'consent.decided': 'Data decyzji',
     'consent.sync': 'Zapis na serwerze',
@@ -200,6 +202,8 @@ export const ui = {
     'footer.source': 'Source code',
     'footer.privacy': 'Privacy policy',
     'footer.consent': 'Privacy settings',
+    'consent.saved':
+      'Your choice is saved. You can change it in the footer, under “Privacy settings”.',
     'consent.id': 'Consent ID',
     'consent.decided': 'Decided on',
     'consent.sync': 'Server record',
