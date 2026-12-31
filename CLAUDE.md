@@ -1,7 +1,7 @@
 # CLAUDE.md — datawithnela.com
 
 > Instrukcja dla Claude'a pracującego w tym repozytorium. Źródło prawdy o celach, architekturze i zasadach.
-> Wersja: 1.16 (2026-12-27). Zmiany w tym pliku tylko za zgodą Neli, z podniesieniem wersji i wpisem w historii na końcu.
+> Wersja: 1.17 (2026-12-31). Zmiany w tym pliku tylko za zgodą Neli, z podniesieniem wersji i wpisem w historii na końcu.
 
 ## 1. Po co istnieje ten projekt
 
@@ -112,7 +112,8 @@ tests/                  # Playwright: QA, kontrakt danych, skaner przechowywania
 - **Strażnicy w CI:**
   - zdarzenie w `dataLayer` spoza `tracking-plan.ts` = test czerwony,
   - cookie, klucz `localStorage`/`sessionStorage` albo żądanie do domeny spoza `vendors.ts` = test czerwony,
-  - przed zgodą: zero zapisów poza kategorią _Niezbędne_ i zero żądań do domen analitycznych, w przeciwnym razie test czerwony.
+  - przed zgodą: zero zapisów poza kategorią _Niezbędne_ i zero żądań do domen analitycznych, w przeciwnym razie test czerwony,
+  - osadzona treść innej firmy (ramka, film, mapa, widżet, zdalna czcionka, `preconnect`) na którejkolwiek stronie, także jeszcze niezaładowana = test czerwony (ADR-0017).
 - **Każda zmiana architektury** = aktualizacja odpowiedniego pliku danych + nowy lub zaktualizowany ADR w tym samym commicie.
 
 **Format ADR:** Kontekst, Decyzja, Rozważane alternatywy, Konsekwencje i kompromisy, Jak to sprawdzamy (test lub dowód). Każdy ADR w PL i EN, z jednozdaniowym podsumowaniem dla osoby nietechnicznej na górze.
@@ -147,6 +148,7 @@ tests/                  # Playwright: QA, kontrakt danych, skaner przechowywania
 - **Ponowne pytanie o zgodę:** po 6 miesiącach (dobra praktyka CNIL; dotyczy też odmowy) albo po zmianie wersji głównej `policy_version`.
 - **Cloudflare:** wyłączone wstrzykiwanie skryptów (Email Obfuscation, Rocket Loader, automatyczne Web Analytics); każde cookie Cloudflare (np. `__cf_bm`) musi być w `vendors.ts`.
 - **Fonty hostowane lokalnie.** Zero zasobów z CDN stron trzecich bez wpisu w `vendors.ts`.
+- **Zero osadzonych treści innych firm** (ADR-0017): bez filmów, map, widżetów i ramek, zamiast nich własny plik, zrzut albo zwykły link. Tryb „nocookie” nie jest wyjątkiem. Pilnują tego testy i nagłówek CSP (`frame-src 'none'`, `media-src 'self'`). Wyjątek wymaga ADR, zgody Neli, wpisu w `vendors.ts` i ładowania dopiero po zgodzie odwiedzającego. Po każdej publikacji kontenera GTM: ręczne sprawdzenie połączeń (`docs/gtm-setup.md`).
 
 ## 7. Pomiar
 
@@ -234,6 +236,7 @@ Editorial minimalism z banera „Dane, którym można ufać.”:
 
 ## Historia zmian
 
+- **1.17 (2026-12-31):** zero osadzonych treści innych firm, pilnowane testem każdej strony i nagłówkiem CSP (ADR-0017).
 - **1.16 (2026-12-27):** Lab podzielony na stronę startową i cztery tematy zamiast jednej strony (ADR-0016).
 - **1.15 (2026-12-27):** lżejsze CV do pobrania: 2–5 punktów na rolę, sześć najważniejszych certyfikatów, tekst co najmniej 10 pt (ADR-0015).
 - **1.14 (2026-12-27):** CV do pobrania jako osobny, kompletny dokument ze wszystkimi certyfikatami i wersjami pod oferty, w jednej kolumnie i bez obrazów (ADR-0015).

@@ -108,7 +108,11 @@ not send one.
 5. Browser developer tools, **Application › Cookies**: only `_ga` and
    `_ga_<ID>` from Google, expiring in about 13 months.
 6. **Network**, filter `google`: every host is listed under `google-analytics`
-   in `src/data/vendors.ts`. A host that is missing goes there first.
+   in `src/data/vendors.ts`. A host that is missing goes there first. Then clear
+   the filter and tick _More filters › 3rd-party requests_: only the hosts of
+   Google and Mouseflow from that file may appear. The container is outside the
+   repository, so no test sees a tag added there. The `frame-src` and `media-src`
+   headers stop an embedded video or map, but not a script or a pixel (ADR-0017).
 7. **Privacy settings** in the footer, switch Statistics off, save: both
    cookies disappear and the next page does not request `gtm.js`. One last
    `collect` request about 5 seconds later is expected: GA4 sends events in

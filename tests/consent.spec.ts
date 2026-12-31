@@ -1,4 +1,5 @@
 import { expect, test, type Page, type Request } from '@playwright/test';
+import { findEmbeds, revealEverything } from './embeds';
 import { recordFields } from '../worker/consent';
 import { tags } from '../src/data/tags';
 import {
@@ -569,4 +570,34 @@ test('the theme lasts for the visit without consent and between visits only with
   await banner(page).locator('input[name="preferences"]').uncheck();
   await banner(page).locator('[data-consent-choice="save"]').click();
   expect(await page.evaluate(() => localStorage.getItem('theme'))).toBeNull();
+});
+
+test('after a refusal or a withdrawal no other company is contacted', async ({ page, baseURL }) => {
+  await stub(page);
+  const own = new URL(baseURL ?? '').origin;
+  let foreign: string[] = [];
+  page.on('request', (request) => {
+    const { origin, href, protocol } = new URL(request.url());
+    if (protocol !== 'data:' && origin !== own) foreign.push(href);
+  });
+  const expectNoOneElse = async (path: string) => {
+    foreign = [];
+    await page.goto(path, { waitUntil: 'networkidle' });
+    await revealEverything(page);
+    expect(foreign, path).toEqual([]);
+    expect(await findEmbeds(page), path).toEqual([]);
+  };
+
+  await page.goto('/pl/');
+  await banner(page).locator('[data-consent-choice="reject"]').click();
+  await expectNoOneElse('/pl/lab/zgoda/');
+
+  await page.locator('footer [data-consent-open]').click();
+  await banner(page).locator('[data-consent-choice="accept"]').click();
+  // Google and Mouseflow, both stubbed: the listener does see other companies.
+  await expect.poll(() => new Set(foreign.map((href) => new URL(href).host)).size).toBe(2);
+
+  await page.locator('footer [data-consent-open]').click();
+  await banner(page).locator('[data-consent-choice="reject"]').click();
+  await expectNoOneElse('/pl/');
 });
