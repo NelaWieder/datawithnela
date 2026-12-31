@@ -5,27 +5,8 @@
 # The originals are in Polish; English versions are translations and the site labels them so.
 # featured: true = one of the three always visible.
 
-bi-course-leader:
-  order: 1
-  relation:
-    pl: Wykładowca na studiach podyplomowych
-    en: Lecturer, postgraduate studies
-  date: 2026-11
-  quote:
-    pl: >-
-      Jej projekt zaliczeniowy „Wielkie Odwrócenie: Losy Rwandy i Madagaskaru” to dojrzała
-      analiza porównawcza, która pokazuje, jak potrafi połączyć warsztat techniczny z
-      umiejętnością opowiadania historii za pomocą danych. […] Wyróżnia ją samodzielność,
-      dokładność i dbałość o szczegóły.
-    en: >-
-      Her final project, “The Great Reversal: The Fates of Rwanda and Madagascar”, is a
-      mature comparative analysis that shows how she can combine technical skill with the
-      ability to tell a story through data. […] She stands out for her independence,
-      accuracy and attention to detail.
-  featured: true
-
 product-lead-dryg:
-  order: 2
+  order: 1
   relation:
     pl: Przełożony
     en: Manager
@@ -42,6 +23,25 @@ product-lead-dryg:
       by running her own research with the target group, including usability tests, […]
       proposing features that solve users’ specific pain points, looking at everything
       through data […], and working with both developers and business people […].
+  featured: true
+
+bi-course-leader:
+  order: 2
+  relation:
+    pl: Wykładowca na studiach podyplomowych
+    en: Lecturer, postgraduate studies
+  date: 2026-11
+  quote:
+    pl: >-
+      Jej projekt zaliczeniowy „Wielkie Odwrócenie: Losy Rwandy i Madagaskaru” to dojrzała
+      analiza porównawcza, która pokazuje, jak potrafi połączyć warsztat techniczny z
+      umiejętnością opowiadania historii za pomocą danych. […] Wyróżnia ją samodzielność,
+      dokładność i dbałość o szczegóły.
+    en: >-
+      Her final project, “The Great Reversal: The Fates of Rwanda and Madagascar”, is a
+      mature comparative analysis that shows how she can combine technical skill with the
+      ability to tell a story through data. […] She stands out for her independence,
+      accuracy and attention to detail.
   featured: true
 
 team-colleague-communications:
