@@ -29,7 +29,7 @@ main:
       answer:
         pl: Baner, który przed decyzją niczego nie ładuje, i dowód każdej zgody bez adresu IP. Możesz też sprawdzić swój status zgód.
         en: A banner that loads nothing before you decide, and proof of every consent without an IP address. You can also check your own consent status.
-      contents: { pl: Case study, en: Case study }
+      contents: { pl: 'Case study, osadzone treści', en: 'Case study, embedded content' }
     - id: measurement
       name: { pl: Pomiar i dane, en: Measurement and data }
       shortName: { pl: Pomiar, en: Data }

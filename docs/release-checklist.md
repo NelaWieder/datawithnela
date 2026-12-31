@@ -63,6 +63,11 @@ The first deployment is hidden from search results
    SITE_URL=https://datawithnela.com npx playwright test tests/privacy.spec.ts
    ```
 
+   It also opens every panel, scrolls every page to the end and looks for
+   embedded content from other companies (ADR-0017). In PowerShell, set the
+   address first: `$env:SITE_URL = 'https://datawithnela.com'`, and remove it
+   afterwards: `Remove-Item Env:SITE_URL`.
+
    A failure here, and not in CI, means Cloudflare added something (for
    example a `__cf_bm` cookie from bot protection). Document it in
    `src/data/vendors.ts` or switch the feature off.

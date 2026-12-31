@@ -54,6 +54,9 @@ test('the content security policy blocks framing, plugins and base-tag hijacking
   assert.equal(directives.get('object-src'), "'none'");
   assert.equal(directives.get('base-uri'), "'self'");
   assert.equal(directives.get('form-action'), "'self'");
+  // No embedded videos, maps or widgets (ADR-0017).
+  assert.equal(directives.get('frame-src'), "'none'");
+  assert.equal(directives.get('media-src'), "'self'");
 });
 
 test('the content security policy lets the inline theme and banner scripts run', () => {

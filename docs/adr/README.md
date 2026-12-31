@@ -28,3 +28,5 @@ exists in only one language.
 | [0013](en/0013-speed-in-real-visits.md)        | Speed measured in real visits, only after consent                    | Accepted |
 | [0014](en/0014-ga4-events-in-bigquery.md)      | GA4 events copied to BigQuery for 60 days                            | Accepted |
 | [0015](en/0015-cv-as-a-document.md)            | The downloadable CV as a document of its own                         | Accepted |
+| [0016](en/0016-lab-topics.md)                  | The Lab as a start page and four topics                              | Accepted |
+| [0017](en/0017-no-third-party-embeds.md)       | No embedded content from other companies                             | Accepted |

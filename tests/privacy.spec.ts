@@ -1,6 +1,7 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import { deviceStorage, matchesStorageKey, vendors } from '../src/data/vendors';
 import { pagePaths } from '../src/i18n/ui';
+import { findEmbeds, revealEverything } from './embeds';
 
 /**
  * R1 promise (CLAUDE.md, section 12): the site writes nothing to the visitor's
@@ -14,8 +15,8 @@ async function storageKeys(page: Page) {
   }));
 }
 
-for (const path of pagePaths) {
-  test(`${path} stores nothing and calls no other domain before any interaction`, async ({
+for (const path of [...pagePaths, '/404.html']) {
+  test(`${path} stores nothing, embeds nothing and calls no other domain before consent`, async ({
     page,
     context,
     baseURL,
@@ -28,8 +29,11 @@ for (const path of pagePaths) {
     });
 
     await page.goto(path, { waitUntil: 'networkidle' });
+    await revealEverything(page);
 
     expect(foreignRequests).toEqual([]);
+    // Also what has not loaded yet, such as a lazy video (ADR-0017).
+    expect(await findEmbeds(page)).toEqual([]);
     expect(await context.cookies()).toEqual([]);
     expect(await storageKeys(page)).toEqual({ local: [], session: [] });
   });
