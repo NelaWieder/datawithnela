@@ -217,6 +217,44 @@ pattern):
 statements. A contract step passes only with a `-- contract:` comment in the
 migration that names the release which stopped using the removed part.
 
+## Monitoring the live site
+
+`.github/workflows/live-check.yml` watches the site between deployments:
+
+| Check        | When                   | What it does                                                                                                                     |
+| :----------- | :--------------------- | :------------------------------------------------------------------------------------------------------------------------------- |
+| Availability | Every hour             | `scripts/smoke-test.ts`: pages, PDFs, redirects, API, security headers, foreign scripts                                          |
+| Speed        | Daily, about 05:41 UTC | `scripts/live-speed.ts`: Lighthouse on a phone profile; fails below 90 points or above 2.5 s LCP in the best of up to three runs |
+
+Neither gives consent or writes to D1, so the checks do not appear in GA4,
+Mouseflow or the consent log. GitHub may delay or skip a scheduled run when it
+is busy, so an outage is noticed within an hour or two, not within minutes. For
+a CV site that is enough, and it needs no other service.
+
+**The alert** is a GitHub issue assigned to the repository owner, with the
+failed checks in its text. It is opened once, and it closes itself when the
+check passes again. The repository is public, so the issue is too.
+
+**When an alert arrives:**
+
+1. Open the site. If it works, run the check again: **Actions › Live site
+   check › Run workflow**. A passing run closes the issue.
+2. _Availability:_ if it started after a deployment, [roll back](#rolling-back-a-release).
+   If not, look at [Cloudflare's status](https://www.cloudflarestatus.com/) and
+   at recent changes in the Cloudflare dashboard.
+3. _Speed:_ measure `/pl/` in [PageSpeed Insights](https://pagespeed.web.dev/).
+   If it is slow there too, compare the last deployments and look for a script
+   or a large image that was added.
+
+**To test the alert**, run the workflow by hand with `https://example.com` as
+the address: two issues open. Run it again with the default address and they
+close.
+
+A green run means only that the check itself worked; the site's problems are
+reported by the issue. A **red** run means the monitor is broken. GitHub turns
+scheduled workflows off after 60 days without activity in a public repository;
+**Actions › Live site check › Enable workflow** turns this one on again.
+
 ## Rolling back a release
 
 Use this when a deployment broke the site (the smoke test in the deploy job

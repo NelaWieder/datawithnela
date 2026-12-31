@@ -25,7 +25,8 @@
     "banner:archive": "node scripts/archive-banner.ts",
     "test": "node --test \"worker/**/*.test.ts\" \"tests/**/*.test.ts\"",
     "deploy:check": "wrangler deploy --dry-run",
-    "test:e2e": "playwright test",
+    "test:e2e": "playwright test --project=chromium",
+    "test:browsers": "playwright test --project=firefox --project=webkit",
     "og": "node scripts/generate-og-images.ts",
     "icons": "node scripts/generate-icons.ts",
     "preview:codespace": "node scripts/codespace-preview.ts"

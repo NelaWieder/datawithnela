@@ -33,6 +33,18 @@ export interface PolicyVersion {
 /** Newest first. Never edit a published entry: add a new one on top. */
 export const policyHistory: readonly [PolicyVersion, ...PolicyVersion[]] = [
   {
+    version: '3.1',
+    effective: '2027-01-01',
+    changes: {
+      pl: 'Doprecyzowany skrót: jeśli przełączysz motyw przed decyzją w banerze, strona zapamięta go na czas wizyty. Tabela zapisów mówiła o tym już wcześniej. Sposób przetwarzania się nie zmienił.',
+      en: 'A more precise summary: if you switch the theme before deciding in the banner, the site keeps it for the visit. The storage table already said so. What is processed has not changed.',
+    },
+    fingerprint: {
+      structure: '48abafe8435ac986',
+      content: 'd0220fab66e41852',
+    },
+  },
+  {
     version: '3.0',
     effective: '2026-12-27',
     changes: {

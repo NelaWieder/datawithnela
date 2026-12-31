@@ -138,6 +138,8 @@ export function createChecks(noindex: boolean): readonly Check[] {
   ];
 }
 
+const REQUEST_TIMEOUT_MS = 10_000;
+
 /** Runs every check once and returns one line per failure. */
 export async function runChecks(
   baseUrl: string,
@@ -152,6 +154,8 @@ export async function runChecks(
     try {
       const response = await fetchImpl(url, {
         redirect: 'manual',
+        // A site that accepts the connection but never answers is down too.
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
         headers: { 'User-Agent': 'datawithnela-smoke-test', ...check.headers },
       });
       const problem = check.expect(response, await response.text());
