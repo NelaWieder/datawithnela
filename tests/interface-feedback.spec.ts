@@ -146,7 +146,10 @@ for (const path of ['/pl/', '/en/lab/']) {
 
 test('the console greets the curious with one line', async ({ page }) => {
   const lines: string[] = [];
-  page.on('console', (message) => lines.push(message.text()));
+  page.on('console', (message) => {
+    // Firefox's own note about localhost, which it adds at a random moment.
+    if (!message.text().includes('classified as a bounce tracker')) lines.push(message.text());
+  });
   await page.goto('/pl/');
   await page.goto('/en/');
   expect(lines).toHaveLength(2);
