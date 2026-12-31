@@ -34,7 +34,7 @@ export interface PolicyVersion {
 export const policyHistory: readonly [PolicyVersion, ...PolicyVersion[]] = [
   {
     version: '3.1',
-    effective: '2026-12-30',
+    effective: '2027-01-01',
     changes: {
       pl: 'Doprecyzowany skrót: jeśli przełączysz motyw przed decyzją w banerze, strona zapamięta go na czas wizyty. Tabela zapisów mówiła o tym już wcześniej. Sposób przetwarzania się nie zmienił.',
       en: 'A more precise summary: if you switch the theme before deciding in the banner, the site keeps it for the visit. The storage table already said so. What is processed has not changed.',
