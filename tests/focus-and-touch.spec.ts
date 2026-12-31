@@ -107,7 +107,9 @@ for (const path of [
       const found: string[] = [];
       for (const element of document.querySelectorAll<HTMLElement>(controls)) {
         if (!element.checkVisibility()) continue;
-        element.scrollIntoView({ block: 'center', behavior: 'instant' });
+        // Centred sideways too: Firefox does not find the nearest edge of a link
+        // with a negative scroll margin, as the ones in the section list have.
+        element.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
         const { left, top, width, height } = element.getBoundingClientRect();
         let hit = 0;
         for (let row = -40; row < 40; row++) {

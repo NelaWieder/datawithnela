@@ -1,0 +1,132 @@
+name: Live site check
+
+# Watches https://datawithnela.com between deployments: availability every hour,
+# speed once a day. A failing check opens an issue assigned to the owner, and
+# GitHub e-mails it; the issue closes itself when the check passes again.
+#
+# A failing check does not turn the run red, because GitHub would then also send
+# an e-mail every hour. A red run means the monitor itself is broken.
+# "Monitoring the live site" in docs/operations.md says what to do.
+on:
+  schedule:
+    # Not on the hour: GitHub delays or drops scheduled runs when it is busiest.
+    - cron: '23 * * * *'
+    - cron: '41 5 * * *'
+  # By hand: also after a fix, to close the issue without waiting for the hour.
+  workflow_dispatch:
+    inputs:
+      site_url:
+        description: Address to check. Another site (https://example.com) tests the alert.
+        default: https://datawithnela.com
+
+permissions:
+  contents: read
+
+env:
+  SITE_URL: ${{ inputs.site_url || 'https://datawithnela.com' }}
+  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+  OWNER: ${{ github.repository_owner }}
+
+jobs:
+  availability:
+    name: Pages, PDFs, redirects and headers
+    if: github.event.schedule != '41 5 * * *'
+    runs-on: ubuntu-latest
+    # Long enough for every request of every attempt to time out: a cancelled job sends no alert.
+    timeout-minutes: 15
+    # Two runs at once could open the same issue twice.
+    concurrency:
+      group: live-check-availability
+    permissions:
+      contents: read
+      # Only to find the commit that is live.
+      deployments: read
+      # Only to open and close the alert.
+      issues: write
+    steps:
+      # The site is compared with the commit that is live, not with the newest
+      # one: between a merge and its deployment main is a few minutes ahead, for
+      # example with a new page or without the noindex header.
+      - name: Find the live commit
+        id: live
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          deployments="repos/$GITHUB_REPOSITORY/deployments"
+          for id in $(gh api "$deployments?environment=production&per_page=20" --jq '.[].id'); do
+            # A replaced deployment is "inactive", so the newest state decides.
+            state=$(gh api "$deployments/$id/statuses?per_page=1" --jq '.[0].state')
+            if [ "$state" = success ]; then
+              echo "sha=$(gh api "$deployments/$id" --jq .sha)" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done
+          echo "::error::No successful production deployment found."
+          exit 1
+
+      # The alert script comes from main, the smoke test from the live commit.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ steps.live.outputs.sha }}
+          path: live
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+
+      # The same test as after a deployment. It needs no npm packages.
+      - name: Smoke test
+        id: check
+        continue-on-error: true
+        shell: bash
+        run: node live/scripts/smoke-test.ts 2>&1 | tee report.txt
+
+      - name: Open or close the alert
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECK: availability
+          OUTCOME: ${{ steps.check.outcome }}
+          REPORT: report.txt
+        run: node scripts/live-alert.ts
+
+  speed:
+    name: Loading speed on a phone
+    if: github.event.schedule != '23 * * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: live-check-speed
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+      - run: npx playwright install chromium
+
+      - name: Lighthouse on the live site
+        id: check
+        continue-on-error: true
+        shell: bash
+        run: node scripts/live-speed.ts 2>&1 | tee report.txt
+
+      - name: Open or close the alert
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECK: speed
+          OUTCOME: ${{ steps.check.outcome }}
+          REPORT: report.txt
+        run: node scripts/live-alert.ts

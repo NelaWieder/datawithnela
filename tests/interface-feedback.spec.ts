@@ -18,8 +18,10 @@ for (const { path, width, label, copied } of [
   test(`${path} confirms a copied address in the button and moves nothing`, async ({
     page,
     context,
+    browserName,
   }) => {
-    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    // Only Chromium asks for this; the others allow copying after a click.
+    if (browserName === 'chromium') await context.grantPermissions(['clipboard-write']);
     await page.setViewportSize({ width, height: 800 });
     await open(page, path);
     const button = page.getByRole('button', { name: label });
@@ -32,12 +34,20 @@ for (const { path, width, label, copied } of [
     await expect(page.locator('[data-copy-status]')).toHaveText(copied);
     expect(await button.boundingBox()).toEqual(size);
     expect(await pageHeight(page)).toBe(height);
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('@');
 
     // The label comes back, so a second copy is confirmed again.
     await expect(confirmation).toBeHidden({ timeout: 4000 });
     await expect(button.getByText(label)).toBeVisible();
     await expect(page.locator('[data-copy-status]')).toBeEmpty();
+
+    // Pasted like a visitor would, because not every browser lets a page read the clipboard.
+    await page.evaluate(() => {
+      const field = document.createElement('textarea');
+      document.body.append(field);
+      field.focus();
+    });
+    await page.keyboard.press('ControlOrMeta+V');
+    await expect(page.locator('textarea')).toHaveValue(/^[^@\s]+@datawithnela\.com$/);
   });
 }
 
@@ -63,8 +73,12 @@ test('the copy button moves nothing when the script makes it available', async (
 async function pressedScale(page: Page, target: Locator): Promise<string> {
   await target.hover();
   await page.mouse.down();
-  await page.waitForTimeout(250);
-  const scale = await target.evaluate((element) => getComputedStyle(element).scale);
+  // Browsers start the transition at slightly different moments, so wait for its end.
+  await page.waitForTimeout(50);
+  const scale = await target.evaluate(async (element) => {
+    await Promise.all(element.getAnimations().map((animation) => animation.finished));
+    return getComputedStyle(element).scale;
+  });
   // Released elsewhere, so the press does not activate the control.
   await page.mouse.move(2, 2);
   await page.mouse.up();
@@ -105,8 +119,13 @@ test('the 404 page offers a way back and keeps the footer at the bottom', async 
   await page.setViewportSize({ width: 1280, height: 900 });
   await open(page, '/404.html');
   await expect(page.locator('main [data-button]')).toHaveCount(2);
-  const footer = await page.locator('footer').boundingBox();
-  expect(Math.round((footer?.y ?? 0) + (footer?.height ?? 0))).toBe(900);
+  // The room kept for the banner is released on the next frame after it closes.
+  await expect
+    .poll(async () => {
+      const footer = await page.locator('footer').boundingBox();
+      return Math.round((footer?.y ?? 0) + (footer?.height ?? 0));
+    })
+    .toBe(900);
 });
 
 for (const path of ['/pl/', '/en/lab/measurement/']) {
