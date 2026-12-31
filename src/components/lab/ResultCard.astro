@@ -1,0 +1,77 @@
+---
+import type { LabResult } from '../../lib/lab-topics';
+import { useTranslations, type Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  result: LabResult;
+  /** On the start page: the topic the whole card opens. */
+  topic?: { name: string; href: string };
+  /** The main result of a topic page, across both columns. The page title is its heading. */
+  wide?: boolean;
+}
+
+const { lang, result, topic, wide = false } = Astro.props;
+const t = useTranslations(lang);
+const Heading = topic ? 'h3' : 'h2';
+// Words need a smaller size than a short figure to stay on one line.
+const isFigure = result.after[lang].length <= 7;
+const rows = [
+  { name: t('lab.result.problem'), text: result.problem[lang], isOutcome: false },
+  { name: t('lab.result.action'), text: result.action[lang], isOutcome: false },
+  { name: t('lab.result.outcome'), text: result.outcome[lang], isOutcome: true },
+];
+---
+
+<article
+  class:list={[
+    'relative flex flex-col rounded-2xl border border-line bg-surface p-6 sm:p-7',
+    topic && 'transition-colors duration-300 hover:border-accent',
+    wide && 'md:col-span-2 md:grid md:grid-cols-[19rem_1fr] md:gap-10 md:p-9',
+  ]}
+>
+  <div class:list={[wide && 'md:border-r md:border-line md:pr-8']}>
+    {topic && <p class="mb-4 text-sm font-semibold text-accent">{topic.name}</p>}
+    {result.before && (
+      <p class="text-muted">
+        {t('lab.result.before')} {result.before[lang]}
+      </p>
+    )}
+    <p
+      class:list={[
+        'mt-1 font-serif leading-none font-semibold text-accent',
+        isFigure ? (wide ? 'text-6xl' : 'text-5xl') : 'text-3xl',
+      ]}
+    >
+      {result.after[lang]}
+    </p>
+    <p class="mt-2 text-sm leading-snug text-ink">{result.unit[lang]}</p>
+  </div>
+  <div class:list={['mt-6', wide ? 'md:mt-0' : 'flex flex-1 flex-col']}>
+    {!wide && (
+      <Heading class="mb-4 text-xl leading-snug font-semibold text-ink">
+        {result.title[lang]}
+      </Heading>
+    )}
+    <dl class="space-y-3">
+      {rows.map(({ name, text, isOutcome }) => (
+        <div class:list={[wide && 'sm:grid sm:grid-cols-[7.5rem_1fr] sm:gap-4']}>
+          <dt class="text-sm font-semibold text-accent sm:pt-0.5">{name}</dt>
+          <dd class={isOutcome ? 'font-medium text-ink' : 'text-muted'}>{text}</dd>
+        </div>
+      ))}
+    </dl>
+    {/* The link covers the whole card, so a click anywhere on it opens the topic. */}
+    {topic && (
+      <p class="mt-auto pt-6 text-right">
+        <a
+          href={topic.href}
+          class="rounded-2xl font-semibold no-underline after:absolute after:inset-0"
+        >
+          {t('lab.topic.open')}
+          <span class="sr-only">: {topic.name}</span> <span aria-hidden="true">→</span>
+        </a>
+      </p>
+    )}
+  </div>
+</article>

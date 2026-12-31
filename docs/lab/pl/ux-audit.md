@@ -30,6 +30,6 @@ Przed otwarciem strony dla wyszukiwarek sprawdziłam ją według spisanego stand
 
 ## Czego jeszcze nie wiem
 
-- **Inne przeglądarki.** Testy działają w Chromium. Strony nie sprawdzono jeszcze w Safari ani w Firefoksie.
+- **Prawdziwy iPhone.** Testy przechodzą w Chromium, Firefoksie i WebKit, czyli silniku Safari. Na prawdziwym iPhonie strony jeszcze nie sprawdzono.
 - **Czytnik ekranu.** Automatyczny audyt dostępności przechodzi, ale nie zastępuje przejścia strony z czytnikiem ekranu.
 - **Zdanie użytkowników.** Audyt mówi, czy strona spełnia standard. Nie mówi, czy rekruter szybko znajduje to, czego szuka. To pokaże dopiero badanie z ludźmi.

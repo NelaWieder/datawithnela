@@ -30,6 +30,6 @@ Before opening the site to search engines, I checked it against a written UX sta
 
 ## What I do not know yet
 
-- **Other browsers.** The tests run in Chromium. The site has not been checked in Safari or Firefox yet.
+- **A real iPhone.** The tests pass in Chromium, Firefox and WebKit, the engine of Safari. The site has not been checked on a real iPhone yet.
 - **Screen readers.** The automated accessibility audit passes, but it does not replace going through the site with a screen reader.
 - **What users think.** An audit tells whether the site meets a standard. It does not tell whether a recruiter quickly finds what they need. Only research with people will show that.

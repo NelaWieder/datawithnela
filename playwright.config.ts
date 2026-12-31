@@ -23,9 +23,21 @@ export default defineConfig({
     // Sections fade in on scroll; reduced motion shows them in their final
     // state, which is what the checks judge. One test turns motion back on.
     reducedMotion: 'reduce',
-    ...(executablePath ? { launchOptions: { executablePath } } : {}),
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  // `npm run test:e2e` runs Chromium; `npm run test:browsers` runs the other two.
+  // WebKit is the engine of Safari, but not Safari itself: an iPhone still
+  // needs a look by hand (docs/release-checklist.md).
+  projects: [
+    {
+      name: 'chromium',
+      use: {
+        ...devices['Desktop Chrome'],
+        ...(executablePath ? { launchOptions: { executablePath } } : {}),
+      },
+    },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
+  ],
   ...(siteUrl
     ? {}
     : {

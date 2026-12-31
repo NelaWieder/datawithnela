@@ -1,7 +1,7 @@
 ---
 id: '0016'
 title: 'Lab jako strona startowa i cztery tematy'
-summary: 'Lab łączył na jednej stronie pięć różnych rzeczy i trudno było w nim znaleźć sens. Teraz krótka strona startowa mówi, czym jest Lab, a każdy temat ma własną podstronę, która odpowiada na jedno pytanie.'
+summary: 'Lab łączył na jednej stronie pięć różnych rzeczy i trudno było w nim znaleźć sens. Teraz strona startowa pokazuje po jednym konkretnym wyniku z każdego z czterech tematów, a każdy temat ma własną podstronę.'
 status: accepted
 date: 2026-12-27
 ---
@@ -19,8 +19,9 @@ z dala od tematu, którego dotyczyły.
 
 ## Decyzja
 
-- `/lab` to strona startowa: jedno zdanie o tym, czym jest Lab, i cztery tematy
-  zapisane jako pytania.
+- `/lab` to strona startowa: po jednym wyniku z każdego z czterech tematów.
+- Każdy temat zaczyna się od trzech wyników: co było problemem, co zrobiłam i co
+  z tego wyszło. Wynik musi mieć źródło w artykule, ADR albo pull requeście.
 - Każdy temat ma podstronę: zgoda i prywatność, pomiar i dane, UX i badania,
   praca z AI. Menu tematów jest widoczne na każdej z nich.
 - Decyzje (ADR) są pokazane przy swoim temacie. Wskazuje go pole `topic`
@@ -32,6 +33,9 @@ z dala od tematu, którego dotyczyły.
 
 - **Jedna strona ze spisem tematów.** Najmniejsza zmiana, ale strona byłaby
   jeszcze dłuższa: prawie 20 ekranów na telefonie.
+- **Karty z pytaniem i opisem zawartości.** Tak wyglądała pierwsza wersja tego
+  podziału. Była uporządkowana, ale mówiła, co jest w środku, zamiast pokazać
+  konkrety, więc odrzuciłam ją przed publikacją (31.12.2026).
 - **Tematy w głównym menu, obok CV.** Najkrótsza droga do tematu, ale CV
   byłoby jedną z pięciu pozycji, a na telefonie menu trzeba by schować pod
   przyciskiem.
@@ -42,6 +46,8 @@ z dala od tematu, którego dotyczyły.
   kończy się linkiem do następnego.
 - Strona ma 14 adresów zamiast 6. Listę adresów ma jeden plik, a korzystają
   z niego menu, mapa strony, własne statystyki i testy.
+- Wyniki na kartach są krótszą wersją faktów z artykułów i decyzji, więc przy
+  zmianie faktu trzeba poprawić oba miejsca.
 - Statystyki pokażą, który temat ludzie otwierają. Wcześniej wszystkie były
   jedną odsłoną.
 - Zmiana weszła przed otwarciem strony dla wyszukiwarek, więc żaden

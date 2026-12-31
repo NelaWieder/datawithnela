@@ -212,6 +212,20 @@ test('a keyboard reaches the banner first and continues with the content', async
   await expect(page.locator('main :focus')).toHaveCount(1);
 });
 
+test('a screen reader hears that the choice is saved', async ({ page }) => {
+  await stub(page);
+  await page.goto('/en/');
+  const status = page.locator('[data-consent-announcement]');
+  await expect(status).toBeEmpty();
+
+  await banner(page).locator('[data-consent-choice="reject"]').click();
+  await expect(status).toHaveText(/Your choice is saved/);
+  await expect(page.locator('main')).toBeFocused();
+
+  await page.locator('[data-consent-open]').first().click();
+  await expect(status).toBeEmpty();
+});
+
 test('rejecting stores only the decision and never contacts Google', async ({ page }) => {
   const stubs = await stub(page);
   await page.goto('/en/');
@@ -299,8 +313,9 @@ test('accepting loads GTM with statistics granted and advertising denied', async
   await expect.poll(() => stubs.eventBodies.map((body) => body.path)).toEqual(['/pl/', '/pl/lab/']);
 });
 
-test('every dataLayer event follows the tracking plan', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+test('every dataLayer event follows the tracking plan', async ({ page, context, browserName }) => {
+  // Only Chromium asks for this; the others allow copying after a click.
+  if (browserName === 'chromium') await context.grantPermissions(['clipboard-write']);
   const stubs = await stub(page);
   await page.goto('/en/');
   await banner(page).locator('[data-consent-choice="accept"]').click();
@@ -314,13 +329,14 @@ test('every dataLayer event follows the tracking plan', async ({ page, context }
   await page.locator('[data-gallery-close]').click();
   await expect.poll(() => stubs.webVitalsRequests.length).toBe(1);
   // The library reports once it has loaded, so hide the page until it has.
+  // Only Chromium measures layout shifts, so the others send LCP and INP.
   await expect
     .poll(async () => {
       await hidePage(page);
       const sent = await dataLayerEvents(page);
       return new Set(sent.map((item) => item.metric_name).filter(Boolean)).size;
     })
-    .toBe(3);
+    .toBe(browserName === 'chromium' ? 3 : 2);
 
   const events = await dataLayerEvents(page);
   const sent = new Set(events.map((item) => item.event));

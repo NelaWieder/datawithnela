@@ -68,8 +68,11 @@ const previews = await Promise.all(
         decoding="async"
       />
       <figcaption class="flex flex-wrap items-center gap-x-4 gap-y-2 p-4">
-        <span id={`${id}-caption`} class="font-medium" data-gallery-caption></span>
-        <span class="text-sm text-muted" aria-live="polite" data-gallery-position></span>
+        <!-- Read out as a whole, so moving to the next screenshot also says what it shows. -->
+        <span aria-live="polite" aria-atomic="true" class="flex flex-wrap items-center gap-x-4">
+          <span id={`${id}-caption`} class="font-medium" data-gallery-caption></span>
+          <span class="text-sm text-muted" data-gallery-position></span>
+        </span>
         <span class="ml-auto flex gap-2">
           <button
             type="button"
