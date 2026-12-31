@@ -37,6 +37,8 @@ details. Deployment stays off until the last step of part 1.
    ([operations](operations.md#preview-in-a-github-codespace)): both
    languages, phone and desktop width, banner choices, the privacy settings
    link in the footer, theme switch, keyboard only.
+   Once on a real iPhone in Safari: CI tests its engine, WebKit, but not the
+   collapsing address bar, saving the PDF or real touch.
 8. **Pull requests merged** to `main` with CI green.
 9. **Repository variable** `DEPLOY_ENABLED` set to `true`. From then on
    every push to `main` runs the deploy job: release config check, D1
@@ -60,7 +62,7 @@ The first deployment is hidden from search results
    sends nothing to analytics:
 
    ```sh
-   SITE_URL=https://datawithnela.com npx playwright test tests/privacy.spec.ts
+   SITE_URL=https://datawithnela.com npm run test:e2e -- tests/privacy.spec.ts
    ```
 
    A failure here, and not in CI, means Cloudflare added something (for
