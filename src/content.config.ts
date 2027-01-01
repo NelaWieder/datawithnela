@@ -160,21 +160,6 @@ const recommendations = defineCollection({
 /** The topics of the Lab, each with a page of its own (ADR-0016). */
 const labTopic = z.enum(['consent', 'measurement', 'ux', 'ai']);
 
-/** What was wrong, what was done about it and what came of it. */
-const labResult = z.strictObject({
-  /** Left out when there is nothing to compare with. */
-  before: localized.optional(),
-  after: localized,
-  /** What the figure in `after` counts. */
-  unit: localized,
-  title: localized,
-  problem: localized,
-  action: localized,
-  outcome: localized,
-});
-
-const labStep = z.object({ title: localized, text: localized });
-
 const lab = defineCollection({
   loader: file('src/content/lab.yaml'),
   schema: z.object({
@@ -193,20 +178,9 @@ const lab = defineCollection({
           /** For the menu on a phone. */
           shortName: localized,
           description: localized,
-          /** The first one is the title of the page and the card on the start page. */
-          results: z.tuple([labResult, labResult, labResult]),
         }),
       )
       .length(labTopic.options.length),
-    facts: z.object({ beforeConsent: localized, consents: localized }),
-    flow: z.object({
-      title: localized,
-      enter: labStep,
-      choice: labStep,
-      refused: labStep,
-      accepted: labStep,
-      proof: labStep,
-    }),
     /** Shown on the CV page, under the projects. */
     teaser: z.object({ title: localized, text: localized, link: localized }),
     /** The Lab as a project in the CV document. */
@@ -277,11 +251,6 @@ const labArticles = defineCollection({
     title: z.string().trim().min(1),
     // One sentence shown before the full text.
     summary: z.string().trim().min(1),
-    // The whole text in a few labelled sentences, for a reader in a hurry.
-    brief: z
-      .array(z.strictObject({ label: z.string().trim().min(1), text: z.string().trim().min(1) }))
-      .length(3)
-      .optional(),
   }),
 });
 

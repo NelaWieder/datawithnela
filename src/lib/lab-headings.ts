@@ -18,7 +18,9 @@ const headings = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'];
  *   (h2) and its own title (h3, rendered from the front matter), so its headings
  *   move down two levels;
  * - a Lab article (docs/lab/) is a page section of its own, titled from the front
- *   matter as an h2, so its headings move down one level.
+ *   matter as an h2, so its headings move down one level;
+ * - the story that opens a topic page (docs/lab/*-story.md) gives the page its
+ *   title, so its sections stay h2.
  * Heading anchors get a prefix (the ADR number or the article name), because ids
  * must stay unique on a page that shows several documents with the same headings.
  * Table cells repeat their column heading, because on a phone a table turns into
@@ -84,7 +86,7 @@ function placementOf(path: string): { prefix: string; shift: number } | null {
   const adrNumber = /\/docs\/adr\/[a-z]{2}\/(\d{4})-[^/]+\.md$/.exec(path)?.[1];
   if (adrNumber) return { prefix: `adr-${adrNumber}`, shift: 2 };
   const article = /\/docs\/lab\/[a-z]{2}\/([a-z-]+)\.md$/.exec(path)?.[1];
-  if (article) return { prefix: article, shift: 1 };
+  if (article) return { prefix: article, shift: article.endsWith('-story') ? 0 : 1 };
   return null;
 }
 

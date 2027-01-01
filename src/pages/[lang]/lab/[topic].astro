@@ -4,13 +4,12 @@ import '../../../styles/lab.css';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Article from '../../../components/lab/Article.astro';
 import ConsentCaseStudy from '../../../components/lab/ConsentCaseStudy.astro';
-import DataFlow from '../../../components/lab/DataFlow.astro';
 import Decisions from '../../../components/lab/Decisions.astro';
 import LabNav from '../../../components/lab/LabNav.astro';
 import MeasurementPlan from '../../../components/lab/MeasurementPlan.astro';
-import ResultCard from '../../../components/lab/ResultCard.astro';
-import { consentCategories } from '../../../data/consent-config';
+import Story from '../../../components/lab/Story.astro';
 import { getAdrs } from '../../../lib/adr';
+import { getLabStory } from '../../../lib/lab-story';
 import { getLab, topicRoutes, type LabTopic } from '../../../lib/lab-topics';
 import { languages, routes, useTranslations, type Lang } from '../../../i18n/ui';
 
@@ -37,15 +36,7 @@ const t = useTranslations(lang);
 const lab = await getLab();
 const route = topicRoutes[topic.id];
 const adrs = (await getAdrs(lang)).filter((adr) => adr.data.topic === topic.id);
-const [main, ...others] = topic.results;
-const facts = [
-  // Zero is checked in CI: tests/privacy.spec.ts fails on any request to another domain.
-  { value: 0, label: lab.facts.beforeConsent },
-  {
-    value: consentCategories.filter(({ id }) => id !== 'necessary').length,
-    label: lab.facts.consents,
-  },
-];
+const story = await getLabStory(topic.id, lang);
 ---
 
 <BaseLayout
@@ -60,33 +51,12 @@ const facts = [
   <header class="pt-10 sm:pt-14">
     <p class="font-semibold text-accent">{topic.name[lang]}</p>
     <h1 class="mt-2 max-w-4xl text-3xl leading-tight font-semibold tracking-tight text-ink sm:text-5xl sm:leading-[1.1]">
-      {main.title[lang]}
+      {story.title}
     </h1>
+    <p class="mt-5 max-w-3xl text-lg text-ink sm:text-xl sm:leading-relaxed">{story.summary}</p>
   </header>
 
-  <section aria-label={t('lab.results')} class="mt-8 grid gap-5 sm:mt-10 md:grid-cols-2">
-    <ResultCard lang={lang} result={main} wide />
-    {others.map((result) => (
-      <ResultCard lang={lang} result={result} />
-    ))}
-  </section>
-
-  {topic.id === 'consent' && (
-    <div class="mt-16 grid items-center gap-12 sm:mt-24 md:grid-cols-[1fr_1.2fr] md:gap-14">
-      <div>
-        <p class="text-lg text-ink sm:text-xl sm:leading-relaxed">{topic.description[lang]}</p>
-        <dl class="mt-8 grid grid-cols-2 gap-4 border-t border-line pt-6">
-          {facts.map(({ value, label }) => (
-            <div class="flex flex-col-reverse justify-end">
-              <dt class="mt-1 text-sm leading-snug text-muted">{label[lang]}</dt>
-              <dd class="font-serif text-3xl leading-none font-semibold text-accent">{value}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-      <DataFlow lang={lang} flow={lab.flow} />
-    </div>
-  )}
+  <Story story={story} />
 
   {topic.id === 'consent' && <ConsentCaseStudy lang={lang} />}
   {topic.id === 'measurement' && <MeasurementPlan lang={lang} />}

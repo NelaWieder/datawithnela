@@ -2,7 +2,7 @@
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import LabNav from '../../../components/lab/LabNav.astro';
-import ResultCard from '../../../components/lab/ResultCard.astro';
+import { getLabStory } from '../../../lib/lab-story';
 import { getLab, topicRoutes } from '../../../lib/lab-topics';
 import { languages, routes, useTranslations, type Lang } from '../../../i18n/ui';
 
@@ -12,6 +12,13 @@ export const getStaticPaths = (() =>
 const lang = Astro.params.lang as Lang;
 const t = useTranslations(lang);
 const lab = await getLab();
+const cards = await Promise.all(
+  lab.topics.map(async (topic) => ({
+    name: topic.name[lang],
+    href: routes[topicRoutes[topic.id]][lang],
+    story: await getLabStory(topic.id, lang),
+  })),
+);
 ---
 
 <BaseLayout
@@ -38,13 +45,29 @@ const lab = await getLab();
       {t('lab.topics')}
     </h2>
     <ul class="mt-6 grid gap-5 md:grid-cols-2">
-      {lab.topics.map((topic) => (
-        <li class="grid">
-          <ResultCard
-            lang={lang}
-            result={topic.results[0]}
-            topic={{ name: topic.name[lang], href: routes[topicRoutes[topic.id]][lang] }}
-          />
+      {cards.map(({ name, href, story }) => (
+        <li class="relative flex flex-col rounded-2xl border border-line bg-surface p-6 transition-colors duration-300 hover:border-accent sm:p-8">
+          <p class="text-sm font-semibold text-accent">{name}</p>
+          <h3 class="mt-2 text-2xl leading-snug font-semibold text-ink">{story.title}</h3>
+          <p class="mt-3">{story.summary}</p>
+          <ul class="mt-5 space-y-2.5 border-t border-line pt-5 text-muted">
+            {story.headings.map((heading) => (
+              <li class="flex gap-3">
+                <span aria-hidden="true" class="mt-[0.7em] h-px w-3 shrink-0 bg-accent" />
+                <span set:html={heading} />
+              </li>
+            ))}
+          </ul>
+          {/* The link covers the whole card, so a click anywhere on it opens the topic. */}
+          <p class="mt-auto pt-6 text-right">
+            <a
+              href={href}
+              class="rounded-2xl font-semibold no-underline after:absolute after:inset-0"
+            >
+              {t('lab.topic.open')}
+              <span class="sr-only">: {name}</span> <span aria-hidden="true">→</span>
+            </a>
+          </p>
         </li>
       ))}
     </ul>

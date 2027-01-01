@@ -17,16 +17,6 @@ const study = splitChapters(caseStudy.rendered?.html ?? '');
 
 <Section id="case-study" title={caseStudy.data.title}>
   <p class="mb-8 max-w-4xl text-lg sm:text-xl sm:leading-relaxed">{caseStudy.data.summary}</p>
-  {caseStudy.data.brief && (
-    <dl class="mb-8 grid gap-6 rounded-2xl bg-accent/10 p-5 sm:p-7 md:grid-cols-3 md:gap-8">
-      {caseStudy.data.brief.map(({ label, text }) => (
-        <div>
-          <dt class="font-serif text-lg font-semibold text-accent">{label}</dt>
-          <dd class="mt-1.5">{text}</dd>
-        </div>
-      ))}
-    </dl>
-  )}
   <ConsentStatus lang={lang} />
   <Chapters chapters={study.chapters} />
 </Section>

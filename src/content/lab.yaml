@@ -1,5 +1,5 @@
-# Texts of the Privacy & Analytics Lab: its start page and the openings of the topic
-# pages. The articles come from docs/lab/ and the decisions from docs/adr/.
+# Texts of the Privacy & Analytics Lab that are not part of a topic: its start page,
+# menu and search descriptions. The topics come from docs/lab/, the decisions from docs/adr/.
 
 main:
   title:
@@ -9,18 +9,17 @@ main:
     pl: 'Jak projektuję pomiar w modelu privacy-first na tej stronie: decyzje, kompromisy i testy, które je potwierdzają.'
     en: 'How I design privacy-first measurement on this site: decisions, trade-offs and the tests that prove them.'
   lead:
-    pl: 'Cztery przykłady z tej strony: co nie działało, co zrobiłam i co z tego wyszło.'
-    en: 'Four examples from this site: what did not work, what I did and what came of it.'
+    pl: 'Cztery tematy z tej strony: co wybrałam, co odrzuciłam i ile mnie to kosztuje.'
+    en: 'Four topics from this site: what I chose, what I rejected and what it costs me.'
   tagline:
     pl: Najpierw „dlaczego?”, potem narzędzie.
     en: First the “why?”, then the tool.
   next:
     pl: analiza w BigQuery i server-side GTM.
     en: analysis in BigQuery and server-side GTM.
-  # One page per topic, in this order. The description opens the consent page and
-  # is what search engines show (70–160 characters). The first result of a topic is
-  # the title of its page and its card on the start page; the other two follow it.
-  # Every result needs a source: an article, an ADR or a pull request.
+  # One page per topic, in this order. The description is what search engines show
+  # (70–160 characters). The title, the opening and the text of each page come from
+  # docs/lab/{pl,en}/<id>-story.md.
   topics:
     - id: consent
       name: { pl: Zgoda i prywatność, en: Consent and privacy }
@@ -28,322 +27,24 @@ main:
       description:
         pl: Baner, który przed decyzją niczego nie ładuje, i dowód każdej zgody bez adresu IP. Możesz też sprawdzić swój status zgód.
         en: A banner that loads nothing before you decide, and proof of every consent without an IP address. You can also check your own consent status.
-      results:
-        - before:
-            pl: 'zdarzenia wysyłane dalej'
-            en: 'events kept going'
-          after:
-            pl: '0'
-            en: '0'
-          unit:
-            pl: 'nowych zdarzeń po wycofaniu zgody'
-            en: 'new events after consent is withdrawn'
-          title:
-            pl: 'Po wycofaniu zgody pomiar naprawdę się kończy'
-            en: 'Withdrawing consent really ends the measurement'
-          problem:
-            pl: 'Uruchomiony tag Google Analytics wysyłał zdarzenia także po wycofaniu zgody, tylko bez cookies. Consent Mode na to pozwala.'
-            en: 'A Google Analytics tag that was already running kept sending events after consent was withdrawn, only without cookies. Consent Mode allows it.'
-          action:
-            pl: 'Strona najpierw włącza blokadę Google Analytics, a dopiero potem przekazuje zmianę zgody.'
-            en: 'The site now blocks Google Analytics first and only then passes on the change of consent.'
-          outcome:
-            pl: 'Nic nowego nie jest zbierane. Może wyjść tylko ostatnia paczka zdarzeń sprzed wycofania. Pilnuje tego test.'
-            en: 'Nothing new is collected. Only the last batch of events from before the withdrawal can still leave. A test checks this.'
-        - before:
-            pl: '1'
-            en: '1'
-          after:
-            pl: '0'
-            en: '0'
-          unit:
-            pl: 'obcych skryptów przed zgodą'
-            en: 'third-party scripts before consent'
-          title:
-            pl: 'Hosting dodawał skrypt, o którym strona nie wiedziała'
-            en: 'The hosting added a script the site did not know about'
-          problem:
-            pl: 'Po pierwszym wdrożeniu Cloudflare doklejał do stron swój skrypt statystyk, jeszcze przed zgodą.'
-            en: 'After the first deployment, Cloudflare was adding its statistics script to the pages, even before consent.'
-          action:
-            pl: 'Wyłączyłam go i dodałam kontrolę żywej strony po każdym wdrożeniu.'
-            en: 'I switched it off and added a check of the live site after every deployment.'
-          outcome:
-            pl: 'Gdy obcy skrypt wróci, kontrola zgłosi błąd.'
-            en: 'If a third-party script comes back, the check fails.'
-        - before:
-            pl: 'Clarity'
-            en: 'Clarity'
-          after:
-            pl: 'Mouseflow'
-            en: 'Mouseflow'
-          unit:
-            pl: 'narzędzie do nagrań sesji'
-            en: 'the session recording tool'
-          title:
-            pl: 'Zmieniłam narzędzie po lekturze warunków'
-            en: 'I changed the tool after reading the terms'
-          problem:
-            pl: 'Warunki Microsoft Clarity pozwalają używać nagrań do profili reklamowych.'
-            en: 'Microsoft Clarity’s terms allow recordings to be used for advertising profiles.'
-          action:
-            pl: 'Wybrałam Mouseflow, który przetwarza dane na moje polecenie, i dałam nagraniom osobną zgodę.'
-            en: 'I chose Mouseflow, which processes data on my instructions, and gave recordings a consent of their own.'
-          outcome:
-            pl: 'Zgoda na same statystyki nie wysyła do Mouseflow ani jednego żądania.'
-            en: 'Consent to statistics alone sends not a single request to Mouseflow.'
     - id: measurement
       name: { pl: Pomiar i dane, en: Measurement and data }
       shortName: { pl: Pomiar, en: Data }
       description:
         pl: Plan pomiaru, w którym każde zdarzenie odpowiada na konkretne pytanie, i powody, dla których wybrałam te narzędzia.
         en: A measurement plan in which every event answers a specific question, and the reasons why I chose these tools.
-      results:
-        - after:
-            pl: '4 z 4'
-            en: '4 of 4'
-          unit:
-            pl: 'zdarzeń dotarły do GA4 dokładnie raz'
-            en: 'events reached GA4 exactly once'
-          title:
-            pl: 'Każde zdarzenie dociera do raportu dokładnie raz'
-            en: 'Every event reaches the report exactly once'
-          problem:
-            pl: 'Tagi wpisywane ręcznie łatwo rozjeżdżają się z planem pomiaru, a wtedy raport liczy podwójnie albo wcale.'
-            en: 'Tags typed by hand easily drift from the measurement plan, and then a report counts twice or not at all.'
-          action:
-            pl: 'Każde zdarzenie ma w planie pytanie, na które odpowiada. Po publikacji sprawdziłam wszystkie na żywej stronie.'
-            en: 'Every event in the plan has a question it answers. After publishing, I checked all of them on the live site.'
-          outcome:
-            pl: 'Dwie otwarte strony dały dwa wyświetlenia, a każde z czterech zdarzeń zapisało się raz.'
-            en: 'Opening two pages gave two page views, and each of the four events was recorded once.'
-        - before:
-            pl: 'eksport po server-side GTM'
-            en: 'export after server-side GTM'
-          after:
-            pl: '27.12.2026'
-            en: '27 Dec 2026'
-          unit:
-            pl: 'włączony eksport zdarzeń do BigQuery'
-            en: 'export of events to BigQuery switched on'
-          title:
-            pl: 'Zmieniłam kolejność prac, żeby nie stracić danych'
-            en: 'I changed the order of work so as not to lose data'
-          problem:
-            pl: 'Google nie kopiuje do BigQuery zdarzeń sprzed włączenia eksportu. Według planu przepadłoby kilka tygodni.'
-            en: 'Google does not copy events from before the export is switched on. The original plan would have lost several weeks.'
-          action:
-            pl: 'Włączyłam eksport przed server-side GTM, a wcześniej opisałam go w banerze i polityce prywatności.'
-            en: 'I switched the export on before server-side GTM, after describing it in the banner and the privacy policy.'
-          outcome:
-            pl: 'Eksport jest ustawiony na UE, a kopie wygasają po 60 dniach.'
-            en: 'The export is set to the EU, and the copies expire after 60 days.'
-        - after:
-            pl: 'Prawdziwe wizyty'
-            en: 'Real visits'
-          unit:
-            pl: 'po zgodzie na statystyki'
-            en: 'after consent to statistics'
-          title:
-            pl: 'Szybkość mierzę też u odwiedzających'
-            en: 'I also measure speed for real visitors'
-          problem:
-            pl: 'Test przed publikacją zna tylko jeden, symulowany telefon.'
-            en: 'The test before publishing knows only one simulated phone.'
-          action:
-            pl: 'Dodałam pomiar szybkości prawdziwych wizyt. To nowy cel, więc strona ponownie zapytała o zgodę.'
-            en: 'I added speed measurement in real visits. It is a new purpose, so the site asked for consent again.'
-          outcome:
-            pl: 'Wyniki trafiają do GA4. Przy małym ruchu traktuję je jako orientacyjne.'
-            en: 'The results go to GA4. With little traffic, I treat them as a rough guide.'
     - id: ux
       name: { pl: UX i badania, en: UX and research }
       shortName: { pl: UX, en: UX }
       description:
         pl: 'Audyt, który znalazł błędy mimo zielonych testów: co poprawiłam, co odrzuciłam i czego jeszcze nie wiem.'
         en: 'An audit that found defects although every test was green: what I fixed, what I rejected and what I still do not know.'
-      results:
-        - before:
-            pl: "2,6\_s"
-            en: "2.6\_s"
-          after:
-            pl: "0,9\_s"
-            en: "0.9\_s"
-          unit:
-            pl: 'do pokazania CV w teście na telefonie'
-            en: 'to show the CV in the phone test'
-          title:
-            pl: 'CV pojawia się prawie trzy razy szybciej'
-            en: 'The CV appears almost three times faster'
-          problem:
-            pl: 'Wszystkie testy były zielone, a baner zgody czekał na skrypt i opóźniał pierwszy widok strony.'
-            en: 'Every test was green, yet the consent banner waited for a script and delayed the first view of the page.'
-          action:
-            pl: 'Baner pokazuje się teraz razem ze stroną.'
-            en: 'The banner now appears together with the page.'
-          outcome:
-            pl: "0,9\_s w tym samym teście. Zmiana, która spowolni stronę powyżej 2,5\_s, nie przejdzie testów."
-            en: "0.9\_s in the same test. A change that slows the page beyond 2.5\_s does not pass."
-        - before:
-            pl: '2 : 1'
-            en: '2 : 1'
-          after:
-            pl: '1 : 1'
-            en: '1 : 1'
-          unit:
-            pl: 'szerokość „Akceptuj” do „Odrzuć”'
-            en: 'width of “Accept” to “Reject”'
-          title:
-            pl: 'Baner podpowiadał odpowiedź'
-            en: 'The banner nudged the answer'
-          problem:
-            pl: 'Na telefonie „Akceptuj wszystkie” było dwa razy szersze niż „Odrzuć wszystkie”. Test sprawdzał tylko kod.'
-            en: 'On a phone, “Accept all” was twice as wide as “Reject all”. The test checked only the code.'
-          action:
-            pl: 'Wyrównałam przyciski i zmieniłam test: mierzy je teraz na ekranie.'
-            en: 'I made the buttons equal and changed the test: it now measures them on the screen.'
-          outcome:
-            pl: "Są równe w pięciu szerokościach, od 320 do 1280\_px."
-            en: "They are equal at five widths, from 320 to 1280\_px."
-        - before:
-            pl: '25 z 316'
-            en: '25 of 316'
-          after:
-            pl: '0 z 264'
-            en: '0 of 264'
-          unit:
-            pl: 'wczytań z czarnym tekstem na ciemnym tle'
-            en: 'page loads with black text on a dark background'
-          title:
-            pl: 'Test w jednej przeglądarce nie wystarczył'
-            en: 'Testing in one browser was not enough'
-          problem:
-            pl: 'W silniku Safari, przy ciemnym motywie i ograniczonym ruchu, część tekstu bywała nieczytelna.'
-            en: 'In Safari’s engine, with the dark theme and reduced motion, some text was at times unreadable.'
-          action:
-            pl: 'Usunęłam przyczynę i dodałam testy w Firefoksie i silniku Safari.'
-            en: 'I removed the cause and added tests in Firefox and Safari’s engine.'
-          outcome:
-            pl: 'Błąd zniknął. Prawdziwego iPhone’a jeszcze nie sprawdziłam.'
-            en: 'The defect is gone. I have not checked a real iPhone yet.'
     - id: ai
       name: { pl: Praca z AI, en: Working with AI }
       shortName: { pl: AI, en: AI }
       description:
         pl: Miejsca, w których zmieniłam kierunek zaproponowany przez AI, i droga każdej zmiany od pomysłu do publikacji.
         en: The places where I changed the direction AI had proposed, and the path of every change from idea to release.
-      results:
-        - before:
-            pl: 'AI: „plik poprawny”'
-            en: 'AI: “the file is correct”'
-          after:
-            pl: '1 błąd'
-            en: '1 error'
-          unit:
-            pl: 'zatrzymany przed publikacją'
-            en: 'stopped before publishing'
-          title:
-            pl: 'AI uznała plik za poprawny, a błąd znalazłam ja'
-            en: 'AI judged the file correct, and I found the error'
-          problem:
-            pl: 'Plik do Google Tag Managera od AI zastępował moją usługę GA4 starszym tagiem, bez reguły ruchu wewnętrznego.'
-            en: 'AI’s import file for Google Tag Manager replaced my GA4 destination with an older tag, without the internal traffic rule.'
-          action:
-            pl: 'Zaimportowałam go najpierw do osobnego obszaru roboczego i zauważyłam, że ustawienia nie widzą mojej usługi.'
-            en: 'I imported it into a separate workspace first and noticed that the settings no longer saw my destination.'
-          outcome:
-            pl: 'Błąd nie trafił na stronę. Dziś importuję po jednym zdarzeniu, a nie cały kontener.'
-            en: 'The error never reached the site. Today I import one event at a time, not a whole container.'
-        - before:
-            pl: 'za wąski zapis'
-            en: 'too narrow a record'
-          after:
-            pl: '+4'
-            en: '+4'
-          unit:
-            pl: 'informacje w dowodzie zgody'
-            en: 'facts in the proof of consent'
-          title:
-            pl: 'Dowód zgody pokazuje, co widział odwiedzający'
-            en: 'The proof of consent shows what the visitor saw'
-          problem:
-            pl: 'Pierwsza propozycja AI nie pozwalała tego wykazać.'
-            en: 'AI’s first proposal could not show it.'
-          action:
-            pl: 'Po lekturze wytycznych EDPB i CNIL rozszerzyłam zapis.'
-            en: 'After reading EDPB and CNIL guidance, I extended the record.'
-          outcome:
-            pl: 'Doszły: czas serwera, wersja kodu, użyty przycisk i archiwum tekstów banera.'
-            en: 'It gained the server time, the code version, the button used and an archive of banner texts.'
-        - before:
-            pl: 'sama obietnica'
-            en: 'only a promise'
-          after:
-            pl: 'Mechanizm'
-            en: 'A mechanism'
-          unit:
-            pl: 'usuwanie e-maili po 3 latach'
-            en: 'deleting emails after 3 years'
-          title:
-            pl: 'Polityka obiecywała coś, czego nikt nie robił'
-            en: 'The policy promised something nobody did'
-          problem:
-            pl: 'Tekst mówił o usuwaniu korespondencji, zanim istniało narzędzie, które to robi.'
-            en: 'The text spoke of deleting correspondence before any tool existed to do it.'
-          action:
-            pl: 'Wymagałam skryptu z filtrem po adresie i trybem podglądu.'
-            en: 'I required a script that filters by address and has a preview mode.'
-          outcome:
-            pl: 'Włączyłam go, gdy podgląd pokazał wyłącznie właściwe wiadomości.'
-            en: 'I switched it on once the preview showed only the right messages.'
-  # The numbers next to the data flow. They come from the code, not from this file.
-  facts:
-    beforeConsent:
-      pl: połączeń z Google przed zgodą
-      en: connections to Google before consent
-    consents:
-      pl: osobne zgody do wyboru
-      en: separate consents to choose from
-  # The diagram on the consent page.
-  flow:
-    title:
-      pl: Droga danych na tej stronie
-      en: How data flows on this site
-    enter:
-      title:
-        pl: Wejście na stronę
-        en: You open the page
-      text:
-        pl: Nic się nie zapisuje i nic nie łączy się z Google.
-        en: Nothing is stored and nothing connects to Google.
-    choice:
-      title:
-        pl: Twój wybór w banerze
-        en: You choose in the banner
-      text:
-        pl: Odmowa jest tak samo łatwa jak zgoda.
-        en: Refusing is as easy as accepting.
-    refused:
-      title:
-        pl: Odmowa
-        en: Refuse
-      text:
-        pl: Żadne narzędzie się nie ładuje.
-        en: No tool is loaded.
-    accepted:
-      title:
-        pl: Zgoda
-        en: Accept
-      text:
-        pl: Ładują się tylko wybrane narzędzia.
-        en: Only the tools you chose are loaded.
-    proof:
-      title:
-        pl: Dowód decyzji
-        en: Proof of the decision
-      text:
-        pl: Jeden rekord w bazie w UE, bez adresu IP.
-        en: One record in an EU database, without an IP address.
   # The invitation to the Lab under the projects on the CV page.
   teaser:
     title:

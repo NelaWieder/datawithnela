@@ -1,0 +1,20 @@
+---
+import type { LabStory } from '../../lib/lab-story';
+
+interface Props {
+  story: LabStory;
+}
+
+const { story } = Astro.props;
+---
+
+<section
+  aria-labelledby="opening-title"
+  class="mt-10 rounded-2xl border border-line bg-surface p-5 sm:mt-12 sm:p-8"
+>
+  <h2 id="opening-title" class="text-xl font-semibold text-ink sm:text-2xl">
+    <Fragment set:html={story.opening.heading} />
+  </h2>
+  <div class="lab-opening mt-5" set:html={story.opening.html} />
+</section>
+<div class="lab-story" set:html={story.html} />

@@ -1,16 +1,9 @@
 ---
-title: 'Case study: zgoda na cookies na tej stronie'
+title: 'Cały mechanizm krok po kroku'
 summary: 'Jak zbudowałam baner zgody, który daje realny wybór, niczego nie ładuje przed decyzją i pozwala wykazać każdą zgodę bez zapisywania adresu IP i danych o przeglądarce.'
-brief:
-  - label: 'Pytanie'
-    text: 'Jak sprawdzić, co jest przydatne na stronie-CV, i zostawić odwiedzającym realny wybór?'
-  - label: 'Decyzja'
-    text: 'Własny baner w kodzie strony. Przed zgodą nic opcjonalnego się nie ładuje, a odmowa jest tak samo łatwa jak zgoda.'
-  - label: 'Dowód'
-    text: 'Każda decyzja to wiersz w bazie w UE, bez adresu IP i user-agenta. Testy sprawdzają cały mechanizm przy każdej zmianie.'
 ---
 
-# Case study: zgoda na cookies na tej stronie
+# Cały mechanizm krok po kroku
 
 ## Pytanie i założenia
 

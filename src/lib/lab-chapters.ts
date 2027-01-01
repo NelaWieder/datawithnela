@@ -38,3 +38,27 @@ export function splitChapters(html: string): { intro: string; chapters: Chapter[
   });
   return { intro, chapters };
 }
+
+/** The story that opens a topic page, split for its layout. */
+export interface StoryParts {
+  /** The first section: one table that shows the point of the topic at a glance. */
+  opening: { heading: string; html: string };
+  /** The sections after it, each with its heading. */
+  html: string;
+  /** Their headings, for the card on the start page. */
+  headings: string[];
+}
+
+/** Splits a rendered story into its opening table and the longer sections after it. */
+export function splitStory(html: string): StoryParts {
+  const [, first, ...rest] = html.split(/(?=<h2[\s>])/);
+  const match = /^<h2[^>]*>([\s\S]*?)<\/h2>/.exec(first ?? '');
+  if (!first?.includes('<table') || !match?.[1] || rest.length === 0) {
+    throw new Error('A Lab story opens with a section that has a table, and longer ones follow.');
+  }
+  return {
+    opening: { heading: match[1], html: first.slice(match[0].length) },
+    html: rest.join(''),
+    headings: rest.map((part) => /^<h2[^>]*>([\s\S]*?)<\/h2>/.exec(part)?.[1] ?? ''),
+  };
+}

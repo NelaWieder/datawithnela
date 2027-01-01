@@ -133,6 +133,8 @@ test('the banner asks first, before any request to Google', async ({ page }) => 
 
   await expect(banner(page)).toBeVisible();
   expect(stubs.googleRequests).toEqual([]);
+  expect(stubs.mouseflowRequests).toEqual([]);
+  expect(stubs.eventBodies).toEqual([]);
 });
 
 // Measured on screen: equal classes do not make equal buttons when the grid
@@ -252,6 +254,7 @@ test('rejecting stores only the decision and never contacts Google', async ({ pa
   await expect(banner(page)).toBeHidden();
   expect(stubs.gtmRequests).toEqual([]);
   expect(stubs.googleRequests).toEqual([]);
+  expect(stubs.mouseflowRequests).toEqual([]);
   expect(stubs.webVitalsRequests).toEqual([]);
   expect(stubs.eventBodies).toEqual([]);
 });
@@ -530,6 +533,7 @@ test('consent to Statistics alone never loads Mouseflow', async ({ page }) => {
   await expect.poll(() => stubs.gtmRequests.length).toBe(1);
   await page.goto('/pl/lab/', { waitUntil: 'networkidle' });
   expect(stubs.mouseflowRequests).toEqual([]);
+  expect(stubs.eventBodies.length).toBeGreaterThan(0);
   expect(stubs.consentBodies[0]).toMatchObject({ statistics: 'granted', recordings: 'denied' });
 });
 
@@ -548,6 +552,7 @@ test('consent to recordings loads Mouseflow and withdrawing it stops it', async 
     /^https:\/\/cdn\.mouseflow\.com\/projects\/[0-9a-f-]{36}\.js$/,
   );
   expect(stubs.gtmRequests).toEqual([]);
+  expect(stubs.eventBodies).toEqual([]);
   await expect
     .poll(async () => (await context.cookies()).map((c) => c.name).sort())
     .toEqual(['mf_test', 'mf_user']);
