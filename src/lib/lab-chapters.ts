@@ -51,7 +51,7 @@ export interface StoryParts {
 
 /** Splits a rendered story into its opening table and the longer sections after it. */
 export function splitStory(html: string): StoryParts {
-  const [, first, ...rest] = html.split(/(?=<h2[\s>])/);
+  const [first, ...rest] = html.split(/(?=<h2[\s>])/).filter((part) => part.startsWith('<h2'));
   const match = /^<h2[^>]*>([\s\S]*?)<\/h2>/.exec(first ?? '');
   if (!first?.includes('<table') || !match?.[1] || rest.length === 0) {
     throw new Error('A Lab story opens with a section that has a table, and longer ones follow.');
