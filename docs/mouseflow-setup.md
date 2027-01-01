@@ -19,8 +19,11 @@ to Statistics alone never loads it (`tests/consent.spec.ts`).
 Add the website `datawithnela.com`, then in its settings:
 
 - **Privacy:** keep keystroke masking on (default). Nothing to set for IP
-  addresses or the data region (see below). Mask any element that could show personal data with
-  the Visual Privacy Tool (the site has no forms, so the defaults cover it).
+  addresses or the data region (see below). The consent ID and the time
+  of the decision are excluded in the site's code with the class `mf-excluded`
+  ([Mouseflow's documentation](https://help.mouseflow.com/en/articles/4368378-excluding-masking-and-replacing-content-via-code),
+  checked 2027-01-01), so the rule is versioned and tested. Give the same class
+  to any new element that shows data about the visitor.
 - **Recording rate:** 100 % is fine at this traffic; the Free plan stops at 500
   sessions a month.
 - **Do not** paste Mouseflow's tracking code anywhere and do not install it via
@@ -49,5 +52,8 @@ the placeholder is still there.
    `src/data/vendors.ts` (`cdn.mouseflow.com`, `o2.mouseflow.com`; cookies
    `mf_<ID>` and `mf_user`). Mouseflow can use other recording hosts; if the
    production privacy scan reports one, add it to `domains` there.
-4. Withdraw consent in the footer: the `mf_` cookies disappear and the next
+4. In a new recording, open the privacy settings and the consent card in the
+   Lab: the consent ID and the time of the decision must not be readable.
+   Exclusion applies only to recordings made after the change.
+5. Withdraw consent in the footer: the `mf_` cookies disappear and the next
    page loads nothing from Mouseflow.

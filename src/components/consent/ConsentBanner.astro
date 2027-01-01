@@ -117,6 +117,8 @@ const button =
         <p class="mt-3">
           <a href={storageTable}>{text('details')}</a>
         </p>
+        {/* mf-excluded: Mouseflow leaves these out of recordings. The ID and the
+            exact time would link a recording to the proof of consent. */}
         <dl
           data-consent-receipt
           hidden
@@ -124,10 +126,10 @@ const button =
         >
           <dt>{t('consent.id')}</dt>
           <dd>
-            <code data-consent-id class="break-all"></code>
+            <code data-consent-id class="mf-excluded break-all"></code>
           </dd>
           <dt>{t('consent.decided')}</dt>
-          <dd data-consent-decided></dd>
+          <dd data-consent-decided class="mf-excluded"></dd>
           <dt>{t('consent.sync')}</dt>
           <dd
             data-consent-sync
