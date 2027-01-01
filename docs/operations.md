@@ -221,15 +221,19 @@ migration that names the release which stopped using the removed part.
 
 `.github/workflows/live-check.yml` watches the site between deployments:
 
-| Check        | When                   | What it does                                                                                                                     |
-| :----------- | :--------------------- | :------------------------------------------------------------------------------------------------------------------------------- |
-| Availability | Every hour             | `scripts/smoke-test.ts`: pages, PDFs, redirects, API, security headers, foreign scripts                                          |
-| Speed        | Daily, about 05:41 UTC | `scripts/live-speed.ts`: Lighthouse on a phone profile; fails below 90 points or above 2.5 s LCP in the best of up to three runs |
+| Check        | Asked for        | What it does                                                                                                                     |
+| :----------- | :--------------- | :------------------------------------------------------------------------------------------------------------------------------- |
+| Availability | Every 15 minutes | `scripts/smoke-test.ts`: pages, PDFs, redirects, API, security headers, foreign scripts                                          |
+| Speed        | 3 times a day    | `scripts/live-speed.ts`: Lighthouse on a phone profile; fails below 90 points or above 2.5 s LCP in the best of up to three runs |
 
 Neither gives consent or writes to D1, so the checks do not appear in GA4,
-Mouseflow or the consent log. GitHub may delay or skip a scheduled run when it
-is busy, so an outage is noticed within an hour or two, not within minutes. For
-a CV site that is enough, and it needs no other service.
+Mouseflow or the consent log.
+
+**GitHub skips most of these runs.** Schedules start only when it has room, and
+a skipped run leaves no trace: the first, hourly schedule ran once in 12 hours.
+An outage can therefore go unnoticed for many hours. **Actions › Live site check**
+shows when the last check ran; run it by hand when it matters, for example
+before sending the address to a recruiter.
 
 **The alert** is a GitHub issue assigned to the repository owner, with the
 failed checks in its text. It is opened once, and it closes itself when the
