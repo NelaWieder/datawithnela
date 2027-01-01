@@ -4,7 +4,6 @@ title: 'Dziennik agentów AI, który nigdy nie zapisuje ludzi'
 summary: 'Strona liczy, jak często agenci AI, np. ChatGPT czy Claude, czytają każdą podstronę, jako dzienne sumy dla każdego bota. Żądania ludzi są rozpoznawane w pamięci i odrzucane, więc o odwiedzających nic nie jest zapisywane.'
 status: accepted
 date: 2026-12-18
-featured: false
 ---
 
 # ADR-0007: Dziennik agentów AI, który nigdy nie zapisuje ludzi

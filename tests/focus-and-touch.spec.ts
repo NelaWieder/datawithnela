@@ -16,7 +16,14 @@ async function open(page: Page, path: string): Promise<void> {
   await expect(page.locator('[data-consent-banner]')).toBeHidden();
 }
 
-for (const path of ['/pl/', '/pl/lab/', '/pl/polityka-prywatnosci/', '/404.html']) {
+for (const path of [
+  '/pl/',
+  '/pl/lab/',
+  '/pl/lab/zgoda/',
+  '/pl/lab/pomiar/',
+  '/pl/polityka-prywatnosci/',
+  '/404.html',
+]) {
   for (const viewport of [PHONE, { width: 1280, height: 800 }]) {
     test(`${path} shows the whole focus ring at ${String(viewport.width)} px`, async ({ page }) => {
       await page.setViewportSize(viewport);
@@ -80,7 +87,14 @@ test('a focused link stays in view in the section list on a phone', async ({ pag
   }
 });
 
-for (const path of ['/pl/', '/en/', '/pl/lab/', '/pl/polityka-prywatnosci/']) {
+for (const path of [
+  '/pl/',
+  '/en/',
+  '/pl/lab/',
+  '/pl/lab/zgoda/',
+  '/pl/lab/pomiar/',
+  '/pl/polityka-prywatnosci/',
+]) {
   test(`${path} has controls with a 44 px touch area on a phone`, async ({ page }) => {
     await page.setViewportSize(PHONE);
     await open(page, path);

@@ -1,15 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
+import { pagePaths } from '../src/i18n/ui';
 
 // SEO is a target requirement (CLAUDE.md, section 7a). These checks run on the
 // built pages, so a missing tag or a broken structured-data graph fails CI.
-const indexed = [
-  '/pl/',
-  '/en/',
-  '/pl/lab/',
-  '/en/lab/',
-  '/pl/polityka-prywatnosci/',
-  '/en/privacy-policy/',
-];
+const indexed = pagePaths;
 
 const meta = (page: Page, selector: string) => page.locator(selector).getAttribute('content');
 

@@ -4,7 +4,7 @@ title: 'Dowód zgody bez IP i user-agenta'
 summary: 'Każdą decyzję o zgodzie zapisuję, żeby móc ją wykazać, ale bez adresu IP i danych przeglądarki. Gdy zapis się nie uda, strona i tak działa, a wybór odwiedzającego obowiązuje od razu.'
 status: accepted
 date: 2026-12-15
-featured: true
+topic: consent
 ---
 
 # ADR-0003: Dowód zgody bez IP i user-agenta

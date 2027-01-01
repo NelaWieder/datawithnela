@@ -4,7 +4,7 @@ title: 'Zdarzenia z GA4 kopiowane do BigQuery na 60 dni'
 summary: 'Gotowe raporty nie odpowiadają na każde pytanie o stronę. Dzienna kopia zdarzeń trafia do mojej bazy w UE, tylko od osób, które zgodziły się na Statystyki, i znika po 60 dniach.'
 status: accepted
 date: 2026-12-23
-featured: false
+topic: measurement
 ---
 
 # ADR-0014: Zdarzenia z GA4 kopiowane do BigQuery na 60 dni

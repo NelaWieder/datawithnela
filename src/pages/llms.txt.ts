@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection, getEntry } from 'astro:content';
 import { getAdrs } from '../lib/adr';
+import { getLab, topicRoutes } from '../lib/lab-topics';
 import { routes } from '../i18n/ui';
 
 /**
@@ -19,7 +20,8 @@ export const GET: APIRoute = async ({ site }) => {
     a.data.order - b.data.order;
   const projects = (await getCollection('projects')).toSorted(byOrder);
   const experience = (await getCollection('experience')).toSorted(byOrder);
-  const decisions = (await getAdrs('en')).filter((adr) => adr.data.featured);
+  const decisions = await getAdrs('en');
+  const { topics } = await getLab();
 
   const lines = [
     `# ${profile.name}`,
@@ -57,10 +59,18 @@ export const GET: APIRoute = async ({ site }) => {
     '## Privacy & Analytics Lab',
     '',
     `- [Lab](${url(routes.lab.en)}): how this site measures with consent, and why`,
-    ...decisions.map(
-      (adr) =>
-        `- [ADR-${adr.data.id}: ${adr.data.title}](${url(`${routes.lab.en}#adr-${adr.data.id}`)}): ${adr.data.summary}`,
-    ),
+    ...topics.flatMap((topic) => {
+      const address = url(routes[topicRoutes[topic.id]].en);
+      return [
+        `- [${topic.name.en}](${address}): ${topic.description.en}`,
+        ...decisions
+          .filter((adr) => adr.data.topic === topic.id)
+          .map(
+            ({ data }) =>
+              `- [ADR-${data.id}: ${data.title}](${address}#adr-${data.id}): ${data.summary}`,
+          ),
+      ];
+    }),
     '',
     '## Optional',
     '',

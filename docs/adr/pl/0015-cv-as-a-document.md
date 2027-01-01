@@ -4,7 +4,6 @@ title: 'CV do pobrania jako osobny dokument'
 summary: 'CV do pobrania nie jest już wydrukiem strony. To osobny, dwustronicowy układ zbudowany z tych samych faktów, który można dopasować do oferty pracy bez przepisywania i bez dopowiadania.'
 status: accepted
 date: 2026-12-27
-featured: false
 ---
 
 # ADR-0015: CV do pobrania jako osobny dokument

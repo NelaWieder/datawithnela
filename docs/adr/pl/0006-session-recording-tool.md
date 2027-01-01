@@ -4,7 +4,6 @@ title: 'Wybór narzędzia do nagrań sesji: nie Microsoft Clarity'
 summary: 'Nagrania nie mogą zasilać niczyich profili reklamowych. Warunki Clarity pozwalają na to Microsoftowi, dlatego strona używa Mouseflow, który przetwarza dane wyłącznie na moje polecenie.'
 status: accepted
 date: 2026-12-18
-featured: false
 ---
 
 # ADR-0006: Wybór narzędzia do nagrań sesji: nie Microsoft Clarity

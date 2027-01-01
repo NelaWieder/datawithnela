@@ -1,60 +1,24 @@
 ---
 import type { GetStaticPaths } from 'astro';
-import { getEntry } from 'astro:content';
-import '../../../styles/lab.css';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
-import Section from '../../../components/Section.astro';
-import SectionNav from '../../../components/cv/SectionNav.astro';
-import ExternalArrow from '../../../components/ExternalArrow.astro';
-import Chapters from '../../../components/lab/Chapters.astro';
-import ConsentStatus from '../../../components/lab/ConsentStatus.astro';
-import DecisionCard from '../../../components/lab/DecisionCard.astro';
-import LabHero from '../../../components/lab/LabHero.astro';
-import { getAdrs } from '../../../lib/adr';
-import { splitChapters } from '../../../lib/lab-chapters';
-import { getLabArticle } from '../../../lib/lab-articles';
-import { consentCategories } from '../../../data/consent-config';
-import { commonParameters, trackingPlan, type ParameterSpec } from '../../../data/tracking-plan';
-import { languages, useTranslations, type Lang, type UiKey } from '../../../i18n/ui';
+import LabNav from '../../../components/lab/LabNav.astro';
+import { getLabStory } from '../../../lib/lab-story';
+import { getLab, topicRoutes } from '../../../lib/lab-topics';
+import { languages, routes, useTranslations, type Lang } from '../../../i18n/ui';
 
 export const getStaticPaths = (() =>
   languages.map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
 
 const lang = Astro.params.lang as Lang;
 const t = useTranslations(lang);
-
-const labEntry = await getEntry('lab', 'main');
-if (!labEntry) throw new Error('src/content/lab.yaml must define the "main" entry.');
-const lab = labEntry.data;
-
-const caseStudy = await getLabArticle('consent-case-study', lang);
-const study = splitChapters(caseStudy.rendered?.html ?? '');
-const ux = await getLabArticle('ux-audit', lang);
-const uxText = splitChapters(ux.rendered?.html ?? '');
-const ai = await getLabArticle('ai', lang);
-const aiText = splitChapters(ai.rendered?.html ?? '');
-// The path of a change is a numbered process, so it is shown as steps, not as a panel.
-const process = aiText.chapters.find((chapter) => chapter.html.includes('<ol'));
-const aiChapters = aiText.chapters.filter((chapter) => chapter !== process);
-
-const adrs = await getAdrs(lang);
-const featured = adrs.filter((adr) => adr.data.featured);
-const consentCount = consentCategories.filter(({ id }) => id !== 'necessary').length;
-const sections = [
-  { id: 'case-study', label: 'lab.nav.caseStudy' },
-  { id: 'decisions', label: 'lab.nav.decisions' },
-  { id: 'tracking-plan', label: 'lab.plan' },
-  { id: 'ux', label: 'lab.nav.ux' },
-  { id: 'ai', label: 'lab.nav.ai' },
-] as const satisfies readonly { id: string; label: UiKey }[];
-const repository = 'https://github.com/NelaWieder/datawithnela/tree/main/docs/adr';
-const planSource = 'https://github.com/NelaWieder/datawithnela/blob/main/src/data/tracking-plan.ts';
-const events = Object.entries(trackingPlan).map(([name, spec]) => ({
-  name,
-  ...spec,
-  parameters: Object.entries(spec.parameters as Record<string, ParameterSpec>),
-}));
-const common = Object.entries(commonParameters as Record<string, ParameterSpec>);
+const lab = await getLab();
+const cards = await Promise.all(
+  lab.topics.map(async (topic) => ({
+    name: topic.name[lang],
+    href: routes[topicRoutes[topic.id]][lang],
+    story: await getLabStory(topic.id, lang),
+  })),
+);
 ---
 
 <BaseLayout
@@ -64,136 +28,51 @@ const common = Object.entries(commonParameters as Record<string, ParameterSpec>)
   description={lab.description[lang]}
   wide
 >
-  <LabHero lang={lang} lab={lab} consentCount={consentCount} adrCount={adrs.length} />
-  <SectionNav lang={lang} sections={sections} pdf={false} />
+  <LabNav lang={lang} current="lab" />
 
-  <Section id="case-study" title={caseStudy.data.title} number="01">
-    <p class="mb-8 max-w-4xl text-lg sm:text-xl sm:leading-relaxed">{caseStudy.data.summary}</p>
-    {caseStudy.data.brief && (
-      <dl class="mb-8 grid gap-6 rounded-2xl bg-accent/10 p-5 sm:p-7 md:grid-cols-3 md:gap-8">
-        {caseStudy.data.brief.map(({ label, text }) => (
-          <div>
-            <dt class="font-serif text-lg font-semibold text-accent">{label}</dt>
-            <dd class="mt-1.5">{text}</dd>
-          </div>
-        ))}
-      </dl>
-    )}
-    <ConsentStatus lang={lang} />
-    <Chapters chapters={study.chapters} />
-  </Section>
-
-  <Section id="decisions" title={t('lab.decisions')} number="02">
-    <p class="mb-8 max-w-4xl text-lg">{lab.intro[1][lang]}</p>
-    <div class="group/decisions grid gap-5 md:grid-cols-6">
-      {featured.map((adr, index) => (
-        <DecisionCard
-          lang={lang}
-          adr={adr}
-          class={
-            index < 2
-              ? 'md:col-span-3'
-              : 'md:col-span-2 md:group-has-[details[open]]/decisions:col-span-3'
-          }
-        />
-      ))}
-    </div>
-    <p class="mt-8">
-      <a href={repository}>
-        {t('lab.repository')} <ExternalArrow />
-      </a>
+  <header class="pt-10 sm:pt-16">
+    <p class="font-serif text-xl text-accent italic">
+      <span class="hero-tagline">{lab.tagline[lang]}</span>
     </p>
-  </Section>
+    <h1 class="mt-3 text-4xl leading-[1.05] font-semibold tracking-tight text-ink sm:text-6xl">
+      {lab.title[lang]}
+    </h1>
+    <p class="mt-5 max-w-3xl text-lg text-ink sm:text-xl sm:leading-relaxed">{lab.lead[lang]}</p>
+  </header>
 
-  <Section id="tracking-plan" title={t('lab.plan')} number="03">
-    <p class="mb-8 max-w-4xl text-lg">{t('lab.plan.intro')}</p>
-    <div class="grid items-start gap-5 md:grid-cols-2">
-      {events.map((event) => (
-        <article
-          aria-labelledby={`event-${event.name}`}
-          class="flex flex-col rounded-2xl border border-line bg-surface p-6"
-        >
-          <p class="font-serif text-xl leading-snug font-semibold text-ink">
-            <span class="sr-only">{t('lab.plan.question')}: </span>
-            {event.question[lang]}
-          </p>
-          <p class="mt-3 text-muted">{event.description[lang]}</p>
-          <div class="mt-auto pt-6">
-            <h3
-              id={`event-${event.name}`}
-              class="inline-block rounded-lg bg-accent/12 px-2.5 py-1 font-mono text-[0.95rem] font-semibold wrap-anywhere text-accent"
+  <section aria-labelledby="topics-title" class="mt-10 sm:mt-14">
+    <h2 id="topics-title" class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+      {t('lab.topics')}
+    </h2>
+    <ul class="mt-6 grid gap-5 md:grid-cols-2">
+      {cards.map(({ name, href, story }) => (
+        <li class="relative flex flex-col rounded-2xl border border-line bg-surface p-6 transition-colors duration-300 hover:border-accent sm:p-8">
+          <p class="text-sm font-semibold text-accent">{name}</p>
+          <h3 class="mt-2 text-2xl leading-snug font-semibold text-ink">{story.title}</h3>
+          <p class="mt-3">{story.summary}</p>
+          <ul class="mt-5 space-y-2.5 border-t border-line pt-5 text-muted">
+            {story.headings.map((heading) => (
+              <li class="flex gap-3">
+                <span aria-hidden="true" class="mt-[0.7em] h-px w-3 shrink-0 bg-accent" />
+                <span set:html={heading} />
+              </li>
+            ))}
+          </ul>
+          {/* The link covers the whole card, so a click anywhere on it opens the topic. */}
+          <p class="mt-auto pt-6 text-right">
+            <a
+              href={href}
+              class="rounded-2xl font-semibold no-underline after:absolute after:inset-0"
             >
-              {event.name}
-            </h3>
-            <p class="mt-1.5 text-sm text-muted">{t(`lab.plan.kind.${event.kind}`)}</p>
-            {event.parameters.length > 0 && (
-              <details class="group mt-4 border-t border-line pt-4">
-                <summary class="tap-target inline-flex cursor-pointer list-none items-center gap-1.5 font-semibold text-accent [&::-webkit-details-marker]:hidden">
-                  {t('lab.plan.parameters')}
-                  <span class="sr-only">: {event.name}</span>
-                  <span aria-hidden="true" class="transition-transform group-open:rotate-90">
-                    →
-                  </span>
-                </summary>
-                <dl class="mt-4 space-y-3 text-sm">
-                  {event.parameters.map(([name, parameter]) => (
-                    <div>
-                      <dt class="font-mono text-ink">{name}</dt>
-                      <dd class="text-muted">
-                        {parameter.description[lang]}
-                        {parameter.values && ` (${parameter.values.join(', ')})`}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </details>
-            )}
-          </div>
-        </article>
+              {t('lab.topic.open')}
+              <span class="sr-only">: {name}</span> <span aria-hidden="true">→</span>
+            </a>
+          </p>
+        </li>
       ))}
-    </div>
-    <p class="mt-8 max-w-reading">
-      {t('lab.plan.common')}{' '}
-      {common.map(([name, parameter], index) => (
-        <>
-          {index > 0 && ', '}
-          <code>{name}</code> ({parameter.description[lang].replace(/\.$/, '').toLowerCase()})
-        </>
-      ))}
-      .
+    </ul>
+    <p class="mt-10 text-muted">
+      <strong class="font-semibold text-ink">{t('lab.next')}</strong> {lab.next[lang]}
     </p>
-    <p class="mt-4">
-      <a href={planSource}>
-        {t('lab.plan.source')} <ExternalArrow />
-      </a>
-    </p>
-  </Section>
-
-  <Section id="ux" title={ux.data.title} number="04">
-    <p class="max-w-4xl border-l-4 border-accent pl-5 font-serif text-2xl leading-snug text-ink sm:pl-7 sm:text-3xl">
-      {ux.data.summary}
-    </p>
-    <div class="mt-8 max-w-4xl text-lg" set:html={uxText.intro} />
-    <div class="mt-8">
-      <Chapters chapters={uxText.chapters} />
-    </div>
-  </Section>
-
-  <Section id="ai" title={ai.data.title} number="05">
-    <p class="max-w-4xl border-l-4 border-accent pl-5 font-serif text-2xl leading-snug text-ink sm:pl-7 sm:text-3xl">
-      {ai.data.summary}
-    </p>
-    <div class="mt-8 max-w-4xl text-lg" set:html={aiText.intro} />
-    <div class="mt-8">
-      <Chapters chapters={aiChapters} openFirst />
-    </div>
-    {process && (
-      <div class="mt-14">
-        <h3 id={process.id} class="text-2xl font-semibold text-ink">
-          <Fragment set:html={process.title} />
-        </h3>
-        <div class="lab-steps mt-3" set:html={process.html} />
-      </div>
-    )}
-  </Section>
+  </section>
 </BaseLayout>

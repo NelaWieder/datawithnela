@@ -1,7 +1,7 @@
 /**
  * POST /api/events: first-party statistics (ADR-0009). After consent to
  * Statistics the browser sends each page view and each event of the data
- * contract here as well as to GA4, so the two can be compared on /lab.
+ * contract here as well as to GA4, so the two can be compared in the Lab.
  *
  * Only daily counts are stored: no visitor identifier, no IP address, no user
  * agent, no referrer and no time finer than a day. Free-text parameters are
@@ -19,6 +19,7 @@ import {
   type EventName,
   type ParameterSpec,
 } from '../src/data/tracking-plan.ts';
+import { pagePaths } from '../src/i18n/ui.ts';
 import { takeFromBudget } from './budget.ts';
 import { monthsAgo } from './consent.ts';
 import type { D1Database } from './d1.ts';
@@ -32,14 +33,7 @@ export const OTHER_PAGE = '(other)';
 const MAX_BODY_BYTES = 512;
 
 /** The site's pages (CLAUDE.md, section 4). */
-const PAGES = new Set([
-  '/pl/',
-  '/en/',
-  '/pl/lab/',
-  '/en/lab/',
-  '/pl/polityka-prywatnosci/',
-  '/en/privacy-policy/',
-]);
+const PAGES = new Set(pagePaths);
 
 const eventNames: [string, ...string[]] = [
   'page_view',

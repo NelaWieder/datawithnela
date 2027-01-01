@@ -4,7 +4,6 @@ title: 'Choosing a session recording tool: not Microsoft Clarity'
 summary: 'Recordings must not feed anyone’s advertising profiles. Clarity’s terms allow Microsoft to do exactly that, so the site uses Mouseflow, which processes data only on my instructions.'
 status: accepted
 date: 2026-12-18
-featured: false
 ---
 
 # ADR-0006: Choosing a session recording tool: not Microsoft Clarity

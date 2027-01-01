@@ -27,21 +27,20 @@ export default defineConfig({
     // sitemap-index.xml with the same hreflang codes as the pages (pl, en).
     sitemap({
       i18n: { defaultLocale: 'en', locales: { pl: 'pl', en: 'en' } },
-      // The integration pairs pages by path, and the privacy policy has a translated one.
+      // The integration pairs pages by path, and some pages have a translated one.
       serialize(item) {
-        const paths = Object.values(routes.privacy);
-        if (paths.some((path) => item.url.endsWith(path))) {
-          item.links = languages.map((lang) => ({
-            lang,
-            url: new URL(routes.privacy[lang], item.url).href,
-          }));
+        const page = Object.values(routes).find((paths) =>
+          languages.some((lang) => paths[lang] === new URL(item.url).pathname),
+        );
+        if (page) {
+          item.links = languages.map((lang) => ({ lang, url: new URL(page[lang], item.url).href }));
         }
         return item;
       },
     }),
   ],
   markdown: {
-    // ADRs and Lab articles are rendered inside the Lab page, so their headings move down the outline.
+    // ADRs and Lab articles are rendered inside the Lab pages, so their headings move down the outline.
     processor: satteri({ hastPlugins: [labHeadings()] }),
   },
   vite: {

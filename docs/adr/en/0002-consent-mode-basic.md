@@ -4,7 +4,7 @@ title: 'Consent Mode Basic in production, Advanced on staging only'
 summary: 'Until a visitor agrees to statistics, the site does not connect to Google. The mode that sends Google signals even without consent will be tested only on a staging site, with synthetic traffic.'
 status: accepted
 date: 2026-12-15
-featured: true
+topic: consent
 ---
 
 # ADR-0002: Consent Mode Basic in production, Advanced on staging only

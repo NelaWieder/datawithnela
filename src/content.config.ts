@@ -157,27 +157,30 @@ const recommendations = defineCollection({
   }),
 });
 
-const labStep = z.object({ title: localized, text: localized });
+/** The topics of the Lab, each with a page of its own (ADR-0016). */
+const labTopic = z.enum(['consent', 'measurement', 'ux', 'ai']);
 
 const lab = defineCollection({
   loader: file('src/content/lab.yaml'),
   schema: z.object({
     title: localized,
     description: localized,
-    // The first paragraph opens the page, the second introduces the decisions.
-    intro: z.tuple([localized, localized]),
-    hero: z.object({
-      tagline: localized,
-      facts: z.object({ beforeConsent: localized, consents: localized, decisions: localized }),
-    }),
-    flow: z.object({
-      title: localized,
-      enter: labStep,
-      choice: labStep,
-      refused: labStep,
-      accepted: labStep,
-      proof: labStep,
-    }),
+    lead: localized,
+    tagline: localized,
+    /** What the Lab will cover next, shown under the topics. */
+    next: localized,
+    // One page per topic; src/lib/lab-topics.ts gives each one its address.
+    topics: z
+      .array(
+        z.strictObject({
+          id: labTopic,
+          name: localized,
+          /** For the menu on a phone. */
+          shortName: localized,
+          description: localized,
+        }),
+      )
+      .length(labTopic.options.length),
     /** Shown on the CV page, under the projects. */
     teaser: z.object({ title: localized, text: localized, link: localized }),
     /** The Lab as a project in the CV document. */
@@ -220,7 +223,7 @@ const privacy = defineCollection({
 
 /**
  * Architecture Decision Records, one Markdown file per language in docs/adr/{pl,en}/.
- * The Lab page renders them directly, so the published reasoning is the same file
+ * The Lab renders them directly, so the published reasoning is the same file
  * that is reviewed in pull requests.
  */
 const adr = defineCollection({
@@ -232,8 +235,8 @@ const adr = defineCollection({
     summary: z.string().trim().min(1),
     status: z.enum(['proposed', 'accepted', 'superseded', 'deprecated']),
     date: z.coerce.date(),
-    // Featured records are presented on the Lab page; technical ones stay in the repository.
-    featured: z.boolean(),
+    // The Lab topic that shows the record; technical records without one stay in the repository.
+    topic: labTopic.optional(),
   }),
 });
 
@@ -248,11 +251,6 @@ const labArticles = defineCollection({
     title: z.string().trim().min(1),
     // One sentence shown before the full text.
     summary: z.string().trim().min(1),
-    // The whole text in a few labelled sentences, for a reader in a hurry.
-    brief: z
-      .array(z.strictObject({ label: z.string().trim().min(1), text: z.string().trim().min(1) }))
-      .length(3)
-      .optional(),
   }),
 });
 

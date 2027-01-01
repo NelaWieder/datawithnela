@@ -4,7 +4,6 @@ title: 'Motyw z ustawień systemu, zapamiętany tylko za zgodą'
 summary: 'Strona sama dopasowuje jasny lub ciemny motyw do ustawień urządzenia, niczego nie zapisując. Wybór zmieniony ręcznie obowiązuje do końca wizyty, a między wizytami jest pamiętany tylko po zgodzie na Preferencje.'
 status: accepted
 date: 2026-12-19
-featured: false
 ---
 
 # ADR-0008: Motyw z ustawień systemu, zapamiętany tylko za zgodą

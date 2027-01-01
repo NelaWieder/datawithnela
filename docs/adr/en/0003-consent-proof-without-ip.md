@@ -4,7 +4,7 @@ title: 'Proof of consent without IP address or user agent'
 summary: 'Every consent decision is recorded so it can be demonstrated, but without the IP address or browser details. If recording fails, the site still works and the visitor’s choice applies immediately.'
 status: accepted
 date: 2026-12-15
-featured: true
+topic: consent
 ---
 
 # ADR-0003: Proof of consent without IP address or user agent

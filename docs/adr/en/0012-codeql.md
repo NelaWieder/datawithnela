@@ -4,7 +4,6 @@ title: 'Automated security analysis of the code (CodeQL)'
 summary: 'Every code change is automatically checked for common security flaws before it reaches the site. It is a second pair of eyes for code written with AI assistance, free for public repositories and running entirely on GitHub.'
 status: accepted
 date: 2026-12-20
-featured: false
 ---
 
 # ADR-0012: Automated security analysis of the code (CodeQL)

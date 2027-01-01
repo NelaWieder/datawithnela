@@ -1,0 +1,76 @@
+---
+import type { GetStaticPaths } from 'astro';
+import '../../../styles/lab.css';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Article from '../../../components/lab/Article.astro';
+import ConsentCaseStudy from '../../../components/lab/ConsentCaseStudy.astro';
+import Decisions from '../../../components/lab/Decisions.astro';
+import LabNav from '../../../components/lab/LabNav.astro';
+import MeasurementPlan from '../../../components/lab/MeasurementPlan.astro';
+import Story from '../../../components/lab/Story.astro';
+import { getAdrs } from '../../../lib/adr';
+import { getLabStory } from '../../../lib/lab-story';
+import { getLab, topicRoutes, type LabTopic } from '../../../lib/lab-topics';
+import { languages, routes, useTranslations, type Lang } from '../../../i18n/ui';
+
+/** One page per topic of the Lab and language, at the address given in `routes`. */
+export const getStaticPaths = (async () => {
+  const { topics } = await getLab();
+  return languages.flatMap((lang) =>
+    topics.map((topic, index) => ({
+      params: { lang, topic: routes[topicRoutes[topic.id]][lang].split('/').at(-2) },
+      props: { lang, topic, next: topics[index + 1] },
+    })),
+  );
+}) satisfies GetStaticPaths;
+
+interface Props {
+  lang: Lang;
+  topic: LabTopic;
+  /** Left out on the last topic. */
+  next: LabTopic | undefined;
+}
+
+const { lang, topic, next } = Astro.props;
+const t = useTranslations(lang);
+const lab = await getLab();
+const route = topicRoutes[topic.id];
+const adrs = (await getAdrs(lang)).filter((adr) => adr.data.topic === topic.id);
+const story = await getLabStory(topic.id, lang);
+---
+
+<BaseLayout
+  lang={lang}
+  route={route}
+  title={`${topic.name[lang]} · ${lab.title[lang]} · Nela Wieder`}
+  description={topic.description[lang]}
+  wide
+>
+  <LabNav lang={lang} current={route} />
+
+  <header class="pt-10 sm:pt-14">
+    <p class="font-semibold text-accent">{topic.name[lang]}</p>
+    <h1 class="mt-2 max-w-4xl text-3xl leading-tight font-semibold tracking-tight text-ink sm:text-5xl sm:leading-[1.1]">
+      {story.title}
+    </h1>
+    <p class="mt-5 max-w-3xl text-lg text-ink sm:text-xl sm:leading-relaxed">{story.summary}</p>
+  </header>
+
+  <Story story={story} />
+
+  {topic.id === 'consent' && <ConsentCaseStudy lang={lang} />}
+  {topic.id === 'measurement' && <MeasurementPlan lang={lang} />}
+  {topic.id === 'ux' && <Article lang={lang} name="ux-audit" />}
+  {topic.id === 'ai' && <Article lang={lang} name="ai" />}
+  {adrs.length > 0 && <Decisions lang={lang} adrs={adrs} />}
+
+  <p class="mt-16 border-t border-line pt-6 text-right sm:mt-24">
+    <span class="block text-sm text-muted">{t(next ? 'lab.topic.next' : 'lab.topic.last')}</span>
+    <a
+      href={routes[next ? topicRoutes[next.id] : 'lab'][lang]}
+      class="tap-target inline-block font-serif text-xl font-semibold"
+    >
+      {next ? next.name[lang] : t('lab.topic.back')} <span aria-hidden="true">→</span>
+    </a>
+  </p>
+</BaseLayout>

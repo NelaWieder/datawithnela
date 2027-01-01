@@ -1,5 +1,5 @@
-# Texts of the Privacy & Analytics Lab page. The architecture decisions shown there
-# come from docs/adr/, not from this file.
+# Texts of the Privacy & Analytics Lab that are not part of a topic: its start page,
+# menu and search descriptions. The topics come from docs/lab/, the decisions from docs/adr/.
 
 main:
   title:
@@ -8,66 +8,43 @@ main:
   description:
     pl: 'Jak projektuję pomiar w modelu privacy-first na tej stronie: decyzje, kompromisy i testy, które je potwierdzają.'
     en: 'How I design privacy-first measurement on this site: decisions, trade-offs and the tests that prove them.'
-  intro:
-    - pl: 'Tu widać, jak projektuję pomiar: od pytania, przez zgodę odwiedzającego, po test, który pilnuje obietnicy. Gotowe są baner zgody, Google Analytics 4, własne liczniki i nagrania sesji za osobną zgodą. Następne w planie są analiza w BigQuery i server-side GTM.'
-      en: 'This is how I design measurement: from the question, through the visitor’s consent, to the test that keeps the promise. The consent banner, Google Analytics 4, the site’s own counters and session recordings behind a separate consent are in place. Analysis in BigQuery and server-side GTM come next.'
-    - pl: Każdą ważną decyzję zapisuję jako Architecture Decision Record (ADR). To krótki dokument, który mówi, co wybrałam, co odrzuciłam, ile mnie to kosztuje i jak sprawdzam, że rozwiązanie działa. Poniżej są te same pliki, które leżą w publicznym repozytorium.
-      en: I record every significant decision as an Architecture Decision Record (ADR), a short document stating what I chose, what I rejected, what it costs me and how I check that the solution works. The files below are the same ones that live in the public repository.
-  hero:
-    tagline:
-      pl: Najpierw „dlaczego?”, potem narzędzie.
-      en: First the “why?”, then the tool.
-    # The numbers come from the code: the consent categories and the files in docs/adr/.
-    facts:
-      beforeConsent:
-        pl: połączeń z Google przed zgodą
-        en: connections to Google before consent
-      consents:
-        pl: osobne zgody do wyboru
-        en: separate consents to choose from
-      decisions:
-        pl: spisanych decyzji (ADR)
-        en: decisions on record (ADRs)
-  # The diagram next to the page title.
-  flow:
-    title:
-      pl: Droga danych na tej stronie
-      en: How data flows on this site
-    enter:
-      title:
-        pl: Wejście na stronę
-        en: You open the page
-      text:
-        pl: Nic się nie zapisuje i nic nie łączy się z Google.
-        en: Nothing is stored and nothing connects to Google.
-    choice:
-      title:
-        pl: Twój wybór w banerze
-        en: You choose in the banner
-      text:
-        pl: Odmowa jest tak samo łatwa jak zgoda.
-        en: Refusing is as easy as accepting.
-    refused:
-      title:
-        pl: Odmowa
-        en: Refuse
-      text:
-        pl: Żadne narzędzie się nie ładuje.
-        en: No tool is loaded.
-    accepted:
-      title:
-        pl: Zgoda
-        en: Accept
-      text:
-        pl: Ładują się tylko wybrane narzędzia.
-        en: Only the tools you chose are loaded.
-    proof:
-      title:
-        pl: Dowód decyzji
-        en: Proof of the decision
-      text:
-        pl: Jeden rekord w bazie w UE, bez adresu IP.
-        en: One record in an EU database, without an IP address.
+  lead:
+    pl: 'Cztery tematy z tej strony: co wybrałam, co odrzuciłam i ile mnie to kosztuje.'
+    en: 'Four topics from this site: what I chose, what I rejected and what it costs me.'
+  tagline:
+    pl: Najpierw „dlaczego?”, potem narzędzie.
+    en: First the “why?”, then the tool.
+  next:
+    pl: analiza w BigQuery i server-side GTM.
+    en: analysis in BigQuery and server-side GTM.
+  # One page per topic, in this order. The description is what search engines show
+  # (70–160 characters). The title, the opening and the text of each page come from
+  # docs/lab/{pl,en}/<id>-story.md.
+  topics:
+    - id: consent
+      name: { pl: Zgoda i prywatność, en: Consent and privacy }
+      shortName: { pl: Zgoda, en: Consent }
+      description:
+        pl: Baner, który przed decyzją niczego nie ładuje, i dowód każdej zgody bez adresu IP. Możesz też sprawdzić swój status zgód.
+        en: A banner that loads nothing before you decide, and proof of every consent without an IP address. You can also check your own consent status.
+    - id: measurement
+      name: { pl: Pomiar i dane, en: Measurement and data }
+      shortName: { pl: Pomiar, en: Data }
+      description:
+        pl: Plan pomiaru, w którym każde zdarzenie odpowiada na konkretne pytanie, i powody, dla których wybrałam te narzędzia.
+        en: A measurement plan in which every event answers a specific question, and the reasons why I chose these tools.
+    - id: ux
+      name: { pl: UX i badania, en: UX and research }
+      shortName: { pl: UX, en: UX }
+      description:
+        pl: 'Audyt, który znalazł błędy mimo zielonych testów: co poprawiłam, co odrzuciłam i czego jeszcze nie wiem.'
+        en: 'An audit that found defects although every test was green: what I fixed, what I rejected and what I still do not know.'
+    - id: ai
+      name: { pl: Praca z AI, en: Working with AI }
+      shortName: { pl: AI, en: AI }
+      description:
+        pl: Miejsca, w których zmieniłam kierunek zaproponowany przez AI, i droga każdej zmiany od pomysłu do publikacji.
+        en: The places where I changed the direction AI had proposed, and the path of every change from idea to release.
   # The invitation to the Lab under the projects on the CV page.
   teaser:
     title:

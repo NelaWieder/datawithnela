@@ -1,20 +1,17 @@
 ---
-title: 'Jak używałam AI'
+title: 'Jak używałam AI: cały proces'
 summary: 'AI przyspiesza wykonanie. Za kierunek, jakość i zgodność z prawem odpowiadam ja.'
 ---
 
-# Jak używałam AI
+# Jak używałam AI: cały proces
 
-Ten projekt powstał we współpracy z AI, a jej udział jest jawny: każdy commit przygotowany z pomocą Claude’a jest oznaczony w historii repozytorium. Najwięcej o tej współpracy mówią miejsca, w których pierwsza propozycja nie wystarczyła, dlatego od nich zaczynam.
+Ten projekt powstał we współpracy z AI, a jej udział jest jawny: każdy commit przygotowany z pomocą Claude’a jest oznaczony w historii repozytorium.
 
-## Gdzie zmieniłam kierunek
+## Gdzie jeszcze zmieniłam kierunek
 
 - **Nagrania sesji.** Plan zakładał Microsoft Clarity. Po lekturze warunków, które czynią Microsoft niezależnym administratorem z prawem do wykorzystania danych w celach reklamowych, odrzuciłam to narzędzie. Wybrałam Mouseflow, który działa jako podmiot przetwarzający.
-- **Dowód zgody.** Pierwsza propozycja była zbyt wąska: nie pozwalała pokazać, co dokładnie widział odwiedzający. Po analizie wytycznych EDPB i CNIL dodałam czas serwera, wersję kodu, sposób podjęcia decyzji i archiwum tekstów banera.
-- **Usuwanie korespondencji.** Polityka prywatności obiecywała usuwanie e-maili, zanim istniał mechanizm, który to robi. Wymagałam skryptu z filtrem po adresie odbiorcy i trybem podglądu, a usuwanie włączyłam dopiero po sprawdzeniu, że obejmuje wyłącznie właściwe wiadomości.
 - **Motyw strony.** Pierwsza wersja zapamiętywała motyw na stałe, bez pytania. Przyjęłam zasadę, że funkcji nie upraszczam kosztem prywatności: motyw dopasowuje się do urządzenia bez żadnego zapisu, ręczny wybór działa do końca wizyty, a między wizytami jest pamiętany tylko za zgodą.
 - **Baner zgody.** Ustaliłam standard treści: jasna, krótka i profesjonalna. Szczegóły techniczne przeniosłam do polityki prywatności, a układ z dwiema zakładkami wybrałam po porównaniu wariantów na komputerze i telefonie.
-- **Konfiguracja Google Tag Managera.** AI przygotowała plik do importu kontenera i oceniła podgląd importu jako poprawny. Zaimportowałam go najpierw do osobnego obszaru roboczego i zauważyłam, że ustawienia kontenera nie widzą mojej usługi GA4. Zakwestionowałam konfigurację i miałam rację: plik zastępował usługę docelową GA4 starszym tagiem Google, którego nie obejmują ustawienia kontenera, np. reguła ruchu wewnętrznego. Błąd zatrzymałam przed publikacją, a pełny plik zastąpił mniejszy, który dokłada tylko pomiar szybkości strony.
 - **Logo.** Dwie rundy propozycji AI mnie nie przekonały, bo znak miał mocno łączyć się z danymi. Pomysł podałam sama: linia wzrostu na wykresie, która układa się w literę N. AI narysowała warianty, a ja wybrałam ostateczny.
 
 ## Model pracy

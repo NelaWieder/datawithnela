@@ -4,7 +4,6 @@ title: 'A preview of every change before merging, kept apart from production'
 summary: 'Every pull request gets its own test address, so a change can be checked on a real phone before it reaches the site. Previews use a separate test database and never load Google Analytics or Mouseflow, so testing never mixes with visitor data.'
 status: accepted
 date: 2026-12-20
-featured: false
 ---
 
 # ADR-0011: A preview of every change before merging, kept apart from production

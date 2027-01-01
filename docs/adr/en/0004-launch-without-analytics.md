@@ -4,7 +4,7 @@ title: 'A site without analytics first, then measurement in layers'
 summary: 'The first version was built to measure nothing and to store nothing on the visitor’s device on its own. Each measurement tool is added separately, together with consent handling and a test that proves it.'
 status: accepted
 date: 2026-12-15
-featured: true
+topic: measurement
 ---
 
 # ADR-0004: A site without analytics first, then measurement in layers

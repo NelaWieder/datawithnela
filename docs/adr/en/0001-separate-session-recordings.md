@@ -4,7 +4,7 @@ title: 'Session recordings separated from statistics'
 summary: 'Consenting to statistics is not consenting to having your visit recorded. Session recordings therefore have their own consent, and without it their script is never loaded.'
 status: accepted
 date: 2026-12-15
-featured: true
+topic: consent
 ---
 
 # ADR-0001: Session recordings separated from statistics

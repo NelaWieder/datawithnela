@@ -4,7 +4,7 @@ title: 'Własne statystyki jako dzienne liczniki, obok GA4'
 summary: 'Po zgodzie na Statystyki strona liczy też wyświetlenia i zdarzenia na własnym serwerze, jako dzienne sumy bez żadnego identyfikatora. Porównanie tych liczb z Google Analytics pokazuje, na ile wiarygodne jest każde źródło.'
 status: accepted
 date: 2026-12-19
-featured: false
+topic: measurement
 ---
 
 # ADR-0009: Własne statystyki jako dzienne liczniki, obok GA4

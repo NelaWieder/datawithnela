@@ -23,7 +23,7 @@ const statuses = (page: Page) =>
     .evaluateAll((items) => items.map((item) => (item as HTMLElement).dataset.status));
 
 test('before a decision the card says that nothing runs', async ({ page }) => {
-  const sent = await open(page, '/pl/lab/');
+  const sent = await open(page, '/pl/lab/zgoda/');
   expect(await statuses(page)).toEqual(['granted', 'undecided', 'undecided', 'undecided']);
   await expect(card(page).getByText('brak decyzji, nic nie działa')).toHaveCount(3);
   await expect(card(page).locator('[data-status-record]')).toBeHidden();
@@ -35,14 +35,14 @@ test('before a decision the card says that nothing runs', async ({ page }) => {
 test('without JavaScript the card shows the same state and no dead button', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto('/en/lab/');
+  await page.goto('/en/lab/consent/');
   await expect(card(page).getByText('no decision yet, nothing runs')).toHaveCount(3);
   await expect(card(page).locator('button')).toBeHidden();
   await context.close();
 });
 
 test('the card follows a refusal, a change and the next visit', async ({ page }) => {
-  const sent = await open(page, '/en/lab/');
+  const sent = await open(page, '/en/lab/consent/');
   const proofs: { consent_id: string; decided_at: string }[] = [];
   page.on('request', (request) => {
     if (request.url().endsWith('/api/consent'))
@@ -74,7 +74,7 @@ test('the card follows a refusal, a change and the next visit', async ({ page })
 });
 
 test('the card admits that the server did not save the proof', async ({ page }) => {
-  await open(page, '/pl/lab/', 503);
+  await open(page, '/pl/lab/zgoda/', 503);
   await page.locator('[data-consent-choice="reject"]').click();
   const sync = card(page).locator('[data-status-sync]');
   await expect(sync).toHaveText('oczekuje, ponowię przy następnej wizycie');
@@ -83,7 +83,7 @@ test('the card admits that the server did not save the proof', async ({ page }) 
 });
 
 test('an expired decision counts as no decision', async ({ page }) => {
-  await open(page, '/pl/lab/');
+  await open(page, '/pl/lab/zgoda/');
   await page.locator('[data-consent-choice="accept"]').click();
   expect(await statuses(page)).toEqual(['granted', 'granted', 'granted', 'granted']);
   await page.evaluate(() => {
@@ -102,7 +102,7 @@ test('the card is right even when the browser refuses to store the decision', as
       throw new DOMException('Blocked', 'SecurityError');
     };
   });
-  await open(page, '/en/lab/');
+  await open(page, '/en/lab/consent/');
   await page.locator('[data-consent-choice="reject"]').click();
   expect(await statuses(page)).toEqual(['granted', 'denied', 'denied', 'denied']);
 });

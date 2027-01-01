@@ -4,7 +4,7 @@ title: 'A privacy policy generated from data and guarded in CI'
 summary: 'The privacy policy is not written by hand in a template. It is built from the same files that describe the tools on the site. A new tool does not pass the tests until it is described, and every change to the text gets a new version number.'
 status: accepted
 date: 2026-12-18
-featured: true
+topic: consent
 ---
 
 # ADR-0005: A privacy policy generated from data and guarded in CI

@@ -1,0 +1,22 @@
+---
+import Section from '../Section.astro';
+import Chapters from './Chapters.astro';
+import ConsentStatus from './ConsentStatus.astro';
+import { getLabArticle } from '../../lib/lab-articles';
+import { splitChapters } from '../../lib/lab-chapters';
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const caseStudy = await getLabArticle('consent-case-study', lang);
+const study = splitChapters(caseStudy.rendered?.html ?? '');
+---
+
+<Section id="case-study" title={caseStudy.data.title}>
+  <p class="mb-8 max-w-4xl text-lg sm:text-xl sm:leading-relaxed">{caseStudy.data.summary}</p>
+  <ConsentStatus lang={lang} />
+  <Chapters chapters={study.chapters} />
+</Section>

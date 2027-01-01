@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { layOutChapter } from '../src/lib/lab-chapters.ts';
+import { layOutChapter, splitStory } from '../src/lib/lab-chapters.ts';
 
 test('an item that opens with a bold label becomes a row', () => {
   assert.deepEqual(
@@ -22,4 +22,14 @@ test('text followed by a list stands beside it', () => {
     layout: 'split',
     html: '<div><p>Five rules:</p></div><ol><li>One</li></ol>',
   });
+});
+
+test('a story opens with a table and lists the headings of the sections after it', () => {
+  const story = splitStory(
+    '<h2 id="a">At a glance</h2><table></table><h2 id="b">First</h2><p>x</p><h2 id="c">Second</h2><p>y</p>',
+  );
+  assert.deepEqual(story.opening, { heading: 'At a glance', html: '<table></table>' });
+  assert.deepEqual(story.headings, ['First', 'Second']);
+  assert.ok(story.html.startsWith('<h2 id="b">'));
+  assert.throws(() => splitStory('<h2>No table</h2><p>x</p><h2>Next</h2>'));
 });

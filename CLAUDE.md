@@ -1,7 +1,7 @@
 # CLAUDE.md — datawithnela.com
 
 > Instrukcja dla Claude'a pracującego w tym repozytorium. Źródło prawdy o celach, architekturze i zasadach.
-> Wersja: 1.15 (2026-12-27). Zmiany w tym pliku tylko za zgodą Neli, z podniesieniem wersji i wpisem w historii na końcu.
+> Wersja: 1.16 (2026-12-27). Zmiany w tym pliku tylko za zgodą Neli, z podniesieniem wersji i wpisem w historii na końcu.
 
 ## 1. Po co istnieje ten projekt
 
@@ -72,12 +72,16 @@ Ten projekt **nie** ma udowadniać, że Nela jest programistką. Ma pokazywać o
 | Strona                  | PL                          | EN                          |
 | :---------------------- | :-------------------------- | :-------------------------- |
 | CV (strona główna)      | `/pl/`                      | `/en/`                      |
-| Privacy & Analytics Lab | `/pl/lab/`                  | `/en/lab/`                  |
+| Lab: start              | `/pl/lab/`                  | `/en/lab/`                  |
+| Lab: zgoda i prywatność | `/pl/lab/zgoda/`            | `/en/lab/consent/`          |
+| Lab: pomiar i dane      | `/pl/lab/pomiar/`           | `/en/lab/measurement/`      |
+| Lab: UX i badania       | `/pl/lab/ux/`               | `/en/lab/ux/`               |
+| Lab: praca z AI         | `/pl/lab/ai/`               | `/en/lab/ai/`               |
 | Polityka prywatności    | `/pl/polityka-prywatnosci/` | `/en/privacy-policy/`       |
 | PDF                     | `/cv/Nela_Wieder_CV_PL.pdf` | `/cv/Nela_Wieder_CV_EN.pdf` |
 | 404                     | `/404.html` (dwujęzyczna)   |                             |
 
-- **Trzy podstrony na język, nie więcej.** „Jak używałam AI”, ADR-y, plan pomiaru i dziennik błędów to **sekcje `/lab`**, nie osobne podstrony.
+- **Lab to strona startowa i cztery tematy, nie więcej** (ADR-0016). Każdy temat odpowiada na jedno pytanie. Nowa treść dołącza do istniejącego tematu, a ADR wskazuje swój temat polem `topic`. Nowy temat wymaga ADR. Listę adresów trzyma `routes` w `src/i18n/ui.ts`.
 - **`/`** przekierowuje 302 (z `Vary: Accept-Language`) na `/pl/`, gdy przeglądarka preferuje polski, w każdym innym przypadku na `/en/`. Bez geolokalizacji po IP.
 - Przełącznik języka prowadzi do **odpowiednika tej samej strony**, nie do strony głównej.
 - Każda strona ma `hreflang` pl, en i `x-default` (wskazuje `/`), kanoniczny URL i sitemapę (`@astrojs/sitemap`).
@@ -230,6 +234,7 @@ Editorial minimalism z banera „Dane, którym można ufać.”:
 
 ## Historia zmian
 
+- **1.16 (2026-12-27):** Lab podzielony na stronę startową i cztery tematy zamiast jednej strony (ADR-0016).
 - **1.15 (2026-12-27):** lżejsze CV do pobrania: 2–5 punktów na rolę, sześć najważniejszych certyfikatów, tekst co najmniej 10 pt (ADR-0015).
 - **1.14 (2026-12-27):** CV do pobrania jako osobny, kompletny dokument ze wszystkimi certyfikatami i wersjami pod oferty, w jednej kolumnie i bez obrazów (ADR-0015).
 - **1.13 (2026-12-20):** migracje D1 tylko dodają (bezpieczne wycofanie wdrożenia), procedura wycofania w `docs/operations.md`.

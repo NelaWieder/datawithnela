@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { pagePaths } from '../src/i18n/ui';
 
 /**
  * Comfortable reading on a wide screen: at most 110 characters in a line and at
@@ -53,27 +54,27 @@ async function readingText(page: Page) {
   });
 }
 
-for (const path of [
-  '/pl/',
-  '/en/',
-  '/pl/lab/',
-  '/en/lab/',
-  '/pl/polityka-prywatnosci/',
-  '/en/privacy-policy/',
-]) {
+for (const path of pagePaths) {
   test(`${path} keeps running text comfortable to read on a wide screen`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
 
     const texts = await readingText(page);
-    expect(texts.length).toBeGreaterThan(3);
+    // Proves that the check found text. The Lab start page is short on purpose.
+    expect(texts.length).toBeGreaterThan(path.endsWith('/lab/') ? 0 : 3);
     expect(texts.filter(({ longest }) => longest > MAX_CHARACTERS)).toEqual([]);
     expect(texts.filter(({ lineHeight }) => lineHeight < MIN_LINE_HEIGHT)).toEqual([]);
   });
 }
 
-for (const path of ['/pl/lab/', '/en/lab/']) {
+for (const path of [
+  '/pl/lab/zgoda/',
+  '/en/lab/consent/',
+  '/pl/lab/ux/',
+  '/pl/lab/ai/',
+  '/en/lab/ai/',
+]) {
   test(`${path} fills its panels instead of leaving half of them empty`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(path);
@@ -93,14 +94,14 @@ for (const path of ['/pl/lab/', '/en/lab/']) {
         return farthest - box.left > box.width * 0.8;
       });
     });
-    expect(filled.length).toBeGreaterThan(5);
+    expect(filled.length).toBeGreaterThan(3);
     expect(filled).not.toContain(false);
   });
 }
 
 test('a phone keeps labels above their text', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/pl/lab/');
+  await page.goto('/pl/lab/ai/');
   await page
     .locator('#ai details')
     .first()

@@ -100,7 +100,7 @@ test('only main actions give way when pressed, and only with motion allowed', as
 test('cards do not lift under the cursor, because they are not links', async ({ page }) => {
   for (const { path, cards } of [
     { path: '/pl/', cards: ['#projects article', '#recommendations figure'] },
-    { path: '/pl/lab/', cards: ['#decisions article'] },
+    { path: '/pl/lab/zgoda/', cards: ['#decisions article'] },
   ]) {
     await page.goto(path);
     await page.evaluate(() => {
@@ -128,7 +128,7 @@ test('the 404 page offers a way back and keeps the footer at the bottom', async 
     .toBe(900);
 });
 
-for (const path of ['/pl/', '/en/lab/']) {
+for (const path of ['/pl/', '/en/lab/measurement/']) {
   test(`${path} marks links that leave the site`, async ({ page }) => {
     await page.goto(path);
     // Links inside rendered documents (.lab-prose) stay plain text.

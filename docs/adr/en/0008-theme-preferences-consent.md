@@ -4,7 +4,6 @@ title: 'A theme from the system setting, remembered only with consent'
 summary: 'The site matches the light or dark theme to the device setting without storing anything. A theme switched by hand lasts for the visit, and is remembered between visits only with consent to Preferences.'
 status: accepted
 date: 2026-12-19
-featured: false
 ---
 
 # ADR-0008: A theme from the system setting, remembered only with consent

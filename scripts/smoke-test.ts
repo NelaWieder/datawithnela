@@ -11,6 +11,7 @@
  */
 
 import { readFileSync } from 'node:fs';
+import { languages, routes } from '../src/i18n/ui.ts';
 
 type Fetch = (input: string, init?: RequestInit) => Promise<Response>;
 
@@ -123,12 +124,9 @@ export function createChecks(noindex: boolean): readonly Check[] {
   return [
     redirect('pl-PL,pl;q=0.9', '/pl/'),
     redirect('en-GB,en;q=0.9', '/en/'),
-    page('/pl/', 'pl', noindex),
-    page('/en/', 'en', noindex),
-    page('/pl/lab/', 'pl', noindex),
-    page('/en/lab/', 'en', noindex),
-    page('/pl/polityka-prywatnosci/', 'pl', noindex),
-    page('/en/privacy-policy/', 'en', noindex),
+    ...languages.flatMap((lang) =>
+      Object.values(routes).map((paths) => page(paths[lang], lang, noindex)),
+    ),
     pdf('/cv/Nela_Wieder_CV_PL.pdf', noindex),
     pdf('/cv/Nela_Wieder_CV_EN.pdf', noindex),
     // The Worker answers /api/*: the consent endpoint accepts only POST.

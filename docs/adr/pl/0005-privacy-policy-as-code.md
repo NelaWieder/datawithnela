@@ -4,7 +4,7 @@ title: 'Polityka prywatności generowana z danych i pilnowana w CI'
 summary: 'Polityka prywatności nie jest pisana ręcznie w szablonie, tylko powstaje z tych samych plików, które opisują narzędzia na stronie. Nowe narzędzie nie przejdzie testów, dopóki nie zostanie opisane, a każda zmiana treści dostaje nowy numer wersji.'
 status: accepted
 date: 2026-12-18
-featured: true
+topic: consent
 ---
 
 # ADR-0005: Polityka prywatności generowana z danych i pilnowana w CI

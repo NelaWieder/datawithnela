@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { pagePaths } from '../src/i18n/ui.ts';
 import { asksForNoindex, createChecks, runChecks } from '../scripts/smoke-test.ts';
 
 /**
@@ -85,8 +86,8 @@ test('while indexing is off, every page and PDF must say noindex', async () => {
   const exposed = await runChecks('https://site.test', hiddenChecks, (url, init) =>
     Promise.resolve(healthySite(url, init)),
   );
-  // Six pages and two PDFs.
-  assert.equal(exposed.length, 8);
+  // Every page and two PDFs.
+  assert.equal(exposed.length, pagePaths.length + 2);
   assert.match(exposed.join('\n'), /Nela_Wieder_CV_PL\.pdf: no X-Robots-Tag: noindex/);
 });
 
@@ -94,7 +95,7 @@ test('once indexing is on, a leftover noindex is reported', async () => {
   const failures = await runChecks('https://site.test', openChecks, (url, init) =>
     Promise.resolve(hiddenSite(url, init)),
   );
-  assert.equal(failures.length, 8);
+  assert.equal(failures.length, pagePaths.length + 2);
 });
 
 test('the noindex switch is read from the headers file, not from its comments', () => {

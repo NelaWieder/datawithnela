@@ -15,7 +15,7 @@ function languageOf(entry: Adr): Lang {
  * Returns the ADRs of one language, sorted by number.
  *
  * Fails the build when a record exists in only one language, or when the two
- * versions disagree on status or on whether the record is featured, so the
+ * versions disagree on status or on the Lab topic that shows it, so the
  * Polish and English Lab pages can never tell different stories.
  */
 export async function getAdrs(lang: Lang): Promise<Adr[]> {
@@ -38,8 +38,8 @@ export async function getAdrs(lang: Lang): Promise<Adr[]> {
       throw new Error(`ADR-${number} must exist in every language: ${languages.join(', ')}.`);
     }
     for (const other of others) {
-      if (other?.data.status !== first.data.status || other.data.featured !== first.data.featured) {
-        throw new Error(`ADR-${number}: status and featured must match across languages.`);
+      if (other?.data.status !== first.data.status || other.data.topic !== first.data.topic) {
+        throw new Error(`ADR-${number}: status and topic must match across languages.`);
       }
     }
   }
