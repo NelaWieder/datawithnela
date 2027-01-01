@@ -51,16 +51,17 @@ const t = useTranslations(lang);
       </li>
     ))}
   </ul>
+  {/* mf-excluded: kept out of Mouseflow recordings, as in the banner. */}
   <dl
     data-status-record
     hidden
     class="mt-5 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-[auto_1fr] sm:gap-y-2"
   >
     <dt class="text-muted">{t('consent.decided')}</dt>
-    <dd class="mb-2 text-ink sm:mb-0" data-status-decided></dd>
+    <dd class="mf-excluded mb-2 text-ink sm:mb-0" data-status-decided></dd>
     <dt class="text-muted">{t('consent.id')}</dt>
     <dd class="mb-2 text-ink sm:mb-0">
-      <code class="break-all" data-status-id></code>
+      <code class="mf-excluded break-all" data-status-id></code>
       <span class="mt-1 block text-muted">{t('status.idNote')}</span>
     </dd>
     <dt class="text-muted">{t('consent.sync')}</dt>

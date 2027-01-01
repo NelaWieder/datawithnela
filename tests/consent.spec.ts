@@ -533,6 +533,38 @@ test('consent to Statistics alone never loads Mouseflow', async ({ page }) => {
   expect(stubs.consentBodies[0]).toMatchObject({ statistics: 'granted', recordings: 'denied' });
 });
 
+test('the consent ID and time on a page are always marked as excluded from recordings', async ({
+  page,
+  request,
+}) => {
+  await stub(page);
+  const sitemap = await (await request.get('/sitemap-0.xml')).text();
+  const paths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(
+    ([, url]) => new URL(url ?? '').pathname,
+  );
+  expect(paths.length).toBeGreaterThan(0);
+  await page.goto('/en/');
+  await banner(page).locator('[data-consent-choice="accept"]').click();
+  const consent = await storedConsent(page);
+  const id = String(consent?.consentId);
+
+  for (const path of paths) {
+    await page.goto(path);
+    await page.locator('footer [data-consent-open]').click();
+    await expect(banner(page).locator('[data-consent-id]')).toHaveText(id);
+    // What is left once the elements Mouseflow excludes are gone, attributes included.
+    const recordable = await page.evaluate((decidedAt) => {
+      const copy = document.documentElement.cloneNode(true) as HTMLElement;
+      for (const element of copy.querySelectorAll('.mf-excluded')) element.remove();
+      const time = new Date(decidedAt).toLocaleString(document.documentElement.lang);
+      return { url: location.href, html: copy.outerHTML, time };
+    }, String(consent?.decidedAt));
+    expect(recordable.url, path).not.toContain(id);
+    expect(recordable.html.includes(id), `${path} shows the consent ID`).toBe(false);
+    expect(recordable.html.includes(recordable.time), `${path} shows the time`).toBe(false);
+  }
+});
+
 test('consent to recordings loads Mouseflow and withdrawing it stops it', async ({
   page,
   context,
