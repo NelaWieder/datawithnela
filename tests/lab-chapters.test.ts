@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { layOutChapter } from '../src/lib/lab-chapters.ts';
+import { layOutChapter, splitStory } from '../src/lib/lab-chapters.ts';
 
 test('an item that opens with a bold label becomes a row', () => {
   assert.deepEqual(
