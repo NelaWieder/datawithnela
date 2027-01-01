@@ -1,18 +1,21 @@
 name: Live site check
 
-# Watches https://datawithnela.com between deployments: availability every hour,
-# speed once a day. A failing check opens an issue assigned to the owner, and
-# GitHub e-mails it; the issue closes itself when the check passes again.
+# Watches https://datawithnela.com between deployments: availability and speed,
+# as often as GitHub lets the schedule run. A failing check opens an issue
+# assigned to the owner, and GitHub e-mails it; the issue closes itself when the
+# check passes again.
 #
 # A failing check does not turn the run red, because GitHub would then also send
-# an e-mail every hour. A red run means the monitor itself is broken.
+# an e-mail after every run. A red run means the monitor itself is broken.
 # "Monitoring the live site" in docs/operations.md says what to do.
 on:
   schedule:
-    # Not on the hour: GitHub delays or drops scheduled runs when it is busiest.
-    - cron: '23 * * * *'
-    - cron: '41 5 * * *'
-  # By hand: also after a fix, to close the issue without waiting for the hour.
+    # GitHub runs schedules when it has room and drops the rest without a word:
+    # an hourly schedule gave one run in the first 12 hours. So these ask more
+    # often than needed, and never on the hour, when GitHub is busiest.
+    - cron: '8,23,38,53 * * * *'
+    - cron: '41 5,11,17 * * *'
+  # By hand: also after a fix, to close the issue without waiting for the schedule.
   workflow_dispatch:
     inputs:
       site_url:
@@ -30,7 +33,7 @@ env:
 jobs:
   availability:
     name: Pages, PDFs, redirects and headers
-    if: github.event.schedule != '41 5 * * *'
+    if: github.event.schedule != '41 5,11,17 * * *'
     runs-on: ubuntu-latest
     # Long enough for every request of every attempt to time out: a cancelled job sends no alert.
     timeout-minutes: 15
@@ -96,7 +99,7 @@ jobs:
 
   speed:
     name: Loading speed on a phone
-    if: github.event.schedule != '23 * * * *'
+    if: github.event.schedule != '8,23,38,53 * * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     concurrency:
